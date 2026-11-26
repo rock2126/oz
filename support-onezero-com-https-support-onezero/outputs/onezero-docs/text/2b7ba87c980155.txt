@@ -1,0 +1,430 @@
+# Maker Trades View Example
+Source: https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/MakerTradesView/MakerTradesView_Example.htm
+
+Maker Trades View Example
+
+An example AUD/CAD order from taker “FIX_001” is received by the Hub. The Hub then sends the order to maker “OZFIX_TMA”, who is able to completely fill the order in two parts, one intermediate fill and one final fill. The Hub receives the maker’s responses, and in turn sends its own responses back to the FIX_001 taker. Below are the FIX messages involved in the order transaction, followed by the values of the new maker trades view rows.
+
+Taker Sends Order Request to Hub
+
+8=FIX.4.4 9=160 35=D 34=2 49=FIX_001_T 52=20191108-00:50:07.124 56=oneZero_T 1=TestUser 11=OZ-0 21=1 38=100000 40=1 44=1.12351 54=1 55=AUDCAD-fix 59=3 60=20191108-00:50:07.123 10=052
+
+Summary: OZOrderID: 4 TakerOrderID: "OZ-0"; New order from originating taker: "FIX_001" using executing taker [ID: "FIX_001", Login: "TestUser", Group: ""], pricing taker: [ID: "FIX_001"], BUY Market (Taker OrderType: Market, Taker TimeInForce: IOC) 100000 AUDCAD-fix @ 1.12351 (core symbol: AUD/CAD). Requested maker stream routing: <any>; order received on 2019-11-08 00:50:07.128976UTC
+
+Hub Sends Acknowledgement to Taker
+
+8=FIX.4.4 9=149 35=8 34=2 49=oneZero_T 52=20191108-00:50:07.129 56=FIX_001_T 6=0 11=OZ-0 14=0 17=1 37=4 38=100000 39=A 40=1 54=1 55=AUDCAD-fix 59=3 150=A 151=100000 10=008
+
+Summary: OZOrderID: 4 OZExecutionID: 4 TradeRequestId: 4 sent trade maker "OZFIX_TMA" a BUY [Market Execution Method] 100000 AUD/CAD @ 1.12351 (maker requested price) for quote ID "6185590" from quote maker "OZFIX_TMA" (core symbol: AUD/CAD). Order sent to maker at 2019-11-08 00:50:07.137947UTC
+
+Hub Sends Request to Maker
+
+8=FIX.4.4 9=138 35=D 34=6 49=Hub_T 52=20191108-00:50:07.140 56=TMA_T 11=OZ-4 21=1 38=100000 40=1 44=1.12351 54=1 55=AUD/CAD 59=1 60=20191108-00:50:07.138 10=152
+
+Maker Sends Intermediate Fill to Hub
+
+8=FIX.4.4 9=223 35=8 34=7 49=TMA_T 52=20191108-00:50:15.702 56=Hub_T 6=1.12351 11=OZ-4 14=25000 17=6 31=1.12351 32=25000 37=2 38=100000 39=1 40=1 44=1.12351 54=1 55=AUD/CAD 59=1 60=20191108-00:50:15 64=20191112 75=20191108 150=F 151=75000 10=227
+
+Summary: OZOrderID: 4 TradeRequestID: OZ-4 has been notified of an intermediate fill on an incomplete trade that is still in progress at the maker. The intermediate fill will be reported to the hosting application. LastPx: 1.12351 LastQty: 25000 CumQty: 25000
+
+New Maker Trades View row with trade_id “4” is inserted.
+
+Hub Sends Intermediate Fill to Taker
+
+8=FIX.4.4 9=280 35=8 34=3 49=oneZero_T 52=20191108-00:50:15.708 56=FIX_001_T 1=TestUser 6=1.12351 11=OZ-0 14=25000 17=2 31=1.12351 32=25000 37=4 38=100000 39=1 40=1 44=1.12351 54=1 55=AUDCAD-fix 59=3 60=19700101-00:00:00 64=20191112 75=20191108 150=F 151=75000 8891=OZFIX_TMA 8892=1.12351 8893=6 10=046
+
+Summary: OZOrderID: 4 OZExecutionID: 4 OZMakerExecutionID: 4 Sent intermediate fill notification to taker at 2019-11-08 00:50:15.707553UTC. CumulativeSize: 25,000.0, CumulativeVwap: 1.12351, LastSize: 25,000.0, LastPrice: 1.12351, Provider: , ProviderMakerId: OZFIX_TMA, ProviderTradeId: , ProviderExecutedPrice: 1.12351
+
+Maker Sends Final Response and Fill to Hub
+
+8=FIX.4.4 9=226 35=8 34=8 49=TMA_T 52=20191108-00:50:19.508 56=Hub_T 6=1.12351 11=OZ-4 14=100000 17=7 31=1.12351 32=75000 37=2 38=100000 39=2 40=1 44=1.12351 54=1 55=AUD/CAD 59=1 60=20191108-00:50:19 64=20191112 75=20191108 150=F 151=0 382=0 10=099
+
+Summary: OZOrderID: 4 TradeRequestID: OZ-4 completely filled 100,000.0 AUD/CAD out of requested 100,000.0
+
+New Maker Trades View row 2 is inserted.
+
+Hub Sends Final Response and Fill to Taker
+
+8=FIX.4.4 9=327 35=8 34=4 49=oneZero_T 52=20191108-00:50:19.518 56=FIX_001_T 1=TestUser 6=1.12351 11=OZ-0 14=100000 17=3 31=1.12351 32=75000 37=4 38=100000 39=2 40=1 44=1.12351 54=1 55=AUDCAD-fix 59=3 60=20191108-00:50:19 64=20191112 75=20191108 150=F 151=0 382=1 375=OZFIX_TMA 437=100000 655=7 8890=1.12351 8891=OZFIX_TMA 8892=1.12351 8893=7 10=234
+
+Summary: OZOrderID: 4, OZExecutionID: 4 Sent final fill notification to taker at 2019-11-08 00:50:19.516932UTC
+
+trade_id "4"
+
+trade_id
+
+"4"
+
+execution_id "4"
+
+execution_id
+
+"4"
+
+order_id 4
+
+order_id
+
+4
+
+maker_trade_id "6"
+
+maker_trade_id
+
+"6"
+
+trade_time "2019-11-08 00:50:15.706792"
+
+trade_time
+
+"2019-11-08 00:50:15.706792"
+
+value_roll_time_utc "2019-11-12 22:00:00"
+
+value_roll_time_utc
+
+"2019-11-12 22:00:00"
+
+maker_side 1
+
+maker_side
+
+1
+
+maker_filled_volume "25000.00000000"
+
+maker_filled_volume
+
+"25000.00000000"
+
+core_symbol "AUD/CAD"
+
+core_symbol
+
+"AUD/CAD"
+
+maker_executed_price "1.12351000"
+
+maker_executed_price
+
+"1.12351000"
+
+taker_executed_price "1.12351000"
+
+taker_executed_price
+
+"1.12351000"
+
+maker_symbol "AUD/CAD"
+
+maker_symbol
+
+"AUD/CAD"
+
+taker_order_id "OZ-0"
+
+taker_order_id
+
+"OZ-0"
+
+taker_mt_order_id 0
+
+taker_mt_order_id
+
+0
+
+taker_symbol "AUDCAD-fix"
+
+taker_symbol
+
+"AUDCAD-fix"
+
+core_order_side 1
+
+core_order_side
+
+1
+
+core_order_type 1
+
+core_order_type
+
+1
+
+core_created_time "2019-11-08 00:50:07.129078"
+
+core_created_time
+
+"2019-11-08 00:50:07.129078"
+
+taker_connection_name "FIX-001"
+
+taker_connection_name
+
+"FIX-001"
+
+maker_stream_name "OZFIX-TMA"
+
+maker_stream_name
+
+"OZFIX-TMA"
+
+taker_login "TestUser"
+
+taker_login
+
+"TestUser"
+
+trade_date "2019-11-08"
+
+trade_date
+
+"2019-11-08"
+
+taker_mt_group
+
+taker_mt_group
+
+request_type 1
+
+request_type
+
+1
+
+annotation_flags 260
+
+annotation_flags
+
+260
+
+term_currency "CAD"
+
+term_currency
+
+"CAD"
+
+provider
+
+provider
+
+provider_trade_id
+
+provider_trade_id
+
+provider_executed_price
+
+provider_executed_price
+
+trade_request_id 0
+
+trade_request_id
+
+0
+
+maker_entity_id 01234567-8901-2345-6789-012345678901
+
+taker_entity_id 12345678-9012-3456-7890-123456789012
+
+maker_portfolio_id 5
+
+taker_portfolio_id 12
+
+broker_portfolio_id 1
+
+trade_id "5"
+
+trade_id
+
+"5"
+
+execution_id "4"
+
+execution_id
+
+"4"
+
+order_id 4
+
+order_id
+
+4
+
+maker_trade_id "7"
+
+maker_trade_id
+
+"7"
+
+trade_time "2019-11-08 00:50:19.51395"
+
+trade_time
+
+"2019-11-08 00:50:19.51395"
+
+value_roll_time_utc "2019-11-12 22:00:00"
+
+value_roll_time_utc
+
+"2019-11-12 22:00:00"
+
+maker_side 1
+
+maker_side
+
+1
+
+maker_filled_volume "75000.00000000"
+
+maker_filled_volume
+
+"75000.00000000"
+
+core_symbol "AUD/CAD"
+
+core_symbol
+
+"AUD/CAD"
+
+maker_executed_price "1.12351000"
+
+maker_executed_price
+
+"1.12351000"
+
+taker_executed_price "1.12351000"
+
+taker_executed_price
+
+"1.12351000"
+
+maker_symbol "AUD/CAD"
+
+maker_symbol
+
+"AUD/CAD"
+
+taker_order_id "OZ-0"
+
+taker_order_id
+
+"OZ-0"
+
+taker_mt_order_type 0
+
+taker_mt_order_type
+
+0
+
+taker_symbol "AUDCAD-fix"
+
+taker_symbol
+
+"AUDCAD-fix"
+
+core_order_side 1
+
+core_order_side
+
+1
+
+core_order_side 1
+
+core_order_side
+
+1
+
+core_created_time "2019-11-08 00:50:07.129078"
+
+core_created_time
+
+"2019-11-08 00:50:07.129078"
+
+taker_connection_name "FIX_001"
+
+taker_connection_name
+
+"FIX_001"
+
+maker_stream_name "OZFIX_TMA"
+
+maker_stream_name
+
+"OZFIX_TMA"
+
+taker_login "TestUser"
+
+taker_login
+
+"TestUser"
+
+trade_date "2019-11-08"
+
+trade_date
+
+"2019-11-08"
+
+taker_mt_group
+
+taker_mt_group
+
+request_type 1
+
+request_type
+
+1
+
+annotation_flags 260
+
+annotation_flags
+
+260
+
+term_currency "CAD"
+
+term_currency
+
+"CAD"
+
+provider
+
+provider
+
+provider_trade_id
+
+provider_trade_id
+
+provider_executed_price
+
+provider_executed_price
+
+trade_requested_id 0
+
+trade_requested_id
+
+0
+
+maker_entity_id 01234567-8901-2345-6789-012345678901
+
+taker_entity_id 12345678-9012-3456-7890-123456789012
+
+maker_portfolio_id 5
+
+taker_portfolio_id 12
+
+broker_portfolio_id 1
+
+instrument_type 1
+
+fixing_roll_time_utc "2016-09-26 21:00:00"
+
+forward_price_delta 0.00000000
+
+instrument_asset_base_currency "AUD"
+
+instrument_asset_term_currency "CAD"
+
+maker_credit_entity_id 23456789-0123-4567-8901-234567890123
+
+asset_class 0
+
+tenor_value 0

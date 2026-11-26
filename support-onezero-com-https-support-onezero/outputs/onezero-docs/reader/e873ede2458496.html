@@ -1,0 +1,183 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Miscellaneous Settings</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Miscellaneous Settings</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/TakerAdapterSettings/Taker_AdapterSettings_Misc.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/TakerAdapterSettings/Taker_AdapterSettings_Misc.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Miscellaneous Settings</h1>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Persist GTC Orders</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, when  Hub is shut down, canceled orders are not sent to Takers for outstanding GTC orders. Instead, any active orders are resumed upon start-up.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Allow Filling Orders At Taker Requested Price</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p><a name="kanchor536"></a>If enabled, when Taker connections are matched with quotes, allows orders to be filled at Taker-requested prices.</p>
+                                                        <p><b>Example:</b><a name="kanchor537"></a> A Taker order request is matched to a quote from the OZFIX Maker Adapter. In the Execution Method Settings of that adapter, the order is filtered into a rule set with the <b>Price Type</b> set to "RequestedPrice." If <b>Allow Filling Orders at Taker Requested Price</b> is not enabled, this order cannot be processed at the requested price.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="General.9-1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Pass Through Orders</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the <span class="mc-variable Variables.ProductName variable">Hub</span> bypasses the normal quote matching process and sends the order directly to the connected Liquidity Provider.</p>
+                                                        <p><b>Note:</b> Pass Through Orders is a licensed feature available in versions 9.1+. To obtain a license, contact oneZero support.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-11.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Regulatory Data Enabled</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, Regulatory Data provider by the taker is captured in the database. </p>
+                                                        <p>Note: This setting also enables the <span class="mc-variable Variables.ProductName variable">Hub</span> App settings, <span class="mc-variable Variables.ProductName variable">Hub</span> Mode and Global Regulatory Data. These settings guide the population of the regulatory structures and populate for all takers on the <span class="mc-variable Variables.ProductName variable">Hub</span>. </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Log Fix Quotes</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If selected, all FIX quotes are logged to the Status log.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Log Fix Events</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>If selected, all FIX events are logged to the Status log.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The following table covers settings found at the bottom of the Taker Adapter page.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Send Indicative Quotes</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, indicative quotes are published to the Taker.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Send Quote Min Qty Field</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the MinQty field is included with quote messages.<br></p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>FIX Dictionary XML Filename</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The XML file name for the data dictionary.</p>
+                                                        <p><b>Guideline:</b> The file path "base/Resources/Name.XML" is used automatically.</p>
+                                                        <p><b>Example:</b> Entering "FD1" here creates a file with the path "base/Resources/FD1.xml".</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Specification Version</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Indicates the version of OZFIX 4.4 API used.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Authorized For Administrative Commands</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p class="table_indent">If enabled, permits the adapter to authorize certain administrative commands sent through FIX messages.</p>
+                                                        <p><span>Warning:</span> Only enable this setting for known and trusted connections, as it allows Takers to act as the broker in certain scenarios.<br></p>
+                                                        <p><b>Example:</b><a name="kanchor538"></a> Executing an incoming order as a warehoused Risk Management trade instead of sending the order to a Maker.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Include Counterparty Details In Execution Reports<a name="Include"></a></p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, execution reports include information about the execution's counterparties.</p>
+                                                        <p><b>Example:</b><a name="kanchor539"></a> This setting is particularly useful in Hub-to-Hub setups. If the downstream Taker needs to know which Maker a trade was placed with, this setting should be enabled on the upstream Hub trading with the Maker, so that the counterparty information can be passed to the downstream Hub trading with the Taker.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-13.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Include Client Defined Alias In Counterparty Details</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p> If enabled, the client defined alias associated with each counterparty is included in the execution report.</p>
+                                                        <p><b>Note:</b> This setting is disabled by default.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Include Volume In Counterparty Details</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p class="table_indent">If enabled, the volume associated with each counterparty is included in the execution report.</p>
+                                                        <p><b>Note:</b> This field is ignored unless <a href="#Include">Include Counterparty Details In Execution Reports</a> is enabled. <br></p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Include Price in Counterparty Details</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the price associated with each counterparty is included in the execution report.</p>
+                                                        <p><b>Note:</b> This field is ignored unless <a href="#Include">Include Counterparty Details In Execution Reports</a> is enabled.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Include Trade ID in Counterparty Details</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the trade ID associated with each counterparty is included in the execution report.</p>
+                                                        <p><b>Note:</b> This field is ignored unless <a href="#Include">Include Counterparty Details In Execution Reports</a> is enabled.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Obfuscate Counterparties</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>If enabled, the name of each counterparty in the execution report is obfuscated using the rules in the <a href="7fd2df46062ded.html">Provider Obfuscation</a> settings.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

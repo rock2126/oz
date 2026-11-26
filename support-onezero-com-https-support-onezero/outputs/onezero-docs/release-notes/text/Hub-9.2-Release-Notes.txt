@@ -1,0 +1,196 @@
+Hub 9.2 Release Notes
+October 2021
+Release Summary
+
+The oneZero 9.2 release provides you with support for new Risk Management Portfolios and Trade Capture Plugins, along with a number of other enhancements that have also been made. Read on to find out more.
+Release Details
+
+
+NEW | Risk Management Portfolios
+
+Risk Management Portfolios allow you to create different risk views that separate trades based on hedging strategy, trader behavior, instrument type, and other risk measures specific to your business. These portfolios can be used to track positions, profit and loss, and other risk measures separately per group of trades.
+
+
+This is accomplished in a new Portfolio Configuration section in the Order Routing Settings, where you can define portfolios, associate Systematic Hedge profiles, and select a default portfolio. Assign orders to portfolios using the Portfolio Name column in the Order Routing Mappings.
+
+
+GO TO: Hub App >> Order Routing Settings >> Portfolio Configuration
+
+
+Download your copy of the Risk Management Portfolios QRG for more information.
+
+
+NEW | Trade Capture Plugin
+
+ 
+
+oneZero is proud to introduce the Trade Capture Plugin (TCP) for MetaTrader, which works in concert with the FIX Post Trade Reporter (FIX PTR) Adapter in the Hub to replicate orders to a specific MetaTrader account.
+
+ 
+
+New settings in the TCP allow you to control whether and how orders are netted in the MetaTrader account. For instance, you have control over whether the TCP tracks orders as individual tickets or nets orders, and you can configure the TCP to net against oldest orders first.
+
+
+With this much control over order replication, you can use the TCP for a variety of reporting purposes, including, but not limited to the following:
+
+Track the P&L of orders for which an internal broker is responsible in MetaTrader, in order to calculate payment to the broker.
+View overall warehouse risk in MetaTrader.
+Track the P&L of several internal brokers in a single MetaTrader account.
+Track the P&L from multiple FIX connections that belong to the same Taker Entity in a single MetaTrader account.
+Track warehouse flow or a portion of warehouse flow and add markup.
+Replicate orders to a MetaTrader account from which you will also be placing trades.
+
+GO TO: Hub app >> FIX Post Trade Reporter Adapter >> Trade Capture Settings
+
+ 
+
+ 
+
+NEW | Credit Entity Support
+
+The Hub now supports Credit Entities, which are typically prime brokers or prime-of-primes that act as credit intermediaries in a Maker and Taker relationship. The inclusion of Credit Entities in Hub infrastructure allows you to create a streamlined process for setting and monitoring credit limits as well as simplifying the give-up process.
+
+Several enhancements to the Credit Limits Settings come with this update. These settings now include credit limits which are broken out into two categories:
+
+Credit Entity Credit Limits — Create credit limit rules for each Credit Entity.
+Broker Credit Limits — Place limits on your brokerage’s direct credit relationships with Makers or Takers. This is the legacy credit limit functionality.
+
+ 
+
+GO TO: Hub app >> Entities
+
+ENHANCED | Order Blotter
+
+The Order Blotter (formerly the Order Log) has been standardized for multiple uses across the Hub. This includes some major UI changes that introduce useful new enhancements for better organization and improved risk management workflow.
+
+The following enhancements are available for the blotter:
+
+Item	Description
+Tool Bar	A toolbar on the top of the blotter containing view selections and tools.
+Order Views	A set of default filters you can use to display or hide pending orders, closed orders, canceled orders, rejected orders or fills.
+Search Bar	Narrows down the orders on display when you enter a search term.
+Blotter Tools	A set of tools for the order blotter, which is found on the right side of the toolbar.
+Export	Downloads a .csv file of the blotter contents.
+Cancel All Orders	Cancels all active displayed orders.
+Add/Remove Columns	Displays a dropdown where you can add or remove all available columns for the blotter.
+Filtered View	Customized filters that sort orders by Taker Login, Group, Symbol, minimum order quantity, and maximum order quantity.
+Order Level Tools	Options for editing individual orders.
+Modify	Allows you to change some details of an active order, such as instrument or order type.
+
+Note: This button can only be used for active orders placed via the Hub.
+
+
+Cancel	Cancels an order that has not been filled.
+
+Note: This button can only be used for active orders placed via the Hub.
+
+
+Balance	Allows you to reattempt an order that has been partially filled or canceled.
+
+Note: The Balance button is only available on the Trade dashboard blotter.
+
+GO TO: Hub app >> [any dashboard with an Order Log tile] >> Order Log
+
+NEW | Order Blotter Filtered Views and Risk Alerts
+
+Filtered Views are a powerful new tool for assessing risk when you monitor the Order Blotter.
+
+Configure Filtered Views in Hub App Settings >> Order Risk Identification Settings >> Order Risk Classification Mappings. Here, you specify the Taker, Taker Login, Group, and Symbol for a filtered view. Then configure the Risk Notification Settings, where you assign a profile name that appears in the order blotter, a minimum, and maximum order quantity for orders in this filtered view, and enter email addresses that should receive a risk alert for orders that meet the conditions you’ve created.
+
+In the Order Blotter, select Risk Profile Name in the Add/Remove Columns window. This displays only the orders that fall into the Filtered Views you’ve created. If you have created multiple profiles, you can filter this column by clicking on its header or search for a specific Risk Profile Name using the search bar.
+
+Note: This is a licensed feature. Contact oneZero support for more information.
+
+ 
+To configure Order Blotter showing Filtered Orders:
+ 
+GO TO: Hub App >> Hub App Settings >> Order Risk Identification Settings >> Order Risk Classification Mappings and Risk Notification Settings
+ 
+To view Order Blotter showing Filtered Orders:
+ 
+GO TO: Risk Management Dashboard >> Risk Management Order Log >> Add/Remove Columns >> Risk Profile Name
+
+UPDATED AND DEPRECATED | Hub
+
+Margin UI now shows settlement times as well as dates.
+Cross-rate symbols, found in the Systematic Hedge Settings, are now deprecated.
+Updates and deprecations have occurred in the oneZero REST API. These changes are documented in detail in the REST Version Change Log.
+
+FIXED | Hub
+
+An isolated issue has been corrected where Margin would sometimes reject small volume orders that reduce positions when margin utilization was over 100%. The Hub no longer rejects these orders.
+An isolated issue has been corrected where scheduled restarts failed under certain conditions.
+The MT5 Trade Capture Plugin now sends email alerts on critical failures, correcting an issue occurring in some previous versions.
+Fixed an issue that could result in prices wider than Max Spread sent to MT4/MT5 Takers when a Maker sends a one-sided price update.
+
+ 
+
+9 2.2 Release | November 2021
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+9 2.3 Release | December 2021
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+9 2.4 Release | December 2021
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+ 
+
+9 2.5 Release | January 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+UPDATED | Dividend bulk import support has been updated to show entity names instead of GUIDs.
+
+9 2.6 Release | January 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+9 2.7 Release | February 2022
+
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+
+UPDATED | Validation has been added to Adapter IDs to prevent the entry of invalid characters.
+
+FIXED | Fixed an issue that caused Systematic Hedge to incorrectly realize P&L at end of day.
+
+FIXED | Fixed an issue that incorrectly caused a value to be set for the Price field of Market Orders in the OZ FIX External Maker Adapter.
+
+9 2.8 Release | February 2022
+
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+9 2.9 Release | February 2022
+
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+
+UPDATED | The oneZero OmniGateway has been upgraded to MT5 build 3211.
+
+FIXED | Fixed an autoroll issue causing discrepancies between currency pair exposure and actual filled volume in the Hub under isolated circumstances.
+
+9 2.10 Release | February 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+ 
+
+9 2.11 Release | March 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+
+FIXED | Fixed an isolated issue causing the Hub to crash while waiting for Taker to connect.
+
+FIXED | FIxed an isolated issue causing the Hub to crash when using Nonsweepable Hedge Liquidity Type.
+
+9 2.12 Release | March 2022
+
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+
+FIXED | Fixed an isolated issue causing OZMT4Gen2TradeCapturePlugin to stop working after MT4 server restart.
+
+What's new in this release?
+
+NEW | Risk Management Portfolios for organizing risk views.
+NEW | Trade Capture Plugin for replicating orders from the Hub to a specific MetaTrader account.
+ENHANCED | Order Blotter enhancements including highly customizable filtered views.
+NEW | Credit Entities which act as credit intermediaries in a Maker and Taker relationship.
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

@@ -1,0 +1,58 @@
+# Markouts
+Source: https://documentation-external.onezero.com:4434/Reporting/Content/Insights/Markouts.htm
+
+Markouts
+
+The Markout graphs throughout Data Source Insights display the markout per million for various scenarios.
+
+Market Impact (MI)
+
+The MI for a single trade a representation of the short-term P&L of that trade, using a market data mid-point at various points in time:
+
+The inception of the trade (t = 0)
+
+The inception of the trade (t = 0)
+
+Future points in time from the inception (t = 500ms, or t = 30s)
+
+Future points in time from the inception (t = 500ms, or t = 30s)
+
+Points in time before the trade, usually right before it occurs (t = -250ms)
+
+Points in time before the trade, usually right before it occurs (t = -250ms)
+
+Note: The market impact is displayed from the trader’s perspective. This means that if the market impact is negative to the trader, it would be positive to the Broker/LP on the other side of the trade.
+
+Calculations
+
+Market Impact in Price Space:
+
+Buy: Mid Point – Trade Price
+
+Buy: Mid Point – Trade Price
+
+Sell: Trade Price – Mid Point If no mid point is available, market impact is recorded as null.
+
+Sell: Trade Price – Mid Point
+
+If no mid point is available, market impact is recorded as null.
+
+If no mid point is available, market impact is recorded as null.
+
+Market Impact in USD = (Market Impact in Price Space x 1,000,000) / Mid Price
+
+Note: While this is called USD, it is just the basis point move.
+
+Mid Point = (Bid Price + Ask Price) / 2
+
+The Bid and Ask prices used in this calculation come from the risk maker pool for each symbol. The prices from that maker pool are aggregated using Advanced Aggregation.
+
+The Bid and Ask prices used in this calculation come from the risk maker pool for each symbol. The prices from that maker pool are aggregated using Advanced Aggregation.
+
+Trade Price = Taker Executed Price. If Taker Executed Price = 0, Trade Price = Matched Price of the maker order.
+
+Trade time is the executed time of the maker order. All other times are based on this trade time (T = 0).
+
+Trade time is the executed time of the maker order. All other times are based on this trade time (T = 0).
+
+Watch this video to learn more about markouts:

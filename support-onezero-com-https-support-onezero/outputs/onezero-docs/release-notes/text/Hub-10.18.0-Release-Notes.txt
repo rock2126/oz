@@ -1,0 +1,142 @@
+Hub 10.18.0 Release Notes
+September 2026
+Release Summary
+
+
+The oneZero 10.18.0 release adds a new Swap Curve Manager tile, FwdOutrightToFwdPoint pricing algo module, and new EBS Markets Spot+ and RBC ESP Maker Adapter support. It also introduces Interest Rate assets, asymmetric Layered Systematic Hedge rule sets, and gross-position margin calculations, in addition to several usability improvements and bug fixes throughout the Hub. 
+
+Release Details
+
+
+NEW | The new Swap Curve Manager tile improves Volume Band validation and helps prevent inconsistent pricing configurations by keeping each symbol’s pricing model and volume tiers aligned as configurations change.
+
+Users can:
+
+Monitor and adjust swap pricing by currency pair, tenor, and settlement dates.
+
+Configure and manage stream-level pricing behavior for selected symbols and taker streams.
+
+Apply and validate Volume Band profile settings to control how prices/volumes are consolidated.
+
+Publish updates so pricing behavior changes are reflected quickly in downstream tiles and order/trade workflows.
+
+Swap Curve Manager is a licensed feature. Contact oneZero support to learn more. 
+
+NEW | Added a FwdOutrightToFwdPoint pricing algo module that consumes ESP forward outright streams and produces forward-point maker quotes.
+
+NEW | Added support for Spot+ to the EBS Markets Maker Adapter.
+
+NEW | Added the RBC ESP Maker Adapter.
+
+NEW | Added support for Interest Rate assets, instruments, and symbols, enabling the Hub to capture and use interest rate curves for pricing and risk calculations. This is a licensed feature. Contact oneZero support for more information.
+
+NEW | Added support for asymmetric Layered Systematic Hedge rule sets, allowing independent hedge rules for long and short positions.
+
+NEW | Added a Margin Calculation Mode setting to MarginPlus profiles. Margin Net Position, the default, calculates margin from the net open position for each symbol. Margin Gross Positions calculates margin independently for the aggregated long and short positions for each symbol, then adds the resulting margin requirements. 
+
+ 
+
+Updates & Improvements
+
+UPDATED | The Portfolio tile now displays the Systematic Hedge Profile assigned to the selected portfolio, when applicable.
+
+UPDATED | Administrators can now change the Systematic Hedge Profile assigned to a portfolio directly from the Portfolios tile.
+
+UPDATED | Updated the Taker Order Log and Margin Account Order Log tiles to show the date and time in a user’s time zone.
+
+UPDATED | Improved entity naming in the Taker Order Log and Institutional Order Log to show the alias rather than the full name.
+
+UPDATED | Updated the Institutional Order Log and renamed the Buy/Sell column to Broker Side.
+
+UPDATED | Updated the tooltip for Final Layer Volume Offset for Taker Order Depletion Pool Rules to clarify that certain configurations could cause some orders to be rejected.
+
+UPDATED | Added an ESP-to-RFQ price construction option that sends RFQs to Dealer Intervention instead of rejecting them when no forward points or spot rates are available.
+
+UPDATED | Added an ESP-to-RFQ option that extrapolates a settlement date when the requested date is later than those available in the Hub.
+
+UPDATED | The Hub can now accept or reject broker-to-maker and taker-to-broker orders when no applicable credit limit is found. Affected RFQs can also be sent to Dealer Intervention.
+
+UPDATED | Taker Status and Taker Color are now available as matching criteria for Taker Depletion Pool Rules.
+
+UPDATED | Added a new highlight choice rates feature to the Spot and Swap Quote Monitor tiles so users can toggle Bid/Ask color highlighting.
+
+UPDATED | Added a Rule Set column to the CCY Layered and POS Layered tabs of the Portfolio tile.
+
+UPDATED | Added a PostOffsetBrokerTradesManagerExclusionList setting to the MT4 OmniPlugin for excluding MetaTrader Manager Accounts from PostOffsetBroker trades.
+
+UPDATED | Brokers can now retrieve, create, update, and delete MarginPlus Margin Profiles through the REST Admin API.
+
+UPDATED | Layered Systematic Hedging now supports event-driven rule sets, allowing users to configure multiple rule sets for a symbol or currency and apply the matching rule set based on event tags. 
+
+UPDATED | Updated Internal Maker Settings with clearer labels and tooltips for configuring pricing algo modules. When licensed, users can now select Forward Point From Forward Outright as a Pricing Algo Type. 
+
+UPDATED | The Portfolio tile now indicates when the active Layered Systematic Hedge rule set is asymmetric and displays the applicable long or short rules as positions change.
+
+UPDATED | Updated the Exclusive Events Group tooltip to improve the setting’s workflow description.
+
+UPDATED | You can now launch a prepopulated New Order window from the POS Layered and CCY Layered tabs to flatten the selected exposure.
+
+UPDATED | Updated Symbol Settings to allow a currency pair to be configured as an Outright when one currency is marked Is Restricted.
+
+UPDATED | Updated Instrument Settings to automatically populate Pay Currency for existing NDF and NDSwap instruments during an upgrade.
+
+UPDATED | Updated the Hub holiday calendar to accommodate the latest Copp-Clark updates as of 2026-09-10 and 2026-09-21.
+
+Fixes
+
+FIXED | Fixed an issue where the Risk ESP tile showed “No provider” next to the Maker ID when it should have been blank.
+
+FIXED | Fixed an issue where archived portfolios could appear in Risk ESP and RFQ trade montage Portfolio dropdowns.
+
+FIXED | Fixed an issue where the Risk Management Order Log tile failed to load under high order volumes.
+
+FIXED | Fixed an issue that could cause Systematic Hedge pegged-limit GTC orders routed as pass-through to be rejected by a maker.
+
+FIXED | Fixed an upgrade issue that could incorrectly remove duplicate Maker Routing entries on Systematic Hedge Trade Profiles.
+
+FIXED | Fixed an issue that caused access to the Event Status tile to incorrectly depend on the Hub Status permission.
+
+FIXED | Fixed an issue where spot RFQ and ESP trades for the same currency pair, taker, and value date appeared in separate rows.
+
+FIXED | Fixed an issue where the Hub did not retain maker-supplied dates from an intermediate fill when the final trade response omitted them. 
+
+FIXED | Fixed an issue with Forward Notional Range Profile and Spot Notional Range Profile that caused performance issues in the Hub.
+
+FIXED | Fixed an issue that could incorrectly cause Systematic Hedge trades to be rejected when routed to a maker outside the valuation maker pool.
+
+FIXED | Fixed a stability issue that could occur when an Underlying Instrument Mapping referenced an instrument definition that was not associated with a configured symbol.
+
+FIXED | Fixed an isolated issue with RFQ pricing streams where Spot Rate quotes that exceeded the configured precision were not being properly rejected. 
+
+FIXED | Fixed an isolated issue with volume bands that could cause Hub stability issues. 
+
+FIXED | Fixed a Hub stability issue that occurred when placing swap trades with certain liquidity providers.
+
+FIXED | Fixed a Hub stability issue that could occur when the Max Volume Alert was triggered for a trade on an instrument with no base currency. 
+
+FIXED | Fixed an issue that caused trades sent over the Insti FIX PTR to produce a warning that a required tag was missing.
+
+What's new in this release?
+
+
+Swap Curve Manager
+
+RBC ESP Maker Adapter support
+
+EBS Market Spot+ Adapter support
+
+FwdOutrightToFwdPoint pricing algo module
+
+Asymmetric Layered Systematic Hedge Rules support
+
+Related Hotfixes
+
+Hub 10.18.5 Release Notes - October 2026
+Hub 10.18.4 Release Notes - October 2026
+Hub 10.18.3 Release Notes - October 2026
+Hub 10.18.2 Release Notes - October 2026
+Hub 10.18.1 Release Notes - October 2026
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

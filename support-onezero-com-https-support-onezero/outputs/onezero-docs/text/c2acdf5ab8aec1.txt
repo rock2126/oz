@@ -1,0 +1,68 @@
+# Use Case | Opposite Side of the Trade
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/ReplicationTradeCaptureAdapter/RTCA_UseCase2.htm
+
+Use Case | Opposite Side of the Trade
+
+In some cases, you may have identified a trader taking excessive risk, so you decide to take the opposite side of the trade as a hedge. Here, you’ll create a SQL query and subsequent settings to place trades going in the opposite direction.
+
+Example: You want to take the opposite side of incoming trade requests to the Hub for Taker200 to buy symbol EURUSD. You set the volume for the trade at -50%. The incoming trade request, corresponding SQL query, and replicated trade request are as follows:
+
+Incoming Trade Request SQL Query Replicated Trade Request
+
+Incoming Trade Request
+
+SQL Query
+
+Replicated Trade Request
+
+Taker Connection ID Taker200 Taker Connection ID Taker200 Taker Connection ID VTLRTaker
+
+Taker Connection ID
+
+Taker200
+
+Taker Connection ID
+
+Taker200
+
+Taker Connection ID
+
+VTLRTaker
+
+Side BUY Core Symbol Side SELL
+
+Side
+
+BUY
+
+Core Symbol
+
+Side
+
+SELL
+
+Core Symbol EURUSD Core Symbol EURUSD
+
+Core Symbol
+
+EURUSD
+
+Core Symbol
+
+EURUSD
+
+Volume 60,000 Volume 30,000
+
+Volume
+
+60,000
+
+Volume
+
+30,000
+
+Explanation:
+
+When a completed trade request is written to the database, your SQL query is run. When there is a match, the PTR picks up the trade and sends a FIX message to the ReplicationTCA. The adapter introduces a new trade with a new Taker Connection ID based on the query and corresponding settings.
+
+WARNING: Use caution when implementing opposite-side trading as trades are subject to spreads, and can increase exposure on soft flow. This exposure can result in adverse behavior during news events when spreads may have widened.

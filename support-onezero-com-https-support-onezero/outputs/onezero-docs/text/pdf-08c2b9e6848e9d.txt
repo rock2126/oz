@@ -1,0 +1,126 @@
+©  2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+ 
+ 
+Data Source Negative Inception 
+Report
+Quick Reference Guide
+OCTOBER 2023
+Negative Inception Report  |  Overview
+The Data Source Negative Inception Report in the Advanced package 
+focuses on the trades from your Hub that had a negative markout at 
+T=0, or the exact moment of execution. These trades are immediately 
+unprofitable, so the more you can minimize their frequency, the better 
+your brokers perform overall.
+This report can help you identify the symbols and Takers that are 
+most frequently negative at inception or have the biggest total loss at 
+inception, to better manage your risk and exposure. 
+Benefits
+ z Manage your risk by 
+monitoring the symbols 
+and Takers that often 
+execute trades with 
+negative inception
+ z  Use negative inception 
+data to make changes to 
+your quote filter and taker 
+stream settings
+                      Tip: For more in-depth information, see the Data Source Online Help on the Client Portal.
+           Definition: Negative Inception Trades
+            Negative Inception Trades are trades that arrive at a price worse than mid at the moment of execution,        
+            or T = 0.
+ Snapshot: Using the Negative Inception Dashboard
+You want to use the negative inception dashboard to gain a deeper understanding of your symbols and 
+Takers. You run the dashboard after specifying a Machine Name, Trade Date, and any other combination of 
+filters as outlined on page 4. 
+While reviewing the data on your Negative Inception dashboard, you notice that a disproportionate number 
+of quotes are stale, leading to losses at T = 0. You therefore update your Hub quote filters to keep stale 
+quotes out of your streams, reducing your overall losses.
+
+2
+oneZero | Data Source Negative Inception Report QRG
+©  2023 oneZero Financial Systems. All rights reserved. This document is confidential and 
+proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+Negative Inception Dashboard Charts and Graphs
+Chart and Description
+1. Market Impact per Million Percentiles
+The markout graph for negative inception trades. See 
+page 3 for more information.
+2. Top 20 Symbols by Volume and Percentage of 
+Volume
+The 20 symbols with the highest USD volume of 
+negative inception trades and with the highest 
+percentage of trades with negative inception.
+3. Top 20 Symbols by Number of Trades and 
+Percentage of Trade Count
+The 20 symbols with the most negative inception 
+trades, and the highest percentage of the number of 
+trades with negative inception.
+4. Top 20 Symbols by Total T=0 USD Loss and Total T=0 
+USD Value
+The 20 symbols with the biggest loss at T=0 on the 
+configured Trade Date.
+5. Negative Inception Trade List
+A list of every trade with negative inception.
+6. Time Series of USD Loss
+Daily USD Loss over the last 30 days.
+7. Top 20 Takers by Volume and Number of Trades
+The 20 Takers with the highest volume and most trades 
+with negative inception.
+8. Top 20 Takers by Total T=0 USD Loss
+The 20 Takers with the highest total negative inception 
+loss.
+
+
+3
+oneZero | Data Source Negative Inception Report QRG
+©  2023 oneZero Financial Systems. All rights reserved. This document is confidential and 
+proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+Negative Inception Market Impact Graph
+The Negative Inception Market Impact Per Million Percentiles graph illustrates the markout percentiles of 
+your trades, separated by positive and negative inception plus a combined option. 
+The shades of the graph relate to the percentile range of the market impact per million, as follows:
+• Center Line: 50th percentile
+• Darker shade: 20th-80th percentile range
+• Lighter shade: 5th-95th percentile range
+For example, the darker purple around the line includes all trades that fall between the 20th and 80th 
+percentiles of profit and loss per million. The lighter purple expands that range to any trades between the 
+5th and 95th percentiles. 
+Maker Names have been obfuscated to ensure confidentiality.
+           Definition: Market Impact Per Million
+            The Market Impact per Million graph tracks the profit and loss of a trade from 20 seconds before the           
+            execution to 90 seconds after.  
+            Tip: Ideally, this chart has a symmetric distribution, or one weighted towards positive trades. A chart                 
+            showing a distribution weighted more towards negative trades indicates a portfolio that’s potentially     
+            loss-making for yourself and your liqudity providers.
+
+4
+oneZero | Data Source Negative Inception Report QRG
+©  2023 oneZero Financial Systems. All rights reserved. This document is confidential and 
+proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+Negative Inception Dashboard Filters
+The Negative Inception Dashboard includes a variety of filters to pinpoint exactly the data you want to see. 
+The following list of filters pertains specifically to Negative Inception, or affects the data in the dashboard.
+Filter Description
+Machine Name Select a Hub machine from which to pull data.
+Trade Date Select a trade date or date range to limit the data in the dashboard graphs.
+Note: The Time Series of USD Loss graph is unaffected by this filter; it 
+always shows the last 30 days.
+Internal Volume (Yes/No) If you select Yes, the data includes Hub-to-Hub internal trades. 
+Exchange (Yes/No) If you select Yes, the data includes trades that are posted on an exchange.
+Is Risk Select either Risk or Taker, based on the following:
+• Risk: Includes trades placed within the Hub to offset your risk
+• Taker: Includes trades placed by a Taker, outside of the Hub
+Tip: In general, Taker trades are much sharper than Risk trades.
+Trade Type Select a trade type. 
+Trade Size Select a trade size range. 
+Tip: You might want to select the largest applicable trade size range, to see 
+the biggest negative inception losses your Hub takes.
+Warehouse If you select Yes, the data includes trades from your Warehouse.
+              Snapshot: Negative Inception Filters
+To filter out any unwanted data, you might set the filters as follows:
+• Internal Volume: No
+• Exchange: No
+• Is Risk: Taker
+The remaining filters can be used to narrow your data as necessary. This configuration provides negative 
+inception trade data from Takers to your Hub, while excluding any data from internal trades that might skew 
+your results.

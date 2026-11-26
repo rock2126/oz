@@ -1,0 +1,132 @@
+# Trade Capture Plugin Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/PTRs/FIX_PTR_TradeCapturePlugin.htm
+
+Trade Capture Plugin Settings
+
+The Trade Capture Plugin is a licensed feature. For more information, contact oneZero Support support@onezero.com.
+
+Learn more in the Trade Capture Plugin Feature Booklet.
+
+Use the order classification settings to filter trade records into Classification groups. Use the Classification ID in the Order Capture Settings replicate trades on a Taker login.
+
+Setting Description
+
+Taker Connection ID Identifier for the Taker to which this filter applies.
+
+Taker Login Taker Login to which this filter applies.
+
+Taker Login to which this filter applies.
+
+Taker Group Taker Group to which this filter applies.
+
+Taker Symbol Symbol traded on by the Taker to which this filter applies.
+
+Symbol Group The Symbol Group this filter applies to when Taker Symbol is set to all (*).
+
+Classification ID Identifier used to apply Order Capture Settings to the orders that match this filter.
+
+Use the Default section to configure the Trade Capture Plugin for all orders that are not specified in the above section.
+
+The Trade Capture Settings apply to MetaTrader. They allow you to book orders filtered by the Order Classification Settings to a specific Taker Login using the Trade Capture Plugin. Use these settings to make changes to the Trade Capture Report before it is sent to the Trade Capture Plugin; trade capture reports sent to the Trade Capture Plugin can be flipped, have quantity adjustments compared to the original trade, or have price markup points added.
+
+Setting Description
+
+Classification ID The classification identifier assigned in the Order Classification Settings.
+
+Maker ID Filter for orders sorted in the Classification ID that were booked against a particular liquidity provider.
+
+Target Taker Login The Taker Login to which the Trade Capture Report is routed and booked.
+
+Price Reporting Type Determines the price type used in the Trade Capture Report sent to the Trade Capture Plugin.
+
+Trade Direction Flip the direction of the Trade Capture Report before it is sent to the Trade Capture Plugin. Broker Side: No change from the original trade. A buy is sent as a buy in the trade capture report. Client Side: The direction of the trade is flipped. A buy is sent as a sell in the trade capture report.
+
+Flip the direction of the Trade Capture Report before it is sent to the Trade Capture Plugin.
+
+Broker Side: No change from the original trade. A buy is sent as a buy in the trade capture report.
+
+Client Side: The direction of the trade is flipped. A buy is sent as a sell in the trade capture report.
+
+Quantity Adjustment Percent Change the order quantity in the Trade Capture Report to the percentage configured here. Example: An order in the database with a filled quantity of 100,000 is subject to a quantity adjustment of 30%. The resulting Trade Capture Report has a quantity of 30,000.
+
+Quantity Adjustment Percent
+
+Change the order quantity in the Trade Capture Report to the percentage configured here.
+
+Example: An order in the database with a filled quantity of 100,000 is subject to a quantity adjustment of 30%. The resulting Trade Capture Report has a quantity of 30,000.
+
+Price Markup Points Change the price in the Trade Capture Report by the value configured here, in points. A positive value moves the price away from the market. For buys, the markup is added to the price. For sells, the markup is subtracted from the price. A negative value moves the price into the market. For buys, the markup is subtracted from the price. For sells, the markup is added to the price.
+
+Change the price in the Trade Capture Report by the value configured here, in points.
+
+A positive value moves the price away from the market. For buys, the markup is added to the price. For sells, the markup is subtracted from the price.
+
+A negative value moves the price into the market. For buys, the markup is subtracted from the price. For sells, the markup is added to the price.
+
+Symbol Mapping Profile Name The name of the Symbol Mapping Profile to be used for outgoing messages.
+
+Comment Type The method used by the Hub to pass along order information in the Text field on MetaTrader. Blank: The Hub doesn't pass any comment along to MetaTrader. Order ID: The Order ID assigned when an order is passed from the Taker to the Hub. Taker Comment: The comment taken from the order passed from the Taker to the Hub. Taker Login: The user that placed the order in MetaTrader.
+
+The method used by the Hub to pass along order information in the Text field on MetaTrader.
+
+Blank: The Hub doesn't pass any comment along to MetaTrader.
+
+Blank: The Hub doesn't pass any comment along to MetaTrader.
+
+Order ID: The Order ID assigned when an order is passed from the Taker to the Hub.
+
+Order ID: The Order ID assigned when an order is passed from the Taker to the Hub.
+
+Taker Comment: The comment taken from the order passed from the Taker to the Hub.
+
+Taker Comment: The comment taken from the order passed from the Taker to the Hub.
+
+Taker Login: The user that placed the order in MetaTrader.
+
+Taker Login: The user that placed the order in MetaTrader.
+
+Use the Default section to configure the Trade Capture Plugin for all orders that are not specified in the above section.
+
+Symbol Mapping Profiles allow you to map Core Symbols to Taker Symbols to ensure that the correct symbols are sent to MetaTrader.
+
+Setting Description
+
+Name The name of the Symbol Mapping Profile to be used to map Core Symbols to Taker Symbols.
+
+Viewing and Editing Row-Level Settings
+
+To view row-level settings, click the arrow on the left.
+
+To move a row, click  and drag and drop the row.
+
+To delete a row, double click .
+
+To duplicate a row, click .
+
+These settings allow you to configure the Reporting Modes for each Taker Login. You can also set a default mode for Taker Logins that aren't specified.
+
+Setting Description
+
+Enable Individual Report Modes If enabled, trade capture reports include information about reporting mode. Otherwise, trade capture reports do not include reporting mode configurations.
+
+Target Taker Login The Target Taker Login for which you want to set a reporting mode.
+
+Reporting Mode Select the reporting mode that you want the Trade Capture Plugin to use with the configured Target Taker Login. Position: The TCP nets orders into a single position. This is the default setting. Ticket: The TCP tracks orders as individual tickets. Ticket Simple: The TCP nets by first attempting to close an active order. If no order can be closed, it creates an individual ticket. Ticket Match: Using the MetaTrader Order ID, Close transactions are netted against the original Open transaction.
+
+Select the reporting mode that you want the Trade Capture Plugin to use with the configured Target Taker Login.
+
+Position: The TCP nets orders into a single position. This is the default setting.
+
+Ticket: The TCP tracks orders as individual tickets.
+
+Ticket Simple: The TCP nets by first attempting to close an active order. If no order can be closed, it creates an individual ticket.
+
+Ticket Match: Using the MetaTrader Order ID, Close transactions are netted against the original Open transaction.
+
+Default Select the reporting mode to be the default for unconfigured Taker Logins.
+
+These settings exist as part of the TradeCapture Plugin settings in MetaTrader Admin.
+
+Setting Description
+
+Trade Capture Group This setting acts as a fail safe. If it's configured, the Trade Capture Plugin ensures that the Target Account of the incoming message is a part of the designated Trade Capture Group.

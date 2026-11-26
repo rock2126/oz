@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Peg Limit Orders</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Peg Limit Orders</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/PegLimitOrders/PegLimitOrdersOverview.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/PegLimitOrders/PegLimitOrdersOverview.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Peg Limit Orders </h1>
+                                        <p data-mc-conditions="Default.ScreenOnly">
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/oneZero/pdf_small.png"><a href="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/PDFs/FeatureBookletPDFs/oneZero%20Peg%20Limit%20Orders%20Feature%20Booklet.pdf">Click here for a PDF of this Feature Booklet</a>
+                                        </p>
+                                        <p><a name="kanchor2046"></a><a name="kanchor2047"></a>Peg Limit orders are externally-rested limit orders that execute at a rate relative to either the Bid, Mid, or Ask.
+As the market moves, the Peg Limit order adjusts with it. </p>
+                                        <p>All Peg Limit orders share the following attributes:</p>
+                                        <ul>
+                                            <li>
+                                                <p><b><a name="kanchor2048"></a>Specific Maker to Target</b>: Peg Limit orders must specify one maker which receives the Peg Limit order from the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Passthrough</b>: When a Peg Limit order is placed with the <span class="mc-variable Variables.ProductName variable">Hub</span>, the order bypasses the <span class="mc-variable Variables.ProductName variable">Hub</span>'s Smart Order Routing engine and is passed directly to the specified maker. The <span class="mc-variable Variables.ProductName variable">Hub</span> takes no other action to execute the order.</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Externally-Rested</b>: When the Peg Limit order reaches the external maker, it rests there until it activates based on the limit rate. The order doesn't rest in the <span class="mc-variable Variables.ProductName variable">Hub</span> since it is immediately passed to the maker when it is placed.</p>
+                                            </li>
+                                        </ul>
+                                        <p>A Peg Limit order’s Peg Rate is determined by the
+following formulas:</p>
+                                        <ul>
+                                            <li>
+                                                <p><b>Buys:</b> Peg Rate = Current Bid/Mid/Ask Rate + Peg Distance</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Sells:</b> Peg Rate = Current Bid/Mid/Ask Rate - Peg Distance</p>
+                                            </li>
+                                        </ul>
+                                        <p>Peg Limit orders can only be placed in the New Order window of a Risk ESP montage.</p>
+                                        <p><b>Notes:</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>Peg Limit orders must have a Limit Rate of 0 or greater.</p>
+                                            </li>
+                                            <li>
+                                                <p>Peg Limit orders must be placed with an external venue. </p>
+                                            </li>
+                                        </ul>
+                                        <h3>Definitions:</h3>
+                                        <p><b>Bid</b><a name="kanchor2049"></a> — The price at which a market participant is willing to buy an instrument.</p>
+                                        <p><b>Mid</b> — The price midway between the bid and ask.</p>
+                                        <p><b>Ask</b> — The price at which a market participant is willing to sell an instrument.</p>
+                                        <p><b>Limit Rate</b> — A rate that you select above or below which (depending on whether the order is a buy or a sell) the order does not execute. If the limit rate is reached under circumstances when the order would otherwise fill, the order does not fill and stays rested at the external venue.</p>
+                                        <p><b>Note:</b> This rate is the maximum rate for buys and the minimum rate for sells.</p>
+                                        <h4>What do you want to do?</h4>
+                                        <div class="MCMiniTocBox_0 miniToc nocontent" data-mc-depth="1" data-mc-toc="True">
+                                        </div>
+                                    </div>
+                                    </article></html>

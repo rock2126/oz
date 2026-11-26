@@ -1,0 +1,236 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Example | Spot Rate Manager Configuration</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Example | Spot Rate Manager Configuration</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SpotRateManager/SRM_SetUp_Example.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SpotRateManager/SRM_SetUp_Example.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Example | Spot Rate Manager Configuration</h1>
+                                        <p><a name="kanchor1762"></a>You want to set up the Spot Rate Manager so that you can manage three taker streams: Gold, Silver, and Bronze. </p>
+                                        <p><b>Note:</b> This use case assumes you have already set up the relevant instruments and symbols in your <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                        <h3>Create Taker Streams</h3>
+                                        <ul>
+                                            <li>
+                                                <p>Go to <b>Symbol Settings</b> and create the following taker streams: </p>
+                                            </li>
+                                        </ul>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Stream ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Stream Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Internal Trades Only</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Institutional Trade</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">CoreSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">CoreSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Disabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">GoldSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">GoldSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Disabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">SilverSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">SilverSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Disabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">BronzeSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">BronzeSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Disabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Enabled</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Note:</b><a name="kanchor1763"></a><a name="kanchor1764"></a> You can apply  Spread Multiplier, and Max Amount to all currency pairs and symbols in the stream at this time, or do so later in the Spot Rate Manager tile, which surfaces these settings into a dashboard with real-time rates.</p>
+                                        <h3><a name="kanchor1765"></a>Assign Maker Pools</h3>
+                                        <ul>
+                                            <li>
+                                                <p>Next, go to <b>Symbol Settings &gt; Market Data Price Channel Rules</b> and add each taker stream and assign it to the same  Maker Pool:</p>
+                                            </li>
+                                        </ul>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Stream ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Feed to Taker Streams </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Maker Pool</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">CoreSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">MainMakerPool </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">GoldSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Maker Pool </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">SilverSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Maker Pool </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">BronzeSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Maker Pool</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h3>Configure Pricing</h3>
+                                        <ul>
+                                            <li>
+                                                <p>Go to <b>Symbol Settings &gt; Volume Band Profiles</b> and create a <b>VWAP</b> volume-band profile.</p>
+                                            </li>
+                                        </ul>
+                                        <h3>Configure the Core Stream</h3>
+                                        <p>Now that your taker streams have been configured, you can set up the core stream:</p>
+                                        <ol>
+                                            <li value="1">Go to the <b>Spot Rate Manager Settings &gt; Core Stream Settings</b>.</li>
+                                            <li value="2">Configure the streams connected to your core stream in the <b>Core Stream Settings</b> section, as follows:  </li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Stream ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Input Taker Stream ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spread Multiplier ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Max Amount</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Enabled</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">CoreSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">RawSpotRates</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">--</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">--</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">True</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Notes:</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>The <b>Input Taker Stream ID</b> only determines which stream is displayed on the left side of the Spot Rate Manager tile for comparison. It does not control the actual data flow, which is defined in Symbol Settings. As a result, the referenced stream must already exist before configuring the Input Taker Stream ID.</p>
+                                            </li>
+                                        </ul>
+                                        <ul>
+                                            <li>
+                                                <p> Enable <b>Create Unique Pricing Views For Price Channels</b> when separate channel-specific SRM views are required.</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Result:</b> Your core stream appears as the CORE tab in the Spot Rate Manager tile.</p>
+                                        <h4>Configure the Pricing Models</h4>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Go to the <b>Spot Rate Manager Settings &gt; Core Stream Settings</b>.</p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Assign a pricing model with <b>VWAP</b>.</p>
+                                            </li>
+                                            <li value="3">
+                                                <p>Configure the <b>Volume Tier Settings</b> as follows:</p>
+                                            </li>
+                                        </ol>
+                                        <p>
+                                            </p><table class="TableStyle-PDF_Table" cellspacing="0">
+                                                <col class="TableStyle-PDF_Table-Column-Column1">
+                                                <col class="TableStyle-PDF_Table-Column-Column1">
+                                                <thead>
+                                                    <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                        <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Volume</th>
+                                                        <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Spread Pips</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                        <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1,000,000</td>
+                                                        <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">500</td>
+                                                    </tr>
+                                                    <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                        <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2,000,000</td>
+                                                        <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">500</td>
+                                                    </tr>
+                                                    <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                        <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3,000,000</td>
+                                                        <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">600</td>
+                                                    </tr>
+                                                    <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                        <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">4,000,000</td>
+                                                        <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">600</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        
+                                        <h4>Configure Derivative Streams with the Taker Stream</h4>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Go to the <b>Spot Rate Manager Settings &gt; Taker Stream Settings</b>.</p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Configure the streams connected to your core stream in the <b>Taker Stream Settings</b> section, as follows:  </p>
+                                            </li>
+                                        </ol>
+                                        <p>
+                                            </p><table class="TableStyle-PDF_Table" cellspacing="0">
+                                                <col class="TableStyle-PDF_Table-Column-Column1">
+                                                <col class="TableStyle-PDF_Table-Column-Column1">
+                                                <col class="TableStyle-PDF_Table-Column-Column1">
+                                                <col class="TableStyle-PDF_Table-Column-Column1">
+                                                <col class="TableStyle-PDF_Table-Column-Column1">
+                                                <thead>
+                                                    <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                        <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Stream ID</th>
+                                                        <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Input Taker Stream ID</th>
+                                                        <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spread Multiplier ID</th>
+                                                        <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Max Amount</th>
+                                                        <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Enabled</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                        <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">GoldSpot</td>
+                                                        <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">CoreSpot</td>
+                                                        <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">--</td>
+                                                        <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">--</td>
+                                                        <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">True</td>
+                                                    </tr>
+                                                    <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                        <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">SilverSpot</td>
+                                                        <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">CoreSpot</td>
+                                                        <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">--</td>
+                                                        <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">--</td>
+                                                        <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">--</td>
+                                                    </tr>
+                                                    <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                        <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">BronzeSpot</td>
+                                                        <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">CoreSpot</td>
+                                                        <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">--</td>
+                                                        <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">--</td>
+                                                        <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">--</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        
+                                        <p><b>Result:</b> Go to a dashboard and add the <b>Spot Rate Manager</b> tile. The tile is now configured with four tabs: <b>CORE, GOLD, SILVER</b>, and <b>BRONZE</b>. </p>
+                                    </div>
+                                    </article></html>

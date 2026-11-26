@@ -1,0 +1,234 @@
+# Use Case | Add or Remove Last Layers with Offset
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/UseCase7_AddRemoveWithOffset.htm
+
+Use Case | Add or Remove Last Layers with Offset
+
+To understand how depletion works, let's take a look at a business case.
+
+This example shows: how the Order Routing Setting, Fill Remainder Using Price From Last Layer, is used when offset is configured for the pool instance.
+
+Note: When the setting, When Requested Quantity Exceeds Book Quantity is set to Fill Remainder Using Price From Last Layer the Hub ensures that taker orders are filled even when all quotes have been depleted. Orders filled using the price from the last layer will contribute to the depletion value of the pool instance, even when all quotes have been exhausted.
+
+When an offset is configured, fills at the final-layer price are limited by Available for Trade. Orders exceeding that amount are not attempted.
+
+Depletion Decay Amount 50,000
+
+Depletion Decay Period (seconds) 0.1
+
+Depletion Step Size 50,000
+
+Mode Independent
+
+Offset 500,000
+
+Note: The Hub has quotes but no orders have been placed.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000 500,000 1,000,000 1,000,000 1,850,000
+
+500,000
+
+500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 850,000 100,000 1.08528 108,528
+
+75,000 1.08530 81,397.50
+
+300,000 1.08535 325,605
+
+375,000 1.08537 407,013.75
+
+850,000 1.08535 922,544.25
+
+922,544.25
+
+Aggregate Bid Depletion 0.00
+
+Aggregate Ask Depletion 850,000
+
+Result:
+
+The current depletion was 0.00. The market Buy adds 850,000 to the Ask depletion and the first four layers are depleted.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+375,000
+
+500,000 1.08510 32 1.08542 500,000 500,000 1,000,000 1,000,000 1,850,000
+
+500,000
+
+500,000
+
+Maker Quote Updates: Volume Updated for Layer 4
+
+Result:
+
+The Layer 4 Ask volume increases from 375,000 to 500,000. Cumulative volume through Layer 3 is 475,000, while cumulative volume through Layer 4 is 975,000. Therefore, only the first three layers remain depleted and Layer 4 becomes available. Total Book Liquidity increases from 1,850,000 to 1,975,000.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 500,000
+
+500,000
+
+500,000 1.08510 32 1.08542 500,000 500,000 1,000,000 1,000,000 1,975,000
+
+500,000
+
+500,000
+
+1,975,000
+
+Depletion Decay Period Ticks (1)
+
+Aggregate Depletion after Decay 800,000
+
+Observed Depletion 800,000
+
+Result:
+
+Observed depletion decreases to 800,000. Because it remains between 475,000 and 975,000, the same first three layers remain depleted.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 500,000
+
+500,000
+
+500,000 1.08510 32 1.08542 500,000 500,000 1,000,000 1,000,000 1,975,000
+
+500,000
+
+500,000
+
+Maker Quote Updates: Changes to Volume and new Layer Added
+
+Result:
+
+Offset is pushed to new final layer. Increase in Total Book liquidity and Available for Trade.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+750,000 1.08505 40 1.08545 750,000 500,000 1,250,000 1,250,000 2,600,000
+
+500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 2,000,000 375,000 1.08537 407,013.75
+
+500,000 1.08542 542,710.00
+
+750,000 1.08545 814,087.50
+
+375,000 1.08545 407,043.75 (offset layer)
+
+2,000,000 1.08543 2,170,855
+
+Result:
+
+The order fills against the first two layers available for 875,000, leaving a remainder of 1,125,000. The final layer has 1,250,000 available for trade. Order can be filled in one go. The Taker gets the full 2,000,000 and depletion is updated to 2,800,000. As a result, all quotes are depleted since the current depletion is greater than the Total Book Liquidity.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+750,000 1.08505 40 1.08545 750,000 500,000 1,250,000 1,250,000 2,600,000
+
+500,000
+
+Maker Quote Updates: Maker removes layers
+
+Aggregate Bid Depletion 0.00
+
+Aggregate Ask Depletion 2,800,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000 500,000 800,000 800,000 975,000
+
+500,000
+
+Result:
+
+The quote updates remove layers. The depletion remains unchanged and the offset moves up to the new final layer. To continue placing orders, depletion must decay to a level below 975,000.
+
+Use Cases
+
+Use Case | Simple
+
+Use Case | Simple
+
+Use Case | Switching Signs
+
+Use Case | Switching Signs
+
+Use Case | Decay
+
+Use Case | Decay
+
+Use Case | Independent
+
+Use Case | Independent
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Last Layer Behavior with Offset
+
+Use Case | Last Layer Behavior with Offset

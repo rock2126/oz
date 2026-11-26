@@ -1,0 +1,573 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>MT4 OmniPlugin Parameters</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>MT4 OmniPlugin Parameters</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Omni/Content/OmniHelp/MT4_Plugin/OmniPlugin_Parameters.htm">https://documentation-external.onezero.com:4434/Omni/Content/OmniHelp/MT4_Plugin/OmniPlugin_Parameters.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>MT4 OmniPlugin Parameters</h1>
+                                        <p>This page contains all available settings in the Parameters section of the OmniPlugin. For altered settings to be implemented, you must restart the MT4 server. </p>
+                                        <p><b>Note:</b> Fields with an arrow next to them, (►), indicate settings that must be enabled, or are dependent upon, a another setting to function.</p>
+                                        <p><b>Note:</b> Columns highlighted in gold indicate a dynamic setting that do not require a restart to function.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Description</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Value Ranges</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">AgentID<a name="AgentID"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>The ID in the <span class="mc-variable Variables.ProductName variable">Hub</span> used to identify a specific incoming instance of the MT4OmniPlugin. </p>
+                                                        <h5>Guidelines:</h5>
+                                                        <ul class="OZlist">
+                                                            <li><b>AgentID</b> should be unique per plugin and per MT4 Server. </li>
+                                                            <li>The value entered here must match the <b><a name="kanchor31"></a>Taker ID</b> field on the Native Taker Adapter Settings page.</li>
+                                                        </ul>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Alphanumeric</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">ManagerPort<a name="ManagerPort"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The MT4 Server listens on this port.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (port #)</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">VirtualManagerID<a name="VirtualManagerID"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Identifier for a manager account set up in MT4 that is linked to the OmniPlugin. This account allows OmniPlugin all access privileges.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (account ID)</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">VirtualManagerPassword<a name="VirtualManagerPassword"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The password for the Manager account specified by the <b>VirtualManagerID</b>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Alphanumeric</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Bridge IP</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The IP address used by the plugin to connect to the <span class="mc-variable Variables.ProductName variable">Hub</span>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Valid IP</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Trades Port<a name="Trades"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>The port used by the plugin to send trade requests and associated data to the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                                        <p><b>Guideline:</b> Must match the entry in the Trades Port field of the Native Taker Adapter Settings page. </p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (port #)</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><a name="kanchor32"></a>Quotes Port<a name="Quotes"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>The port used by the plugin to send quote requests and associated data to the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                                        <p><b>Guideline:</b> Must match the entry in the Quotes Port field of the Native Taker Adapter Settings page. </p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (port #)<br></td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">BridgeIPBackup<a name="BridgeIPBackup"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><a name="kanchor33"></a>Failover IP address for the backup <span class="mc-variable Variables.ProductName variable">Hub</span>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">IP Address (secondary)</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">TradesPortBackup</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Failover Trades Port in the Native Taker Adapter Settings of the backup <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Port # (secondary)</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">QuotesPortBackup</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Failover Quotes Port in the Native Taker Adapter Settings of the backup <span class="mc-variable Variables.ProductName variable">Hub</span>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Port # (secondary)</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">UseMarginCheck<a name="UseMarginCheck"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, checks that the account has enough available margin before a trade is executed. If disabled, all trades are accepted. </p>
+                                                        <p><b>Note:</b> When enabled, this setting adds some performance delay when activating limit orders, but prevents out trades from traders who stack limit orders at the same price.</p>
+                                                        <p>td.TableStyle-SimpleSquare-BodyE-Column1-Body1</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>0 = Disable </p>
+                                                        <p>1 = Enable </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">►MarginCheckFailLog-<br>SuppressionS</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, determines how often in seconds margin check failures are logged.</p>
+                                                        <p><b>Note:</b> This setting is only applicable if <a href="#UseMarginCheck" class="MCXref xref">UseMarginCheck</a> is enabled.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (in seconds)</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">PostOffsetBrokerTrades<a name="PostOffsetBrokerTrades"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, allows plugin to control whether or not trades placed in the MT4 Manager application are sent out to a  liquidity provider for execution.</p>
+                                                        <p>If disabled, trades originating in the MT4 Manager application remain in the MT4 server. </p>
+                                                        <p><b>Warning:</b>  All manager actions on trader accounts route to the bank or liquidity provider via the <span class="mc-variable Variables.ProductName variable">Hub</span>. Potential issues can occur when trades originating in the MT4 Manager application determine a price prior to sending the trade to the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>1 = Enabled </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"> ►CorrectBrokerTradePrices</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, corrects trades from the MT4 Manager application made on the trader's behalf if the executed price, returned by the liquidity provider, differs from the reported price.</p>
+                                                        <p>If disabled, does not correct trades when the liquidity provider's price differs from the reported price. </p>
+                                                        <p><b>Note:</b> This setting is only applicable if <a href="#PostOffsetBrokerTrades" class="MCXref xref">PostOffsetBrokerTrades</a> is enabled.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>1 = Enabled </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">CorrectBrokerTradeVolumes</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Adjusts the volume of a broker's Open/Close to match the volume from the liquidity provider that filled the trade. </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>1 = Enabled </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">►DeleteRejected-<br>BrokerOpens</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, causes an open trade executed by an MT4 Manager made on the trader's behalf to be deleted if the bank or liquidity provider rejects the resulting execution.</p>
+                                                        <p><b>Note:</b> This setting is only applicable if <a href="#PostOffsetBrokerTrades" class="MCXref xref">PostOffsetBrokerTrades</a> is enabled.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled <br>1 = Enabled </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">►ReopenRejected-<br>BrokerCloses</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, causes a closing trade executed by an MT4 Manager made on the trader's behalf to reopen if the liquidity provider rejects the resulting execution.</p>
+                                                        <p><b>Note:</b> This setting is only applicable if <a href="#PostOffsetBrokerTrades" class="MCXref xref">PostOffsetBrokerTrades</a> is enabled.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>0 = Disabled </p>
+                                                        <p>1 = Enabled</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">DisablePostTradeCheck</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, the <span class="mc-variable Variables.ProductName variable">Hub</span> does not check that trade actions reach client accounts after approval.</p>
+                                                        <p>If disabled, the <span class="mc-variable Variables.ProductName variable">Hub</span> checks that trade actions reach client accounts after approval. The <span class="mc-variable Variables.ProductName variable">Hub</span> sends a warning if trade actions do not reach client accounts. </p>
+                                                        <p><span class="Warning">Warning: </span>Enabling this setting removes a safe hold in the system and is not recommended.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>1 = Enabled </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">DisablePostTrade-<br>CheckErrorMsg</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, turns off errors generated by the post-trade check. </p>
+                                                        <p>If disabled, errors continue to generate.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled <br>1 = Enabled </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">►AllowClosesOnMarginFailure</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, allows trade to process if a supplemental Margin check for a closed-activation returns a failure.</p>
+                                                        <p>If disabled, trade does not process.</p>
+                                                        <p><b>Note:</b> This setting is only applicable if <a href="#UseMarginCheck" class="MCXref xref">UseMarginCheck</a> is enabled.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>1 = Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">ForceOpenActivationFailure</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, forces trades back to the trader's account in the event that a trader's limit or stop entry order was sent to a  liquidity provider and approved, but deleted in MT4 during processing.</p>
+                                                        <p>If disabled, trades are not forced back to the trader's account under these circumstances. </p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>1 = Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">QuoteWindowMS<a name="QuoteWindowMS"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><a name="kanchor34"></a>The length of time, in milliseconds, used for quote throttling.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>Integer (in milliseconds) = Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">►QuotesPerWindow</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Maximum amount of quotes sent through the <span class="mc-variable Variables.ProductName variable">Hub</span> per <a href="#QuoteWindowMS" class="MCXref xref">QuoteWindowMS</a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>Integer (in number of quotes) = Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">RequestTimeoutCancel</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Controls the amount of time before the plugin issues a cancel request for an outstanding instant or market order request.</p>
+                                                        <p><b>Note:</b> This setting applies to market and instant orders only.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (time in seconds)<br>Default = 170</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">RequestTimeoutReject</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Controls the amount of time before the plugin auto-rejects an instant or market order back to the trader when there is no response from the <span class="mc-variable Variables.ProductName variable">Hub</span>. </p>
+                                                        <p><b>Note:</b> This setting applies to market and instant orders only.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (time in seconds)<br>Default = 179 </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">RequestTimeoutFlush</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Controls the amount of time MT4 waits for the result of an instant or market order approval to appear in MT4's quotebook, before reporting an error back to the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                                        <p><b>Note:</b> This setting applies to market and instant orders only.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (time in seconds)<br>Default = 60</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">ActivationTimeoutCancel</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Controls the amount of time before the plugin issues a cancel request for an activated order.</p>
+                                                        <p><b>Guideline:</b> This setting applies to stop, stop loss, take profit, stop out, and activated limit orders.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (time in seconds)<br>Default = 170</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">ActivationTimeoutReject</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Controls the amount of time before the plugin auto-rejects an activation order back to the client, when there is no response from the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                                        <p><b>Guideline:</b> This setting applies to stop, stop loss, take profit, stop out, and activated limit orders.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (time in seconds) <br>Default = 179</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">ActivationTimeoutFlush</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Controls the amount of time MT4 waits for the result of a pending approval to appear in MT4's book, before reporting an error back to the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                                        <p><b>Guideline:</b> This setting applies to stop, stop loss, take profit, stop out, and activated limit orders.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (time in seconds)<br>Default = 60</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">BrokerOrderTimeoutFlush</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Controls the amount of time MT4 waits for the result of an order from the MT4 Manager to be returned as executed or rejected from the <span class="mc-variable Variables.ProductName variable">Hub</span>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (time in seconds)<br>Default = 60</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">BrokerOrderTimeoutReject</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Controls the amount of time MT4 waits for the result of an order to appear in MT4's book before reporting a timeout error back to the <span class="mc-variable Variables.ProductName variable">Hub</span>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (time in seconds)<br>Default = 179</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">CommentType</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Determines what value from MT4 is written in the <b>PlatformComment</b> field for each trade in the <span class="mc-variable Variables.ProductName variable">Hub</span> database. </p>
+                                                        <p><b>Guideline:</b> This setting can be configured so the PlatformComment originates from different sources (e.g. the MT4 User or MT4 UserRecord), or it may be omitted entirely.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = No comment is written in the record.<br>1 = The comment field from the MT4 trade is written to the database.<br>2 = The comment field from the MT4 user account is written to the database.<br>3 = The ID Number from the MT4 user account is written to the database.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">AlertPartialFillPrecisionLoss</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><a name="kanchor35"></a>If enabled, an alert is sent if a Maker partially fills an order with an unexpectedly high decimal precision. </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>1 = Enabled </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">TruncatePartialFill-<br>ToLotStep</td>
+                                                    <th class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><a name="kanchor36"></a>If enabled, for partial fills where the volume does not divide evenly by the symbol's step size as defined in MT4, the fractional amount is truncated.</th>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>1 = Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">TakeRiskOnCancel-<br>WithRemainder<a name="TakeRiskOnCancelWithRemainder"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">If enabled, and a cancel with remainder order is received by MT4, the requested amount will fill back to the client. The remainder (broker risk) books to the <a href="#CancelWithRemainderRiskAccount" class="MCXref xref">►CancelWithRemainder-RiskAccount</a>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled <br>1 = Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">►CancelWithRemainder-<br>RiskAccount<a name="CancelWithRemainderRiskAccount"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The risk account that receives the remainder of a cancel with remainder order.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">MT4 account number</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">►EntryOrderCancel-<br>WithRemainder</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, and an entry order is canceled with a remainder, a new entry opens for the portion of the original cancel order that was not filled. </p>
+                                                        <p><b>Note:</b> If <a href="#TakeRiskOnCancelWithRemainder" class="MCXref xref">TakeRiskOnCancel-WithRemainder</a> is enabled, this setting is ignored.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled <br>1 = Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">RoundExecPriceToDigits</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p> If enabled, on approval of an order, the filled price given to the client is rounded to the amount of digits specified in the <a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/oneZeroHub/Settings/SymbolSettings/SymbolSettings_Overview.htm" title="Symbol Settings" alt="Symbol Settings">Symbol Settings</a><a name="kanchor37"></a> for the specific instrument. </p>
+                                                        <p>If disabled, the filled price is not rounded to the number of digits specified in the Symbol Settings.</p>
+                                                        <p><span class="Warning">Warning: </span> Group spreading on MetaTrader can widen spreads if settings are not applied properly.</p>
+                                                        <p><b>Note:</b> Rounding is done via a "true round" with no truncation or shifts.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>1 = Enabled </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">CancelTPOnOpen-<br>BreakThrough</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, an <a href="#" class="MCTextPopup popup popupHead">SL<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>stop loss</span></a> or <a href="#" class="MCTextPopup popup popupHead">TP<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>take profit</span></a> order is removed if gap between market price and the SL or TP is greater than this value. </p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled <br>1 = Enabled </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">AllowAnyIEDeviation</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, instant executions can be configured with a max deviation.  If the Maker's quotes fall outside the maximum deviation due to market volatility, trades are adjusted to execute inside the range. </p>
+                                                        <p>If disabled, instant executions are executed at the price the Maker is quoting, regardless of the configured maximum deviation. </p>
+                                                        <h5>Guidelines:</h5>
+                                                        <ul class="OZlist">
+                                                            <li> The allowed range for an instant execution is determined by the base price plus and minus the maximum deviation.</li>
+                                                            <li>The maximum deviation is set in MT4 Admin &gt;&gt; Symbols&gt;&gt;&gt; Desired Symbol &gt;&gt; Symbol &gt;&gt; Execution &gt;&gt; Instant. </li>
+                                                            <li>Fill "Enable maximum deviation from quoted price" and set the maximum deviation in pips. </li>
+                                                        </ul>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>1 = Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">StopOutAllPositions<a name="StopOutAllPositions"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, when the margin limit is reached for an account, all positions are liquidated.</p>
+                                                        <p>If disabled, when an account reaches its margin limit, positions are closed based off of profit and loss evaluation until the account is back under its margin. </p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>1 = Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <th class="TableStyle-SimpleSquare-BodyE-Column1-Body1">►StopOutAllObeys-<br>SessionTimes</th>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, when a <b>StopOutAll</b><a name="kanchor38"></a> action triggers from MT4, the plugin only stops out trades on a given symbol, and only if that symbol is enabled for trading based on the MT4's symbol session time.</p>
+                                                        <p>If disabled, no action is taken after a <b>StopOutAll</b> action.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>1 = Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <th class="TableStyle-SimpleSquare-BodyE-Column1-Body1">StopOutSupressionAlertInterval</th>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Sets the frequency of how often email alerts are created when a new case of stop out suppression has been triggered by either SuppressStopOutOnGroups or SuppressStopOutOnLogins.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Default = every 30 minutes</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <th class="TableStyle-SimpleSquare-BodyE-Column1-Body1">SuppressStopOutOnGroups</th>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">A comma or whitespace separated values of groups that will have their stop out orders prevented from being handled by the Omni Plugin. <br></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <th class="TableStyle-SimpleSquare-BodyE-Column1-Body1">SuppressStopOutOnLogins</th>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">A comma or whitespace separated values of logins that will have their stop out orders prevented from being handled by the Omni Plugin. 
+</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">RobustActivationLogging</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, sets the usage of extended MT4 log message  in the server log itself.</p>
+                                                        <p>If disabled, messages are logged in the MT4 Omni .log.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 = Disabled<br>1 = Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">VolumeRulesFile</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The location of the file used for Volume Rules overrides.<br><b>Note:</b> This feature is specific only to <span class="mc-variable Variables.ProductName variable">Hub</span>s offering CBD symbols.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Path string, relative to the plugin directory</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <th colspan="3" class="TableStyle-SimpleSquare-BodyD-Column1-Body1"><span>Warning: </span>The following settings should not be changed without contacting <a href="#" class="MCTextPopup popup popupHead">oneZero support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>Email: support@onezero.com Phone: +1 (888) 703-4285</span></a>.
+
+These settings are for advanced configuration only.</th>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">UseNetNagleBuffering</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, uses Nagle Buffer settings on outgoing ports for communication to the <span class="mc-variable Variables.ProductName variable">Hub</span>. </p>
+                                                        <p><b>Note:</b> This setting is used to optimize performance, and must match the setting in the <span class="mc-variable Variables.ProductName variable">Hub</span> for incoming platform communication.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>0 = Disabled </p>
+                                                        <p>Integer = Enabled</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">ReceiveBufferSize</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><b>Warning:</b> This setting is experimental and should not be altered under ANY CIRCUMSTANCES without contacting <a href="#" class="MCTextPopup popup popupHead">oneZero support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>Email: support@onezero.com Phone: +1 (888) 703-4285</span></a>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">SendBufferSize</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><b>Warning:</b> This setting is experimental and should not be altered under ANY CIRCUMSTANCES without contacting <a href="#" class="MCTextPopup popup popupHead">oneZero support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>Email: support@onezero.com Phone: +1 (888) 703-4285</span></a>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">TCPInactivityTimeout</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><b>Warning:</b> This setting is experimental and should not be altered under ANY CIRCUMSTANCES without contacting <a href="#" class="MCTextPopup popup popupHead">oneZero support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>Email: support@onezero.com Phone: +1 (888) 703-4285</span></a>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">MaxQueueSizeBefore-<br>Disconnect</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><b>Warning:</b> This setting is experimental and should not be altered under ANY CIRCUMSTANCES without contacting <a href="#" class="MCTextPopup popup popupHead">oneZero support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>Email: support@onezero.com Phone: +1 (888) 703-4285</span></a>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">OSKernelThreadDelayMS</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Controls the outgoing TCP communication thread delay on <span class="mc-variable Variables.ProductName variable">Hub</span> ports.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (in milliseconds)</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">FastRejectsOnTrades-<br>Disconnect</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, the plugin rejects all trades when the <span class="mc-variable Variables.ProductName variable">Hub</span> is disconnected.</p>
+                                                        <p>If disabled, the plugin holds trades until the <span class="mc-variable Variables.ProductName variable">Hub</span> reconnects. </p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>0 = Disabled </p>
+                                                        <p>1 = Enabled</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">LogUnknownTrade-<br>Notifications</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, notifications and trade status updates are logged as unknown transactions when they come from accounts that are not processed by the <span class="mc-variable Variables.ProductName variable">Hub</span>. </p>
+                                                        <p>If disabled, notifications are not logged for trades that aren't handled by the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                                        <p><b>Note:</b> Accounts are considered unknown based on the Manager settings within the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>0 = Disabled </p>
+                                                        <p>1 = Enabled </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <h4>Execution Types</h4>
+                                                        <p>ExecutionMarket</p>
+                                                        <p>ExecutionLimit</p>
+                                                        <p>ExecutionInstant</p>
+                                                        <p>ExecutionStop</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>The execution types listed on the left are the original execution type in MT4. The OmniPlugin can be used to change original execution types to any of the following options when sent to the <span class="mc-variable Variables.ProductName variable">Hub</span>. </p>
+                                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ SecondLevel MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Omni/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Options:</a></span>
+                                                            <div class="MCDropDownBody dropDownBody">
+                                                                <h5><span>0</span> — Market GTC: Default</h5>
+                                                                <p>Trade requests are sent to liquidity providers until the total volume of the order fills, or the market order times out.</p>
+                                                                <h5><span>1</span> — Limit IOC</h5>
+                                                                <p>A single trade request is sent at the requested price or better. After trade requests are filled by liquidity providers, a partial or filled order is returned to the client. When the order timeout value is reached, the order is reported back to the client in its current order state.</p>
+                                                                <h5><span>2</span> — Limit GTC</h5>
+                                                                <p>A single trade request is sent at the requested price or better. Trade requests attempt to fill indefinitely until the entire order fills or the order timeout value is reached.</p>
+                                                                <h5><span>3</span> — Market IOC</h5>
+                                                                <p>A single trade request is sent to a liquidity provider at the best available price for the requested volume. The order is canceled if it is not filled immediately.</p>
+                                                                <h5><span>4</span>— Market FOK</h5>
+                                                                <p>A single trade request is sent to a liquidity provider at the best available price for the requested volume. The order is canceled when the timeout value is reached.</p>
+                                                                <p><b>Note:</b> A risk alert e-mail is sent if a partial fill is returned.</p>
+                                                                <h5><span>5</span> — Limit FOK</h5>
+                                                                <p>A single trade request is sent at the requested price or better. The client receives either a filled order or a canceled order. The order is canceled when the timeout value is reached.</p>
+                                                                <p><b>Note:</b> A risk alert e-mail is sent if a partial fill is returned.</p>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p><b>0</b>, <b>1</b>, <b>2</b>, <b>3</b>, <b>4</b>, <b>5</b></p>
+                                                        <p>(described left)</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <th class="TableStyle-SimpleSquare-BodyE-Column1-Body1">UnresponsiveThreads-<br>TimeoutS</th>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Length of time, in seconds, that a thread can be unresponsive before sending an unresponsive thread report.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (in seconds)</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">WarnOnAPICallDurationMS<a name="WarnOnAPICallDurationMS"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Length of time, in milliseconds, an MT4 API call can take without being logged as unusually slow in the MT4 plugin logs.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (in milliseconds)</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">►WarnOnAPICallDuration-<br>ToBridge</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">If enabled, when the amount of time specified in WarnONAPICallDurationMS has passed, a notification is sent to the <span class="mc-variable Variables.ProductName variable">Hub</span>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>0 = Disabled</p>
+                                                        <p>1 = Enabled</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">FBLFileSplitSizeMB<a name="FBLFileSplitSizeMB"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><a name="kanchor39"></a>Size the FIX binary log (FBL) can reach before creating the next log.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (in MB)</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">FBLDaysOfTrafficToRetain</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The number of days to retain <a href="#" class="MCTextPopup popup popupHead">FBL<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>FIX Binary Log</span></a>s before deleting them from the host file system.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (in number of days)</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">►FBLFileSplitTime</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The time to create a new FIX binary log after reaching <a href="#FBLFileSplitSizeMB" class="MCXref xref">FBLFileSplitSizeMB</a>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Unix time format:</p>
+                                                        <p>00:00:00:0000</p>
+                                                        <p>HH:MM:SS:MILLISECONDS</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">►FBLFileSplitTimeZone</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Indicates the timezone used by FBLFileSplitTime setting.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Timezone</p>
+                                                        <p>Default: UTC/GMT</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>FBLShouldIncludeAnnotations</p>
+                                                        <p> </p>
+                                                    </td>
+                                                    <th class="TableStyle-SimpleSquare-BodyF-Column2-Body1">If enabled, FIX log events are added with the OZAnnotation tag to the FBL file.</th>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>0 = Disabled</p>
+                                                        <p>1 = Enabled</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">LogFileSplitSizeMB<a name="LogFileSplitSizeMB"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Size the plugin log can reach in MB before creating the next log.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Integer (in MB)</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">►LogFileSplitSizeTime</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Time used to create a new plugin log after reaching <a href="#LogFileSplitSizeMB" class="MCXref xref">LogFileSplitSizeMB</a>.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Unix time format:</p>
+                                                        <p>00:00:00:0000</p>
+                                                        <p>HH:MM:SS:MILLISECONDS</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">►LogFileSplitTimeZone</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Timezone used by the <a href="#LogFileSplitSizeMB" class="MCXref xref">LogFileSplitSizeMB</a> setting.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Timezone</p>
+                                                        <p>Default: UTC/GMT</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">SkipDividendsFor-<br>DisabledGroups</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">If enabled, indicates that dividends should not be issued to disabled groups.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>0 = Disabled</p>
+                                                        <p>1 = Enabled</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">EnablePositionStream</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">If enabled, allows the position data for this MT4 instance to be streamed into the <span class="mc-variable Variables.ProductName variable">Hub</span>. </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>0 = Disabled</p>
+                                                        <p>1 = Enabled</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">DisablePartialFillNotifications</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">If enabled, MT4 does not send an alert notification to the MT4 Client Terminal, and will not switch the MT4 Client Terminal tab from "Trade" to "Mailbox" when an order is partially filled. </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>0 = Disabled</p>
+                                                        <p>1 = Enabled</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">PreventOneSidedPricing</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1"><a name="kanchor40"></a><a name="kanchor41"></a><a name="kanchor42"></a>If enabled, any quote received by the OmniPlugin that doesn't have both a bid value and an ask value is ignored and not processed in the MT4 quote book.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>0 = Disabled</p>
+                                                        <p>1 = Enabled</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p> </p>
+                                    </div>
+                                </article></html>

@@ -1,0 +1,63 @@
+Hub 10.19.0 Release Notes
+November 2026
+Release Summary
+
+
+The oneZero 10.19.0 release introduces Forward Strips, configurable soft trade cutoffs, and forward-risk decomposition into USD base-pair components. It also adds asymmetric volume bands for Spot Rate Manager and Swap Curve Manager, new adapters, and several usability improvements and bug fixes throughout the Hub. 
+
+Release Details
+
+New 
+Forward Strips. Takers can execute a series of forward transactions as a single order, and traders can view the complete order and leg details in the Order Log and RFQ stream watch tiles.
+The Order Log now displays a summary row for each Strip or NDStrip order and provides drill-down access to every leg, including its side, notional, rate, and settlement date (add rate). Forward Strips is a licensed feature. Contact oneZero Support for more information. 
+Added a PTR Text column to the Institutional Risk Order Log to display acknowledgement text, including rejection reasons, received from the PTR adapter. The column requires the same licenses as PTR Status, has its own user permission, and is hidden by default.
+Added a new filter, Auto Generated Sweep Trade, to the Risk Management Order Log that lets you hide internal trades linked to a parent trade.
+Added the following two new settings, Soft Trade Cutoff Tenor Value and Soft Trade Cutoff Time, to the Currencies settings table. These settings allow Administrators to configure cutoff checks in the Hub. Hard cutoff times reject deals; soft cutoff times are routed to Dealer Intervention for review.
+The Hub can now decompose the forward risk from a cross-pair forward or swap trade into its USD base-pair components and route the resulting risk trades to specific portfolios. This allows you to manage and aggregate forward risk by currency across trades in different pairs. Two new order routing settings, Decompose Risk By Currency and Risk Portfolio Mappings, enable this by letting you assign spot and forward risk to portfolios based on currency, currency pair, or risk type.
+Added a new setting, Improved Symbol Selector Enabled, to Web UI Settings. When enabled, you can type directly into the symbol selectors in the ESP and RFQ montages to search for symbols using familiar currency-pair formats.
+Added support for asymmetric volume bands in Spot Rate Manager and Swap Curve Manager settings, allowing different target spreads to be configured for the bid and ask sides of each volume tier.
+Added optional comments to the following major Hub settings: Symbol Settings, Order Routing, Systematic Hedge Settings, Behavior Controls, Swap Curve Manager Settings, Spot Rate Manager Settings, Event Schedule, and Order Classification Settings in the Hub App. Administrators can use these comments to explain the business rationale for configuration decisions.
+Added the SmartTrade Taker Adapter with support for FX Spot and Metals.
+Added support for the RBC RFQ Maker Adapter.
+Added FX Spot, Forwards, NDF, Swaps, and NDF Swaps support to the 360T RFQ Maker Adapter.
+Added support for FX Spot, Forwards, and NDFs to the Natwest ESP Maker Adapter.
+Added Forward and NDF support to the Commerz Commander ESP Maker Adapter.
+Added RFQ support to the Commerz Commander Maker Adapter.
+Added support for ESP Spot FX and Metals to the Reactive Maker Adapter.
+Improvements
+Sound Alerts are clearer, more actionable, and now easier to configure. Completed-trade and incoming-RFQ notifications display trading details, and permissioned users can open the associated request directly within the RFQ Stream Watch tile. Traders can also configure sound-alert coverage using multiple currency pairs and additional symbol, asset, instrument, and tenor criteria, reducing the need for duplicate alert rules while preserving existing configurations.
+Swap Curve Manager and Spot Rate Manager now include the following updates: a currency-pair group selector in the global row; Enable all and Disable all buttons in Swap Curve Manager for all applicable tenors; and Enable all and Disable all buttons in Spot Rate Manager for all applicable symbols.
+Swap Curve Manager and Spot Rate Manager now include a currency-pair group selector in the global row. Users can select a group configured in Hub App Groups to apply configuration changes only to pairs in that group, or select ALL to update all applicable pairs. In Spot Rate Manager, changes only apply to pairs displayed on the selected tab.
+Changing Max Tenor in the Swap Curve Manager’s global row now applies the value to each currency pair. Each pair’s Max Tenor controls its tenor statuses, disabling tenors above the limit and enabling newly included tenors when the limit increases.
+Updates
+Broker-to-maker reports in the Institutional PTR now populate the base-pair-related decomposition fields using values from the broker-to-maker order.
+The Institutional PTR now populates LastSpotRawRate (tag 33120) with the maker spot rate for taker-to-broker and broker-to-maker trades whenever the rate can be determined.
+The Order Log fill rows now display the broker-to-maker base pair and base spot rate values for each execution, instead of the corresponding taker-to-broker values.
+The Hub now populates Last Spot Rate (tag 194) for FX trades in the Institutional PTR whenever available. For spot trades, it uses the executed rate. For forwards and swaps, it uses the stored or derived spot rate.
+When Capture Base Rates On Execution is enabled, the Hub now captures base-pair spot and all-in rates at execution time for broker-to-maker cross trades.
+Made several updates to the Taker Color setting to improve usability.
+Standardized the trading labels in the Risk ESP and Risk RFQ Trade montages so that both display Risk instead of Broker.
+Added an option to Spot Rate Manager that allows you to override one-sided or two-sided skew.
+The NDF benchmark holiday calendar used for non-restricted (G10) NDF fixing dates is now included with the Copp-Clark currency calendar updates. This calendar includes WM/BFIX non-publication dates for Good Friday and observed Christmas and New Year holidays, helping to ensure accurate fixing-date calculations.
+Renamed Inverted Book Filter Configuration to Multi Maker Inverted Book Filter Configuration and revised its tooltip to clarify that it requires quotes from multiple makers.
+Brokers can now retrieve, create, update, and delete MarginPlus Commission Profiles through the REST Admin API.
+Fixes
+Fixed an issue with the Spot Quote Monitor tile that prevented makers from appearing in the configured display order and caused unexpected reordering when the choice rate highlighter was enabled.
+Fixed an isolated issue with MarginPlus that caused warnings on every trade.
+Fixed an issue that could cause spot and forward risk transfers to incorrectly treat term-currency notionals as base-currency amounts. 
+Fixed a permissions issue that allows users to view Systematic Hedge information and initiate hedge trades for portfolios they were not authorized to access.
+Fixed a display issue in the Portfolios tile that caused the Layered Systematic Hedge progress bar to appear 95% full when the only rule had a non-zero start value and no upper limit.
+Fixed an issue that could cause a non-fatal assertion when the Hub requested a change to the market-data subscription on the BNP Maker Adapter.
+Fixed an issue that prevented Outright and Swap instruments containing two Gulf currencies from being configured in the Hub.
+ 
+What's new in this release?
+
+Forward Strips
+Support for Asymmetric bid and ask spreads
+Configurable soft trade cutoffs
+Expanded maker and taker adapter coverage
+Optional Comments added for several major Hub Settings
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

@@ -1,0 +1,126 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Provider Obfuscation</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Provider Obfuscation</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/TakerAdapterSettings/Taker_AdapterSettings_ProviderObfus.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/TakerAdapterSettings/Taker_AdapterSettings_ProviderObfus.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Provider Obfuscation</h1>
+                                        <p><a name="kanchor2372"></a><a name="kanchor2373"></a><a name="kanchor2374"></a>Use these settings to obfuscate the underlying providers that filled orders. Specify Maker Stream ID, Provider, Taker Connection ID, and Symbol combinations for greater control over which providers should be obscured.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Maker Stream ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Maker ID with which the trade was placed, as specified on the <a href="a46c82d0631840.html">Maker Adapter Settings</a> page. </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Provider</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The Provider name that receives an obfuscated provider ID.</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Taker Connection ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Taker that placed the trade.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Taker Symbol</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The symbol on which the trade was placed.</p>
+                                                        <h5>Notes: </h5>
+                                                        <ul>
+                                                            <li><a name="kanchor2375"></a><a name="kanchor2376"></a><a name="kanchor2377"></a>If no Taker symbol is specified, such as "EUR/USD", you can specify either the core symbol for non-FX instruments or the symbol without a forward slash (e.g., "EURUSD").<br></li>
+                                                            <li>The wildcard and regular expression ( ex. regex[.../...]) are also acceptable values.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-13.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Obfuscation Type</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p><a name="kanchor2378"></a>Determines if the field in matching outgoing quotes is replaced with a user defined Obfuscated Provider ID or the local Maker Stream ID. </p>
+                                                        <p> </p>
+                                                        <p>Options include:</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Custom</b>: If selected, remaps each maker ID, Symbol, Taker ID and Symbol to a provider.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Maker Stream</b>: Overwrites the provider ID with the current maker stream ID.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Obfuscated Provider ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>The Provider ID to display in outgoing messages. For trades that match this rule, the provider field is replaced with this value.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>Default</h4>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Obfuscated Type For Default Provider</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Defines the provider obfuscation method. </p>
+                                                        <p>Options include:</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Custom</b>: If selected, remaps each maker ID, Symbol, Taker ID and Symbol to a provider.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Maker Stream</b>: Overwrites the provider ID with the current maker stream ID.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Default Obfuscated Provider ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>The default obfuscation value for providers not specified in the rule sets.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

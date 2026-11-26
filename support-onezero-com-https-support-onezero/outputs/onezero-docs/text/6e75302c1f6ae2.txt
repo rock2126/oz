@@ -1,0 +1,184 @@
+# Position Mode
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/TradeCapturePlugin/Position_Mode.htm
+
+Position Mode
+
+By default, the Trade Capture Plugin (TCP) records orders in Position Mode. In Position Mode, the TCP nets orders into a single position. You can select the Position Mode setting using the Hub web app >> FIX Post Trade Reporter >> Individual Report Modes Configuration >> Reporting Mode setting.
+
+Position Mode in Action
+
+In this example, the TCP is set up to record all orders placed by two FIX connections: FIX_2-General and FIX_3-General.
+
+Orders in the FIX_2-General classifier come from Taker Entity FIX_2.
+
+Orders in the FIX_3-General classifier come from Taker Entity FIX_3.
+
+The TCP records orders to Account 333 in MetaTrader.
+
+Connections: FIX_2-General, FIX_3-General
+
+TCP Target Taker Login: Acount 333
+
+Reporting Mode: Position Mode
+
+Order 1
+
+The FIX_2 Taker connection places a buy for 100,000 EUR/USD at 1.16428.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR identifies that the order matches the FIX_2-General Classification ID, and routes it through the appropriate Trade Capture Settings.
+
+This generates a new Trade Capture Report to buy 100,000 EUR/USD at 1.16428, which is sent to the Trade Capture Plugin.
+
+The Trade Capture Plugin books the order to Account 333 in MetaTrader.
+
+Result: The order is booked to MetaTrader Account 333 as follows:
+
+Order ID Symbol Side Size Price
+
+1 EUR/USD Buy 1.0 1.16428
+
+Order 2
+
+The FIX_2 Taker connection places a buy for 75,000 EUR/USD at 1.16427.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR processes and sends the orders to the Trade Capture plugin, outlined in steps 2-4 of Order 1. This process remains the same for every order placed by the FIX_2 or FIX_3 Taker connections.
+
+Result: The order is booked to MetaTrader Account 333. Because the Trade Capture Plugin is set to Position Mode, the plugin nets the order with the first position and the price is calculated as a volume weighted average price (VWAP). The order is recorded as follows:
+
+Order ID Symbol Side Size Price
+
+1 EUR/USD Buy 1.75 1.16428
+
+Note: All following orders that are netted have a price calculated using the VWAP method.
+
+Order 3
+
+The FIX_3 Taker connection places a sell for 50,000 EUR/USD at 1.16411.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR processes and sends the orders to the Trade Capture plugin.
+
+Result: The order is booked to MetaTrader Account 333. Because the Trade Capture Plugin is set to Position Mode, the plugin nets the order with the first position as follows:
+
+Order ID Symbol Side Size Price
+
+1 EUR/USD Buy 1.25 1.16424
+
+Order 4
+
+The FIX_2 Taker Connection places a sell for 175,000 EUR/USD at 1.16420.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR processes and sends the order to the Trade Capture Plugin.
+
+Result: The order is booked to MetaTrader Account 333. Because the Trade Capture plugin is set to Position Mode, the plugin nets the order with the first position as follows:
+
+Order ID Symbol Side Size Price
+
+2 EUR/USD Sell 0.5 1.16422
+
+Note: When this order is netted to the first position in this step, the side changes.
+
+Order 5
+
+The FIX_2 Taker Connection places a sell for 100,000 EUR/USD at 1.16418.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR processes and sends the order to the Trade Capture Plugin.
+
+Result: The order is booked to MetaTrader Account 333. Because the Trade Capture plugin is set to Position Mode, the plugin nets the order with the first position as follows:
+
+Order ID Symbol Side Size Price
+
+2 EUR/USD Sell 1.5 1.16421
+
+Order 6
+
+A trader logs into Account 333, which is the TCP's target Taker login account, and places a buy for 50,000 EUR/USD at 1.16425.
+
+The order is filled successfully.
+
+Result: The order is netted with the first position as follows:
+
+Order ID Symbol Side Size Price
+
+2 EUR/USD Sell 1.0 1.16422
+
+Note: Regardless of this order's success, Order ID 2 is removed from the position tracking queue. Now that the target MetaTrader account has placed an order that was netted with Order 2, future orders cannot be netted with this position.
+
+Order 7
+
+The FIX_2 Taker Connection places a sell for 200,000 EUR/USD at 1.16428.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR processes and sends the order to the Trade Capture Plugin.
+
+Result: The order is booked to MetaTrader Account 333. Because Order ID 2 is removed from the position tracking queue, the plugin records the order as a new position, as follows:
+
+Order ID Symbol Side Size Price
+
+2 EUR/USD Sell 1.0 1.16422
+
+1.16422
+
+3 EUR/USD Sell 2.0 1.16428
+
+Order 8
+
+The FIX_3 Taker Connection places a sell for 100,000 EUR/USD at 1.16425.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR processes and sends the order to the Trade Capture Plugin.
+
+Result: The order is booked to MetaTrader Account 333. Because the Trade Capture Plugin is set to Position Mode and Order ID 2 is removed from the position tracking queue, the plugin nets the order with the second position as follows:
+
+Order ID Symbol Side Size Price
+
+2 EUR/USD Sell 1.0 1.16422
+
+3 EUR/USD Sell 3.0 1.16427
+
+Order 9
+
+A trader logs into Account 333, which is the TCP's target Taker login account, and attempts to buy 100,000 EUR/USD at 1.16425.
+
+The order is filled successfully.
+
+Result: The order is booked as a new position.
+
+Order ID Symbol Side Size Price
+
+2 EUR/USD Sell 1.0 1.16422
+
+3 EUR/USD Sell 3.0 1.16427
+
+4 EUR/USD Buy 1.0 1.16425
+
+Note: The TCP does not track this order or further interact with it, since it was placed by the MetaTrader user.
+
+Order 10
+
+The FIX_2 Taker Connection places a buy for 200,000 EUR/USD at 1.16411.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR processes and sends the order to the Trade Capture Plugin.
+
+Result: The order is booked to MetaTrader Account 333. Because Order ID 2 is removed from the position tracking queue, the plugin nets the order with Order ID 3 as follows:
+
+Order ID Symbol Side Size Price
+
+2 EUR/USD Sell 1.0 1.16407
+
+3 EUR/USD Sell 1.0 1.16419
+
+4 EUR/USD Buy 1.0 1.16425

@@ -1,0 +1,106 @@
+# Pegged Hedging
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SystematicHedgeSettings/Profiles/SysHedge_PeggedHedging.htm
+
+Pegged Hedging
+
+Pegged hedging is a passive way to manage position exposures by placing hedge trades as pegged orders before Position Hedging limits are reached.
+
+Notes:
+
+These rules should be configured in conjunction with the Position Hedging settings.
+
+Pegged hedging can be used even if Position Tracking by Instrument is enabled in the Hub.
+
+Setting Description
+
+Enable Select this option to enable this pegged hedging rule for the configured core symbol.
+
+Core Symbol Select a core symbol from the dropdown. Note: Pegged hedging can be used even if Position Tracking by Instrument is enabled in the Hub. Each Pegged Hedging rule is only applied to positions on the instrument instance for the single settlement date or tenor that the market data symbol maps to. The instrument instance aggregates the following: Orders placed for market data symbols Orders placed via RFQ Positions from one leg of a swap which fall on the settlement date or tenor
+
+Select a core symbol from the dropdown.
+
+Note: Pegged hedging can be used even if Position Tracking by Instrument is enabled in the Hub. Each Pegged Hedging rule is only applied to positions on the instrument instance for the single settlement date or tenor that the market data symbol maps to. The instrument instance aggregates the following:
+
+Orders placed for market data symbols
+
+Orders placed via RFQ
+
+Positions from one leg of a swap which fall on the settlement date or tenor
+
+Hedge Trade Maker Profile Associate pegged hedge orders with a Hedge Trade Maker Profile, which determines pegged order routing.
+
+Max The position maximum that cancels all unfilled pegged hedge orders for this core symbol.
+
+Position Range Rules
+
+For each enabled core symbol, you can set a series of range rules that trigger pegged hedge trades. By setting different ranges, you can configure hedged trades pegged to different pricing types with different offsets and limits.
+
+Setting Description
+
+Enable Select this option to enable this position range rule.
+
+Start Select the position volume at which the Hub begins to place pegged trade hedge orders.
+
+Stop Select the position range at which the Hub stops placing pegged trade hedge orders.
+
+Select the position range at which the Hub stops placing pegged trade hedge orders.
+
+Step Size Enter a number that determines the sizing of the pegged hedge trades. Example: You set the Step Size to 500,000 for AUD/CAD. Your default portfolio reaches a long position of 1,500,000 AUD/CAD. The Hub sends out three hedge trades to sell 500,000 AUD/CAD.
+
+Enter a number that determines the sizing of the pegged hedge trades.
+
+Example: You set the Step Size to 500,000 for AUD/CAD. Your default portfolio reaches a long position of 1,500,000 AUD/CAD. The Hub sends out three hedge trades to sell 500,000 AUD/CAD.
+
+Buy Type Select the rate relative to which buy hedge trades are pegged. Options: Bid Mid Ask
+
+Select the rate relative to which buy hedge trades are pegged.
+
+Options:
+
+Bid
+
+Bid
+
+Mid
+
+Mid
+
+Ask
+
+Ask
+
+Sell Type Select the price. Bid Mid Ask
+
+Select the price.
+
+Bid
+
+Bid
+
+Mid
+
+Mid
+
+Ask
+
+Ask
+
+Buy Distance Enter the distance from the selected Buy Type in pips. Note: This value uses the price precision of the selected currency pair. Example: For EUR/USD, Buy Type is set to Mid and Buy Distance is set to -5. The Mid rate for EUR/USD is 1.11080 when the pegged hedging range is reached. The Hub places a peg limit hedge order for 1.11075.
+
+Enter the distance from the selected Buy Type in pips.
+
+Note: This value uses the price precision of the selected currency pair.
+
+Example: For EUR/USD, Buy Type is set to Mid and Buy Distance is set to -5. The Mid rate for EUR/USD is 1.11080 when the pegged hedging range is reached. The Hub places a peg limit hedge order for 1.11075.
+
+Sell Distance Enter the distance from the selected Sell Type in pips. Note: This value uses the price precision of the selected currency pair. Example: For EUR/USD, Buy Type is set to Ask and Buy Distance is set to 5. The Ask rate for EUR/USD is 1.11086 when the pegged hedging range is reached. The Hub places a peg limit hedge order for 1.11081.
+
+Enter the distance from the selected Sell Type in pips.
+
+Note: This value uses the price precision of the selected currency pair.
+
+Example: For EUR/USD, Buy Type is set to Ask and Buy Distance is set to 5. The Ask rate for EUR/USD is 1.11086 when the pegged hedging range is reached. The Hub places a peg limit hedge order for 1.11081.
+
+Buy Limit Enter the maximum price acceptable for a buy hedge trade. This value is expressed as a percentage of the market price.
+
+Sell Limit Enter the maximum price acceptable for a sell hedge trade. This value is expressed as a percentage of the market price.

@@ -1,0 +1,577 @@
+Spot Rate Manager
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to 
+customers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+SpotRateManagerFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever 
+resulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this 
+document by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and 
+organization thereof, and documentation are protected by national copyright and other 
+intellectual property laws and international treaty provisions. This document is subject to U.S. 
+and other national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2026 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Spot Rate Manager 1
+Legal Information 2
+Table of Contents 3
+Spot Rate Manager 4
+Setting Up Spot Rate Manager 5
+Spot Rate Manager Settings 6
+Pricing Models 7
+Pricing Model Settings 7
+Volume Tier Settings 8
+Events Setting 9
+Core Stream Settings 10
+Symbol Settings 10
+Taker Stream Settings 13
+Symbol Settings 13
+Spot Rate UI Settings 15
+Using the Spot Rate Manager Tile 16
+Tile Notes 18
+Monitoring and Adjusting Pricing 19
+Example | Spot Rate Manager Configuration 21
+Create Taker Streams 21
+Assign Maker Pools 21
+Configure Pricing 21
+Configure the Core Stream 22
+
+SpotRateManagerFeatureBooklet
+Spot Rate Manager
+Note: Spot Rate Manager is a licensed feature. To obtain a license, contact oneZero Support.
+Spot Rate Manager (SRM) is used to configure pricing models for currency pairs and monitor 
+how those models are applied in real time. SRM pricing determines how incoming market prices 
+are transformed into volume-banded output prices, giving you the ability to adjust pricing 
+behavior without changing the underlying stream routing or base configuration.
+Use the Spot Rate Manager tile to:
+ l View and adjust the core spot price and see how it changes against the raw market input. l View and adjust the Gold, Silver and Bronze spot prices to see how they change against 
+the Core price.
+-4-
+
+SpotRateManagerFeatureBooklet
+Setting Up Spot Rate Manager 
+You can define settings at the higher stream level, lower stream level and at the symbol level. 
+For taker streams, the effective value can also depend on the related core stream and is is 
+determined by the settings:
+ l Higher-level settings can override lower-level ones. l Stream-level settings define default pricing controls for all symbols in a stream. When 
+symbol-level values are also configured, SRM merges them using the more restrictive 
+result. The higher Spread Multiplier and the lower Max Amount. l Core stream-level settings define pricing controls for the core stream and its related taker 
+streams. Core and taker settings are combined rather than overridden. The more 
+restrictive Spread Multiplier and Max Amount apply, and both the core and taker stream 
+must be enabled for pricing to remain active.
+To set up Spot Rate Manager:
+ 1. Configure Symbol Settings to define the market, core and taker streams for the maker pool.
+ 2. Configure the following Spot Rate Manager Settings:
+ l Pricing Models
+ l Events
+ l Core Stream Settings
+ l Taker Stream Setting
+ 3. Configure a VWAP Volume Band Profile
+ 4. Configure the Spot Rate UI Settings for the tile. 
+Note: You must have User Permission Settings > Tile and Settings Permissions > Spot 
+Rate Manager enabled to view and edit the tile.
+-5-
+
+SpotRateManagerFeatureBooklet
+Spot Rate Manager Settings
+Note: Spot Rate Manager is a licensed feature. To obtain a license, contact oneZero Support. 
+The Spot Rate Manager (SRM) settings control how prices are displayed and adjusted in the 
+Spot Rate Manager tile. They are used to configure pricing models for currency pairs and 
+monitor the active pricing behavior in the Hub. SRM pricing defines how input prices are 
+transformed into volume-banded output prices. 
+You can define settings at the stream level and at the symbol level. For taker streams, the 
+effective value can also depend on the related core stream. Higher-level settings can override 
+lower-level ones.
+Note: Stream-level settings override symbol-level settings; core stream settings override taker 
+stream settings.
+To access: 
+ 1. Navigate to Settings > Spot Rate Manager Settings from the dropdown.
+ 2. Select one of the following settings to configure.
+-6-
+
+SpotRateManagerFeatureBooklet
+Pricing Models
+Pricing models are used with the Spot Rate Manager tile. The Hub applies the selected pricing 
+model and returns the effective pricing tiers used by the tile. Pricing models may be shared 
+across multiple symbols.
+This section defines the base pricing model settings and volume tiers that can be selected for 
+SRM-managed symbols.
+Pricing Model Settings
+Configure the following Pricing Model Settings:
+Setting Description
+Name Unique name for the pricing model. This gets assigned to a currency pair and 
+displayed in the SRM tile as the active model details.
+Target 
+Spreading 
+Option
+Determines the type of volume band pricing used by the model. 
+Note: This setting is ignored if the Consolidation Type is set to TOB Mid 
+Price. 
+Options include:
+ l Allow Narrowing: If the market spread is wider than the target, the 
+system narrows it to the target. Target acts as a maximum spread.  l Widen This Band Only: If the market spread is wider than the target, 
+the system leaves that band at the wider spread and higher bands are 
+unaffected. l Widen and Propagate to  Higher Bands: If the market spread is wider 
+than the target, the system leaves that band at the wider spread. The 
+difference between the market spread and the target (the excess) is 
+then added to each higher band, making them wider by the same 
+amount.
+Note: This setting only applies to VWAP Volume Bands. 
+-7-
+
+SpotRateManagerFeatureBooklet
+Setting Description
+Consolidation 
+Type
+The consolidation method to use to build the volume banded quotes.
+Options include:
+ l VWAP: For each band, underlying quotes are accumulated starting 
+from the ToB until the band is filled and the final banded quote price will 
+be a VWAP of the prices of those underlying quotes.
+ l Top-of-Book Mid Price: For each band, underlying quotes are 
+accumulated until the band is filled and the final banded quote price will 
+be ToB mid-price from the underlying book (all layers will have the 
+same price).
+Max Incoming 
+Liquidity
+Sets the maximum amount of underlying liquidity the Hub can use when 
+building volume bands. 
+Allow Build 
+Larger Than 
+Incoming
+If enabled, allows the Hub to publish larger configured volume bands even 
+when incoming liquidity is smaller, using extrapolation.   
+Volume Tier Settings 
+Volume Tier Settings define the notional tiers and spread values used by the pricing model. The 
+Spot Rate Manager tile uses the tiers to show the pricing for each configured volume.
+Configure the following Volume Tier Settings:
+Field Description
+Volume 
+Defines the notional amount for the tier. Each volume tier represents a published 
+pricing level in the volume band book. If Max Notional removes higher tiers, those 
+tiers are not shown or published for that stream or symbol.
+Spread 
+Pips
+Defines the target spread for the tier. The value is shown in pips on the Spot Rate 
+Manager tile.
+-8-
+
+SpotRateManagerFeatureBooklet
+Events Setting
+Configure the following Events Setting:
+Field Description
+Exclusive 
+Event 
+Group
+Displays the exclusive event group.    May be left blank.
+ 
+The setting is global for all symbols for SRM and only events in this event group 
+can be manually overridden from the Spot Rate Manager tile. Only one event 
+from an exclusive event group can be active at a time. 
+Note: This setting is configured in Event Schedule  > Exclusive Event Group 
+settings. If not configured, the manual event selection from the SRM tile is not 
+available.
+-9-
+
+SpotRateManagerFeatureBooklet
+Core Stream Settings
+Core Stream Settings define the SRM-managed core stream used by the Spot Rate Manager 
+tile. The Hub applies core stream settings before applying taker stream settings.
+These settings determine the core stream’s enabled state, spread multiplier, max amount, and 
+symbol-level pricing model selection. Core stream pricing can also affect taker stream pricing, 
+because taker stream pricing is derived from the core stream before taker-specific settings are 
+applied.
+Configure the following Core Stream Settings:
+Field Description
+Taker Stream ID
+The Taker Stream ID of the output Taker Stream. 
+Note: Must match a Taker Stream ID configured in 
+Symbol Settings.  
+Input Taker Stream ID
+The  ID of the input Taker Stream whose prices are 
+displayed as the input reference alongside the 
+output stream's prices.  
+Note: This is not the actual input stream and does 
+not affect pricing. This setting only controls what 
+appears on the left side of the Spot Rate Manager 
+tile.
+Spread Multiplier
+Optional core stream multiplier used to widen or 
+tighten spreads before publishing prices. The 
+default value is 1.0 and the spread is unchanged. 
+Values below 1.0 tighten the spread; values above 
+1.0 widen the spread.
+Max Amount
+Optional core stream maximum notional amount. If 
+multiple levels define a max, the smallest applicable 
+value is used.
+Enabled Enables the taker stream definition for the core 
+stream. If disabled, entries are ignored in pricing.
+Symbol Settings 
+Symbol Settings are located in the Core Stream Settings when you expand a row.
+-10-
+
+SpotRateManagerFeatureBooklet
+Symbol Settings allow you to define symbol-level pricing controls for the core stream. These 
+settings are combined with stream-level and core-stream settings to determine the effective 
+taker stream output.
+Configure the following Symbol Settings:
+Field Description
+Symbol Symbol or currency pair to which the core stream 
+pricing rule applies.
+Spread Multiplier 
+Optional symbol-level multiplier used to widen or 
+tighten spreads before publishing prices. The 
+default value is 1.0, which leaves the spread 
+unchanged. Values below 1.0 tighten the spread. 
+Values above 1.0 widen the spread. 
+Note: When stream-level and symbol-level 
+multipliers both apply, the Hub uses the highest 
+applicable multiplier.
+Max Amount
+Optional core stream maximum notional amount. If 
+multiple levels define a max, the smallest 
+applicable value is used.
+Enabled Enables or disables the SRM pricing definition for 
+the symbol settings.
+Default
+The default settings (pricing model, spread multiplier, and max amount) applied when there is no 
+matching event rule.
+Configure the Default settings for the specific Symbol Settings:
+Field Description
+Default The pricing model used when there isn't a match 
+for an event rule.
+Spread Multiplier
+The spread multiplier override for the default rule. 
+1.0 leaves spread unchanged. Values below 1 
+tighten spread, above 1 widen it. 
+Max Amount The maximum notional amount override for the 
+default rule. 
+-11-
+
+SpotRateManagerFeatureBooklet
+Event Rules
+Even Rules are a list of event-based overrides. The first rule that matches the active events is 
+used instead of the default.
+Note: When no event rule applies, the symbol uses the default values configured.
+Configure the following Event Rules for the Symbol Settings:
+Field Description
+Rule 
+Expression
+A Boolean expression over event-schedule event names. The first matching 
+rule wins.
+Model NameThe pricing model name used when this event rule matches. 
+Spread 
+Multiplier
+The spread multiplier override for this event rule. 
+Note: A value of 1.0 leaves the spread unchanged. Values below 1 tighten the 
+spread. Values above 1 widen the spread. 
+Max AmountThe maximum notional amount override for this event rule. 
+-12-
+
+SpotRateManagerFeatureBooklet
+Taker Stream Settings
+Taker Stream Settings define the taker streams, which represent the outbound pricing streams 
+delivered to clients, are managed by the Spot Rate Manager, and determine how each taker 
+stream relates to the core stream. 
+Taker stream settings also define the pricing controls that can be adjusted from the Spot Rate 
+Manager tile, such as status, spread multiplier, and max notional. These values can affect the 
+pricing tiers that the Hub returns.
+Configure the following Taker Stream Settings:
+Field Description
+Stream Display Name Name of the Stream on the Spot Rate Manager tile 
+(e.g., Silver, Gold).
+Taker Stream ID
+The Taker Stream ID of the output Taker Stream. 
+Note: Must match a Taker Stream ID configured in 
+Symbol Settings.
+Input Taker Stream ID Name of the Input Taker Stream ID as defined in 
+Symbol Settings. 
+Spread Multiplier
+Optional taker stream multiplier used to widen or 
+tighten spreads before publishing prices. The default 
+value is 1.0 and the spread is unchanged. Values below 
+1.0 tighten the spread; values above 1.0 widen the 
+spread.
+Max Amount 
+Optional taker stream maximum notional amount. If 
+multiple levels define a max, the smallest applicable 
+value is used.
+Enabled
+Enables the SRM pricing definition for the stream which 
+determines whether the taker stream, symbol, or 
+pricing tier is active, disabled, or indicative. 
+Symbol Settings 
+Symbol Settings are located in the Taker Stream Settings when you expand a row. 
+Symbol Settings allow you to define symbol-level pricing controls for the taker stream. These 
+settings are combined with stream-level and core-stream settings to determine the effective 
+taker stream output.
+-13-
+
+SpotRateManagerFeatureBooklet
+Configure the following Symbol Settings:
+Field Description
+Symbol The core symbol to which this rule applies.
+Spread Multiplier
+Optional symbol-level multiplier used to widen or tighten 
+spreads before publishing prices. The default value is 
+1.0, which leaves the spread unchanged. Values below 
+1.0 tighten the spread. Values above 1.0 widen the 
+spread. 
+Note: When stream-level and symbol-level multipliers 
+both apply, the Hub uses the highest applicable 
+multiplier.
+Max Amount
+Optional taker stream maximum notional amount. If 
+multiple levels define a max, the smallest applicable 
+value is used.
+Enabled Enables or disables the SRM pricing definition for the 
+symbol settings. 
+-14-
+
+SpotRateManagerFeatureBooklet
+Spot Rate UI Settings
+Spot Rate UI Settings define the step increments used when adjusting spread multiplier and max 
+notional values in the Spot Rate Manager tile.
+Note: The Web UI settings do not determine the actual market data routing. That's configured in 
+Symbol Settings.
+Configure the Spot Rate UI Settings:
+Settings Description
+Spread Multiplier Step
+Sets the increment used when increasing or 
+decreasing spread multiplier values in the Spot 
+Rate Manager tile. The default step is 0.1. 
+Max Notional Step
+Sets the increment, in millions, used when 
+increasing or decreasing max notional / max 
+amount values in the Spot Rate Manager tile. The 
+default step is 10.
+-15-
+
+SpotRateManagerFeatureBooklet
+Using the Spot Rate Manager Tile
+Note: Spot Rate Manager is a licensed feature. To obtain a license, contact oneZero Support.
+Use this tile to compare incoming pricing with the adjusted outgoing pricing returned by the Hub. 
+Incoming rates are displayed in the input pricing columns, and adjusted outgoing rates are 
+displayed in the output pricing columns. As you make changes in the grid, the tile updates to 
+reflect the resulting pricing adjustments. 
+Use tabs to organize and switch between the SRM streams you want to monitor or adjust.
+The Spot Rate Manager tile shows the following columns:
+Notes: 
+ l Columns may vary depending on whether you are viewing the core stream or a taker 
+stream. l Some columns are displayed by default while others may be hidden.  l Rows on the SRM tile briefly change color and flash when a change is made to the 
+underlying pricing model. l The cell highlights when the event(s) change.
+Column Description
+Bid
+Displays the current input bid price received from the 
+selected display stream (the left-hand side of the tile). This 
+is the market or comparison price before SRM adjustments 
+are applied. 
+-16-
+
+SpotRateManagerFeatureBooklet
+Column Description
+Ask Displays the current input ask price from the selected 
+display stream. 
+Spread
+Displays the configured target bid/ask spread for the current 
+pricing tier. This value is displayed in pips and determines 
+the width of the published quote.
+Note: Flashes when the tiers change or the spread is 
+modified.
+Bid (Out)
+Displays the outbound (published/output) bid rate published 
+by SRM after applying the pricing model, spread, skew, 
+multipliers, and any active runtime or scheduled 
+adjustments. 
+Ask (Out)
+Displays the outbound (published/output) ask rate 
+published by SRM after all pricing adjustments have been 
+applied. 
+Multiplier
+Displays the spread multiplier currently applied to the 
+pricing model. Increasing the multiplier widens the spread; 
+decreasing it tightens the spread. Note: Flashes when 
+modified or overridden.
+Max amount
+Displays the maximum notional amount that SRM will 
+publish for the stream or symbol. Higher volume tiers are 
+removed from the published output.
+Skew %
+The skew percentage applied to bid/ask pricing to favor one 
+side.
+Note: Only applies to the Core stream. 
+Total Liquidity
+Displays the total amount of underlying market liquidity 
+currently available for building the published VWAP pricing 
+tiers. This helps determines if higher tiers will be 
+extrapolated.
+Status
+Toggles whether the stream, symbol, or pricing tier is 
+currently active, disabled, or indicative. 
+Note: Flashes when status is modified.
+-17-
+
+SpotRateManagerFeatureBooklet
+Column Description
+Model Details
+Displays the name of the pricing model currently active for 
+the symbol (for example, Default, Gold, Silver, Low 
+Liquidity). It updates automatically when scheduled events 
+or pricing model changes become active.
+Note: Only applies to the Core stream. 
+Active Events
+Displays the active event or events for each symbol. Select 
+an event from the dropdown to create a manual override for 
+that symbol. The override takes precedence over the event 
+that would otherwise be applied by the Event Schedule.
+ 
+Click the Clear Manual Override  button to remove the 
+manual override and restore the event(s). 
+ 
+Notes:
+ l Selecting an event applies the manual override. The 
+control is read-only without edit permission or an SCM 
+event group. SCM and SRM cannot use the same 
+exclusive event group. Clear Override displays a 
+spinner and is disabled while processing. l Manual override applied by the current user show with 
+a yellow background with bold text. l Manual override applied by another user show with an 
+orange background. l The Clear Override button is hidden when no manual 
+override remains. l Clearing a manual override does not disable or delete 
+the scheduled event.
+Tile Notes
+ l Pricing adjustments can be made at the stream level or symbol level.  l Core stream rows support adjustments such as spread multiplier, max amount, skew 
+percentage, and status.  l Taker stream rows support active, non-persistent adjustments such as spread multiplier, 
+max amount, and status.  l The Bid / Ask show the incoming comparison prices. l The Bid (Out) / Ask (Out) show the prices that the SRM publishes after applying the 
+configured pricing model and runtime adjustments. l The remaining columns explain why the output prices differ. For example, because of a 
+spread multiplier, skew, extrapolation, maximum amount, or an active scheduled event.
+-18-
+
+SpotRateManagerFeatureBooklet
+Tab & Column Management
+You can use tabs to switch between the core stream and related taker streams, or add tabs for 
+the streams you want to monitor and adjust. Each tab displays the pricing and available controls 
+for the selected stream. Outgoing rates with your pricing adjustments are shown in the Bid (Out) 
+and Ask (Out) columns, which are dynamically updated as you make changes in the grid.
+Adding Tabs
+ l Click + to add a new Spot Rate Manager tab and select the streams you want to view.
+Renaming Tabs
+ l Double-click on a tab to rename it. You can also edit a tab name from the Configure Tab 
+Filters window.
+Removing Tabs
+ l Hover over a tab and click the X to remove a tab.
+Filtering Tabs
+ l Hover over a tab and click Filter to the right side of a tab to select or deselect currencies 
+and update the filter.  l Click Apply to save changes.
+Rearrange Tabs & Columns
+Change the order of your tabs and columns by dragging and dropping them. 
+Show or Hide Columns
+ l To show or hide columns on all tabs, click  Columns on the right side of the top right corner 
+of the tile. This opens a list of columns you can select or deselect to view on the tile.  l Click Columns again to close the list.  
+Note: This setting applies to all tabs. It cannot be customized for each separate tab.
+Monitoring and Adjusting Pricing 
+The Spot Rate Manager tile gives you flexibility to compare incoming pricing with the adjusted 
+outgoing pricing returned by the Hub. 
+For example, suppose EUR/USD normally uses the default pricing model, but market volatility 
+increases. You open the Spot Rate Manager tile to review the incoming Bid and Ask prices and 
+check the available liquidity. 
+To respond to changing conditions, you might:
+-19-
+
+SpotRateManagerFeatureBooklet
+ l increase the Multiplier to widen the published spread, l reduce the Max Amount to stop publishing larger volume tiers, l and apply a Skew % to move the core price in a direction that better reflects your risk 
+position.
+ After making these adjustments, you can review the Bid (Out) and Ask (Out) values to confirm 
+that the updated prices are being published and that the symbol remains active. Once market 
+conditions return to normal, you can clear the manual override and allow the symbol to return to 
+its scheduled pricing model.
+-20-
+
+SpotRateManagerFeatureBooklet
+Example | Spot Rate Manager Configuration
+You want to set up the Spot Rate Manager so that you can manage three taker streams: Gold, 
+Silver, and Bronze. 
+Note: This use case assumes you have already set up the relevant instruments and symbols in 
+your Hub.
+Create Taker Streams
+ l Go to Symbol Settings and create the following taker streams: 
+Taker Stream ID Taker Stream Name Internal Trades Only Institutional Trade
+CoreSpot CoreSpot Enabled Disabled
+GoldSpot GoldSpot Disabled Enabled
+SilverSpot SilverSpot Disabled Enabled
+BronzeSpot BronzeSpot Disabled Enabled
+Note: You can apply  Spread Multiplier, and Max Amount to all currency pairs and symbols in the 
+stream at this time, or do so later in the Spot Rate Manager tile, which surfaces these settings 
+into a dashboard with real-time rates.
+Assign Maker Pools
+ l Next, go to Symbol Settings > Market Data Price Channel Rules and add each taker 
+stream and assign it to the same  Maker Pool:
+Taker Stream ID Feed to Taker Streams Maker Pool
+CoreSpot Enabled MainMakerPool 
+GoldSpot Enabled Maker Pool 
+SilverSpot Enabled Maker Pool 
+BronzeSpot Enabled Maker Pool
+Configure Pricing
+ l Go to Symbol Settings > Volume Band Profiles and create a VWAP volume-band 
+profile.
+-21-
+
+SpotRateManagerFeatureBooklet
+Configure the Core Stream
+Now that your taker streams have been configured, you can set up the core stream:
+ 1. Go to the Spot Rate Manager Settings > Core Stream Settings.
+ 2. Configure the streams connected to your core stream in the Core Stream Settings section, 
+as follows:  
+Taker Stream 
+ID Input Taker Stream ID Spread Multiplier ID Max AmountEnabled
+CoreSpot RawSpotRates -- -- True
+Notes:
+ l The Input Taker Stream ID only determines which stream is displayed on the left side of 
+the Spot Rate Manager tile for comparison. It does not control the actual data flow, which is 
+defined in Symbol Settings. As a result, the referenced stream must already exist before 
+configuring the Input Taker Stream ID.
+ l  Enable Create Unique Pricing Views For Price Channels when separate channel-
+specific SRM views are required.
+Result: Your core stream appears as the CORE tab in the Spot Rate Manager tile.
+Configure the Pricing Models
+ 1. Go to the Spot Rate Manager Settings > Core Stream Settings.
+ 2. Assign a pricing model with VWAP.
+ 3. Configure the Volume Tier Settings as follows:
+Volume Spread Pips
+1,000,000 500
+2,000,000 500
+3,000,000 600
+4,000,000 600
+Configure Derivative Streams with the Taker Stream
+ 1. Go to the Spot Rate Manager Settings > Taker Stream Settings.
+ 2. Configure the streams connected to your core stream in the Taker Stream Settings section, 
+as follows:  
+-22-
+
+SpotRateManagerFeatureBooklet
+Taker Stream 
+ID Input Taker Stream ID Spread Multiplier ID Max AmountEnabled
+GoldSpot CoreSpot -- -- True
+SilverSpot CoreSpot -- -- --
+BronzeSpot CoreSpot -- -- --
+Result: Go to a dashboard and add the Spot Rate Manager tile. The tile is now configured with 
+four tabs: CORE, GOLD, SILVER, and BRONZE. 
+-23-

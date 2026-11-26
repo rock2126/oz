@@ -1,0 +1,22 @@
+# Snapshot | How does the Latent Filter work?
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/QuoteFilters/LatentFilters/Snapshot_How_does-LatentFilter_work.htm
+
+Snapshot | How does the Latent Filter work?
+
+The Latent filter removes off-market quotes and limits the processing of other filters. Run first in the sequence of filters, the Latent filter compares the sent time from the Maker to the received time of the Hub on a quote. If this time difference is greater than the maximum latency value of the filter, all quotes for that symbol are disabled from the Maker. In cases where each update in the transaction has a different timestamp, the Hub computes the latency of each update and uses the maximum delta as the comparison point.
+
+Note: Latent filters are configured per Maker Stream ID. If a wildcard is used in the Maker Stream ID, the Hub compares the latency on a per stream basis.
+
+A latent quote is:
+
+not used in Risk Management calculations
+
+not used in Risk Management calculations
+
+not sent to Taker Streams / Takers
+
+not sent to Taker Streams / Takers
+
+not able to be warehoused
+
+not able to be warehoused

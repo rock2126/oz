@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Limit Level Controls</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Limit Level Controls</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/BehaviorControls/Behavior_Controls_Limit_Levels.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/BehaviorControls/Behavior_Controls_Limit_Levels.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Limit Level Controls</h1>
+                                        <p><a name="Limit"></a><a name="kanchor2414"></a><a name="kanchor2415"></a>Use limit levels to restrict how far outside the market a Taker order is allowed to be. You can create rules that apply Limit Level Controls to orders based on Classification ID, order type, symbol and symbol group, tenor range, and volume range. A Limit Level rule places a limit on the allowed difference between an order's requested price and the top-of-book rate. This limit can be configured based on points or as a percentage of difference.</p>
+                                        <p>Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.</p>
+                                        <p data-mc-conditions="10-2.0"><b>Note:</b><a name="kanchor2416"></a> Limit level control behavior may differ depending on the instrument (e.g. swaps).</p>
+                                        <table cellspacing="0" class="TableStyle-DynamicSimpleSquare">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-1.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Classification ID</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The Classification ID for the incoming order this rule applies to. Classification IDs are configured in the Hub App settings, where this identifier can encompass specific Takers, Taker Logins, and Taker Groups.</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Order Type</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The type of order this rule applies to.</p>
+                                                        <h5>Options: </h5>
+                                                        <ul>
+                                                            <li>Any</li>
+                                                            <li>Market</li>
+                                                            <li>Limit</li>
+                                                            <li>Previously Quoted</li>
+                                                            <li>Stop Limit</li>
+                                                            <li>Peg Limit</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1"><a name="kanchor2417"></a>Maker Symbol</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The symbol this rule applies to, formatted with an identifier recognized by Makers.<h5>Examples:</h5><ul><li>regex[&lt;expr&gt;]</li><li>*</li><li>&lt;value&gt;</li></ul></td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Symbol Group Path</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The <a href="cd5bcf08d1ea0b.html">Symbol Group Path</a> that this rule applies to.<h5>Examples:</h5><ul><li><b>*</b> = matches all groups and sub-groups</li><li><b>FOREX</b> = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups</li><li><b>FOREX/*</b> = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)</li></ul></td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-1.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Minimum Tenor Range</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets the minimum tenor of the tenor range that this rule applies to.</p>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>All tenors available in the Hub are included in the dropdown menu, except for IMM dates.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Both Minimum Tenor and Maximum Tenor must be set to the same type of value (wildcard * or a non-wildcard tenor value) for any single rule.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-1.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Minimum Tenor Inclusive</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the classification rule applies to orders with tenors selected in Minimum Tenor Range or longer.</p>
+                                                        <p>If disabled, the classification rule only applies to orders with tenors longer than the Minimum Tenor Range.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-1.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Maximum Tenor Range</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets the maximum tenor of the tenor range that this rule applies to.</p>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>All tenors available in the Hub are included in the dropdown menu, except for IMM dates.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Both Minimum Tenor and Maximum Tenor must be set to the same type of value (wildcard * or a non-wildcard tenor value) for any single rule.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-1.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Maximum Tenor Inclusive</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the classification rule applies to orders with tenors selected in the Maximum Tenor Range or shorter.</p>
+                                                        <p>If disabled, the classification rule only applies to orders with tenors shorter than the Maximum Tenor Range.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-1.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Min Volume</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets the minimum volume allowed for this rule.</p>
+                                                        <h5>Notes: </h5>
+                                                        <ul>
+                                                            <li>Either Min Volume or Max Volume must be set.</li>
+                                                            <li>If this value is left blank, there is no lower volume boundary on allowed orders.</li>
+                                                            <li>
+                                                                <p>Volume is checked against the base quantity of an order. Any orders using term currency are converted to base currency before being checked against Min Volume.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-1.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Max Volume</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets the maximum volume allowed for this rule.</p>
+                                                        <h5>Note:</h5>
+                                                        <ul>
+                                                            <li>Either Min Volume or Max Volume must be set.</li>
+                                                            <li>If this value is left blank, there is no upper volume boundary on allowed orders.</li>
+                                                            <li>
+                                                                <p>The rule applies to orders with any volume less than or equal to the value set here.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Volume is checked against the base quantity of an order. Any orders using term currency are converted to base currency before being checked against Max Volume.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Limit Level Style</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">Determines the metric for how the Limit Level is compared to the estimated top-of-book price.<h5>Options:</h5><ul><li>Points</li><li>Percentage</li></ul></td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Limit Level Value</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The allowed gap by which the requested price can differ from the estimated top-of-book price. The gap is measured by either percentage or points depending on the Limit Level Style field.</p>
+                                                        <p data-mc-conditions="General.10-1"><b>Note:</b> Limit Level Value is supported in the Hub until version 10.1. After version 10.1, Limit Level Value is replaced by the Max Positive Value and Max Negative Value settings.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-1.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Max Positive Value</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets an allowed gap by which the requested price can be greater than the top-of-book price. </p>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>The gap is measured by either percentage or points depending on the Limit Level Style field.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>The value set here must be greater than or equal to zero.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-1.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Max Negative Value</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets an allowed gap by which the requested price can be less than the top-of-book price.</p>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>The gap is measured by either percentage or points depending on the Limit Level Style field.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>The value set here must be greater than or equal to zero.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">If selected, the rule is enabled. </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

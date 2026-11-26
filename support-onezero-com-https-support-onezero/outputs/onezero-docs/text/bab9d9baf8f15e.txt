@@ -1,0 +1,30 @@
+# Warehouse Liquidity Depletion Use Case
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/Warehouse%20Liquidity%20Depletion/WarehouseLiquidityDepletion_UseCase.htm
+
+Warehouse Liquidity Depletion Use Case
+
+Traders and/or robots reading execution report signals can implement rapid trading against the warehouse for TOB pricing. Because the warehouse doesn’t deplete liquidity the way hedged tradable liquidity does, traders can take advantage of choice pricing on warehoused trades. Warehouse Liquidity Depletion provides an elegant solution to the problem of incurring losses due to toxic traders.
+
+Example: You do a large part of your trading activity through your warehoused liquidity. Lately you have suffered some losses because of what’s called “machine-gunning,” that is, high liquidity, small lot trades that are submitted at a very rapid pace for TOB prices. In order to mitigate your risk on your warehoused trades, you perform an analysis of trading activity against your warehouse in order to identify the traders in question. Once identified, you add them to a Taker Stream in the Hub. In the Settings Rules, you enable Warehouse Liquidity Depletion for the Taker Stream.
+
+Explanation:
+
+Trade from Taker 400 for 1M depletes the first layer of the quote book at TOB price.
+
+Trade from Taker 400 for 1M depletes the first layer of the quote book at TOB price.
+
+Takers 450 and 500 both submit trades for 1M each to deplete layer 2 of the quote book.
+
+Takers 450 and 500 both submit trades for 1M each to deplete layer 2 of the quote book.
+
+Takers 100 - 375 read execution price signals and submit several smaller trades between 1K and 5K a rapid pace (within milliseconds), hoping to obtain choice TOB pricing.
+
+Takers 100 - 375 read execution price signals and submit several smaller trades between 1K and 5K a rapid pace (within milliseconds), hoping to obtain choice TOB pricing.
+
+The warehouse implements volume depletion which executes the rapid-fire trades at layer 3 pricing of the quote book.s
+
+The warehouse implements volume depletion which executes the rapid-fire trades at layer 3 pricing of the quote book.s
+
+Result:
+
+Liquidity in the warehouse was depleted as trades were received, mitigating your risk and protecting against losses.

@@ -1,0 +1,46 @@
+# Calculating Price for a Broken Date Instrument
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarktoMarketCalculations/MarktoMarketCalc_BrokenDate.htm
+
+Calculating Price for a Broken Date Instrument
+
+The Hub uses a linear interpolation function to calculate the rates for broken date instruments.
+
+Example
+
+Today is 01 Nov 2022. The Hub needs to show the EUR/USD forward points for a broken date instrument with a value date of 07 Dec 2022 (shown on the last line of the table below). The following information about this instrument is available to the Hub:
+
+Time Date Rate Forward Points Days from Spot
+
+Today 01 Nov 2022
+
+Spot 03 Nov 2022 0.98748 0
+
+Month End 1 30 Nov 2022 0.98972 22.3795 27
+
+Month End 2 30 Dec 2022 0.98270 53.1500 57
+
+Broken Date 07 Dec 2022 ? ? 34
+
+Given the known rates in the table above, the Hub uses a simple linear interpolation equation to find the forward point value.
+
+The linear interpolation equation uses the following values:
+
+x1= 27 days
+
+y1= 22.3795 forward points
+
+x2= 57 days
+
+y2 = 53.1500 forward points
+
+x = 34 days
+
+y = _?_ forward points
+
+Resulting in the following equation:
+
+The graph below shows the linear interpolation equation above plotted as a line. The found y value, at (34, 29.5593) is on the line created by the (x1, y1) and (x2, y2) points.
+
+Now that the forward points have been calculated, the Hub can calculate the all-in rate for the instrument.
+
+Note: One forward point is equivalent to 1/10,000 of a spot rate. In the equation above, 29.5593 forward points have been converted to 0.002956 in order to obtain the all-in-rate.

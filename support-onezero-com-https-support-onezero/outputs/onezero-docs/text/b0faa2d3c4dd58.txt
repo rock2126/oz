@@ -1,0 +1,148 @@
+# MT4 Final Router Plugin
+Source: https://documentation-external.onezero.com:4434/Omni/Content/OmniHelp/MT4_Plugin/FinalRouter.htm
+
+MT4 Final Router Plugin
+
+The oneZero MT4 Final Router Plugin provides advanced handling for MT4 manual and automatic executions, which is common in a combined A / B-Book environment using multiple plugins. The Final Router Plugin checks all MT4 executions before sending them to the Hub or allowing them to pass through other MT4 plugins (e.g. a virtual dealer).
+
+Order Handling at the OmniPlugin
+
+Before the Final Router handles an order, it is first processed by an instance of the MT4 OmniPlugin.
+
+An MT4 client places an order.
+
+The MT4 OmniPlugin receives the order, and verifies that the client is on manual execution. Notes:Any MT4 Group or security set to automatic executions is not handled by the OmniPlugin or passed to the Hub. If an order is on automatic execution, it is passed to other MT4 plugins such as a virtual dealer, where it is usually processed within MT4. This process is outlined in the section below. See Configuring the Execution Type to learn how to set a security to Manual or Automatic.
+
+Notes:
+
+Any MT4 Group or security set to automatic executions is not handled by the OmniPlugin or passed to the Hub. If an order is on automatic execution, it is passed to other MT4 plugins such as a virtual dealer, where it is usually processed within MT4. This process is outlined in the section below.
+
+See Configuring the Execution Type to learn how to set a security to Manual or Automatic.
+
+If the client is on manual execution, the OmniPlugin verifies that the client group and security are enabled in the OmniPlugin's corresponding MT4 Manager account.
+
+The Omni Plugin blocks further action by other plugins while the Hub is handling the order.
+
+Result: The order is handled by the Hub, and then released back to MT4.
+
+Order Handling at Other MT4 Plugins
+
+If the group and security are not enabled in the OmniPlugin Manager, then the Final Router passes the order back to the Plugins list.
+
+If other OmniPlugins are configured, then each OmniPlugin checks that the order is manual and that its group and security are enabled. When an OmniPlugin is configured to process the order, it is sent to the Hub and the OmniPlugin handling the order blocks further action by other plugins while the Hub is handling the order.
+
+If no OmniPlugins are configured to process the order, other MT4 plugins (i.e. not oneZero plugins) may process the order. For example, a virtual dealer may handle the order.
+
+Result: The order is checked against OmniPlugins for an OmniPlugin configured to handle the order, and if there are none configured to handle the order it is passed back to MT4 to be handled by other plugins (e.g. a virtual dealer).
+
+Order Handling at the Final Router
+
+If an order is processed by a plugin other than an OmniPlugin, it is passed to the Final Router. For those orders not handled by the OmniPlugins:
+
+The Final Router checks whether the order is on automatic or manual execution.
+
+If the order is on automatic execution, the Final Router ensures that it is automatically approved.
+
+If the order is on manual execution, the Final Router checks that the client group and security are enabled in the Final Router's Manager account. If the group and security are enabled, then the Final Router ensures that the order is automatically approved. If the group and security are not enabled, then the Final Router holds the order for dealer intervention.
+
+If the group and security are enabled, then the Final Router ensures that the order is automatically approved.
+
+If the group and security are not enabled, then the Final Router holds the order for dealer intervention.
+
+Result: The Final Router allows all orders handled by plugins other than the OmniPlugin to be automatically approved.
+
+Notes:
+
+If the order is set to manual but its group and security are not enabled for any OmniPlugin Manager accounts or handled by another plugin, it is not processed and is instead held for dealer intervention.
+
+For more information on configuring the Final Router, see the Use Case.
+
+Any MT4 Group or security enabled for automatic executions is not handled by the OmniPlugin.
+
+Diagram
+
+To configure the execution type to manual for a security:
+
+Expand the MetaTrader 4 Server folder and click Groups in the left-hand panel of the MT4 Administrator application.
+
+Double click the group you want to edit. The Group window opens.
+
+Click the Securities tab.
+
+Double-click the securities you would like to edit. The Securities window opens.
+
+Click the Executions drop-down and select Manual Only, No Automation.
+
+Click OK in the Securities window, and click OK in the Groups window.
+
+Result: The Execution Type is saved as Manual.
+
+You may find that some orders aren't processed either by the Hub or by other third party plugins you use. If this occurs, it could be because the MT4 Final Router Plugin is not in the correct position in the Plugins list. The MT4 Final Router Plugin should always be last in the list.
+
+Reordering Plugins
+
+Open the MetaTrader 4 Server folder and click on Plugins in the lefthand panel of the MT4 Administrator application.
+
+Select the plugin you wish to move.
+
+Click the green arrow on the top panel to move the plugin up or down.
+
+Arrange the plugins so that the MT4 Final Router is the last in the list.
+
+Restart the MT4 server to activate the plugin list changes.
+
+Forcing Executions
+
+If problems persist for orders on a certain group or security, you can force executions by doing the following.
+
+Set up a Manager with the security and group enabled and set to manual.
+
+In Final Router settings, set ForceExecutionAutoManagerID to the new Manager's ID.
+
+This Use Case details a setup using a virtual dealer and the MT4 OmniPlugin.
+
+Guideline: Mouse over the screenshots below to view them at full size.
+
+You have a Virtual Dealer set up to handle all groups starting with "BB" for all symbols.
+
+You have a Virtual Dealer set up to handle all groups starting with "BB" for all symbols.
+
+Your MT4 OmniPlugin's VirtualManagerID is set to MT4 Manager 500.
+
+This Manager is configured to handle all groups starting with "AB," for forex symbols only.
+
+This Manager is configured to handle all groups starting with "AB," for forex symbols only.
+
+Configuring the Final Router and Manager The Final Router plugin must be configured to recognize orders that have already been handled by the Virtual Dealer. The groups, securities, and Min/Max volume can be used to control what the Final Router considers executed by the Virtual Dealer. This means the broker can not only handle group and symbol-based routing, but also volume-based restrictions set in the Virtual Dealer.
+
+Configuring the Final Router and Manager
+
+The Final Router plugin must be configured to recognize orders that have already been handled by the Virtual Dealer.
+
+The groups, securities, and Min/Max volume can be used to control what the Final Router considers executed by the Virtual Dealer. This means the broker can not only handle group and symbol-based routing, but also volume-based restrictions set in the Virtual Dealer.
+
+The ForceExecutionAutoManagerID parameter is set to the identifier of the Final Router's MT4 Manager, which is 501 in this example.
+
+The ForceExecutionAutoManagerID parameter is set to the identifier of the Final Router's MT4 Manager, which is 501 in this example.
+
+Manager 501 has all groups starting with "BB" enabled. This means that the following process occurs for an order coming from client in a group beginning with BB: The Virtual Dealer handles the order, and the OmniPlugin does not. When the order reaches the Final Router, it is auto executed.
+
+Manager 501 has all groups starting with "BB" enabled.
+
+This means that the following process occurs for an order coming from client in a group beginning with BB:
+
+The Virtual Dealer handles the order, and the OmniPlugin does not.
+
+When the order reaches the Final Router, it is auto executed.
+
+Result With this configuration, the following occurs: Automatic orders are passed by the Virtual Dealer. The OmniPlugin passes manual orders to the Hub if the client group and security are enabled for the manager. Manual orders not passed to the Hub are held for manual dealing.
+
+Result
+
+With this configuration, the following occurs:
+
+Automatic orders are passed by the Virtual Dealer.
+
+The OmniPlugin passes manual orders to the Hub if the client group and security are enabled for the manager.
+
+Manual orders not passed to the Hub are held for manual dealing.

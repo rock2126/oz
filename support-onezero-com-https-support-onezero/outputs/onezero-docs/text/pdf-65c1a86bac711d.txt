@@ -1,0 +1,664 @@
+  
+Pricing Algo Module 
+Plugin SDK 
+Documentation 
+Confidential and Proprietary  
+All information contained in this document is proprietary information of oneZero  Financial 
+Systems LLC and should only be distributed, shared or otherwise made available to 
+customers and partners of oneZero Financial Systems under an existing NDA agreement.  
+Version 4.0.0 – March 5, 20 24 
+
+
+1 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+Contents 
+Versions ................................ ................................ ................................ ................................ ............. 3 
+Upgrade Notes ................................ ................................ ................................ ................................ 3 
+Introduction ................................ ................................ ................................ ................................ ....... 5 
+Purpose ................................ ................................ ................................ ................................ .......... 5 
+Functionality ................................ ................................ ................................ ................................ ...5 
+Overview ................................ ................................ ................................ ................................ ........ 5 
+References ................................ ................................ ................................ ................................ ..... 5 
+Plugin Development  ................................ ................................ ................................ ........................... 6 
+Installing the SDK  ................................ ................................ ................................ ............................ 6 
+Compilation  ................................ ................................ ................................ ................................ ....7 
+Requirements for Plugins  ................................ ................................ ................................ ................ 8 
+Plugin Deployment  ................................ ................................ ................................ ............................. 9 
+DLL Deployment  ................................ ................................ ................................ ............................. 9 
+Configuration................................ ................................ ................................ ................................ ..9 
+Trading Configuration ................................ ................................ ................................ ....................  10 
+Custom Settings  ................................ ................................ ................................ ............................  11 
+API Documentation ................................ ................................ ................................ ...........................  12 
+Classes ................................ ................................ ................................ ................................ .........  12 
+Plugin Entry Points  ................................ ................................ ................................ ........................  13 
+Handler Classes ................................ ................................ ................................ .............................  14 
+API Classes................................ ................................ ................................ ................................ .... 15 
+Interaction with Hub  ................................ ................................ ................................ .........................  17 
+Initialization ................................ ................................ ................................ ................................ .. 17 
+Use Within Quote Pipeline ................................ ................................ ................................ .............  17 
+Trading ................................ ................................ ................................ ................................ .........  18 
+Trading and Entities ................................ ................................ ................................ ...................  18 
+Trading and Instruments ................................ ................................ ................................ ............  18 
+External Maker Spread  ................................ ................................ ................................ ..............  19 
+Shutdown ................................ ................................ ................................ ................................ .....  19 
+Notes on Lifecycle  ................................ ................................ ................................ .........................  19 
+
+2 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+oneZero Licensed Plugins  ................................ ................................ ................................ ..................  21 
+OZ Simple Basis Pricing Algo Plugin  ................................ ................................ ................................  21 
+ 
+  
+
+3 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+Versions  
+ 
+Documentation 
+Version Number 
+API 
+Version 
+Number 
+Date Changes  Introduced In  
+Build 
+1.0.0 1.0 2020-10-20 Initial Version 8.6.0 
+1.1.0 1.0 2020-11-30 Add ComplexVolumeScale sample  8.6.2 
+1.2.0 1.0 2021-01-04 Add DataSourceDividends sample  8.8.0 
+2.0.0 2.0 2021-07-26 Added basis conversion and trading 
+support. 
+9.1.2 
+3.0.0 2.0 2022-02-01 Added support for:  
+• oneZero implemented plugins,  
+• maker/taker adapters fixed to 
+broker entity, 
+• trades generated by PAM are risk 
+management trades, 
+• added instrument support,  
+ 
+Removed ‘Trade Volume Rounding’ config 
+in the maker adapter. 
+9.4.0 
+4.0.0 3.0 2024-03-05 Added support for plugins to publish 
+quotes with an External Maker Spread 
+9.9.0 
+ 
+Upgrade Notes 
+• Document Version 3.0.0 (API Version 2.0) 
+o The ‘Trade Volume Rounding’ has been removed from the pricing algo maker 
+adapter settings. This setting is now expressed as a combination of the new 
+pricing algo maker setting ‘Fill Volume Rounding’ and the pricing algo taker 
+setting ‘Trade Volume Rounding’. Upgrades to 9.4.0 with maker adapter 
+configurations that use ‘Trade Volume Rounding’ will error until manually fixed.  
+• Document Version 4.0.0 (API Version 3.0) 
+o To support External Maker Spread, version 3.0 of the API splits the  
+OZPricingAlgoModulePluginQuote  and 
+OZPricingAlgoModulePluginQuoteBook  data types into maker and 
+taker versions; only the taker quotes contain this new field.  
+o Important: This is a breaking change; your code will have to be adjusted.  The 
+below steps will need to be taken before recompiling your code , and your code 
+must be recompiled: 
+▪ Any OZPricingAlgoModulePluginQuote  structures you have 
+declared will have to become  either 
+OZPricingAlgoModulePluginMakerQuote  or 
+
+4 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+OZPricingAlgoModulePluginTakerQuote . If the latter, the 
+m_externalMakerSpread field must be given a value.  
+▪ Any OZPricingAlgoModulePluginQuoteBook  structures will 
+have to become either 
+OZPricingAlgoModulePluginMakerQuoteBook  or 
+OZPricingAlgoModulePluginTakerQuoteBook .   
+ 
+  
+
+5 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+Introduction 
+Purpose 
+The purpose of this document is to outline how to create and deploy a Pricing Algo Module 
+Plugin. 
+Functionality 
+The oneZero Pricing Algo Module Plugin SDK  provides a way to take in one or more source 
+quote streams and produce a new quote stream.  
+Overview 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+This is a very high-level diagram of how the plugin interacts with the Hub.  The two 
+communicate using a pair of adapters, which are loaded into and configured within the Hub in 
+the same way as other adapters.  
+Both adapters are configured to load the DLL of the plugin. In most cases, both should point to 
+the same DLL, and all of our samples employ the approach. However, this is not a hard 
+constraint. 
+References 
+More information on oneZero Financial Systems, LLC and the oneZero Financial Systems 
+Gateway can be found at our website: www.onezero.com  
+  
+Hub 
+Plugin 
+OZPricingAlgoMakerAdapter 
+ 
+OZPricingAlgoTakerAdapter 
+ 
+
+6 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+Plugin Development 
+Installing the SDK 
+To install the plugin SDK, execute OZPricingAlgoModulePluginSDKSetup.exe. 
+The installed directory will contain the following files and folders:  
+• API: 
+o “OZPricingAlgoModulePluginAPI.h”: The header file that defines the API. 
+Further documentation can also be found here.  
+• Samples: 
+o “OZPricingAlgoModulePluginSamples.sln”: Visual Studio solution file, which can 
+used to modify samples and compile new versions.  
+o Output: Contains compiled versions of the samples, in both Debug and Release 
+mode, and for both 32 -bit and 64-bit versions.  
+o SampleCore: 
+▪ Source: 
+• “OZPricingAlgoModulePlugin_SampleCore.h”:   
+• “OZPricingAlgoModulePlugin_SampleCore.cpp”: 
+o These two files are declarations and definitions of base 
+classes that are shared by sample projects.  
+o It is an example of how to structure a plugin, and it also 
+serves to share code between the sample s. 
+o Note that this is not an official library. The above API 
+header is the only officially supported code in the SDK.  
+• “OZPricingAlgoModulePlugin_SampleUtils.h”: 
+• “OZPricingAlgoModulePlugin_SampleUtils.cpp”: 
+o Declarations and definitions of the helper methods, 
+both for SampleCore and for the individual samples.  
+o SimpleScale: 
+▪ This and the following two directories each contain individual samples 
+that are relatively simple. They illustrate a potential use case for a 
+plugin, without the complexities of a complete solution that is ready for 
+a production use case.  
+▪ Each has a Visual Studio project file.  
+▪ Each also has a “.h” and “.cpp” file within a “Source” sub -directory that 
+defines logic specific to that sample.  
+▪ This sample takes in quotes, modifies the prices and sizes, and then 
+produces a quote book that is otherwise unchanged.  
+▪ It is the simplest of the samples, and thus it is a good way to explore 
+using this SDK. 
+
+7 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+▪ This sample supports a basis conversion to allow trading on the 
+resulting symbol within the oneZero Hub. The basis is only returned if 
+no volume scale is applied to the symbol.  Volume scaling can be 
+achieved in the Hub through the use of Contract Adjustments in the 
+Pricing Algo Maker Adapter Config.  
+o SimpleIndex: 
+▪ This sample consumes quotes from multiple stocks and aggregates 
+them into a single quote stream for an index.  
+o SimpleCFD: 
+▪ This sample is under development and will be filled out in a later 
+release. It will contain an example of aggregating different types of 
+quote streams (including dividends and interest rates) into a single 
+quote stream.  
+o ComplexVolumeScale: 
+▪ This sample is a more complex version of the SimpleScale sample.  
+▪ It, too, modifies prices and sizes of incoming quotes, but the algorithm 
+and its configuration are more complex.  
+▪ The modifications also depend on a separate quote stream.  
+▪ Full documentation can be found at the top of 
+OZPricingAlgoModulePlugin_ComplexVolumeScale.cpp . 
+o DataSourceDividends: 
+▪ This sample illustrates how to query DataSource for dividends data 
+which is then used to scale the prices of quotes received from the hub.  
+▪ Usage Notes: 
+• This sample makes use the OZDataSourceAPI, which requires 
+installation of the OZDataSourceSDK.  
+• When compiling this sample, the header file 
+OZDataSourceAPI.h must be in the include path of the project , 
+which may need to be modified, depending on h ow 
+OZDataSourceSDK was installed.  
+• When the DLL for this plugin is deployed, OZDataSourceAPI.dll 
+must also be copied into the same location. 
+• See the online documentation for the OZDataSourceSDK for 
+more details. 
+• Uninstallers:   
+o “UninstallOZPricingAlgoModulePluginSDK.exe”: This uninstaller deletes the 
+folder that the installer created.  
+Compilation 
+The API does impose any requirements on which compiler to use.  
+
+8 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+The samples do have some code specific to Visual Studio. Th us, the closer your own 
+development environment is to MS Visual Studio 2019, the easier it will be to get a sample up 
+and running.  
+Requirements for Plugins 
+When developing plugins, it is necessary for the code to meet the following requirements: 
+• The bitness of plugins must comply with the bitness of the host process (e.g., the Hub). 64 -
+bit plugins do not work on 32 -bit host processes and vice versa. 
+• Since the plugin is running in the same address space as the host process, it: 
+o should use the memory very efficiently  
+o should fragment memory as little as possible  
+o should not cause memory leaks  
+• A plugin should never generate an unhandled exception in any calls, including Init, Release, 
+and handler methods. If an exception propagates out of the DLL, then there are no 
+guarantees of what will happen to the plugin or the entire Hub.  Instead, all such methods 
+return an integer, which should be used to indicate that the call failed.  
+• A plugin must quickly return control from event handlers and hooks.  
+• This interface provides no threading guarantees. Plugin entry points and handler methods 
+may be called simultaneously by different threads. So, the plugin is responsible for 
+protecting access to all of its internal data structures.  
+• All data passed from the plugin must satisfy the following requirements:  
+o All double values must be valid, finite numbers. That is, they cannot be NaN, infinity, 
+or negative infinity. 
+o Quote quantities cannot be negative . This is e nforced through the use of an 
+unsigned integer type. 
+o Strings can only contain ASCII characters.  
+o All strings are passed via char arrays of fixed length.  If the string does not fill the 
+array, then it must be null terminated. Otherwise, the entire array will be 
+considered as the string. 
+  
+
+9 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+Plugin Deployment 
+DLL Deployment   
+Once the plugin has been compiled, the DLL needs to be copied into the PricingAlgoPlugins 
+directory within the base directory of the installation. 
+<InstallationDirectory>\base\PricingAlgoPlugins\<PluginName>.dll 
+Configuration 
+Next, an instance of both the OZPricingAlgoMakerAdapter and the OZPricingAlgoTakerAdapter 
+need to be loaded and configured within the Hub.  
+Below, we show example configurations for use with the SimpleIndex sample.  
+The first image is configuration f or a maker adapter, for which the following three fields must be 
+set: 
+• Enable must be set to true . 
+• The maker id must be set to unique value that will be referenced elsewhere  
+• The module name must match the DLL copied into the base directory of the deployment . 
+ 
+The second image is f or a taker adapter, for which the following fields must be set:  
+• The module name must match the DLL copied into the base directory of the deployment. 
+This is the same name as for the maker adapter.  
+• The taker id must be set to unique value that will be referenced elsewhere.  
+• Make sure that the Default Connection is enabled.  
+
+
+10 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+ 
+Trading Configuration  
+If licensed, trading can be enabled for the maker and taker adapter hosting a pricing algo plugin. 
+To enable trading, the following must be true:  
+• Trading Enabled must be set for the maker and taker adapter.  
+
+
+11 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+• Taker Connection Port must be set to the same port for the maker and taker adapter.  
+• Trade Volume Rounding should be configured to specify how to handle fractional volumes 
+(as a result of applying Contract Adjustments).  
+• Symbol Contract Adjustments, Order Classification Settings, and Execution Method Settings 
+should be configured to properly handle building the resulting trade on the underlying used 
+to build the output symbol (refer to the Trading section in the Interaction with Hub section).  
+Custom Settings 
+This image of taker adapter settings also shows an example of how to use custom plugin 
+settings. In this sample, we use them to assign weights to stocks in an index.   
+Even though the values are numbers in this case, the settings are stored as simple key -value 
+pairs of strings, which the plugin is free to parse and interpret as needed.  
+Also note that the maker adapter has a section for its own custom settings.  
+  
+
+12 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+API Documentation 
+This section documents the API that is defined in “API/ OZPricingAlgoModulePluginAPI.h”. First, 
+we describe the classes that it uses. Next, we discuss the entry points that are called at the 
+beginning and end of the use of the plugin. Finally, we describe the two types of classes, called 
+“handler” and “API” classes, used during steady state operation of the plugin to allow the Hub 
+and Plugin to call each other.  
+Classes 
+OZPricingAlgoModulePluginDetails: 
+• Description of the plugin that is checked upon loading of the plugin.  
+• Contains the fields: 
+o m_apiMajorVersion: an integer that must be set to the API major version 
+defined in the API header.  If the Hub is using a header with a different major 
+version, then the plugin will not be loaded.  
+o m_apiMinorVersion: an integer that must be set to the API minor version 
+defined in the API header. If the Hub differs on this one, then the plugin will still 
+load, but a warning will be logged.  
+o m_pluginName: a string that can be set as desired by the plugin author and will 
+be logged when the plugin is loaded, which could help when investigating an 
+issue. 
+o m_pluginVersion: a string describing the version of plugin itself. It can also be 
+set as desired, and it will be logged. Note that this version has nothing to do 
+with the API version. 
+OZPricingAlgoModulePlugin MakerQuote: 
+• Represents a single bid or ask , for a single symbol, sent to the plugin 
+• Contains the fields: 
+o m_price: double value for the price  
+o m_quantity: non -negative size of the quote  
+o m_isIndicative: 12oolean for whether the quote is indicative  
+OZPricingAlgoModulePlugin TakerQuote: 
+• Represents a single bid or ask, for a single symbol, sent by the plugin 
+• Contains the fields: 
+o m_price: double value for the price  
+o m_externalMakerSpread: double value of the external maker spread  (see the 
+section “External Maker Spread” below for details)  
+o m_quantity: non-negative size of the quote  
+o m_isIndicative: boolean for whether the quote is indicative  
+
+13 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+OZPricingAlgoModulePlugin MakerQuoteBook: 
+• Collection of bids and asks, both ordered from best to worst  
+• Contains the fields: 
+o m_symbol: name of the symbol. Note that the exact format of this symbol, 
+including potential suffixes, is determined by the Hub’s symbol and Price 
+Channel configuration.  
+o m_bids: array of OZPricingAlgoModulePluginMakerQuote instances for the bids  
+o m_numBids: number of elements in the array “m_bids”  
+o m_asks: array of OZPricingAlgoModulePluginMakerQuote instances for the asks  
+o m_numAsks: number of elements in the array “m_asks”  
+o m_bidPriceBasisDelta: the delta in price for converting from the symbol’s bid 
+price to the basis bid price. This is ignored if m_hasBidPriceBasisDelta is set to 
+false. 
+o m_askPriceBasisDelta: the delta in price for converting from the symbol’s ask 
+price to the basis ask price. This is ignored if m_hasAskPriceBasisDelta is set to 
+false. 
+o m_hasBidPriceBasisDelta: should be set to true if m_ bidPriceBasisDelta has a 
+valid price delta value and should be used.  
+o m_hasAskPriceBasisDelta: should be set to true if m_ask PriceBasisDelta has a 
+valid price delta value and should be used.  
+OZPricingAlgoModulePlugin TakerQuoteBook 
+• Collection of bids and asks, both ordered from best to worst  
+• Contains the same fields a OZPricingAlgoModulePluginMakerQuoteBook; the only 
+difference is that m_bids and m_asks are arrays of type 
+OZPricingAlgoModulePluginTakerQuote (rather than maker quotes).  
+Plugin Entry Points 
+Each of the following methods must be implemented by  the plugin and will be called by the 
+Hub. 
+The return value of each one is an integer that is 0 if and only if the method returned 
+successfully. 
+OZPricingAlgoModulePlugin__GetPluginDetails:  
+• Returns an instance of OZPricingAlgoModulePluginDetails  
+• This value is checked by the plugin for API version compatibility.  
+• The details are also logged, which can be useful for debugging errors.  
+• Called when the plugin is first loaded.  
+ 
+
+14 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+OZPricingAlgoModulePlugin__TakerInit : 
+• Input: Pointer to a OZPricingAlgoModulePluginTakerApi, implemented by the Hub. The 
+plugin should store a copy of this pointer, and then use it to access the Taker API.  
+• Output: Pointer to a OZPricingAlgoModulePluginTakerHandler, implemented by the 
+Plugin. The Hub will store a copy of this pointer and use it to call into the Taker side of 
+the plugin. 
+• Called during initialization of the taker side of the plugin.  
+OZPricingAlgoModulePlugin__TakerRelease : 
+• Called by the Hub when it disconnected from the taker side of the plugin.  
+OZPricingAlgoModulePlugin__MakerInit : 
+• Serves the same role as TakerInit, but for the maker side of the plugin.  
+OZPricingAlgoModulePlugin__MakerRelease : 
+• Serves the same role as TakerRelease, but for the maker side of the plugin . 
+ 
+Handler Classes 
+A handle class is one that the plugin must implement so that the Hub can call into it.  There are 
+separate classes for the maker and taker handler.  
+Both share the same base class, which contains a method called  OnSettingsUpdated().  
+OZPricingAlgoModulePluginTakerHandler :  
+Contains the following methods:  
+• OnSettingsUpdated: 
+o Called when the plugin's custom taker settings may have been updated.   
+o There is no guarantee that any settings have been changed, but there is a 
+guarantee that this method will be called whenever one does change.  
+• OnSubscribeToQuotes: 
+o Input: symbol 
+o Called by the Hub for symbols for which it wants the plugin to produce quotes.  
+ 
+OZPricingAlgoModulePluginMakerHandler :  
+Contains the following methods:  
+• OnSettingsUpdated: 
+
+15 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+o Identical as the method for the taker handler, except that it is for the plugin’s 
+custom maker settings.  
+• OnUpdateQuoteBook: 
+o Input: a OZPricingAlgoModulePluginMakerQuoteBook  
+o Called by the Hub whenever it has updated quotes for a symbol to which the 
+maker side of the plugin has subscribed.  
+ 
+API Classes 
+An Api class is one that the Hub must implement, for use by the plugin.  As with the handle r 
+classes, there are separate classes for the maker and taker.  
+OZPricingAlgoModulePluginTakerApi :  
+Contains the following methods:  
+• GetNumSettingKeys: 
+o Returns the number of key -value pairs that have been configured for the plugin 
+settings. 
+• GetSettingKeyValuePair: 
+o Input: integer index of the key -value pair, between 0 and GetNumSettingKeys() 
+– 1. 
+o Output: the key (as a string, which the plugin interprets)  
+o Output: the value (as a string, which the plugin interprets)  
+o Once GetNumSettingKeys() has been called, the plugin should iterate over all 
+valid indexes and call this method, parsing the key -value pair of strings using its 
+own custom logic.  
+o These settings should be retrieved from both the maker's and taker's API at 
+startup, and every time that the plugin's handler receives a callback on 
+OnSettingsUpdated(). 
+• GetMaxLogSeverity: 
+o Returns the maximum log severity for which a call to Log() will result in a 
+message being written out to the log.  
+o This method never needs to be called, but doing so can allow the plugin to avoid 
+potentially expensive string manipulations while constructing a log message.  
+• Log: 
+o Input: severity of this log message  
+o Input: the string to log  
+o Logs the input message with the given severity as long as that severity is not 
+greater than GetMaxLogSeverity(). 
+
+16 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+o While there are no explicit limits on how this method can be used, calling it too 
+often can adversely affect system performance as they are written out to log 
+files. 
+• UpdateQuoteBook: 
+o Input: an instance of OZPricingAlgoModulePluginTakerQuoteBook 
+o Pushes newly updated quotes to the Hub, for a symbol to which the Hub had 
+earlier subscribed. 
+ 
+OZPricingAlgoModulePlugin MakerApi:  
+Contains the following methods:  
+• GetNumSettingKeys: 
+• GetSettingKeyValuePair: 
+o Both of these methods behave identically as they do for the taker, except that 
+they access the custom maker settings.  
+• GetMaxLogSeverity: 
+• Log: 
+o These two methods are exactly identical to their counterparts in the taker API. 
+The only difference is that a different tag will be attached in the log, to indicate 
+which component of the plugin logged the message.  
+• SubscribeToQuotes: 
+o Input: symbol 
+o Used to subscribe to quotes for a symbol that the plugin needs to produce 
+quotes for a different symbol that the Hub had requested of the plugin.  
+  
+
+17 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+Interaction with Hub  
+This section describes an example of the full lifecycle of a plugin interacting  with the Hub. 
+Initialization 
+The plugin is loaded, and GetPluginDetails() is immediately called to check the API version.  If the 
+major version returned in this call does not match the current one in this header file, then 
+loading fails.  Also, the signatures of the functions that are plugin entry points in the DLL are 
+checked. If any do not match the current signatures in this header file, then the plugin fails to 
+load. 
+Initialization consists of the following two steps, which can occur in either  order. 
+1. OZPricingAlgoModulePlugin__MakerInit() is called by the hosting application, passing in an 
+OZPricingAlgoModulePluginMakerApi object for calls to the hosting maker (i.e. quote 
+provider), and a OZPricingAlgoModulePluginMakerHandler pointer that the plugin will set 
+for calls from the maker. 
+2. OZPricingAlgoModulePlugin__TakerInit() is called by the hosting application, passing in an 
+OZPricingAlgoModulePluginTakerApi object for calls to the hosting taker (i.e. quote 
+consumer), and a OZPricingAlgoModulePluginTakerHandler pointer that the plugin will set 
+for calls from the taker.  
+Use Within Quote Pipeline 
+For any symbol for which the Hub wants the plugin to produce quotes:  
+1. The Hub calls OZPricingAlgoModulePluginTakerHandler::TakerSubscribeToQuotes() 
+using the taker handler pointer.  
+2. The plugin then call s OZPricingAlgoModulePluginMakerApi::SubscribeToQuotes() for all 
+symbols for which it will need quotes in order to produce quotes for  that symbol. 
+Next, every time that the Hub receives an updated quote for any of the symbols the plugin 
+subscribed to: 
+1. The Hub will call OZPricingAlgoModulePluginMakerHandler::MakerUpdateQuoteBook() 
+using the maker handler pointer.  
+2. The plugin updates quotes for its output symbols using the new data.  
+3. Whenever an output quote changes, it calls 
+OZPricingAlgoModulePluginTakerApi::UpdateQuoteBook().  
+To give a concrete example, suppose the plugin is transforming EUR/USD quotes by applying a 
+scaling factor to the prices. T he Hub asks the plugin to produce quotes for the symbol named 
+EUR_USD-scaled. The plugin then subscribes to EUR_USD -fx to obtain the raw quotes. (Note 
+that these specific symbol names have no significance; the only point is that the input and 
+output symbols are different.) Now, whenever the Hub receives an updated quote for EUR_USD -
+
+18 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+fx, then it will feed that quote into the plugin. The plugin will transform it and pass back to the 
+Hub and updated quote for EUR_USD -scaled. 
+Trading 
+Trading on the generated quotes is supported. The following must be true in order to trade:  
+• Pricing Algo Module Trading is licensed.  
+• Trading is enabled on the maker and taker adapter housing the plugin.  
+• The same connection port is specified for the maker and taker adapter.  
+• The plugin provides a valid basis symbol and basis price delta for all generated quote 
+books. 
+Trade flow is handled external to the plugin. When a trade is received in the plugin’s hosting 
+maker adapter, it is auto converted to a trade on the underlying symbol using the basis 
+information provided by the plugin. A new trade is then routed to the Hub through the 
+associated pricing algo taker adapter housing the plugin with the same trading port configured 
+as the maker adapter. The Hub will process the trade as normal. The result of the underlying 
+trade is communicated back to pricing algo taker and maker adapters which is then used to 
+communicate the result back to the original trade request.  
+Notes regarding trade handling:  
+• Only a single basis symbol and price delta can be set per generated symbol.  
+• Only a price basis is supported. There is no volume basis for the conversion.  
+• Only Market, Limit, and FOK orders are supported.  
+• It is recommended that volume and price conversions use the new instrument related 
+functionality instead of the previous ‘Symbol Contract Adjustments’ configuration.  
+Trading and Entities  
+Pricing algo maker and taker adapters are assumed to be broker entity adapters, so any 
+positions created as a result of trades going through these adapters will be on the broker’s 
+behalf. 
+All trades generated from the pricing algo taker adapter on the basis symbol will be treated as 
+risk management trades. This means that they will order routing configuration rules that are 
+normally applied to non -risk management trades.  
+Trading and Instruments  
+In 9.4.0 the Hub has been upgraded to support instruments with various new risk management 
+features built on the relationships between instruments. The pricing algo maker and taker 
+adapters have been updated to understand and apply these relationships.  
+The following configs have been added to related to instrument usage:  
+
+19 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+• Maker Adapter: 
+o Apply Instrument Contract Size To Convert To Asset Size  – If enabled, then it is 
+assumed that the plugin works in asset units instead of contract units. All 
+quantities sent-to/received-from the plugin will be converted to/from asset 
+units using the instrument’s contract size.  
+o Filled Volume Rounding – When applying any volume conversions for trade fill 
+volumes, this setting determines how residuals will be handled (e.g. round away 
+from zero, round towards zero, etc.).  
+o Use Original Settlement Dates – If disabled, then settlement related dates 
+received on trade request fills will be recomputed based on the maker adapter’s 
+symbol instrument. If enabled, then the dates received in the trade response on 
+the underlying instrument will be used instead.  
+• Taker Adapter: 
+o Apply Instrument Contract Size To Convert To Asset Size  – If enabled, then it is 
+assumed that the plugin works in asset units instead of contract units. All 
+quantities sent-to/received-from the plugin will be converted to/from asset 
+units using the instrument’s contract size.  
+o Trade Volume Rounding – When applying any volume conversions for trade 
+request volumes, this setting determines how residuals will be handled (e.g. 
+round away from zero, round towards zero, etc.).  
+o Apply Best Tick Sized Based Price Rounding On Limit Orders  – If enabled, then 
+trades with a requested price placed on an instrument with a tick size will use 
+the ‘next best price’ for the requested side that matches the tick size.  
+External Maker Spread  
+External Maker Spread allows users to specify a markup included in the quote price published by 
+the plugin. The Hub will capture this markup in DB trade records which are made available for 
+post trade reporting, auditing, and reconciliation. Additionally, this per -quote markup can 
+function as a basis price conversion when placing hedging trades against the plugin priced 
+derivative by performing limit price and executed price conversions.  
+Shutdown 
+When the hosting application is done using the Plugin, it shuts it down using the following two 
+steps, which can occur in either order.  
+1. OZPricingAlgoModulePlugin__MakerRelease() 
+2. OZPricingAlgoModulePlugin__TakerRelease() 
+Notes on Lifecycle 
+An important part of the lifecycle is when the Init and Release methods for the Maker and Taker 
+are called, and when the entire plugin will be unloaded.  In the following discussion, we focus on 
+the Maker side, but the exact same conditions apply with Maker and Taker reversed.  
+
+20 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+Note again that none of the guarantees hold if an exception leaks out of the plugin.  
+• If MakerInit() does not complete successfully, then a corresponding MakerRelease() will 
+not be called. Thus, any internal state modified during a call to MakerInit() should be 
+reset if it fails.  
+• If MakerInit() completes successfully, then MakerRelease() is guaranteed to be called in 
+the future, allowing the plugin to cleanup any maker -specific state.  
+• If any Maker handler call fails, then MakerRelease() is called and the maker side of the 
+plugin becomes disconnected. 
+• If the Maker is still enabled in the settings, then Hub will try to reconnect by starting the 
+process over with a call to MakerInit().  
+• The Maker and Taker sides operate independently. So, MakerRelease() and MakerInit() 
+could be called while the Taker remains connected throughout.  Thus, state specific to 
+the Maker and Taker should be stored independently, so that the plugin can handle 
+independent Release/Init cycles.  
+• Between MakerRelease() and MakerInit() calls, TakerRelease() could also be called. 
+However, even when both sides have been released, the entire plugin is not unloaded. 
+The plugin is only unloaded when the entire Hub shuts down. Thus, global state can be 
+maintained in the plugin and relied upon across any combination or maker and taker 
+Init/Release cycles.  
+  
+
+21 | P a g e  
+Copyright © 2013 - 2024 – oneZero Financial Systems, LLC  
+Confidential and Proprietary  
+oneZero Licensed Plugins  
+This section describes pricing algo module plugins implemented and provided by oneZero that 
+can be licensed and deployed.  
+Plugins implemented by oneZero provide a better experience for configuration and 
+management and are guaranteed to function with a high -level of performance, consistency, and 
+support. 
+OZ Simple Basis Pricing Algo Plugin 
+The simple basis pricing algo plugin is an out -of-the-box solution for building a derivative 
+instrument, e.g. a CFD, from an underlying instrument, e.g. a Future, using a simple basis 
+conversion while allowing for the ability to synchronously hedge taker trades on the derivative 
+using the underlying. Residuals due to non-1-1 volume conversions can be captured and 
+accumulated in derivative positions and systematically hedged on the underlying.  

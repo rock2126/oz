@@ -1,0 +1,152 @@
+# Event Schedule
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/Event%20Schedules.htm
+
+Event Schedule
+
+The Event Schedule settings allow you to create a list of possible events that you want to schedule. Defining events here creates a fixed list of event names that can be selected when configuring scheduled events and used when publishing events through the REST API. This helps ensure that scheduled events and API requests use the same event names.
+
+There are two types of events in the Hub:
+
+Scheduled events are published automatically based on the schedules configured on this page.
+
+Scheduled events are published automatically based on the schedules configured on this page.
+
+Manual events are published or removed through the REST API and can be used to respond to unscheduled conditions, such as market volatility or another external event, and do not persist after Hub restart.
+
+Manual events are published or removed through the REST API and can be used to respond to unscheduled conditions, such as market volatility or another external event, and do not persist after Hub restart.
+
+Note: The Event Schedule settings are a licensed feature. Contact support@onezero.com for more information.
+
+Event Names
+
+The Event Names section is a list of the events used by the Event Schedule settings.
+
+Note: Event Names must be unique.
+
+Exclusive Event Groups
+
+When events are in the same exclusive group, only one event in that group may be active for a given asset. Adding or publishing an event through the REST API automatically deactivates any other active events in the same exclusive group for the affected assets, for the duration that the newer event remains active. Scheduled events can also replace active events within the same exclusive group. Events deactivated due to exclusive group overlap can reactivate when they are no longer at lower priority, if they are still applicable. While an event is active with the override lock set, then that event will take precedence over any scheduled events in its own exclusive group.
+
+This is useful for modeling states that are inherently mutually exclusive — for example, a market can only be in one volatility regime at a time (low, medium, or high), or a market session can only be open or closed.
+
+Note: An override lock does not suppress events outside its exclusive group. Therefore, if a scheduled event does not belong to any exclusive group, it can be active alongside the lock event.
+
+Setting Name Description
+
+Group Name A unique name identifying this exclusive event group (e.g., Volatility, MarketSession). Must not be empty, contain leading or trailing whitespace, and must be unique among all configured exclusive groups.
+
+Events The list of event names that belong to this group. Each entry is selected from the Event Names list defined elsewhere in the Event Schedule Settings. A group should contain at least two events to be meaningful (a single-event group produces a validation warning). Each event name must appear at most once within the group, and an event can only belong to one exclusive group across the entire configuration.
+
+Example scenario: Events LOWVOL, MEDVOL, and HIGHVOL are placed in an exclusive group called Volatility. A weekly schedule publishes MEDVOL during business hours and LOWVOL at end of day. If a user manually publishes HIGHVOL via the REST API, MEDVOL (which was published by the schedule but has an earlier start time) is automatically suppressed. If the user then manually publishes MEDVOL, HIGHVOL is in turn suppressed because MEDVOL's manual activation has a more recent start time.
+
+Daily/Weekly Scheduled Events
+
+This section allows you to define a schedule for events that recur daily or weekly. Locations are used to define time zones to account for daylight savings.
+
+Note: If the start time of day is after the end time of day, the event runs over midnight into the next day. For example, if you create an event with a start time on Tuesday at 5 PM and the end time set to 8 AM, the event will run from 5PM Tuesday to 8AM Wednesday, even though Wednesday is not selected.
+
+Setting Description
+
+Event Name The name of the event from the Event Names section.
+
+Start Time of Day The time of day at which the event is scheduled to begin.
+
+Start Location The location that defines the time zone for the Start Time of Day.
+
+End Time of Day The time of day at which the event is scheduled to end.
+
+End Location The location that defines the time zone for the End Time of Day.
+
+Days of the Week The days of the week that this event runs.
+
+Asset Name The set of assets that the event rule applies to. Notes: An asset is a currency pair or the name of a stock or index, as defined in the Instrument Settings. A rule can be assigned to multiple assets. Asset Names Groups created in the Order Classification settings can be used in this field. This field can include one or more Assets or Asset Names Groups, which are defined in the Hub App Settings.
+
+The set of assets that the event rule applies to.
+
+Notes:
+
+An asset is a currency pair or the name of a stock or index, as defined in the Instrument Settings.
+
+An asset is a currency pair or the name of a stock or index, as defined in the Instrument Settings.
+
+A rule can be assigned to multiple assets.
+
+A rule can be assigned to multiple assets.
+
+Asset Names Groups created in the Order Classification settings can be used in this field.
+
+Asset Names Groups created in the Order Classification settings can be used in this field.
+
+This field can include one or more Assets or Asset Names Groups, which are defined in the Hub App Settings.
+
+This field can include one or more Assets or Asset Names Groups, which are defined in the Hub App Settings.
+
+Description An optional description of the event.
+
+Example configuration
+
+Event Name Start Time of Day Start Location End Time of Day End Location Days of the Week Asset Name Description
+
+Asia Trading 8:00 AM Tokyo 5:00 PM Tokyo M,T,W,Th,F * Asia desk is present
+
+London Trading 8:00 AM London 6:00 PM London M,T,W,Th,F * UK desk is present
+
+USA Trading 9:00 AM New York 5:00 PM New York M,T,W,Th,F * US desk is present
+
+Local Currency Market Open 9:00 AM Brasilia 6:00 PM Brasilia M,T,W,Th,F BRL_Pairs
+
+Local Currency Market Close 6:00 PM Brasilia 9:00 AM Brasilia M,T,W,Th,F BRL_Pairs
+
+Ad-Hoc Scheduled Events
+
+This section allows you to define a schedule for events that happen during a particular date range.
+
+Note: Locations are used to define time zones to account for daylight savings.
+
+Column Description
+
+Event Name The name of the event from the Event Names section.
+
+Start Date The date on which the event is scheduled to begin.
+
+Start Time of Day The time of day at which the event is scheduled to begin.
+
+Start Location The location that defines the time zone for the Start Time of Day.
+
+End Date The date on which the event is scheduled to end.
+
+End Time of Day The time of day at which the event is scheduled to end.
+
+End Location The location that defines the time zone for the End Time of Day.
+
+Asset Name The set of assets that the event rule applies to. Notes: An asset is a currency pair or the name of a stock or index, as defined in the Instrument Settings. A rule can be assigned to multiple assets. Asset Names Groups created in the Order Classification settings can be used in this field. This field can include one or more Assets or Asset Names Groups, which are defined in the Hub App Settings.
+
+The set of assets that the event rule applies to.
+
+Notes:
+
+An asset is a currency pair or the name of a stock or index, as defined in the Instrument Settings.
+
+An asset is a currency pair or the name of a stock or index, as defined in the Instrument Settings.
+
+A rule can be assigned to multiple assets.
+
+A rule can be assigned to multiple assets.
+
+Asset Names Groups created in the Order Classification settings can be used in this field.
+
+Asset Names Groups created in the Order Classification settings can be used in this field.
+
+This field can include one or more Assets or Asset Names Groups, which are defined in the Hub App Settings.
+
+This field can include one or more Assets or Asset Names Groups, which are defined in the Hub App Settings.
+
+Description An optional description of the event.
+
+Example Configuration
+
+Event Name Start Date/Time/Location End Date/Time/Location Asset Names Description
+
+Minor_Mkt_Impact_Event Apr 28 2:45 PM New York Time Apr 28 3:15 PM New York Time * FOMC Meeting
+
+Major_Mkt_Impact_Event Mar 4 8:00 AM New York Time Mar 4 9:00 AM New York Time * Non-Farm Payroll

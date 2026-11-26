@@ -1,0 +1,52 @@
+# Routing Custom Index CFD Instruments
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/CustomCFDIndexes/CustomCFDIndex_Routing.htm
+
+Routing Custom Index CFD Instruments
+
+Your instrument-backed custom index CFD instrument must be routed properly in the Hub in order for it to be offered to clients. After you have set up asset, instrument, and index instrument definitions for it, you can make the instrument available for trading by doing the following:
+
+Add the custom index CFD and the underlying CFDs to the Symbol settings. In this example, the Symbol settings are configured as follows: Core Symbol Instrument Definition Stream Type Tenor Value Symbol Group Path Price Precision Decimal Places Volume Precision Decimal Places Reference Currency USFANG USFANG_CFD Market Data Spot MarketData/Equity USD Facebook Facebook Market Data Spot MarketData/CFD 3 2 USD Apple Apple Market Data Spot MarketData/CFD 3 2 USD Netflix Netflix Market Data Spot MarketData/CFD 3 2 USD Google Google Market Data Spot MarketData/CFD 3 2 USD Note: Several blank fields in the Symbol settings that are not relevant to this type of instrument have been omitted from the table above.
+
+Add the custom index CFD and the underlying CFDs to the Symbol settings. In this example, the Symbol settings are configured as follows:
+
+Core Symbol Instrument Definition Stream Type Tenor Value Symbol Group Path Price Precision Decimal Places Volume Precision Decimal Places Reference Currency
+
+USFANG USFANG_CFD Market Data Spot MarketData/Equity USD
+
+Facebook Facebook Market Data Spot MarketData/CFD 3 2 USD
+
+Apple Apple Market Data Spot MarketData/CFD 3 2 USD
+
+Netflix Netflix Market Data Spot MarketData/CFD 3 2 USD
+
+Google Google Market Data Spot MarketData/CFD 3 2 USD
+
+Note: Several blank fields in the Symbol settings that are not relevant to this type of instrument have been omitted from the table above.
+
+Go to the Risk Related Settings section of the page, and configure the Broker Stream Routing settings. The rule you configure must have the Routing Type set to "CFD Index". In this example, these settings are configured as follows: Input Taker Stream ID Broker Entity Output Maker Stream ID Routing Type MyCFDInputStream BrokerEntity1 CustomIndexOutputStream CFD Index
+
+Go to the Risk Related Settings section of the page, and configure the Broker Stream Routing settings. The rule you configure must have the Routing Type set to "CFD Index". In this example, these settings are configured as follows:
+
+Input Taker Stream ID Broker Entity Output Maker Stream ID Routing Type
+
+MyCFDInputStream BrokerEntity1 CustomIndexOutputStream CFD Index
+
+Click  to set up the CFD Index Price Stream Notional Band Configurations for the instrument. In this example, these settings are configured as follows: Instrument Definition Notional Bands USFANG_CFD 50,000 | 100,000 | 200,000
+
+Click  to set up the CFD Index Price Stream Notional Band Configurations for the instrument. In this example, these settings are configured as follows:
+
+Instrument Definition Notional Bands
+
+USFANG_CFD 50,000 | 100,000 | 200,000
+
+Go to the Maker Related Settings section of the page, and add the new CFD Index stream to a Maker Pool that generates liquidity. To do this, click  on the Maker Pool you would like to add the custom index CFD to, open the Maker Entities section, and add the Maker Stream ID you configured in step 2. In this example, these settings are configured as follows: Entity Maker Stream ID BrokerEntity1 CustomIndexOutputStream
+
+Go to the Maker Related Settings section of the page, and add the new CFD Index stream to a Maker Pool that generates liquidity. To do this, click  on the Maker Pool you would like to add the custom index CFD to, open the Maker Entities section, and add the Maker Stream ID you configured in step 2.
+
+In this example, these settings are configured as follows:
+
+Entity Maker Stream ID
+
+BrokerEntity1 CustomIndexOutputStream
+
+Result: The custom index CFD instrument for FANG has been routed through the Hub and can be offered to clients.

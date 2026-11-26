@@ -1,0 +1,276 @@
+# Connecting the RTCA to the FIX PTR
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/ReplicationTradeCaptureAdapter/RTCA_ConnectionPTR.htm
+
+Connecting the RTCA to the FIX PTR
+
+One way to set up the Replication Trade Capture Adapter (RTCA) is to the FIX Post Trade Reporter (FIX PTR). Rules for filtering captured trades and for creating the new trade are housed in the RTCA settings. Use the following instructions for configuring your PTR and RTCA.
+
+Note: For information on setting up a connection between the RTCA and the Risk Management Feed, click here.
+
+The PTR communicates with the RTCA by a (FIX) Trade Capture Report. The connection settings in the PTR are used in the adapter to form the connection between the two. There are also some additional settings to be managed.
+
+Note: The information passed to the RTCA comes from the SQL query in the PTR. You can add and edit your query in the provided box.
+
+To manage the PTR settings:
+
+Open the Hub web-based application.
+
+Open the Hub web-based application.
+
+Click Settings.
+
+Click Settings.
+
+Select the PTR to be connected to the ReplicationTCA from the main dropdown.
+
+Select the PTR to be connected to the ReplicationTCA from the main dropdown.
+
+Scroll down to the bottom of the settings page to manage the following options: Option Description Include Replicated Trade Request Flag Select this checkbox to include the Trade Capture Request FIX tag in the replication trade capture report. Required: This option must be selected if you plan to use the Replication Trade Capture Adapter. Skip Taker Side Reports The PTR sends two reports per trade: Taker and Maker. Select this option if you do not want to act on the Taker report. Recommendation: In most cases when using the Replication Trade Capture Adapter, you will want to act on the Taker Report; as such, leave this option blank. Skip Maker Side Reports The PTR sends two reports per trade: Taker and Maker. Select this option if you do not want to act on the Maker report. Recommendation: In most cases when using the Replication Trade Capture Adapter, you won’t want to act on the Maker Report; as such, select this option.
+
+Scroll down to the bottom of the settings page to manage the following options:
+
+Option Description
+
+Option
+
+Description
+
+Include Replicated Trade Request Flag Select this checkbox to include the Trade Capture Request FIX tag in the replication trade capture report. Required: This option must be selected if you plan to use the Replication Trade Capture Adapter.
+
+Include Replicated Trade Request Flag
+
+Select this checkbox to include the Trade Capture Request FIX tag in the replication trade capture report.
+
+Required: This option must be selected if you plan to use the Replication Trade Capture Adapter.
+
+Skip Taker Side Reports The PTR sends two reports per trade: Taker and Maker. Select this option if you do not want to act on the Taker report. Recommendation: In most cases when using the Replication Trade Capture Adapter, you will want to act on the Taker Report; as such, leave this option blank.
+
+Skip Taker Side Reports
+
+The PTR sends two reports per trade: Taker and Maker.
+
+Select this option if you do not want to act on the Taker report.
+
+Recommendation: In most cases when using the Replication Trade Capture Adapter, you will want to act on the Taker Report; as such, leave this option blank.
+
+Skip Maker Side Reports The PTR sends two reports per trade: Taker and Maker. Select this option if you do not want to act on the Maker report. Recommendation: In most cases when using the Replication Trade Capture Adapter, you won’t want to act on the Maker Report; as such, select this option.
+
+Skip Maker Side Reports
+
+The PTR sends two reports per trade: Taker and Maker.
+
+Select this option if you do not want to act on the Maker report.
+
+Recommendation: In most cases when using the Replication Trade Capture Adapter, you won’t want to act on the Maker Report; as such, select this option.
+
+The PTR and ReplicationTCA communicate whenever there is an incoming trade request that matches your SQL query. The connection settings in the PTR are duplicated in the adapter to form the connection between the two with a couple of exceptions. There are also some additional settings to be managed.
+
+To add connection settings to the Replication Trade Capture Adapter
+
+Open the Hub web-based application.
+
+Open the Hub web-based application.
+
+Click Settings.
+
+Click Settings.
+
+Select ReplicationTradeCaptureAdapter to open the settings page.
+
+Select ReplicationTradeCaptureAdapter to open the settings page.
+
+Add Connections as follows: Field/Option Description Enabled Select this option to enable the connection with the PTR. HostPort Use the configuration IP and port number from the PTR. Trade Capture ID Type in a valid name for the trade capture. Guideline: Spaces not allowed. Start Day/End Day Days of the week to run the adapter. Schedule generally coincides with your days of business. Heartbeat Defaults to 60 for one heartbeat every 60 seconds. Recommendation: Accept the default value. Force Seq Reset Select this option to force the FIX connection sequence number to reset on login, logout, and disconnect. Recommendation: Select this option. Sender Comp ID / Target Comp ID Use the configuration settings from the PTR in reverse. Example: PTR Settings>>ReplicationTCA. Sender Comp ID = onezero<==>Target Comp ID = onezero. Target Comp ID = Group 1<==> Sender Comp ID = Group 1. FIX Logging Type Select an option for logging FIX messages from the dropdown menu: Binary: Logs FIX messages in a more compact format. A FIX Log Viewer tool is required to open and view the file. Text: Logs FIX messages in text format taking up more disk space. Messages can be opening in any text editor. Both: Logs FIX messages in both formats. With Annotations: Additional information generated during FIX processing. Message Storage Type Select an option for storing messages from the dropdown menu: FileStore: Stores unconfirmed FIX messages. NullStore: Does not store unconfirmed FIX messages. Note: See the tooltip for additional information. Full FIX Logging Select this option to log full FIX messages. Log FIX Events Select this option to log FIX event messages generated in the Hub log. FIX Dictionary XML Filename Type the XML filename for the FIX data dictionary. Use Maker/Taker Symbols for Maker/Taker Side Instead of Core Symbol When selected, the symbol (FIX tag 55) received by the Trade Capture Report is interpreted as the Taker / Maker symbol instead of the Core Symbol. Required: These settings are required to have the same selections in the corresponding PTR to ensure the correct mapping of symbols on replicated trade requests. Reverse Side for Taker Reports When selected this option reverses the side of the trade for a Taker report. Strong Recommendation: This option is selected by default. Accept the default.
+
+Add Connections as follows:
+
+Field/Option Description
+
+Enabled Select this option to enable the connection with the PTR.
+
+HostPort Use the configuration IP and port number from the PTR.
+
+Trade Capture ID Type in a valid name for the trade capture. Guideline: Spaces not allowed.
+
+Type in a valid name for the trade capture.
+
+Guideline: Spaces not allowed.
+
+Start Day/End Day Days of the week to run the adapter. Schedule generally coincides with your days of business.
+
+Heartbeat Defaults to 60 for one heartbeat every 60 seconds. Recommendation: Accept the default value.
+
+Defaults to 60 for one heartbeat every 60 seconds.
+
+Recommendation: Accept the default value.
+
+Force Seq Reset Select this option to force the FIX connection sequence number to reset on login, logout, and disconnect. Recommendation: Select this option.
+
+Select this option to force the FIX connection sequence number to reset on login, logout, and disconnect.
+
+Recommendation: Select this option.
+
+Sender Comp ID / Target Comp ID Use the configuration settings from the PTR in reverse. Example: PTR Settings>>ReplicationTCA. Sender Comp ID = onezero<==>Target Comp ID = onezero. Target Comp ID = Group 1<==> Sender Comp ID = Group 1.
+
+Use the configuration settings from the PTR in reverse.
+
+Example: PTR Settings>>ReplicationTCA. Sender Comp ID = onezero<==>Target Comp ID = onezero. Target Comp ID = Group 1<==> Sender Comp ID = Group 1.
+
+FIX Logging Type Select an option for logging FIX messages from the dropdown menu: Binary: Logs FIX messages in a more compact format. A FIX Log Viewer tool is required to open and view the file. Text: Logs FIX messages in text format taking up more disk space. Messages can be opening in any text editor. Both: Logs FIX messages in both formats. With Annotations: Additional information generated during FIX processing.
+
+Select an option for logging FIX messages from the dropdown menu:
+
+Binary: Logs FIX messages in a more compact format. A FIX Log Viewer tool is required to open and view the file.
+
+Text: Logs FIX messages in text format taking up more disk space. Messages can be opening in any text editor.
+
+Both: Logs FIX messages in both formats.
+
+With Annotations: Additional information generated during FIX processing.
+
+Message Storage Type Select an option for storing messages from the dropdown menu: FileStore: Stores unconfirmed FIX messages. NullStore: Does not store unconfirmed FIX messages. Note: See the tooltip for additional information.
+
+Select an option for storing messages from the dropdown menu:
+
+FileStore: Stores unconfirmed FIX messages.
+
+NullStore: Does not store unconfirmed FIX messages.
+
+Note: See the tooltip for additional information.
+
+Full FIX Logging Select this option to log full FIX messages.
+
+Log FIX Events Select this option to log FIX event messages generated in the Hub log.
+
+Select this option to log FIX event messages generated in the Hub log.
+
+FIX Dictionary XML Filename Type the XML filename for the FIX data dictionary.
+
+Type the XML filename for the FIX data dictionary.
+
+Use Maker/Taker Symbols for Maker/Taker Side Instead of Core Symbol When selected, the symbol (FIX tag 55) received by the Trade Capture Report is interpreted as the Taker / Maker symbol instead of the Core Symbol. Required: These settings are required to have the same selections in the corresponding PTR to ensure the correct mapping of symbols on replicated trade requests.
+
+When selected, the symbol (FIX tag 55) received by the Trade Capture Report is interpreted as the Taker / Maker symbol instead of the Core Symbol.
+
+Required: These settings are required to have the same selections in the corresponding PTR to ensure the correct mapping of symbols on replicated trade requests.
+
+Reverse Side for Taker Reports When selected this option reverses the side of the trade for a Taker report. Strong Recommendation: This option is selected by default. Accept the default.
+
+When selected this option reverses the side of the trade for a Taker report.
+
+Strong Recommendation: This option is selected by default. Accept the default.
+
+Click Save and Apply Dynamic Settings to save your changes.
+
+Click Save and Apply Dynamic Settings to save your changes.
+
+The Order Matching Rules on the Replication Trade Capture Adapter page are used to target a Party ID while further specifying the rules for generating the new trade.
+
+To add Order Matching Rules:
+
+Scroll to the Order Matching Rules section on the adapter settings page.
+
+Scroll to the Order Matching Rules section on the adapter settings page.
+
+Add rules as follows: Field / Option Description Enabled Select this option to enable the rules for new trades to be generated. Match Party ID Type the matching Party ID in the field. When the Party ID (Maker Stream / Taker Connection ID) in the trade capture report matches this value, the rule is then applied to the generated order. Guideline: regex (expression), value, or * supported. Order as Taker Connection ID Type the valid Taker Connection ID to be used for the generated order. Order Type Select an order type from the dropdown for the generated order: Market Limit Stop Time In Force Select the Time in Force (TIF) for the generated order: GTC: Good till cancel IOC: Immediate or cancel FOK: Fill or kill Trade Price Percent Multiplier Type in the percentage of the executed price of the original order to be used for the generated order. Example: 100% = Same price 50% = Half price Trade Volume Percent Multiplier Type in the percentage of the volume of the original order to be used for the generated order. A positive value takes the same side of the order, while a negative value takes the opposite side of the order. Example positive value: Original order = BUY 50,000 Percentage = 50 Generated order = BUY 25,000 Example negative value: Original order = BUY 70,000 Percentage = -50 Generated order = SELL 35,000 Order ID Prefix Type the prefix to apply to the original Client Order ID (FIX tag 11) for orders placed by the adapter.
+
+Add rules as follows:
+
+Field / Option Description
+
+Field / Option
+
+Description
+
+Enabled Select this option to enable the rules for new trades to be generated.
+
+Enabled
+
+Select this option to enable the rules for new trades to be generated.
+
+Match Party ID Type the matching Party ID in the field. When the Party ID (Maker Stream / Taker Connection ID) in the trade capture report matches this value, the rule is then applied to the generated order. Guideline: regex (expression), value, or * supported.
+
+Match Party ID
+
+Type the matching Party ID in the field.
+
+When the Party ID (Maker Stream / Taker Connection ID) in the trade capture report matches this value, the rule is then applied to the generated order.
+
+Guideline: regex (expression), value, or * supported.
+
+Order as Taker Connection ID Type the valid Taker Connection ID to be used for the generated order.
+
+Order as Taker Connection ID
+
+Type the valid Taker Connection ID to be used for the generated order.
+
+Order Type Select an order type from the dropdown for the generated order: Market Limit Stop
+
+Order Type
+
+Select an order type from the dropdown for the generated order:
+
+Market
+
+Limit
+
+Stop
+
+Time In Force Select the Time in Force (TIF) for the generated order: GTC: Good till cancel IOC: Immediate or cancel FOK: Fill or kill
+
+Time In Force
+
+Select the Time in Force (TIF) for the generated order:
+
+GTC: Good till cancel
+
+IOC: Immediate or cancel
+
+FOK: Fill or kill
+
+Trade Price Percent Multiplier Type in the percentage of the executed price of the original order to be used for the generated order. Example: 100% = Same price 50% = Half price
+
+Trade Price Percent Multiplier
+
+Type in the percentage of the executed price of the original order to be used for the generated order.
+
+Example:
+
+100% = Same price
+
+50% = Half price
+
+Trade Volume Percent Multiplier Type in the percentage of the volume of the original order to be used for the generated order. A positive value takes the same side of the order, while a negative value takes the opposite side of the order. Example positive value: Original order = BUY 50,000 Percentage = 50 Generated order = BUY 25,000 Example negative value: Original order = BUY 70,000 Percentage = -50 Generated order = SELL 35,000
+
+Trade Volume Percent Multiplier
+
+Type in the percentage of the volume of the original order to be used for the generated order.
+
+A positive value takes the same side of the order, while a negative value takes the opposite side of the order.
+
+Example positive value:
+
+Original order = BUY 50,000
+
+Percentage = 50
+
+Generated order = BUY 25,000
+
+Example negative value:
+
+Original order = BUY 70,000
+
+Percentage = -50
+
+Generated order = SELL 35,000
+
+Order ID Prefix Type the prefix to apply to the original Client Order ID (FIX tag 11) for orders placed by the adapter.
+
+Order ID Prefix
+
+Type the prefix to apply to the original Client Order ID (FIX tag 11) for orders placed by the adapter.
+
+Click Save and Apply Dynamic Settings to save your changes.
+
+Click Save and Apply Dynamic Settings to save your changes.
+
+Best Practice: Use your Virtual Taker Connection ID for generating new trades.

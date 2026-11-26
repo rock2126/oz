@@ -1,0 +1,46 @@
+# Introducing the Liquidity Hub Database
+Source: https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/Introduction/Introduction.htm
+
+Hub Database Overview
+
+The purpose of this documentation is to outline the layout, assumptions, and intended use of the parts of the oneZero database which are available to clients.
+
+The internal oneZero database schema is designed specifically for use with oneZero products, as the structure and data of the DB can change greatly between product versions. The internal schema is also designed for updating normalized trade data as quickly as possible. It is not designed to support fast querying of existing data.
+
+To give our customers consistent access to data with minimal required internal knowledge of our system, we’ve created external views into the data for several categories of product functionality.
+
+These views have the following properties:
+
+They can be version-independently of the internal DB schema, and multiple versions can be supported within a given product version. This allows customers to continue using (whenever possible) an older view schema even when a newer one is available, and thus avoid having to update their integration code.
+
+They can be version-independently of the internal DB schema, and multiple versions can be supported within a given product version. This allows customers to continue using (whenever possible) an older view schema even when a newer one is available, and thus avoid having to update their integration code.
+
+Their design, unlike that of the internal schemas, was chosen to support fast queries. This includes design approaches such as the storing of data in denormalized form and the addition of additional indices to various columns.
+
+Their design, unlike that of the internal schemas, was chosen to support fast queries. This includes design approaches such as the storing of data in denormalized form and the addition of additional indices to various columns.
+
+Note: These views are the only supported means for customers to access information in our database, and customers should avoid querying data that is outside of these views.
+
+Required PostgreSQL Versions
+
+The minimum supported version of PostgreSQL is currently version: 10.4.x.
+
+PostgreSQL and oneZero always recommend that users run the latest available minor release for whatever major version is in use. At the time of writing this is 10.4.1.
+
+oneZero uses and recommends the pre-built binary distributions of PostgreSQL that are available from www.PostgreSQL.org, and also recommends using the 64-bit version of PostgreSQL whenever possible.
+
+On startup, the external Trades View, Orders View, and Maker Trades View will automatically be created if they don’t exist already.
+
+Note: To minimize existing client integrations from breaking, the Hub will NOT automatically upgrade existing views to newer external view versions when they become available. Refer to each View section in the for information on how to manually upgrade that view’s version.
+
+The external views can optionally use backing tables to help speed up their queries. For example, the Trades View settings contain a “Use Trades Table” checkbox, while the Orders View contains a similar a “Use Orders Table” checkbox. When enabled, the Hub consolidates the view related data into a flattened table, which is essentially a cache to help optimize queries into the view, at the slight expense of extra database writes incurred during related events (e.g., on a trade order or execution) and increased database size. Disabling a view’s backing table cache avoids these additional per-event writes and storage hits, at the expense of slowing down each query into the specific external view.
+
+Note: Customers should treat the backing tables as internal data and not query them directly. Instead they should query the views, which will query into the backing tables if they’re enabled.
+
+Note: When a backing table is enabled, it may take anywhere from several seconds to several minutes to initially construct the table, during which results from queries into the external view may be limited to the state of the table’s construction. Once the initial construction of the backing table has completed, queries into the external view will reflect all expected results, and thereafter the backing table will be incrementally updated by the Hub in real-time to reflect subsequent information.
+
+Note: Maker Trades View usage of a backing table is not configurable; a backing table is always used.
+
+More information on oneZero Financial Systems, LLC and the oneZero Financial Systems’ Hub can be found at our website www.onezero.com.
+
+Documentation and standards for PostgreSQL are available via the website www.PostgreSQL.org

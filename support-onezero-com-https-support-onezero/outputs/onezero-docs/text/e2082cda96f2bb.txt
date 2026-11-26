@@ -1,0 +1,126 @@
+# MarginPlus Account Groups
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusSetUp/MarginPlusAccountGroups.htm
+
+MarginPlus Account Groups
+
+Once you’ve defined your MarginPlus Settings Profiles, you can link one of each profile to an Account Group, which acts as a collection of your configured settings profiles. These groups define the behavior of your MarginPlus User Accounts.
+
+MarginPlus Settings > Account Groups
+
+Column Description
+
+Account Group Name The name of the Account Group used to add User Accounts to the Account Group.
+
+Deposit Currency The base currency of the Account Group, in which: all deposits and withdrawals occur realized PnL is posted unrealized PnL is calculated swap charges are accrued commissions are charged
+
+The base currency of the Account Group, in which:
+
+all deposits and withdrawals occur
+
+all deposits and withdrawals occur
+
+realized PnL is posted
+
+realized PnL is posted
+
+unrealized PnL is calculated
+
+unrealized PnL is calculated
+
+swap charges are accrued
+
+swap charges are accrued
+
+commissions are charged
+
+commissions are charged
+
+Margin Call Percentage If a User Account’s margin level falls below this percentage, MarginPlus sends a margin call risk event email to the broker via the Risk Alert emails configured in the Common Settings. Only trades that increase margin level are processed until the margin level rises above this percentage.
+
+Stop Out Level Percentage If a User Account’s margin level matches or falls below this percentage, MarginPlus triggers a stop-out event. The stop-out event closes open tickets on the account, starting with the largest loss-making tickets; and, if needed, continuing into the smallest profit-making tickets, until the margin level rises above this level.
+
+If a User Account’s margin level matches or falls below this percentage, MarginPlus triggers a stop-out event. The stop-out event closes open tickets on the account, starting with the largest loss-making tickets; and, if needed, continuing into the smallest profit-making tickets, until the margin level rises above this level.
+
+Skip Stop Out Event If enabled, the Hub does not initiate a stop-out event, even if margin level matches or falls below the Stop Out Level Percentage.
+
+Enable Close By If enabled, User Accounts in the Account Group can perform a Close By. Close By allows a client to choose to close a ticket by netting it against one or more tickets on the opposite side.
+
+If enabled, User Accounts in the Account Group can perform a Close By.
+
+Close By allows a client to choose to close a ticket by netting it against one or more tickets on the opposite side.
+
+Restrict Hedged Tickets If enabled, User Accounts in the Account Group cannot open a ticket on a symbol in one direction when they have an open or pending ticket on that same symbol in the opposite direction. When an account with hedged tickets is moved from a Group with the Restrict Hedge Tickets setting disabled to a Group with Restrict Hedge Tickets enabled, the following occurs: Existing hedged tickets remain in the account. New open tickets cannot be created in any symbol that still has open hedged tickets. The restriction remains in place until all hedged tickets for that symbol are closed. When the account only has tickets that are either long or short for that symbol, it can create new non-hedged tickets.
+
+If enabled, User Accounts in the Account Group cannot open a ticket on a symbol in one direction when they have an open or pending ticket on that same symbol in the opposite direction.
+
+When an account with hedged tickets is moved from a Group with the Restrict Hedge Tickets setting disabled to a Group with Restrict Hedge
+
+Tickets enabled, the following occurs:
+
+Existing hedged tickets remain in the account.
+
+Existing hedged tickets remain in the account.
+
+New open tickets cannot be created in any symbol that still has open hedged tickets. The restriction remains in place until all hedged tickets for that symbol are closed.
+
+New open tickets cannot be created in any symbol that still has open hedged tickets. The restriction remains in place until all hedged tickets for that symbol are closed.
+
+When the account only has tickets that are either long or short for that symbol, it can create new non-hedged tickets.
+
+When the account only has tickets that are either long or short for that symbol, it can create new non-hedged tickets.
+
+Auto Close-by tickets on fully hedged Accounts with negative equity If enabled, MarginPlus automatically closes all open tickets via CloseBy when an account is fully hedged, has open tickets, has zero margin requirement, and its equity falls below zero. Tickets are closed per symbol at the VWAP rate, and closed tickets are annotated with Close Fully Hedged With Negative Equity. If disabled, fully hedged accounts continue to operate normally. Because there is zero margin requirement, the account does not enter stop out and may continue to accrue swap charges on long and short positions, including while in negative equity. Notes: This setting is enabled by default. This setting is not triggered for accounts using the Margin Gross Positions mode while the account carries a non-zero margin requirement. Because long and short positions are margined independently in this mode, a fully hedged account normally still has a margin requirement, so the zero-margin condition this setting depends on is not met. Standard Stop Out remains applicable.
+
+If enabled, MarginPlus automatically closes all open tickets via CloseBy when an account is fully hedged, has open tickets, has zero margin requirement, and its equity falls below zero. Tickets are closed per symbol at the VWAP rate, and closed tickets are annotated with Close Fully Hedged With Negative Equity.
+
+If disabled, fully hedged accounts continue to operate normally. Because there is zero margin requirement, the account does not enter stop out and may continue to accrue swap charges on long and short positions, including while in negative equity.
+
+Notes:
+
+This setting is enabled by default.
+
+This setting is enabled by default.
+
+This setting is not triggered for accounts using the Margin Gross Positions mode while the account carries a non-zero margin requirement. Because long and short positions are margined independently in this mode, a fully hedged account normally still has a margin requirement, so the zero-margin condition this setting depends on is not met. Standard Stop Out remains applicable.
+
+This setting is not triggered for accounts using the Margin Gross Positions mode while the account carries a non-zero margin requirement. Because long and short positions are margined independently in this mode, a fully hedged account normally still has a margin requirement, so the zero-margin condition this setting depends on is not met. Standard Stop Out remains applicable.
+
+Margin Profile Name Controls the margin requirements for the Account Group and all User Accounts within it. Notes: Margin Profile Name is mandatory. Changing the Margin Profile associated with an account or a group recalculates all margin calculations on open positions.
+
+Controls the margin requirements for the Account Group and all User Accounts within it.
+
+Notes:
+
+Margin Profile Name is mandatory.
+
+Margin Profile Name is mandatory.
+
+Changing the Margin Profile associated with an account or a group recalculates all margin calculations on open positions.
+
+Changing the Margin Profile associated with an account or a group recalculates all margin calculations on open positions.
+
+Swap Profile Name Controls the swap settings for the Account Group and all User Accounts within it.
+
+Commission Profile Name Controls the commission settings for the Account Group and all User Accounts within it.
+
+Spread Profile Name Controls spreads for the Account Group and all User Accounts within it.
+
+Symbol Permission Profile Name Controls symbol permissions for the Account Group and all User Accounts within it.
+
+Maximum Active Tickets The maximum amount of tickets allowed in each MarginPlus account. Active tickets include those with a status of Pending, Open, Activating Open, and Activating Close. Note: This field prevents an account from opening new tickets if the opening of the ticket would increase the number of active tickets above the maximum set here. If this value is lowered below the current number of active tickets in an account, then the account is unable to open new tickets and the existing tickets in the account are unaffected.
+
+The maximum amount of tickets allowed in each MarginPlus account. Active tickets include those with a status of Pending, Open, Activating Open, and Activating Close.
+
+Note: This field prevents an account from opening new tickets if the opening of the ticket would increase the number of active tickets above the maximum set here. If this value is lowered below the current number of active tickets in an account, then the account is unable to open new tickets and the existing tickets in the account are unaffected.
+
+Daily Cumulative Trading Limit The maximum absolute value of volume from new Open tickets that an account can accumulate in a single day. Note: This value resets to 0 at the Daily Cumulative Trading Limit Reset Time.
+
+The maximum absolute value of volume from new Open tickets that an account can accumulate in a single day.
+
+Note: This value resets to 0 at the Daily Cumulative Trading Limit Reset Time.
+
+Daily Cumulative Trading Limit Percentage Sends an email alert to the administrator if the account reaches this percentage of the Daily Cumulative Trading Limit. Example: With a Daily Cumulative Trading Limit of 20,000,000 and a percentage of 75%, an alert email is sent when the account hits 15,000,000, which is 75% of the set limit.
+
+Sends an email alert to the administrator if the account reaches this percentage of the Daily Cumulative Trading Limit.
+
+Example: With a Daily Cumulative Trading Limit of 20,000,000 and a percentage of 75%, an alert email is sent when the account hits 15,000,000, which is 75% of the set limit.

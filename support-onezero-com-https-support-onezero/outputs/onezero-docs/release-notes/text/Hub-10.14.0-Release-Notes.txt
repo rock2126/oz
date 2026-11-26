@@ -1,0 +1,163 @@
+Hub 10.14.0 Release Notes
+April 2026
+Release Summary
+
+
+The oneZero 10.14.0 release introduces a new Dealer Intervention feature with real-time tools for monitoring RFQ activity and reviewing pricing and markups offered to taker entities. Additionally, a new Position Change tile has been added to the Hub, along with several new settings, feature enhancements, and miscellaneous bug fixes.
+
+Release Details
+
+New 
+
+NEW | Dealer Intervention
+
+The new Dealer Intervention feature provides real-time tools for monitoring RFQ activity and reviewing the prices and markups offered to taker entities.
+
+View high-level overviews of RFQs in your Hub and their statuses.
+
+Set up precise rules so that RFQs with certain attributes go directly to manual dealer review before the taker can execute.
+
+Conduct dealer review on paused RFQs, adjusting markups or directly editing trader rates as needed.
+
+View detailed breakdowns of underlying pricing calculations that contribute to the rates offered to your takers.
+
+Dealer Intervention is a licensed feature. Contact oneZero support to learn more.
+
+ 
+
+NEW | Added a new grouping feature to the Hub App settings, allowing users to create groups of Taker Entities, assets, or trade types, and use those groups later when configuring settings like Dealer Intervention Rules.
+
+NEW | Added a new Position Change tile that displays the net amount of the base currency and the average rate for your currency pairs. This is a licensed feature. Contact oneZero support to learn more.
+
+NEW | Added a Currency Pair Ordering section to the Manage User Settings that determines the order that currency pairs are displayed in some Hub tiles.
+
+NEW | Added a Good Till Time option for Take Profit and Stop Loss values on MarginPlus tickets.
+
+NEW | Added a new Margin Profile Override setting to the MarginPlus User Accounts settings.
+
+NEW | A new user permission setting has been added to the Tiles and Settings section of the User Permissions Settings, which allows you to edit and share sound alerts.
+
+NEW | Added the EBS Markets Maker Adapter.
+
+NEW | Added the ability to hover over a MarginPlus Ticket ID in the Ticket Log to see all ticket information. 
+
+NEW | Added a new Fallback to Highest Notional Band setting to the ESP and RFQ Stream Construction Pricing Module Configuration in Risk Settings. When enabled and the requested volume exceeds all notional bands, the fallback price is used from the highest available notional band.
+
+NEW | Added a new setting, Capture Method, to the Taker Order Depletion Settings to specify when depletion is incremented on a per–pool instance basis.
+
+NEW | Added Gap Level Profile support to RFQ swap trades.
+
+ 
+
+Updates & Improvements
+
+UPDATED | Updated the REST API documentation to update some named event types, as well as other updates. See the REST API documentation on the client portal for more information.
+
+UPDATED | Gap level slippage checks on RFQ orders can now be configured to check either the spot, forward points, or tradable rate components of the RFQ price.
+
+UPDATED | Fixed Gap Level slippage checks for RFQ and Swap orders to exclude spreads, preventing unnecessary rejections caused by spread being counted as slippage.
+
+UPDATED | Added Step Size rules to Hedge Trade Profiles in Systematic Hedge Settings, allowing hedge trades to be rounded down to the nearest multiple of a configured step size on a per-symbol basis.
+
+UPDATED | If a credit check fails during an RFQ pre-check in the Broker Credit Limits settings, you can now send the RFQ to Dealer Intervention, if licensed.
+
+UPDATED | The RFQ Pricing Settings now require you to configure currency pairs based on the asset, rather than the previously supported core symbols.
+
+UPDATED | If a credit check fails during an RFQ pre-check in the Broker Credit Limits settings, you can now send the RFQ to Dealer Intervention, if licensed.
+
+UPDATED | The RFQ Stream Watch tile now allows you to adjust spot and forward points prices on even swaps.
+
+UPDATED | Added a visual indicator to the RFQ Stream Watch tile to show when trader and LP rates differ. The adjusted trader rate is displayed, with the LP rate available via hover tooltip.
+
+UPDATED | You can now request one-way RFQs for instruments priced using the ESP to RFQ stream construction.
+
+UPDATED | The trade rate column on the RFQ Stream Watch tile is now read-only for externally priced RFQs.
+
+UPDATED | The Hub can now calculate the notional amounts needed to look up spot and point values for both legs of an RFQ swap.
+
+UPDATED | Updated the Price Precision Decimal Places setting in the Symbol settings to display a warning about the setting’s impact on dependent settings and calculations.
+
+UPDATED | Updated the MarginPlus Ticket Log tile to sort tickets based on TicketID by default.
+
+UPDATED | Regulatory data can now be edited and cleared in the new Edit Regulatory Data window when you make a trade adjustment. 
+
+UPDATED | Added validation to Order Routing for Sync Hedge routing rules with a Stream Type of RFQ or Any, ensuring the maker pool uses external RFQ makers.
+
+UPDATED | Updated quote handling in the FXall taker adapter to support RFQs in paused or pending paused states.
+
+UPDATED | Updated quote handling in the 360T taker adapter to support RFQs in paused or pending paused states.
+
+UPDATED | Added validation to Order Routing for Warehouse routing rules with a Stream Type of RFQ or Any, ensuring the maker pool uses internal makers configured for ESP to RFQ Stream Construction.
+
+UPDATED | Added position summaries to the institutional Order Log tile.
+
+UPDATED | Updated the OZFIX Taker Adapter to send only indicative quotes (FIX tag 537=0) to RFQs in paused states.
+
+UPDATED | Removed the MT4BatchOrderDeletion plugin.
+
+UPDATED | Updated the OZ FIX External Maker adapter to accept negative and zero rates for Forward Points.
+
+IMPROVED | Improved log messaging for deleted quotes due to negative pricing.
+
+ 
+
+Fixes 
+
+FIXED | Made various fixes to MarginPlus.
+
+FIXED | Fixed a Hub stability issue where an unexpected restart could occur when a new maker adapter was added.
+
+FIXED | Fixed an issue with the RFQ Monitor that prevented the Spot Rate from showing on the tile.
+
+FIXED | Fixed an RFQ Stream Watch tile that caused the tile to display incorrect order statuses.
+
+FIXED | Fixed an issue in the RFQ Stream Watch tile that caused Order Statuses in the tile to display differently than those in other tiles.
+
+FIXED | Fixed an issue with the Risk Management Order Log that could cause the tile to display an Executed Rate for a rejected execution.
+
+FIXED | Fixed an issue that could cause the Risk Management Order Log to display an incorrect Requested Volume for the warehoused portion of a percentage-controlled warehouse order.
+
+FIXED | Fixed an issue with some Hubs that could cause unresponsive threads when the web client attempted to reconnect.
+
+FIXED | Fixed a stability issue with the Binance Maker Adapter that could cause some Hubs to disconnect.
+
+What's new in this release?
+
+
+NEW | Dealer Intervention
+
+NEW | EBS Market Maker Adapter
+
+NEW | Added a new Good Till Time option for MarginPlus tickets
+
+NEW | Added a new Position Change tile 
+
+NEW | Added a new Margin Profile Override setting  
+
+NEW | Added Currency Pair Ordering to Manage User Settings
+
+Related Hotfixes
+
+Hub 10.14.19 Release Notes - August 2026
+Hub 10.14.18 Release Notes - August 2026
+Hub 10.14.17 Release Notes - July 2026
+Hub 10.14.16 Release Notes - July 2026
+Hub 10.14.15 Release Notes - July 2026
+Hub 10.14.14 Release Notes - July 2026
+Hub 10.14.13 Release Notes - July 2026
+Hub 10.14.12 Release Notes - June 2026
+Hub 10.14.11 Release Notes - June 2026
+Hub 10.14.10 Release Notes - June 2026
+Hub 10.14.9 Release Notes - June 2026
+Hub 10.14.8 Release Notes - May 2026
+Hub 10.14.7 Release Notes - May 2026
+Hub 10.14.6 Release Notes - May 2026
+Hub 10.14.5 Release Notes - May 2026
+Hub 10.14.4 Release Notes - May 2026
+Hub 10.14.3 Release Notes - May 2026
+Hub 10.14.2 Release Notes - April 2026
+Hub 10.14.1 Release Notes - April 2026
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

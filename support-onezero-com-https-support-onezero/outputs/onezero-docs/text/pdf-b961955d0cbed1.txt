@@ -1,0 +1,713 @@
+Systematic Hedge
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+SystematicHedgeFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Systematic Hedge 1
+Legal Information 2
+Table of Contents 3
+Systematic Hedge 4
+Setting Up Systematic Hedge 5
+Administrator | System Settings 6
+Monitoring Systematic Hedge Trades 7
+Portfolios 8
+Position Portfolio 9
+Asset Portfolio 10
+Currency Portfolio 12
+Passive Portfolio 14
+Using Systematic Hedge with Algo Trades 15
+Use Case | Using Systematic Hedge with an Internal TWAP Algo Trading Strategy16
+Use Case | Using Systematic Hedge with an External Algo Trading Strategy 19
+Standard Systematic Hedge Use Cases 22
+Use Case | Hedging by Asset - Single CFD and Single Futures Contract 23
+Use Case | Hedging by Asset - Multiple CFDs and Multiple Futures Contracts 24
+Use Case | Hedging by Asset - Multiple CFDs and a Single Futures Contract 25
+Use Case | Hedging by Currency 26
+Use Case | Competitive Spreads with Cross-Rate Symbol Mappings 28
+
+SystematicHedgeFeatureBooklet
+Systematic Hedge
+Systematic Hedge is a feature that allows you to automatically hedge your market risk. In the 
+Systematic Hedge settings, you configure limits for the financial instruments in your portfolios. 
+When these limits are reached, the Hub automatically places hedge trades. 
+Systematic hedge trades can be triggered based on position, asset, currency, or using the 
+pegged hedging system, which passively places hedge trades. When hedging by position, you 
+can set limits based on position volume, profit, loss, and time. When hedging by asset or cur-
+rency, you can set limits on overall asset or currency volume. Pegged hedging triggers peg limit 
+hedge trades when position volumes are within a configured range; the peg limit hedge trades 
+are canceled when a maximum volume is reached.
+There is no hierarchy for triggering hedge trades in systematic hedge; rather, a position or asset 
+is tipped based on the first condition that is met in the settings.
+-4-
+
+SystematicHedgeFeatureBooklet
+Setting Up Systematic Hedge
+To automate your hedge trades, you must configure a number of settings and rules to regulate 
+how and when trading is triggered.
+ 1. Configure Systematic Hedge Profiles to hedge trades based position, asset, or currency.
+ 2. Configure Hedge Trade Profiles to determine hedge trade methods and maker routing for 
+hedge trades triggered by Position hedging.
+ 3. Associate the Systematic Hedge Profile with a portfolio in the Order Routing settings.
+You can also set up passive hedging, which sends peg limit hedge trades to a maker when a spe-
+cific volume range is reached for a core symbol's position. To set up passive hedging:
+ 1. Go to Systematic Hedge Profiles > Pegged Hedging and configure Pegged Hedging rules.
+ 2. Configure Hedge Maker Trade Profiles to determine hedge trade methods and maker routing 
+for passive hedge trades triggered by the Pegged Hedging rules.
+ 3. Associate the Systematic Hedge Profile with a portfolio in the Order Routing settings.
+Linking Systematic Hedge Profiles to Portfolios
+Systematic hedge profiles can be linked to portfolios in the Order Routing Settings, allowing you 
+to monitor your hedge trades in groups based on various parameters. Order Routing Mappings 
+are a set of rules which define the trade characteristics of an associated Order Routing Profile. 
+Use these mappings to further specify how your Systematic Hedge trades are handled. 
+To configure a Systematic Hedge Group:
+ 1. Go to Settings > Order Routing Settings. 
+ 2. Scroll to the Portfolio Settings section.
+ 3. Select a Systematic Hedge Profile from the dropdown to associate it with a Profile.
+Guideline: One portfolio must be set as the Default. You can configure any number of port-
+folios. Anything not covered in other portfolios is grouped into the Default Portfolio.
+ 4. Click Save and Apply Dynamic Settings.
+Result: Trades using this portfolio are routed into the Systematic Hedge profile you selected. 
+Hedge trades for orders in this portfolio are triggered based on the Systematic Hedge settings 
+you configured.
+Note: Trades that do not have a matching bucket (or symbol) are treated as standard trades.
+-5-
+
+SystematicHedgeFeatureBooklet
+Administrator | System Settings
+Hub Administrators can scheduled an Auto Tip in the System settings. Once scheduled, it’s dis-
+played in the Scheduled Actions (Upcoming) table. The portfolio and/or buckets tip on the sched-
+uled date and time unless another condition is met just prior.
+To configure Scheduled Actions:
+ 1. Click System in the Admin group in the sidebar menu.
+ 2. Scroll to Scheduled Actions (Upcoming).
+ 3. Select Systematic Hedge Tip from the dropdown.
+ 4. Click the plus button to open the Systematic Hedge Schedule Tip box.
+ 5. Enter the following and click Submit.
+Settings Action
+Scheduled Action Date and Time (UTC) Set the date and time to schedule the auto tip.
+Portfolio Select the portfolio from the dropdown.
+Bucket
+ l Select the bucket in the portfolio to be 
+tipped, or l Select All to tip all the buckets in the port-
+folio.
+Comment Type in any comments for the scheduled tip.
+Result: 
+The scheduled auto-tip is listed in the Scheduled Actions (Upcoming) table. The selected group 
+and/or buckets will tip when the scheduled time is met, unless another condition is met to empty 
+the buckets prior to the scheduled time.
+-6-
+
+SystematicHedgeFeatureBooklet
+Monitoring Systematic Hedge Trades
+There are several tiles you can monitor risk arising from the hedge trading system you have con-
+figured in Settings.
+From the Add Tiles window, Systematic Hedge category, you can add the following tiles to the 
+dashboard:
+ l Systematic Hedge Buckets: Use this tile to monitor risk arising from hedge trades initiated 
+by the Position-level rules.
+ l Systematic Hedge Portfolios: Use this tile to monitor risk arising within your Portfolios, 
+linked to Systematic Hedge Profiles.
+From the Add Tiles window, Risk category, you can add the following tiles to the dashboard:
+The Position views in this tile allow you to view your risk based on position, asset, currency, 
+skew, or component risk, depending on licensing available in your Hub.
+-7-
+
+SystematicHedgeFeatureBooklet
+Portfolios
+Portfolios are collections of orders grouped by parameters set in Order Routing Mappings that 
+can be used to separate and sort orders based on trading behavior.
+ You can monitor and select portfolios from the Portfolios tile on the Risk Management dash-
+board. The Portfolios tile shows the current portfolio positions based on position, asset, and cur-
+rency. 
+-8-
+
+SystematicHedgeFeatureBooklet
+Position Portfolio
+The Position view shows details about the positions held in the selected portfolio.
+Column Description
+Symbol The symbol within the portfolio.
+Market Rate The current market rate for the symbol.
+Position The current position for this symbol.
+Position Limit The configured position limit for this symbol.
+Percentage
+The percentage of the configured position limit that has been reached.
+Notes:
+ l When 0 - 49.99% of the position limit has been reached, the value dis-
+played is green.
+ l When 50-74.99% of the position limit has been reached, the value dis-
+played is yellow.
+ l When 75 - 100% of the position limit has been reached, the value dis-
+played is red.
+Term CCY 
+Amount The position divided by the average rate.
+Avg Rate The VWAP of the position within the portfolio.
+Unrealized 
+P/L (USD) The unrealized profit or loss for this position in USD.
+Hedge Now Click to trigger a hedge trade for this position. Manual hedging overrides the 
+Systematic Hedge configuration settings.
+-9-
+
+SystematicHedgeFeatureBooklet
+Asset Portfolio
+The Asset view shows you positions in the portfolio based on their underlying asset.
+Note: This view is part of a licensed feature. For more information, contact oneZero support.
+Column Description
+Asset
+The name of the 
+asset.
+Note: Instruments 
+with non-FX assets 
+display the under-
+lying currency in 
+parentheses next 
+to the Asset.
+Position
+The net position of 
+the asset across all 
+instruments.
+Limit The configured 
+limit for this asset.
+-10-
+
+SystematicHedgeFeatureBooklet
+Column Description
+Percentage
+The percentage of 
+the configured pos-
+ition limit that has 
+been reached.
+ 
+Notes:
+ l When 0 - 
+49.99% of the 
+position limit 
+has been 
+reached, the 
+value dis-
+played is 
+green.
+ l When 50-
+74.99% of the 
+position limit 
+has been 
+reached, the 
+value dis-
+played is yel-
+low.
+ l When 75 - 
+100% of the 
+position limit 
+has been 
+reached, the 
+value dis-
+played is red.
+Hedge Now
+Click to trigger a 
+hedge trade for this 
+asset.  Manual 
+hedging overrides 
+the Systematic 
+Hedge con-
+figuration settings.
+-11-
+
+SystematicHedgeFeatureBooklet
+Currency Portfolio
+The Currency view shows you positions in the portfolio based on their underlying currency.
+Note: This view is part of a licensed feature. For more information, contact oneZero support.
+Column Description
+Currency The currency code.
+CCY Position
+The raw position of 
+the currency across 
+all instruments.
+Total Hedge Position
+The raw position of 
+the currency plus the 
+equivalent currency 
+positions that use 
+the same currency 
+for their hedge pos-
+ition.
+Example: 500,00 
+EUR (CCY Position 
+above) + 
+(EUR equivalent of 
+1,000,000 CHF) + 
+(EUR equivalent of 
+571,428.58 GBP) = 
+500,000 + 800,000 + 
+439,560.45 = 
+1,739,560.45 EUR 
+total.
+Limit The configured limit 
+for this currency.
+-12-
+
+SystematicHedgeFeatureBooklet
+Column Description
+Percentage
+The percentage of 
+the configured pos-
+ition limit that has 
+been reached.
+Notes:
+ l When 0 - 
+49.99% of the 
+position limit 
+has been 
+reached, the 
+value dis-
+played is 
+green.
+ l When 50-
+74.99% of the 
+position limit 
+has been 
+reached, the 
+value dis-
+played is yel-
+low.
+ l When 75 - 
+100% of the 
+position limit 
+has been 
+reached, the 
+value dis-
+played is red.
+Hedge Now
+Click to trigger a 
+hedge trade for this 
+asset. Manual 
+hedging overrides 
+the Systematic 
+Hedge configuration 
+settings.
+-13-
+
+SystematicHedgeFeatureBooklet
+Passive Portfolio
+The Passive view shows you peg limit hedge trades in the portfolio placed as a result of the 
+Pegged Hedging rules.
+Note: This view is part of a licensed feature. For more information, contact oneZero support.
+Column Description
+Symbol The symbol within 
+the portfolio.
+Position The current position 
+for this symbol.
+Pending Hedges
+The sum of pending 
+pegged hedge 
+trades for this sym-
+bol.
+Target Risk Position
+The sum of the pos-
+ition and pending 
+hedge trades.
+-14-
+
+SystematicHedgeFeatureBooklet
+Using Systematic Hedge with Algo Trades
+Systematic hedge can be used with algo trading strategies to set up sophisticated risk man-
+agement strategies. For instance, the algo strategies you use could help your brokerage avoid 
+having a dramatic market impact when placing hedge trades for larger notional amounts, or 
+execute hedge trades passively using join the bid or join the offer strategies.
+External Trading Algos
+To send hedge trades using an external trading algorithm, do the following:
+ 1. Configure an External Trade Strategy Instance in the Algo Trading settings so that pass-
+through orders can be executed using a particular maker's algo strategy.
+ 2. Create a Hedge Trade Profile in the Systematic Hedge Settings.
+ 3. Select the external trade strategy instance from the Trade Strategy Instance Name setting.
+ 4. Expand the row and configure any specific parameters regarding how the external algo 
+strategy should be handled in the Hedge Trade Strategy Instance Parameters section.
+ 5. Associate the Hedge Trade Profile with a Systematic Hedge Profile for certain symbols. 
+ 6. Associate the Systematic Hedge Profile with a portfolio in the Order Routing settings.
+TWAP Trading Algo
+To send hedge trades using an internal trading algo like the TWAP trading algo, do the following: 
+ 1. Configure a TWAP Trade Strategy Instance in the Algo Trading settings so that multiple 
+slices of a larger order can be submitted over a particular period of time. 
+ 2. Create a Hedge Trade Profile in the Systematic Hedge Settings.
+ 3. Select the TWAP trade strategy instance from the Trade Strategy Instance Name setting.
+ 4. Expand the row and configure any specific parameters regarding how the TWAP trade 
+strategy should be handled in the Hedge Trade Strategy Instance Parameters section.
+ 5. Associate the Hedge Trade Profile with a Systematic Hedge Profile for certain symbols. 
+ 6. Associate the Systematic Hedge Profile with a portfolio in the Order Routing settings.
+For more detailed examples, see the following use cases: 
+-15-
+
+SystematicHedgeFeatureBooklet
+Use Case | Using Systematic Hedge with an 
+Internal TWAP Algo Trading Strategy
+You want to use Systematic Hedge in tandem with an internal TWAP algo trading strategy so 
+that when your position in AUD/CAD reaches 10,000,000, the Hub automatically hedges several 
+smaller slices of the outstanding over a defined period of time.
+Configuring the Internal TWAP Trading  Strategy
+In the Algo Trading settings, you configure the TWAP trade strategy instance which you will later 
+associate with a specific Hedge Trade Profile. You do the following:
+ 1. Go to TWAP Trade Strategy Instances in the Algo Trading settings and add a row. 
+ 2. You configure the row as follows:
+Instance 
+Name
+Behavior If 
+Not Com-
+pleted
+Timeout Num 
+Slices
+Slice 
+Size Duration
+TWAP Fill Remainder0001:00.00.000000  0000:30:00.000000
+This creates an instance of the TWAP trading strategy that sends out hedge trades over 30 
+minutes. If an order created using the strategy is not completed by the 1 hour mark, then an 
+order is submitted for the remainder which sweeps the book. Num Slice and Slice Size are left 
+blank as one of these settings will be determined later in the Systematic Hedge settings.
+Configuring the Systematic Hedge Settings
+In the Systematic Hedge settings, you create a Hedge Trade Profile that uses the TWAP algo 
+strategy, and then associate it with a profile that specifies limits for AUD/CAD.
+Creating the Hedge Trade Profile
+To create a Hedge Trade Profile that uses the TWAP algo strategy, you do the following: 
+ 1. Go to the Hedge Trade Profiles section of the Systematic Hedge settings and add a row.
+ 2. Configure the row as follows:
+Name Hedge Trade MethodMaker RoutingTrade Strategy Instance Name
+TWAP StrategyHedge Bucket Size  TWAP
+ 3. Go to the Hedge Trade Strategy Instance Parameters by expanding the row.
+ 4. Configure a row as follows:
+-16-
+
+SystematicHedgeFeatureBooklet
+Parameter Name Parameter Value
+NumSlices 5
+This creates a Hedge Trade Profile that uses a TWAP strategy that splits a hedge into five smal-
+ler trades.
+Note: For TWAP algo strategies, only the NumSlices and SliceSize parameters are valid.
+Adding the Hedge Trade Profile to the Profile Rule for AUD/CAD
+To associate the Hedge Trade Profile with a Systematic Hedge rule for your position in 
+AUD/CAD, you do the following:
+ 1. Go to the Profiles section of the Systematic Hedge settings and add a row. 
+ 2. Name the profile Default Forex and expand the row to open the Position settings. 
+ 3. Add the following rule:
+Core Symbol Auto Tip Mode Bucket Size Hedge Trade Profile Name
+AUD/CAD Hedge Trade 10,000,000 TWAP Strategy
+Notes:
+ l In this Default Forex profile, you might add additional rows to handle hedging for various 
+other currencies. 
+ l Various other settings which are not relevant to this use case have been excluded from the 
+Position Buckets setting table above. 
+Associating the Systematic Hedge Profile with an Order Routing Portfolio
+Finally, you associate the "Default Forex" Systematic Hedge Profile with a portfolio in the Order 
+Routing settings by doing the following:
+ 1. Go to the Portfolio Settings section of the Order Routing settings page and add a row. 
+ 2. Create the following rule: 
+ID Portfolio 
+Name
+Systematic Hedge Pro-
+file
+Skew Pro-
+file Default Reference Cur-
+rency
+0 Default Default Forex  Enabled USD
+-17-
+
+SystematicHedgeFeatureBooklet
+Monitoring Hedge Trades Sent Using an Internal TWAP Trading Algo
+When your position in AUD/CAD reaches 10,000,000, a hedge trade is initiated using theTWAP 
+algorithm. Because this algo takes 30 minutes to reduce the position, the Hub pauses sub-
+mission of any new hedge orders for the AUD/CAD position until the order has completed.
+You can monitor the progress of the hedge trade in the following tiles:
+ l In the Buckets tile, which is available as part of the Systematic Hedge tiles, the Position 
+column shows your AUD/CAD reaching 10,000,000. The TWAP trading strategy sends out 
+five hedges for 2,000,000 AUD/CAD over the course of 30 minutes. The amount shown in 
+the Position column decreases as these orders are filled.
+ l You can also view the hedge trade in the Institutional Order Log, which displays an order 
+for the hedge trade. The Requested Quantity column displays 10,000,000,  and Trade 
+Strategy displays "TWAP." You can expand the row to see the status of each slice of the 
+hedge.
+ 
+-18-
+
+SystematicHedgeFeatureBooklet
+Use Case | Using Systematic Hedge with an 
+External Algo Trading Strategy
+You want to use Systematic Hedge in tandem with an external algo trading strategy so that when 
+your position in GBP/JPY reaches 1,000,000, the Hub automatically places a hedge trade that 
+uses an external trading strategy. One of your liquidity providers, ABC Liquidity, offers an 
+external algo trading strategy called Execution Matrix which you would like to use for your hedge 
+trades on this symbol. 
+Configuring the External Algo Trading  Strategy
+In the Algo Trading settings, configure the external trade strategy instance to associate with a 
+specific Hedge Trade Profile. 
+Do the following:
+ 1. Go to External Trade Strategy Instances in the Algo Trading settings and add a row. 
+ 2. Configure the row as follows:
+Instance 
+Name
+Behavior If Not 
+Completed Timeout Specific Trade 
+Maker to Use
+Maker Trade 
+Strategy Instance 
+Name
+Execution 
+Matrix Fill Remainder0000:12.00.000000ABC Liquidity Execution Matrix
+This creates an instance of the Execution Matrix trading strategy offered by ABC Liquidity that 
+times out after 12 minutes. If an order created using the strategy is not completed by the 12 
+minute mark, then an order is submitted for remainder which sweeps the book. 
+Configuring the Systematic Hedge Settings
+In the Systematic Hedge settings, create a Hedge Trade Profile that uses the GBP/JPY Exe-
+cution Matrix strategy and associate it with a profile that specifies limits for GBP/JPY. 
+Creating the Hedge Trade Profile
+To create a Hedge Trade Profile that uses the Execution Matrix external algo strategy, do the 
+following: 
+ 1. Go to the Hedge Trade Profiles section of the Systematic Hedge settings and add a row.
+ 2. Configure the row as follows:
+-19-
+
+SystematicHedgeFeatureBooklet
+Name Hedge Trade 
+Method
+Maker Rout-
+ing
+Trade Strategy Instance 
+Name
+ABC Liq - Execution 
+Matrix Hedge Bucket Size ABC LiquidityExecution Matrix
+Note: You can expand the row and use the Hedge Trade Strategy Instance Parameters to set 
+specific instructions regarding how the Execution Matrix algo should be executed. The Para-
+meter Name and Parameter Value entered in these settings must exactly match the value strings 
+accepted by the liquidity provider.
+Adding the Hedge Trade Profile to the Profile Rule for GBP/JPY
+To associate the Hedge Trade Profile with a Systematic Hedge rule for your position in 
+GBP/JPY, do the following:
+ 1. Go to the Profiles section of the Systematic Hedge settings and add a row. 
+ 2. Name the profile Default Forex and expand the row to open the Position settings. 
+ 3. Add the following rule:
+Core Symbol Auto Tip Mode Bucket Size Hedge Trade Profile Name
+GBP/JPY Hedge Trade 1,000,000 ABC Liq - Execution Matrix
+Notes: 
+ l In this Default Forex profile, you can add additional rows to handle hedging for various 
+other currencies. For instance, you might set other minor currencies to hedge using the 
+same ABC Liq - Execution Matrix Hedge Trade Profile, and set your major currencies to 
+hedge using a different Hedge Trade Profile which immediately places a hedge trade for 
+the entire position. 
+ l Other settings not relevant to this use case have been excluded from the table above. 
+Associating the Systematic Hedge Profile with an Order Routing Portfolio
+Next, associate the Default Forex Systematic Hedge Profile with a portfolio in Order Routing set-
+tings by doing the following:
+ 1. Go to the Portfolio Settings section of the Order Routing settings page and add a row. 
+ 2. Create the following rule: 
+-20-
+
+SystematicHedgeFeatureBooklet
+ID Portfolio 
+Name
+Systematic Hedge Pro-
+file
+Skew Pro-
+file Default Reference Cur-
+rency
+0 Default Default Forex  Enabled USD
+Monitoring Hedge Trades Sent Using an External Trading Algo
+When your position in GBP/JPY reaches 1,000,000, a hedge trade is initiated using the Exe-
+cution Matrix algorithm. Because trading algos may take some time to reduce the position, the 
+Hub pauses submission of any new hedge orders for the symbol until the order has completed.
+You can monitor the progress of the hedge trade in the following tiles:
+ l In the Buckets tile, which is available as part of the Systematic Hedge tiles, the Position 
+column shows your GBP/JPY position reaching 1,000,000. As the Execution Matrix trading 
+strategy hedges against the position, the amount shown in the Position column decreases 
+as hedge trades submitted by the trading strategy are filled.
+ l You can also view the hedge trade in the Institutional Order Log, which displays an order 
+for the hedge trade. The Requested Quantity column displays 1,000,000, Counterparty dis-
+plays ABC Liquidity, and Trade Strategy displays Execution Matrix.
+-21-
+
+SystematicHedgeFeatureBooklet
+Standard Systematic Hedge Use Cases
+This section includes five use cases describing real-world situations which can happen in the 
+Systematic Hedge environment.
+-22-
+
+SystematicHedgeFeatureBooklet
+Use Case | Hedging by Asset - Single CFD and 
+Single Futures Contract
+You want to use systematic hedging by asset to automatically hedge one CFD with one Futures 
+contract. You configure your limits in the Asset section of the Systematic Hedge Settings page 
+as follows:
+ID Asset Hedge Symbol Asset Position Limit Alert Pct
+0 AUS200 AUS200_Futures 1,000,000 85%
+On your Risk Management dashboard > Portfolios > Asset, you see that your position in AUS200 
+is comprised of one CFD and one Futures contract. When your position in all instruments using 
+the AUS200 asset reaches 1,000,000, the Hub initiates a hedge trade using AUS200_Futures as 
+the hedge symbol.
+-23-
+
+SystematicHedgeFeatureBooklet
+Use Case | Hedging by Asset - Multiple CFDs 
+and Multiple Futures Contracts
+You want to use systematic hedging by asset to automatically hedge multiple CFDs with multiple 
+Futures contracts, all sharing the same asset. You configure your limits in the Asset section of 
+the Systematic Hedge Settings page as follows:
+ID Asset Hedge Symbol Asset Position Limit Alert Pct
+0 AUS200 AUS200_Dec Future 1,000,000 85%
+On your Risk Management dashboard > Portfolios > Asset, click the AUS200 asset and see the 
+following instruments listed under the asset:
+ l AUS200_Nov CFD
+ l AUS200_Nov Future
+ l AUS200_Dec CFD
+ l AUS200_Dec Future
+It's important to note that only one of these instruments may be used as the Hedge Symbol for 
+this asset's systematic hedge rules, which encompass all four of the listed instruments.
+When your position in all four instruments using the AUS200 asset reaches 1,000,000, the Hub 
+initiates a hedge trade using AUS200_Dec Future as the hedge symbol.
+Result: Your position in AUS200 is offset.
+Tip: In most cases, you select the most liquid Futures contract to act as the Hedge Symbol.
+-24-
+
+SystematicHedgeFeatureBooklet
+Use Case | Hedging by Asset - Multiple CFDs 
+and a Single Futures Contract
+You want to use systematic hedging by asset to automatically hedge multiple CFDs with one 
+Futures contract. You configure your limits in the Asset section of the Systematic Hedge Settings 
+page as follows:
+ID Asset Hedge Symbol Asset Position Limit Alert Pct
+0 SP500 SP500 Future 1,000,000 85%
+Example: 
+On your Risk Management dashboard > Portfolios > Asset, you see that your position in SP500 
+is comprised of multiple CFDs and one Futures contract. When your position in all instruments 
+using the SP500 asset reaches 1,000,000, the Hub initiates a hedge trade using SP500 Future 
+as the hedge symbol.
+Result: 
+Your position in the SP500 asset, including all CFDs and the single futures contract, is offset.
+-25-
+
+SystematicHedgeFeatureBooklet
+Use Case | Hedging by Currency
+You want to use systematic hedging by currency to automatically manage your risk. You con-
+figure your limits in the Currency section of the Systematic Hedge Settings page as follows:
+ID Position CurrencyLimit CurrencyPosition Limit Hedge SymbolAlert Pct
+0 EUR EUR 1,000,000 EUR/USD 85%
+1 CHF CHF 1,000,000 EUR/CHF 85%
+2 INR USD 1,000,000 USD/INR 85%
+3 GBP USD 1,000,000 EUR/GBP 85%
+Notes: 
+ l The buy/sell direction of the hedge trade depends on whether the Position Currency is the 
+base or term currency of the Hedge Symbol. If the Position Currency is the base currency 
+(EUR/XXX), the hedge trade is a buy if the position is negative, and a sell if the position is 
+positive. If the Position Currency is the term currency (XXX/EUR), the hedge trade is a buy 
+if the position is positive, or a sell if the position is negative.             
+ l The currencies used here must be configured in the Currencies table on the Symbol Set-
+tings page of the Hub.             
+CHF Example
+Your position in CHF reaches 1,000,000, which is your configured CHF position limit. No con-
+version is needed to track the position, since the Position Currency and Limit Currency are the 
+same. However, because CHF is the term currency of the Hedge Symbol, the Hub converts CHF 
+to EUR in order to hedge using the configured Hedge Symbol. This conversion reverses the dir-
+ection of the trade, in this case from a sell to a buy. Using the current spot rate, the Hub buys 
+800,000 EUR/CHF, equivalent to 1,000,000 CHF, offsetting your position.
+INR Example
+Your position in INR reaches -75,000,000. As the Position Currency differs from the Limit Cur-
+rency, the Hub first converts your INR position to USD to track the position limit, using the cur-
+rency spot rate of 75.00. Your -75,000,000 INR converts to 1,000,000 USD, which is the 
+configured limit for INR, in terms of USD. Because INR is the term currency of the Hedge Sym-
+bol, the Hub reverses the Hedge Trade from a buy to a sell. Using the current spot rate, the Hub 
+sells 1,000,000 USD/INR, equivalent to 75,000,000 INR, offsetting your position.
+-26-
+
+SystematicHedgeFeatureBooklet
+GBP Example
+Your position in GBP reaches 571,428.58. As the Position Currency differs from the Limit Cur-
+rency, the Hub first converts your GBP position to USD to track the position limit, using the cur-
+rency spot rate of 1.75. The conversion comes to $1,000,000.02, breaching your position limit 
+and triggering a hedge trade. In order to use the configured Hedge Symbol (EUR/GBP), the Hub 
+converts the position from GBP to EUR and reverses the hedge trade from a sell to a buy. Using 
+the current spot rate of 1.3, the Hub buys 439,560.45 EUR/GBP, offsetting your position.
+EUR Example
+Your position in EUR reaches 500,000. No hedge trade occurs. However, because your CHF 
+and GBP limit rules use hedge symbols with EUR as the base currency, they have affected your 
+EUR position. Although your raw EUR position remains at 500,000, your actual exposure includ-
+ing other hedge trades is 1,739,560.45. The Hub doesn't need to convert anything, since the 
+Limit Currency is the base currency of the Hedge Symbol, so the Hub sells 1,739,560.45 
+EUR/USD, offsetting your position.
+-27-
+
+SystematicHedgeFeatureBooklet
+Use Case | Competitive Spreads with Cross-
+Rate Symbol Mappings
+You have a significant trading business in the major currencies. Splitting cross-rate pairs into 
+major symbols gives you the ability to net existing open exposure, potentially earn a larger cross-
+rate spread, reduce the number of tickets sent to your liquidity provider or prime broker, and 
+reduce the overall number of open buckets. Systematic Hedge cross-rate symbol mappings also 
+provides a vehicle to take advantage of increased liquidity on major currencies.
+Example: You want to take advantage of netting opportunities and hedge through the increased 
+liquidity available with major symbols. You add the corresponding currency pairs to the cross-
+rate mappings to ensure trades are processing into the symbol buckets with the USD reference 
+currency. 
+Configure the following settings:
+*Convert profit of NZD 576 to USD @ NZD/USD Bid with current price 0.65500 / 0.65505
+Group Settings Group 
+Values
+Bucket Set-
+tings
+Values per 
+bucket  Cross-Rate 
+Buckets
+Name Majors Core Sym-
+bol AUD/USD NZD/USDAUD/NZD
+P&L DenominationUSD     
+ 
+Incoming Trades / Current Market Rates
+Trades Market Rates Note Bid Ask
+Buy 5M AUD/USD0.71918  0.71922 0.71927
+Sell 4M NZD/USD 0.65508  0.655 0.65505
+Sell 2M AUD/NZD 1.09841
+Legs:
+ l AUD/USD 
+0.7198 l NZD/USD 
+0.654746
+1.097962 1.098122137
+ 
+-28-
+
+SystematicHedgeFeatureBooklet
+Buckets without Cross-Rate Mapping
+Bucket Position VWAP Current Market Rate P&L USD
+AUD/USD 5,000,000 0.71918 0.71922 200.00
+NZD/USD -4,000,000 0.65508 0.65505 120.00
+AUD/NZD -2,000,000 1.09841 1.098122 377.28*
+Result +697.28
+Buckets with Cross-Rate Mapping
+Bucket Position VWAP Current Market Rate P&L USD
+AUD/USD 3,000,000 0.71918 0.71922 120.00
+NZD/USD -1,803,180 0.6554864 0.65505 786.90
+Result +906.90
+Explanation: 
+The P&L on the trade using Cross-Rate Symbol Mappings shows a greater profit by $209.62, 
+versus using the traditional buckets by symbol. In this example there were netting advantages, 
+as there were only two symbols to close as opposed to three, which demonstrates that the 
+spread doesn’t have to be paid more times than is necessary.
+-29-

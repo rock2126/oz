@@ -1,0 +1,706 @@
+LayeredSystematicHedgingFeatureBooklet
+Layered Systematic Hedging
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to customers 
+and partners of oneZero Financial Systems under an existing NDA agreement.
+-1-
+
+LayeredSystematicHedgingFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever 
+resulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this 
+document by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and 
+organization thereof, and documentation are protected by national copyright and other 
+intellectual property laws and international treaty provisions. This document is subject to U.S. 
+and other national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2026 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+LayeredSystematicHedgingFeatureBooklet
+Table of Contents
+Layered Systematic Hedging 1
+Legal Information 2
+Table of Contents 3
+Layered Systematic Hedge 5
+Setting Up Layered Systematic Hedge 6
+Layered Hedge Trade Method Profiles 7
+Row-level settings 9
+Layered Position Hedging 13
+Row-level settings 14
+Layered Currency Hedging 16
+Row-Level Settings 17
+Monitoring Hedge Trades in the POS Layered Tab 19
+Row-Level Details 20
+Order-Level Details 21
+Usage bar 21
+Monitoring Hedge Trades in the CCY Layered Tab 22
+Settlement Date Details 23
+Row-Level Details 23
+Order-level details 24
+Usage bar 24
+Use Case 1: Moving from peg orders to TWAP as exposure increases 26
+Configuring Settings 26
+Monitoring Hedge Trades 26
+Use Case 2: Hedging by currency instead of by currency pair 28
+Configuring Settings 28
+-3-
+
+LayeredSystematicHedgingFeatureBooklet
+Monitoring Hedge Trades 28
+-4-
+
+LayeredSystematicHedgingFeatureBooklet
+Layered Systematic Hedge
+Layered Systematic Hedge is a licensable extension of Systematic Hedge that allows you to 
+apply different hedge execution methods as your exposure moves through configured notional 
+ranges. For each layer, you define the exposure range, hedge target, order size, and trade 
+method. When the exposure reaches a configured layer, the Hub automatically places the 
+corresponding hedge trades.
+You can configure layered hedging by position or currency. Position hedging evaluates a 
+configured instrument and tenor, while currency hedging evaluates an overall currency balance. 
+Each layer can use a different trade method profile, allowing you to vary settings such as maker 
+routing, order type, time in force, and optional algo strategy.
+For example, you can use a passive hedge method at lower exposure levels and switch to a 
+more aggressive or algorithmic method as exposure increases. As the exposure changes, the 
+Hub reevaluates the active layers and updates or cancels hedge orders according to the 
+configured settings.
+-5-
+
+LayeredSystematicHedgingFeatureBooklet
+Setting Up Layered Systematic Hedge
+To automatically hedge exposure across different notional ranges, you must configure a number 
+of settings and rules to regulate how and when trading is triggered. First, confirm that the Hub is 
+licensed for Layered Systematic Hedge and that the required instruments, currencies, core 
+hedge symbols, and makers are configured. Layered Currency Hedging also requires the 
+Currency Systematic Hedge and currency risk-measure licenses. If your hedge methods will use 
+algo strategies, the Algo Trading Framework must also be available.
+To set up Layered Systematic Hedge:
+ 1. Configure Algo Trading settings, when applicable. Your algo strategies might include 
+internal TWAP strategies and external algo strategies, as needed. To configure these 
+settings: 
+ a. Under External Trade Strategy Instances or TWAP Trade Strategy Instances, create 
+each algo instance that will be used for layered hedge trades. 
+ b. Configure the instance name, display name, maker, maker strategy, timeout behavior, 
+and timeout. These instances are then available for selection later in the Layered Hedge 
+Trade Method Profile.
+ 2. Go to Systematic Hedge Settings > Layered Hedge Trade Method Profiles and configure a 
+profile. Each notional layer in your layered hedge rules configured in step 3b references one 
+of these profiles to determine how its hedge orders are executed. To configure these settings:
+ a. Create a profile for each hedge execution method you want to use.
+ b. Configure the maker routing, optional trade strategy instance and parameters, order type, 
+time in force, and step-size rules. 
+ 3. Go to Systematic Hedge Settings > Profiles > Layered Position Hedging or Layered 
+Currency Hedging and configure the layered hedge rules as follows:
+ a. For position hedging, select the instrument, tenor, and hedge symbol. For currency 
+hedging, select the position currency, limit currency, and hedge symbol. 
+ b. Expand the row and define each rule’s Layered Hedge Trade Method and the notional 
+range, by configuring Start Value, optional End Value, Order Size, Target Value, and 
+Cancel Outstanding behavior.
+ 4. Go to Order Routing Settings > Portfolio Settings, associate the Systematic Hedge 
+Profile with the portfolio that will hold the exposure. Configure the applicable Order Routing 
+Profile and mappings so that the intended trades are assigned to that portfolio.
+-6-
+
+LayeredSystematicHedgingFeatureBooklet
+Layered Hedge Trade Method Profiles
+Layered Hedge Trade Method Profiles determine how layered hedge trades are routed and 
+submitted.
+For Layered Position Hedging, this is where you configure the following:
+ l Maker Routing: The makers that layered hedge trades are sent to. If this setting is empty, 
+the Hub uses default top-of-book routing. l Trade Strategy Instance Name: The algo trade strategy the Hub uses for layered hedge 
+trades. l Order Type: The order type the Hub uses for layered hedge trades. l Time In Force: The Time In Force value the Hub uses for layered hedge trades. l Hedge Trade Strategy Instance Parameters: Parameter values for the selected trade 
+strategy instance. l Step Size Rules: Rules that round layered hedge trade volume down towards zero to the 
+nearest matching step size before the hedge trade is submitted. l Broker Trader Name: The automated trader that places layered hedge trades.
+Note: Layered Systematic Hedging is available only when the Layered Systematic Hedging 
+license is enabled.
+-7-
+
+LayeredSystematicHedgingFeatureBooklet
+Setting Description
+Name The name of the Layered Hedge Trade 
+Method Profile.
+This name is selected in Layered 
+Position Hedging > Layered 
+Hedging Trade Method and Layered 
+Currency Hedging > Layered 
+Hedging Trade Method when 
+configuring a rule in a profile.
+Maker Routing The makers that layered hedge trades 
+are sent to.
+Note: If this setting is empty, the Hub 
+uses default top-of-book routing.
+Trade Strategy Instance Name The algo trade strategy the Hub uses 
+for layered hedge trades.
+Note: Trade strategy instances are 
+configured in the Algo Trading settings.
+Order Type The order type the Hub uses for 
+layered hedge trades.
+Options:
+ l Market l Limit l Previously Quoted l Stop Limit l Peg Limit
+Time In Force The Time In Force value the Hub uses 
+for layered hedge trades.
+Options:
+ l GTC: The order remains active 
+until it is filled or cancelled. l IOC: The order executes 
+immediately for any available 
+quantity and cancels any 
+remaining quantity. l FOK: The order must be filled 
+immediately and completely, or it 
+-8-
+
+LayeredSystematicHedgingFeatureBooklet
+Setting Description
+is cancelled. l DAY: The order remains active 
+for the trading day.
+Row-level settings
+The following settings are configured within each row of a Layered Hedge Trade Method Profile. 
+Use these settings to define strategy parameters and step size behavior for the hedge trades 
+created by the profile.
+Hedge Trade Strategy Instance Parameters
+Use Hedge Trade Strategy Instance Parameters to set parameter name and value pairs for the 
+selected Trade Strategy Instance Name. Parameter names must exactly match the parameter 
+names used by the selected algo. If the selected trade strategy instance has a known strategy 
+definition, the Hub validates parameter names and parameter values against that strategy 
+definition.
+-9-
+
+LayeredSystematicHedgingFeatureBooklet
+Setting Description
+Parameter Name The parameter name as defined by the 
+selected trade strategy configuration in 
+Algo Trading Settings.
+Note: The name must exactly match 
+the parameter name used by the 
+selected algo.
+Value The parameter value to send with the 
+layered hedge trade.
+Note: This value overrides the 
+selected trade strategy instance's 
+default parameter value, or it acts as 
+an offset when Offset From and Offset 
+Type are configured.
+Offset From Determines the value that the 
+parameter offset is based on.
+Options:
+ l Current Time: Uses the current 
+time as the offset source. l Notional: Uses the trade 
+notional as the offset source. l Mid Rate: Uses the mid rate as 
+the offset source. l Side Rate: Uses the ask rate for 
+buy orders and the bid rate for 
+sell orders.
+Notes:
+ l If Offset From is configured, 
+Offset Type must also be 
+configured. l If this setting is empty, the 
+parameter value is used as a 
+fixed value.
+Offset Type Determines how the offset is applied.
+Options:
+-10-
+
+LayeredSystematicHedgingFeatureBooklet
+Setting Description
+ l Shift: Adds a constant amount to 
+the parameter's default value. l Scale: Multiplies the parameter's 
+default value.
+Notes: 
+ l If Offset Type is configured, 
+Offset From must also be 
+configured. Scale cannot be 
+used when Offset From is 
+Current Time. l If this setting is empty, the 
+parameter value is used as a 
+fixed value.
+Step Size Rules
+Use Step Size Rules to configure the step size for hedge trades on a per-symbol basis. If a 
+hedge trade symbol matches a step size rule, the Hub rounds the hedge trade volume down 
+towards zero to the nearest multiple of that rule's step size before submitting the hedge trade.
+-11-
+
+LayeredSystematicHedgingFeatureBooklet
+Setting Description
+Core Symbol The core symbol that the step size rule 
+applies to.
+Note: Use * to match all core symbols.
+Symbol Group Path The symbol group path that the step 
+size rule applies to.
+Note: This setting is optional.
+Step Size The step size amount. Hedge trades 
+on matching symbols are rounded 
+down towards zero to the nearest 
+multiple of this value.
+Note: This value must be greater than 
+zero.
+-12-
+
+LayeredSystematicHedgingFeatureBooklet
+Layered Position Hedging
+Layered Position Hedging defines layered hedge rules for instrument positions in a systematic 
+hedge profile.
+For Layered Position Hedging, this is where you configure the following:
+ l Instrument and Tenor: The instrument position that the Hub monitors. l Hedge Symbol: The core symbol the Hub uses when placing hedge trades. l Notional rules: The notional bands and Layered Hedge Trade Methods that determine 
+when hedge orders are created and how they are placed.
+The Hub checks the size of the position, regardless of whether the position is long or short, when 
+determining whether a rule applies. For example, a 5M long position and a 5M short position are 
+both evaluated against the rule ranges as a 5M position. The hedge order side is determined 
+separately from the range comparison.
+Notes: 
+ l Layered Position Hedging is available only when the Layered Systematic Hedging license 
+is enabled. l A single systematic hedge profile can use only one hedge type. If a profile contains 
+Layered Position Hedging entries, the other hedge sections in that profile must be empty.
+Setting Description
+Enable Enables or disables the layered position hedge entry.
+Instrument The instrument definition that this layered hedge entry applies to.
+Tenor The tenor for this layered hedge entry.
+Note: The value cannot be NA.
+Hedge 
+Symbol The core symbol used for placing hedge trades.
+Rules
+The set of hedge rules that define notional bands and strategies for this 
+instrument.
+Each rule specifies a position range and how to hedge within that range.
+Notes:
+ l Enabled rules in the same Layered Position Hedging entry cannot 
+have overlapping ranges. l A rule's range is Start Value up to, but not including, End Value. l If End Value is empty, the range has no upper limit.
+-13-
+
+LayeredSystematicHedgingFeatureBooklet
+Row-level settings
+The row-level settings define the notional bands and hedge strategy used by a Layered 
+Position Hedging rule. When the size of the position enters a rule's range, the Hub creates 
+hedge orders according to the rule's Start Value, End Value, Order Size, and Target Value.
+Note: Rules in the same Layered Position Hedging entry cannot have overlapping enabled 
+ranges.
+Setting Description
+Enable Enables or disables the rule.
+Layered 
+Hedge Trade 
+Method
+The Layered Hedge Trade Method Profile that defines how hedge orders 
+are executed for this rule.
+Note: This value must match the Name of a configured Layered Hedge 
+Trade Method Profile.
+Start Value
+The notional threshold at which this hedge rule becomes active. When the 
+position size exceeds this value, the Hub creates hedge orders according 
+to the configured rule values.
+End Value
+The notional upper limit for the rule.
+Notes:
+ l This setting is optional. l If End Value is set, it must be greater than Start Value. l If End Value is empty, the rule has no upper limit. l Position values above End Value are capped at End Value for order 
+count calculations.
+Order Size
+The notional size of each individual hedge order created by the rule.
+Notes:
+ l This setting is optional. l If Order Size is set, the value must be greater than zero. l If both Order Size and End Value are set, Order Size must not 
+exceed the rule's band width, calculated as End Value minus Start 
+Value. l If Order Size is empty and End Value is set, the Hub uses End 
+Value minus Start Value as the order size.
+-14-
+
+LayeredSystematicHedgingFeatureBooklet
+Setting Description
+Target Value
+The target position value to reduce to when the rule creates hedge orders.
+Notes:
+ l This setting is optional. l If Target Value is empty, the Hub uses Start Value as the target. l If Target Value is set, it must be greater than or equal to Start Value. l If End Value is set, Target Value must be less than End Value.
+Cancel 
+Outstanding
+When enabled, the Hub cancels other outstanding hedge orders in the 
+same instrument rule set before submitting a new order from this rule. Use 
+this setting for a more aggressive rule that should replace orders from other 
+rules in the same layered strategy.
+Notes:
+ l Cancel requests are submitted before the new hedge order is 
+submitted. l Orders from other Layered Position Hedging entries are not affected.
+-15-
+
+LayeredSystematicHedgingFeatureBooklet
+Layered Currency Hedging
+Use Layered Currency Hedging to define one or more hedge entries for currency positions in a 
+systematic hedge profile. Each entry defines the currency position to monitor, the currency used 
+to measure position limits, and the hedge symbol to use when the Hub creates hedge orders. 
+The entry's row-level settings define the notional bands and strategies for that currency position.
+The Hub checks the size of the currency position, regardless of whether the position is positive 
+or negative, when determining if a rule applies. For example, a 5M positive currency position and 
+a 5M negative currency position are both evaluated against the rule ranges as a 5M position. 
+The hedge order side is determined separately from the range comparison.
+Notes:
+ l Layered Currency Hedging is available only when the Layered Systematic Hedging and 
+Currency SystematicHedge Module licenses are enabled. l A single systematic hedge profile can use only one hedge type. If a profile contains 
+Layered Currency Hedging entries, the other hedge sections in that profile must be empty.
+Setting Description
+Enable Enables or disables the layered currency hedge entry.
+Position 
+Currency
+The currency whose position is being hedged.
+Notes:
+ l The Position Currency must be one of the two currencies in the Hedge 
+Symbol. l Each Position Currency can be used once in a systematic hedge 
+profile.
+Limit 
+Currency
+The currency in which position limits are denominated.
+The values configured in the row-level settings, such as Start Value, End 
+Value, Order Size, and Target Value, are evaluated in this currency.
+Hedge 
+Symbol
+The core symbol used for placing hedge trades.
+Note: The Position Currency must be one of the two currencies in this 
+symbol.
+-16-
+
+LayeredSystematicHedgingFeatureBooklet
+Setting Description
+Rules
+The set of hedge rules that define notional bands and strategies for this 
+currency position.
+Each rule specifies a position range and how to hedge within that range.
+Notes:
+ l Enabled rules in the same Layered Currency Hedging entry cannot have 
+overlapping ranges. l A rule's range is Start Value up to, but not including, End Value. l If End Value is empty, the range has no upper limit.
+Row-Level Settings
+The row-level settings define the notional bands and hedge strategy used by a Layered 
+Currency Hedging rule. When the size of the currency position enters a rule's range, the Hub 
+creates hedge orders according to the rule's Start Value, End Value, Order Size, and Target 
+Value.
+Note: Rules in the same Layered Currency Hedging entry cannot have overlapping enabled 
+ranges.
+Setting Description
+Enable Enables or disables the rule.
+Layered 
+Hedge Trade 
+Method
+The Layered Hedge Trade Method Profile that defines how hedge orders 
+are executed for this rule.
+Note: This value must match a configured Layered Hedge Trade Method 
+Profile.
+Start Value
+The notional threshold at which this hedge rule becomes active.
+When the currency position size exceeds this value, the Hub creates hedge 
+orders according to the configured rule values.
+Note: This value is evaluated in the configured Limit Currency.
+End Value
+The notional upper limit for the rule.
+Notes:
+ l This setting is optional. l This value is evaluated in the configured Limit Currency. l If End Value is set, it must be greater than Start Value. l If End Value is empty, the rule has no upper limit. l Currency position values above End Value are capped at End Value 
+for order count calculations.
+-17-
+
+LayeredSystematicHedgingFeatureBooklet
+Setting Description
+Order Size
+The notional size of each individual hedge order created by the rule.
+Notes:
+ l This setting is optional. l This value is evaluated in the configured Limit Currency. l If Order Size is set, the value must be greater than zero. l If both Order Size and End Value are set, Order Size must not 
+exceed the rule's band width, calculated as End Value minus Start 
+Value. l If Order Size is empty and End Value is set, the Hub uses End 
+Value minus Start Value as the order size.
+Target Value
+The target position value to reduce to when the rule creates hedge orders.
+Notes:
+ l This setting is optional. l This value is evaluated in the configured Limit Currency. l If Target Value is empty, the Hub uses Start Value as the target. l If Target Value is set, it must be greater than or equal to Start Value. l If End Value is set, Target Value must be less than End Value.
+Cancel 
+Outstanding
+When enabled, the Hub cancels other outstanding hedge orders in the 
+same currency rule set before submitting a new order from this rule. Use 
+this setting for a more aggressive rule that should replace orders from other 
+rules in the same layered strategy.
+Notes:
+ l Cancel requests are submitted before the new hedge order is 
+submitted. l Orders from other Layered Currency Hedging entries are not 
+affected.
+-18-
+
+LayeredSystematicHedgingFeatureBooklet
+Monitoring Hedge Trades in the POS Layered 
+Tab
+Use the Position Layered tab (displayed as POS Layered) in the Portfolios tile to view the 
+status of layered systematic hedging for instrument positions in the selected portfolio. The tab 
+shows each layered position hedge entry, the current position, configured rule boundaries, 
+hedge order activity, and visual usage information. 
+The tab includes toolbar buttons for expanding and collapsing row details, applying custom asset 
+sort ordering, and hiding inactive rules.
+ l Expand a row to review the rules configured for that position. l Expand a rule to review the hedge orders associated with that rule.
+Notes:
+ l The Hub checks the size of the position when determining rule usage, regardless of 
+whether the position is long or short. l Amounts on this tab use the Portfolio Tile Amount Scaling user settings. l When scaling is active, hover over a scaled amount to view the unscaled value. l The Position Layered tab is available only when the Layered Systematic Hedging license 
+is enabled.
+Column Description
+InstrumentThe instrument for the layered position hedge entry. Expand this row to view 
+the rules configured for the instrument position.
+Tenor The tenor for the instrument position.
+Settlement 
+Date The settlement date for the instrument instance.
+Hedge 
+Symbol
+The core symbol used for placing hedge trades.
+Note: This column is hidden by default.
+Total 
+Position
+The current signed net position for the instrument instance. The cell 
+highlights when the position changes.
+Market Rate
+The current market rate for the position's core symbol.
+Note: This column is shown when the required P/L risk measure license is 
+enabled.
+Avg Rate The volume-weighted average price of the net position.
+-19-
+
+LayeredSystematicHedgingFeatureBooklet
+Column Description
+P/L
+The daily P/L for the position, shown in the portfolio reference currency when 
+available.
+Note: This column is shown when the required P/L GUI support license is 
+enabled.
+Maximum 
+Limit
+The largest Start Value or End Value configured across the layered hedge 
+rules for the position row. 
+Notes: 
+ l If a rule has no End Value, its Start Value contributes to the Maximum 
+Limit. l This column is hidden by default. 
+% Usage
+A graphical representation of the position's usage against the configured 
+layered hedge rules. The bar displays rule boundaries, the current usage 
+level, and which rule ranges are active.
+Total 
+Pending 
+Orders
+The number of pending hedge orders across the rules for the position row.
+Row-Level Details
+Expand a Position Layered row to view the rules configured for that instrument position. Each 
+rule row shows the configured notional band, the current position, usage within the band, and the 
+number of hedge orders associated with the rule.
+Note: Use Hide Inactive Rules to hide rule rows that do not currently have orders and are not 
+active for the current position.
+Column Description
+Start Value The notional threshold at which the rule becomes active.
+Note: Expand this row to view the hedge orders associated with the rule.
+End Value The notional upper limit for the rule.
+Note: If this value is empty, the rule has no upper limit.
+Order Size The notional size of each hedge order created by the rule.
+Target Value The position value that the rule is configured to reduce to when hedge 
+orders are created.
+-20-
+
+LayeredSystematicHedgingFeatureBooklet
+Column Description
+Current 
+Position The current signed position used to evaluate the rule.
+% Usage The current position's usage within the rule range.
+Note: This value is shown when the rule has an End Value.
+Orders The number of pending buy and sell hedge orders associated with the rule.
+Order-Level Details
+Expand a rule row to view the hedge orders associated with that rule.
+Column Description
+Order Id The internal ID of the hedge order.
+Side The order side (buy or sell).
+Order VolumeThe notional volume of the hedge order.
+Filled VolumeThe amount of the hedge order that has filled.
+% Filled A graphical representation of the filled amount compared to the order 
+volume.
+Usage bar
+The % Usage column shows a layered usage bar for the position row. Use this bar to see how 
+the current position compares to the configured hedge rule ranges.
+The usage bar can show:
+ l Rule ranges: Configured layered hedge ranges, shown by Start Value and End Value 
+boundaries. l No Rule ranges: Gaps between configured rules where no layered hedge rule applies. l Open-ended ranges: Rules with no End Value, shown with an infinity marker. l Active ranges: Rule ranges where the current position size exceeds the Start Value. l Usage fill: The current position size compared to the Maximum Limit.
+Note: The usage bar is a visual aid. Use the row values and the Layered Position Hedging 
+settings to review exact configured limits and hedge behavior.
+-21-
+
+LayeredSystematicHedgingFeatureBooklet
+Monitoring Hedge Trades in the CCY Layered 
+Tab
+Use the CCY Layered tab in the Portfolios tile to view currency positions that are subject to 
+layered currency systematic hedging in the selected portfolio. The tab shows currency balances, 
+hedge position balances, configured hedge symbols, position limits, rule details, order details, 
+and graphical usage information. 
+ l Expand a row to review the rules configured for the currency.  l Expand a rule to review the hedge orders associated with that rule. l Use the Collapse Rows and Expand Rows buttons to collapse or expand all rows at 
+once. l Click  to hide inactive rules.
+Notes:
+ l The Hub checks the size of the currency position when determining rule usage, regardless 
+of whether the position is positive or negative. l Amounts on this tab use the Portfolio Tile Amount Scaling user settings. l When scaling is active, hover over a scaled amount to view the unscaled value. l The CCY Layered tab is available only when the Layered Systematic Hedging license is 
+enabled.
+Column Description
+Currency The currency whose position is being tracked for layered currency hedging.
+Note: Expand this row to view the rules configured for the currency position.
+CCY 
+Position
+The net position in the position currency. The column flashes when the 
+position has changed.
+CCY 
+Position 
+(USD)
+The currency position converted to USD.
+Dates
+The number of settlement dates included in the currency position. Hover over 
+the value to display a table of positions by settlement date.
+Note: This column is hidden by default. 
+Hedge 
+Symbol
+The core symbol used for placing hedge trades for the currency position.
+Note: This column is hidden by default. 
+-22-
+
+LayeredSystematicHedgingFeatureBooklet
+Column Description
+Total 
+Hedge 
+Position
+The net hedge position in the position currency.
+Limit CCY The currency used to evaluate the layered hedge rule limits.
+Position in 
+Limit CCY
+The hedge position balance converted to the Limit CCY.
+Note: This value is evaluated against the layered hedge rule boundaries.
+Maximum 
+Limit
+The largest Start Value or End Value configured across the layered hedge 
+rules for the currency row.
+Notes:
+ l If a rule has no End Value, its Start Value contributes to the Maximum 
+Limit. l This column is hidden by default. 
+%
+A graphical representation of the currency position's usage against the 
+configured layered hedge rules.
+Note: The bar displays the rule boundaries, the current usage level, and 
+which rule ranges are active.
+Settlement Date Details
+The Dates column shows the number of settlement dates included in the currency position. 
+When the value of positions with a settlement date is one or more, hover over the Dates column 
+to view a table of positions by settlement date.
+Column Description
+Date The settlement date for the currency position.
+CCY Position The position for the settlement date in the position currency.
+CCY Position (USD) The settlement date position converted to USD.
+Row-Level Details
+Expand a CCY Layered row to view the rules configured for that currency position. Each rule 
+row shows the configured notional band, the current position in the limit currency, usage within 
+the band, and the number of hedge orders associated with the rule.
+-23-
+
+LayeredSystematicHedgingFeatureBooklet
+Column Description
+Start Value The notional threshold at which the rule becomes active.
+Note: Expand this row to view the hedge orders associated with the rule.
+End Value The notional upper limit for the rule.
+Note: If this value is empty, the rule has no upper limit.
+Order Size The notional size of each hedge order created by the rule.
+Target Value The position value that the rule is configured to reduce to when hedge 
+orders are created.
+Current 
+Position The current position in the Limit CCY used to evaluate the rule.
+% Usage The current position's usage within the rule range.
+Note: This value is shown when the rule has an End Value.
+Orders The number of pending buy and sell hedge orders associated with the rule.
+Order-level details
+Expand a rule row to view the hedge orders associated with that rule.
+Column Description
+Order Id The internal ID of the hedge order.
+Side The order side (buy or sell).
+Order VolumeThe notional volume of the hedge order.
+Filled VolumeThe amount of the hedge order that has filled.
+% Filled A graphical representation of the filled amount compared to the order 
+volume.
+Usage bar
+The % column shows a layered usage bar for the currency row. Use this bar to see how the 
+current position in the Limit CCY compares to the configured hedge rule ranges.
+The usage bar can show:
+ l Rule ranges: Configured layered hedge ranges, shown by Start Value and End Value 
+boundaries. l No Rule ranges: Gaps between configured rules where no layered hedge rule applies.
+-24-
+
+LayeredSystematicHedgingFeatureBooklet
+ l Open-ended ranges: Rules with no End Value, shown with an infinity marker. l Active ranges: Rule ranges where the current position size exceeds the Start Value. l Usage fill: The current position size compared to the Maximum Limit.
+Note: The usage bar is a visual aid. Use the row values and the Layered Currency Hedging 
+settings to review exact configured limits and hedge behavior.
+-25-
+
+LayeredSystematicHedgingFeatureBooklet
+Use Case 1: Moving from peg orders to TWAP 
+as exposure increases
+You want to hedge EUR/USD position risk by using different hedge strategies as the position 
+moves through larger notional bands.
+Configuring Settings
+You configure a layered hedge strategy profile for EUR/USD with three rule bands:
+Position 
+Range Strategy Step 
+Size Target
+3M - 6M Mid peg order profile 1M 3M
+6M - 10M   A more aggressive peg order profile, configured at 
+ask -1 pip 1M 6M
+Greater than 
+10M TWAP algo 1M 10M
+Note: The highest band is configured so that, when the TWAP strategy starts, the Hub cancels 
+the lower-band child algorithms.]
+Monitoring Hedge Trades
+When a taker buys 5m EUR/USD, the Hub evaluates the layered hedge rules and submits two 
+1m peg orders at the mid rate.
+Monitoring: In the Portfolio tile’s Layered Position tab, the user sees the EUR/USD position and 
+is able to drill into the position row to view the configured hedge rules. The lower-band rule 
+shows the outstanding hedge orders created from that rule.
+When the taker buys 4m more, the net position increases to 9m. The Hub submits one additional 
+1m peg order at mid and three 1m peg orders using the more aggressive ask -1 pip strategy.
+Monitoring: In the Portfolio tile’s Layered Position tab, the user sees the position move through 
+the configured rule bands. The user can drill into the active rules and see which outstanding 
+orders came from each rule.
+When the taker buys another 5m, the net position increases to 14m. The highest band becomes 
+active. The Hub cancels the peg orders and submits a 4m TWAP order.
+-26-
+
+LayeredSystematicHedgingFeatureBooklet
+Monitoring: In the Portfolio tile’s Layered Position tab, the user sees the highest rule active, the 
+lower-band hedge orders cancelled, and the TWAP order shown as the hedge order associated 
+with the highest band.
+-27-
+
+LayeredSystematicHedgingFeatureBooklet
+Use Case 2: Hedging by currency instead of by 
+currency pair
+You want to hedge portfolio exposure by currency, so a EUR/JPY trade is decomposed into EUR 
+and JPY exposure and each currency is evaluated against its own layered hedge strategy.
+Configuring Settings
+You configure Layered Currency Hedging entries for EUR and JPY:
+Position 
+Currency
+Hedge 
+Symbol
+Limit 
+CurrencyStrategy
+EUR EUR/USDUSD
+Configured EUR currency-level layered strategy 
+(such as a Layered Hedge Trade Profile executing 
+using an external algo strategy)
+JPY USD/JPY USD
+Configured JPY currency-level layered strategy 
+(such as a Layered Hedge Trade Profile executing 
+using an external algo strategy)
+Each currency entry includes layered hedge rules. The rules define the notional bands where the 
+Hub creates hedge orders, and each rule references a Layered Hedge Trade Method Profile that 
+determines how those hedge orders are placed.
+Monitoring Hedge Trades
+When a taker buys 5m EUR/JPY, the Hub decomposes the trade into EUR and JPY exposure. 
+The EUR currency hedge configuration evaluates the EUR exposure and uses EUR/USD as the 
+hedge symbol. The JPY currency hedge configuration evaluates the JPY exposure and uses 
+USD/JPY as the hedge symbol.
+Monitoring: In the Portfolio tile’s Layered Currency tab, the user sees the relevant currency 
+exposure for EUR and JPY. The user can drill into each currency row to view the configured 
+hedge rules, the active strategy layers, and the hedge orders created from those rules.
+-28-

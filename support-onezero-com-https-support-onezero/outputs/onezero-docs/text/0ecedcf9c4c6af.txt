@@ -1,0 +1,178 @@
+# SNMP Monitoring
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/CommonSettings/Common_Settings_SNMPMonitoring.htm
+
+SNMP Monitoring
+
+You may configure SNMP (Simple Network Management Protocol) monitoring to acquire performance metrics for the Hub. SNMP communication with the Hub is set up by configuring a Master Agent, which can be run alongside the Hub, or as an external service.
+
+Note: Contact oneZero Support to obtain a license.
+
+Setting Description
+
+Enabled Enable to monitor the Hub using SNMP.
+
+Enabled
+
+Enable to monitor the Hub using SNMP.
+
+Service Mode Choose how the SNMP service Master Agent should connect with the Hub. Settings: Attach to an external SNMP service: Connect to a SNMP Master Agent running on this or another host. In this configuration, the Master Agent runs on a single machine, and one or more Hubs connect to it. The Master Agent is always available to connect to the Hub and does not shut down upon Hub shutdown. Important: When you select Attach to an external SNMP service, you must fill the External Master Agent fields outlined below. Run SNMP service only with Hub: Run an SNMP Master Agent only on this host. In this configuration, the Master Agent is private to the Hub that starts it; additional Hubs cannot connect to it. The Master Agent shuts down when the Hub shuts down. Important: When you select Run SNMP service only with Hub, you must fill the Master Agent fields outlined below.
+
+Service Mode
+
+Choose how the SNMP service Master Agent should connect with the Hub.
+
+Settings:
+
+Attach to an external SNMP service: Connect to a SNMP Master Agent running on this or another host. In this configuration, the Master Agent runs on a single machine, and one or more Hubs connect to it. The Master Agent is always available to connect to the Hub and does not shut down upon Hub shutdown. Important: When you select Attach to an external SNMP service, you must fill the External Master Agent fields outlined below.
+
+Run SNMP service only with Hub: Run an SNMP Master Agent only on this host. In this configuration, the Master Agent is private to the Hub that starts it; additional Hubs cannot connect to it. The Master Agent shuts down when the Hub shuts down. Important: When you select Run SNMP service only with Hub, you must fill the Master Agent fields outlined below.
+
+Provide connection details for your SNMP service. These settings are only used for attaching the Hub to an external SNMP service. For standalone SNMP services running alongside the Hub, fill out the Master Agent section.
+
+Note: If SNMP monitoring is not enabled and licensed, the settings are not used.
+
+Setting Description
+
+Host The IP Address of the system running the external SNMP service.
+
+Host
+
+The IP Address of the system running the external SNMP service.
+
+Port The TCP port on the host where this Hub connects to the SNMP service. The default value for this field is 7161/TCP. Changing this value is not recommended. Note: If Master Agent is on a separate host, 7161/TCP must be open on that host's firewall.
+
+Port
+
+The TCP port on the host where this Hub connects to the SNMP service. The default value for this field is 7161/TCP. Changing this value is not recommended. Note: If Master Agent is on a separate host, 7161/TCP must be open on that host's firewall.
+
+Provide connection details for the standalone Master Agent of your SNMP service. These settings are only used for an SNMP service running alongside the Hub. For external SNMP services, fill out the External SNMP Service section detailed above.
+
+Guidelines:
+
+When attaching to an external SNMP service: These settings need to be copied to the host where the Master Agent is run.
+
+When running SNMP service only with Hub: These settings are used directly when the Hub and SNMP service start-up.
+
+Setting Description
+
+SNMP Listening Port The UDP port where the SNMP service receives incoming requests. The selection must be an otherwise unused port. The default is 161/udp.
+
+SNMP Listening Port
+
+The UDP port where the SNMP service receives incoming requests. The selection must be an otherwise unused port. The default is 161/udp.
+
+SNMP Notification Port The UDP port opened by the SNMP service when sending Trap or Inform notifications. The selection must be an otherwise unused port. If set to 0, an ephemeral port will be used.
+
+SNMP Notification Port
+
+The UDP port opened by the SNMP service when sending Trap or Inform notifications. The selection must be an otherwise unused port. If set to 0, an ephemeral port will be used.
+
+Enter identification information for the Hub's Management Information Base (MIB).
+
+Setting Description
+
+Contact Contact information for persons responsible for the SNMP device.
+
+Contact
+
+Contact information for persons responsible for the SNMP device.
+
+Description Description of this device or its role. Example: XYZBrokerage Hub
+
+Description
+
+Description of this device or its role. Example: XYZBrokerage Hub
+
+Location The location of this device.
+
+Location
+
+The location of this device.
+
+Hostname Administrative name of this device. When left empty, the system's hostname is used.
+
+Hostname
+
+Administrative name of this device. When left empty, the system's hostname is used.
+
+SNMP Communities to poll this host and Hub.
+
+Setting Description
+
+Community Identifier for the community. The Hub only responds to SNMP queries for the value entered here. This field cannot be empty, and must be a different value for each row in this table.
+
+Community
+
+Identifier for the community. The Hub only responds to SNMP queries for the value entered here. This field cannot be empty, and must be a different value for each row in this table.
+
+IP Address IP Address of management systems permitted to use and send queries to this Community. An empty value or entry of 0.0.0.0 means anyone may use this Community.
+
+IP Address
+
+IP Address of management systems permitted to use and send queries to this Community. An empty value or entry of 0.0.0.0 means anyone may use this Community.
+
+MIB View When Hub SNMP data is queried by SNMP management systems already filtered by Community and IP Address, this setting limits the range of data available to them. Options: System: MIB-II system group data for the host running the SNMP service. MIB-II: General host platform data for the host running the SNMP service, includes system data. oneZero: oneZero Hub data. All: Unrestricted access to all data.
+
+MIB View
+
+When Hub SNMP data is queried by SNMP management systems already filtered by Community and IP Address, this setting limits the range of data available to them.
+
+Options:
+
+System: MIB-II system group data for the host running the SNMP service.
+
+MIB-II: General host platform data for the host running the SNMP service, includes system data.
+
+oneZero: oneZero Hub data.
+
+All: Unrestricted access to all data.
+
+Destinations for SNMP Traps and Informs sent from the Hub Master Agent.
+
+Setting Description
+
+Community Community value used for notifications.
+
+Community
+
+Community value used for notifications.
+
+IP Addresses IPv4 Addresses of hosts in this community receiving notifications.
+
+IP Addresses
+
+IPv4 Addresses of hosts in this community receiving notifications.
+
+Port Desination UDP. Default is 162/UDP. It is not recommended to change this value.
+
+Port
+
+Desination UDP.
+
+Default is 162/UDP. It is not recommended to change this value.
+
+Version The level of SNMP notification that recipients will receive. Options: SNMPv1 SNMPv2c
+
+Version
+
+The level of SNMP notification that recipients will receive.
+
+Options:
+
+SNMPv1
+
+SNMPv2c
+
+Type Recipients receive this type of SNMP notification. Options: Trap Inform When the level of SNMP notification is set to SNMPv1, then Trap is the only option. When the level is set to SNMPv2c, then either Trap or Inform can be selected.
+
+Type
+
+Recipients receive this type of SNMP notification.
+
+Options:
+
+Trap
+
+Inform
+
+When the level of SNMP notification is set to SNMPv1, then Trap is the only option. When the level is set to SNMPv2c, then either Trap or Inform can be selected.

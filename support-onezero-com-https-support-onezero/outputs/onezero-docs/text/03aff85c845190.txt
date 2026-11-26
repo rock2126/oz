@@ -1,0 +1,46 @@
+# Calculating Cross Rates for FX Forwards
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/RFQ/Pricing/PricingCalculationExample.htm
+
+Calculating Cross Rates for FX Forwards
+
+The Hub can calculate forward rates for currency pairs that lack direct forward point subscriptions by using cross rate calculations. For example, if a taker requests EUR/GBP 1M but the Hub only subscribes to EUR/USD 1M and GBP/USD 1M, the Hub combines these two forward rates to derive the EUR/GBP cross forward rate.
+
+Calculating Cross Forward Rates Based on USD Base Crosses
+
+A taker places an RFQ for a EUR/GBP one month forward. The Hub can calculate forward rates for EUR/GBP if it has the rates for EUR/USD and GBP/USD on that date.
+
+Symbol Forward Rate Bid Forward Rate Ask
+
+EUR/USD 1.17815 1.17826
+
+GBP/USD 1.34506 1.34531
+
+The EUR/GBP bid is found by dividing the EUR/USD bid by the GBP/USD ask:
+
+1.17815 / 1.34531 = 0.87575
+
+The EUR/GBP ask is found by dividing the EUR/USD ask by the GBP/USD bid:
+
+1.17826 / 1.34506 = 0.87599
+
+Note: The bid uses the ask denominator (and vice versa) because dividing by a rate inverts the bid/ask relationship.
+
+Calculating Cross Forward Rates Based on USD Term Crosses
+
+A taker places an RFQ for a CHF/JPY two month forward. The Hub can calculate forward rates for CHF/JPY if it has the rates for USD/CHF and USD/JPY on that date.
+
+Symbol Forward Rate Bid Forward Rate Ask
+
+USD/CHF 0.77035 0.77067
+
+USD/JPY 154.176 154.200
+
+The CHF/JPY bid is found by dividing the USD/JPY bid by the USD/CHF ask:
+
+154.176 / 0.77067 = 200.054
+
+The CHF/JPY ask is found by dividing the USD/JPY ask by the USD/CHF bid:
+
+154.200 / 0.77035 = 200.167
+
+Note: The bid uses the ask denominator (and vice versa) because dividing by a rate inverts the bid/ask relationship.

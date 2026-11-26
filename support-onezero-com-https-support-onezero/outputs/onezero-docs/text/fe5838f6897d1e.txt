@@ -1,0 +1,102 @@
+# Configuring Taker Streams
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SwapCurveManager/Example%20Setup/SCM_SettingUp_ConfiguringTakerStreams.htm
+
+Configuring Taker Streams
+
+For base functionality, you must configure three Taker Streams for the Swap Curve Manager, which provide the following functionality:
+
+The first stream provides display-only forward point pricing from the market.
+
+The second stream provides display-only spot/outright pricing from the market.
+
+The final stream is your core stream. In later steps, you will apply pricing adjustments to this stream in the Swap Curve Manager.
+
+To set up these taker streams:
+
+Create a price-per-size Volume Band Profile with the maximum number of notional bands you intend to allow in the Swap Curve Manager.
+
+Set up and map forward point symbols to your Input Taker Stream. This stream is used to display your incoming forward point market rates without any additional markups.Go to Taker Related Settings > Taker Stream Rules and create a new taker stream.Taker Stream IDTaker Stream NameSymbol SuffixInternal Trades OnlyInstitutional TradeMax Subscription DepthFWD_IncomingMarketRatesAggregatedFWDPoints Enabled Go to the Taker Related Settings > Market Data Price Channel Rules and create a rule that maps symbols with the FWD symbol group path to the taker stream you just created.Asset NameAsset ClassInstrument DefinitionInstrument TypeCore Symbol*Any*Any*Symbol Group PathTaker Stream IDFeed to Taker StreamsMaker PoolFWDFWD_IncomingMarketRatesEnabledMaker Pool Forward Points
+
+Go to Taker Related Settings > Taker Stream Rules and create a new taker stream.Taker Stream IDTaker Stream NameSymbol SuffixInternal Trades OnlyInstitutional TradeMax Subscription DepthFWD_IncomingMarketRatesAggregatedFWDPoints Enabled
+
+Go to Taker Related Settings > Taker Stream Rules and create a new taker stream.
+
+Taker Stream IDTaker Stream NameSymbol SuffixInternal Trades OnlyInstitutional TradeMax Subscription Depth
+
+FWD_IncomingMarketRatesAggregatedFWDPoints Enabled
+
+Go to the Taker Related Settings > Market Data Price Channel Rules and create a rule that maps symbols with the FWD symbol group path to the taker stream you just created.Asset NameAsset ClassInstrument DefinitionInstrument TypeCore Symbol*Any*Any*Symbol Group PathTaker Stream IDFeed to Taker StreamsMaker PoolFWDFWD_IncomingMarketRatesEnabledMaker Pool Forward Points
+
+Go to the Taker Related Settings > Market Data Price Channel Rules and create a rule that maps symbols with the FWD symbol group path to the taker stream you just created.
+
+Asset NameAsset ClassInstrument DefinitionInstrument TypeCore Symbol
+
+Core Symbol
+
+*Any*Any*
+
+Symbol Group PathTaker Stream IDFeed to Taker StreamsMaker Pool
+
+FWDFWD_IncomingMarketRatesEnabledMaker Pool Forward Points
+
+Set up another internal-only stream for your internal spot only stream. This stream is for display purposes only and can be used to view the bid and ask prices for the EUR/USD currency pair. Go to Taker Related Settings > Taker Stream Rules and create a new taker stream. Taker Stream ID Taker Stream Name Symbol Suffix Internal Trades Only Institutional Trade Max Subscription Depth InternalSpot InternalSpotOnly Enabled Create a rule that maps symbols with the MarketData symbol-group path to the InternalSpotOnly taker stream. Asset Name Asset Class Instrument Definition Instrument Type Core Symbol * Any * Any * Symbol Group Path Taker Stream ID Feed to Taker Streams Maker Pool MarketData InternalSpotOnly Enabled Maker Pool Spot
+
+Set up another internal-only stream for your internal spot only stream. This stream is for display purposes only and can be used to view the bid and ask prices for the EUR/USD currency pair.
+
+Go to Taker Related Settings > Taker Stream Rules and create a new taker stream. Taker Stream ID Taker Stream Name Symbol Suffix Internal Trades Only Institutional Trade Max Subscription Depth InternalSpot InternalSpotOnly Enabled
+
+Go to Taker Related Settings > Taker Stream Rules and create a new taker stream.
+
+Taker Stream ID Taker Stream Name Symbol Suffix Internal Trades Only Institutional Trade Max Subscription Depth
+
+InternalSpot InternalSpotOnly Enabled
+
+Create a rule that maps symbols with the MarketData symbol-group path to the InternalSpotOnly taker stream. Asset Name Asset Class Instrument Definition Instrument Type Core Symbol * Any * Any * Symbol Group Path Taker Stream ID Feed to Taker Streams Maker Pool MarketData InternalSpotOnly Enabled Maker Pool Spot
+
+Create a rule that maps symbols with the MarketData symbol-group path to the InternalSpotOnly taker stream.
+
+Asset Name Asset Class Instrument Definition Instrument Type Core Symbol
+
+Core Symbol
+
+* Any * Any *
+
+Symbol Group Path Taker Stream ID Feed to Taker Streams Maker Pool
+
+MarketData InternalSpotOnly Enabled Maker Pool Spot
+
+Set up your forward point core stream and map symbols to it, which you add markups to in the Swap Curve Manager. Go to Taker Related Settings > Taker Stream Rules and create a new taker stream. Taker Stream ID Taker Stream Name Symbol Suffix Internal Trades Only Institutional Trade Max Subscription Depth FWDPointCore FWDPointCore Enabled Create a rule that maps symbols with the FWD symbol-group path to the FWDPointCore taker stream. Asset Name Asset Class Instrument Definition Instrument Type Core Symbol * Any * Any * Symbol Group Path Taker Stream ID Feed to Taker Streams Maker Pool FWD FWDPointCore Enabled Maker Pool Forward Points Expand the row for the Market Data Price Channel rule you just created, scroll to Dynamic Stream Parameterization, and click to enable Create Unique Pricing Views for Price Channels. In the expanded row, scroll to the Advanced section. In the Volume and Consolidation Profile dropdown, select the price-per-size Volume Band Profile you created in step 1.
+
+Set up your forward point core stream and map symbols to it, which you add markups to in the Swap Curve Manager.
+
+Go to Taker Related Settings > Taker Stream Rules and create a new taker stream. Taker Stream ID Taker Stream Name Symbol Suffix Internal Trades Only Institutional Trade Max Subscription Depth FWDPointCore FWDPointCore Enabled
+
+Go to Taker Related Settings > Taker Stream Rules and create a new taker stream.
+
+Taker Stream ID Taker Stream Name Symbol Suffix Internal Trades Only Institutional Trade Max Subscription Depth
+
+FWDPointCore FWDPointCore Enabled
+
+Create a rule that maps symbols with the FWD symbol-group path to the FWDPointCore taker stream. Asset Name Asset Class Instrument Definition Instrument Type Core Symbol * Any * Any * Symbol Group Path Taker Stream ID Feed to Taker Streams Maker Pool FWD FWDPointCore Enabled Maker Pool Forward Points
+
+Create a rule that maps symbols with the FWD symbol-group path to the FWDPointCore taker stream.
+
+Asset Name Asset Class Instrument Definition Instrument Type Core Symbol
+
+Core Symbol
+
+* Any * Any *
+
+Symbol Group Path Taker Stream ID Feed to Taker Streams Maker Pool
+
+FWD FWDPointCore Enabled Maker Pool Forward Points
+
+Expand the row for the Market Data Price Channel rule you just created, scroll to Dynamic Stream Parameterization, and click to enable Create Unique Pricing Views for Price Channels.
+
+Expand the row for the Market Data Price Channel rule you just created, scroll to Dynamic Stream Parameterization, and click to enable Create Unique Pricing Views for Price Channels.
+
+In the expanded row, scroll to the Advanced section. In the Volume and Consolidation Profile dropdown, select the price-per-size Volume Band Profile you created in step 1.
+
+In the expanded row, scroll to the Advanced section. In the Volume and Consolidation Profile dropdown, select the price-per-size Volume Band Profile you created in step 1.
+
+Result: Your taker streams for core pricing functionality have been set up and are ready to be configured in the Swap Curve Manager settings.

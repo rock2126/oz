@@ -1,0 +1,166 @@
+# Using the Spot Rate Manager Tile
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SpotRateManager/Tile/SRM_UsingSRMTile.htm
+
+Using the Spot Rate Manager Tile
+
+Note: Spot Rate Manager is a licensed feature. To obtain a license, contact oneZero Support.
+
+Use this tile to compare incoming pricing with the adjusted outgoing pricing returned by the Hub. Incoming rates are displayed in the input pricing columns, and adjusted outgoing rates are displayed in the output pricing columns. As you make changes in the grid, the tile updates to reflect the resulting pricing adjustments.
+
+Use tabs to organize and switch between the SRM streams you want to monitor or adjust.
+
+The Spot Rate Manager tile shows the following columns:
+
+Notes:
+
+Columns may vary depending on whether you are viewing the core stream or a taker stream.
+
+Columns may vary depending on whether you are viewing the core stream or a taker stream.
+
+Some columns are displayed by default while others may be hidden.
+
+Some columns are displayed by default while others may be hidden.
+
+Rows on the SRM tile briefly change color and flash when a change is made to the underlying pricing model.
+
+Rows on the SRM tile briefly change color and flash when a change is made to the underlying pricing model.
+
+The cell highlights when the event(s) change.
+
+The cell highlights when the event(s) change.
+
+Column Description
+
+Bid Displays the current input bid price received from the selected display stream (the left-hand side of the tile). This is the market or comparison price before SRM adjustments are applied.
+
+Displays the current input bid price received from the selected display stream (the left-hand side of the tile). This is the market or comparison price before SRM adjustments are applied.
+
+Ask Displays the current input ask price from the selected display stream.
+
+Displays the current input ask price from the selected display stream.
+
+Spread Displays the configured target bid/ask spread for the current pricing tier. This value is displayed in pips and determines the width of the published quote. Note: Flashes when the tiers change or the spread is modified.
+
+Displays the configured target bid/ask spread for the current pricing tier. This value is displayed in pips and determines the width of the published quote.
+
+Note: Flashes when the tiers change or the spread is modified.
+
+Bid (Out) Displays the outbound (published/output) bid rate published by SRM after applying the pricing model, spread, skew, multipliers, and any active runtime or scheduled adjustments.
+
+Ask (Out) Displays the outbound (published/output) ask rate published by SRM after all pricing adjustments have been applied.
+
+Multiplier Displays the spread multiplier currently applied to the pricing model. Increasing the multiplier widens the spread; decreasing it tightens the spread. Note: Flashes when modified or overridden.
+
+Max amount Displays the maximum notional amount that SRM will publish for the stream or symbol. Higher volume tiers are removed from the published output.
+
+Skew % The skew percentage applied to bid/ask pricing to favor one side. Note: Only applies to the Core stream.
+
+The skew percentage applied to bid/ask pricing to favor one side.
+
+Note: Only applies to the Core stream.
+
+Total Liquidity Displays the total amount of underlying market liquidity currently available for building the published VWAP pricing tiers. This helps determines if higher tiers will be extrapolated.
+
+Status Toggles whether the stream, symbol, or pricing tier is currently active, disabled, or indicative. Note: Flashes when status is modified.
+
+Toggles whether the stream, symbol, or pricing tier is currently active, disabled, or indicative.
+
+Note: Flashes when status is modified.
+
+Model Details Displays the name of the pricing model currently active for the symbol (for example, Default, Gold, Silver, Low Liquidity). It updates automatically when scheduled events or pricing model changes become active. Note: Only applies to the Core stream.
+
+Displays the name of the pricing model currently active for the symbol (for example, Default, Gold, Silver, Low Liquidity). It updates automatically when scheduled events or pricing model changes become active.
+
+Note: Only applies to the Core stream.
+
+Active Events Displays the active event or events for each symbol. Select an event from the dropdown to create a manual override for that symbol. The override takes precedence over the event that would otherwise be applied by the Event Schedule. Click the Clear Manual Override button to remove the manual override and restore the event(s). Notes: Selecting an event applies the manual override. The control is read-only without edit permission or an SCM event group. SCM and SRM cannot use the same exclusive event group. Clear Override displays a spinner and is disabled while processing. Manual override applied by the current user show with a yellow background with bold text. Manual override applied by another user show with an orange background. The Clear Override button is hidden when no manual override remains. Clearing a manual override does not disable or delete the scheduled event.
+
+Displays the active event or events for each symbol. Select an event from the dropdown to create a manual override for that symbol. The override takes precedence over the event that would otherwise be applied by the Event Schedule.
+
+Click the Clear Manual Override button to remove the manual override and restore the event(s).
+
+Notes:
+
+Selecting an event applies the manual override. The control is read-only without edit permission or an SCM event group. SCM and SRM cannot use the same exclusive event group. Clear Override displays a spinner and is disabled while processing.
+
+Selecting an event applies the manual override. The control is read-only without edit permission or an SCM event group. SCM and SRM cannot use the same exclusive event group. Clear Override displays a spinner and is disabled while processing.
+
+Manual override applied by the current user show with a yellow background with bold text.
+
+Manual override applied by the current user show with a yellow background with bold text.
+
+Manual override applied by another user show with an orange background.
+
+Manual override applied by another user show with an orange background.
+
+The Clear Override button is hidden when no manual override remains.
+
+The Clear Override button is hidden when no manual override remains.
+
+Clearing a manual override does not disable or delete the scheduled event.
+
+Clearing a manual override does not disable or delete the scheduled event.
+
+Tile Notes
+
+Pricing adjustments can be made at the stream level or symbol level.
+
+Pricing adjustments can be made at the stream level or symbol level.
+
+Core stream rows support adjustments such as spread multiplier, max amount, skew percentage, and status.
+
+Core stream rows support adjustments such as spread multiplier, max amount, skew percentage, and status.
+
+Taker stream rows support active, non-persistent adjustments such as spread multiplier, max amount, and status.
+
+Taker stream rows support active, non-persistent adjustments such as spread multiplier, max amount, and status.
+
+The Bid / Ask show the incoming comparison prices.
+
+The Bid / Ask show the incoming comparison prices.
+
+The Bid (Out) / Ask (Out) show the prices that the SRM publishes after applying the configured pricing model and runtime adjustments.
+
+The Bid (Out) / Ask (Out) show the prices that the SRM publishes after applying the configured pricing model and runtime adjustments.
+
+The remaining columns explain why the output prices differ. For example, because of a spread multiplier, skew, extrapolation, maximum amount, or an active scheduled event.
+
+The remaining columns explain why the output prices differ. For example, because of a spread multiplier, skew, extrapolation, maximum amount, or an active scheduled event.
+
+You can use tabs to switch between the core stream and related taker streams, or add tabs for the streams you want to monitor and adjust. Each tab displays the pricing and available controls for the selected stream. Outgoing rates with your pricing adjustments are shown in the Bid (Out) and Ask (Out) columns, which are dynamically updated as you make changes in the grid.
+
+Adding Tabs
+
+Click + to add a new Spot Rate Manager tab and select the streams you want to view.
+
+Click + to add a new Spot Rate Manager tab and select the streams you want to view.
+
+Renaming Tabs
+
+Double-click on a tab to rename it. You can also edit a tab name from the Configure Tab Filters window.
+
+Removing Tabs
+
+Hover over a tab and click  to remove a tab.
+
+Filtering Tabs
+
+Hover over a tab and click Filter to the right side of a tab to select or deselect currencies and update the filter.
+
+Click Apply to save changes.
+
+Rearrange Tabs & Columns
+
+Change the order of your tabs and columns by dragging and dropping them.
+
+Show or Hide Columns
+
+To show or hide columns on all tabs, click Columns on the right side of the top right corner of the tile. This opens a list of columns you can select or deselect to view on the tile.
+
+To show or hide columns on all tabs, click Columns on the right side of the top right corner of the tile. This opens a list of columns you can select or deselect to view on the tile.
+
+Click Columns again to close the list.
+
+Click Columns again to close the list.
+
+Note: This setting applies to all tabs. It cannot be customized for each separate tab.

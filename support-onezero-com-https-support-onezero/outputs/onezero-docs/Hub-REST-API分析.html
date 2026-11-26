@@ -1,0 +1,169 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Hub-REST-API分析</title><style>body{font:16px/1.7 system-ui;max-width:1250px;margin:35px auto;padding:0 24px;color:#203c50}h1,h2,h3{line-height:1.3;color:#103b58}table{border-collapse:collapse;display:block;overflow:auto;width:100%;font-size:14px}th,td{border:1px solid #ccdce6;padding:8px 12px;text-align:left;vertical-align:top}th{background:#edf4f8}a{color:#1469a0}pre{background:#eef4f7;padding:20px;white-space:pre-wrap}code{font-family:ui-monospace,monospace}blockquote{border-left:4px solid #bcd3e1;padding-left:15px}</style><a href="index.html">← 文档索引</a><h1>oneZero Hub REST API 与配置能力分析</h1>
+<p>核对日期：2026-11-04（Asia/Shanghai）。来源：登录后的官方 Client Portal、Online Help、Document Library，以及下载的 Swagger 2.0 规范 <strong>10.18.0-v1.39</strong>。本报告是文档分析，未连接实际 Hub 实例验证权限、许可证或配置生效行为。</p>
+<h2>当前结论</h2>
+<p><strong>REST API 能承担大部分 Hub 配置管理、行情与风险查询，以及部分运行时控制；现有文档还不足以确认所有 Hub UI 功能均有稳定、细分的 REST 接口。</strong></p>
+<p>官方提供两层配置接口：</p>
+<ol>
+<li><code>/api/rest/settings/...</code>：有明确资源和字段 schema 的配置接口，是官方建议优先使用的方式。</li>
+<li><code>/api/rest/hub-settings</code>、<code>/api/rest/hub-settings/{SettingsID}</code> 及 <code>/api/rest/hub-settings-schema</code>：文档说明可读取和保存全部 Hub 管理的设置。它们要求按设置文件提交完整结构，结构不保证跨 Hub 版本稳定，需要实际 Hub 返回的 schema 才能确定具体覆盖范围。</li>
+</ol>
+<p>重要证据边界：原始 <code>hub-settings</code>、<code>hub-settings-schema</code>、配置批处理 <code>/settings</code> 和 <code>/api/token</code> 写在规范的说明章节中，但未作为独立操作列入本次文件的 <code>paths</code>。因此不能仅靠 Swagger 自动生成客户端来获得这部分功能，也不能将文档宣称的“全部设置”当成当前租户已经实测的结论。</p>
+<h2>已保存资料与完整性</h2>
+<ul>
+<li>已下载 <strong>1027 个 HTML 文档</strong>，另保存 <strong>105 篇门户发布说明</strong>。</li>
+<li>已下载 <strong>64 个 PDF 文件</strong>（按内容哈希去重 63 份），共 <strong>1398 页</strong>，均成功解析；另有 9 个 CSV 样例与 1 个 XLSX。</li>
+<li>已下载 REST 页面列出的全部 <strong>55 个规范版本</strong>；公开列表首项为 <strong>10.18.0-v1.39</strong>。本报告的 191 个路径、376 个操作、259 个 Settings 操作与 43 类资源，均针对这一版本。</li>
+<li>最新公开 Hub 发布说明为 <strong>10.19.0（2026 年 11 月）</strong>，但 REST 版本列表尚未列出 10.19 的规范。该发布说明明确新增 MarginPlus Commission Profiles 的 REST 管理，不能据 10.18 schema 的缺失判断后续版本不支持。</li>
+<li>原始 Hub 索引 <strong>605/605</strong> 篇正文取得；各帮助系统官方导航合计 <strong>1013/1014</strong> 个不同主题取得。仍有 1 个正式导航主题返回错误，详情见 <code>抓取完整性与失效链接.md</code>。</li>
+<li>已整理 <strong>36 个 Hub 一级设置模块</strong>与 <strong>232 篇设置主题</strong>的 API 对应矩阵，见 <code>Hub功能与API覆盖矩阵.md</code>。</li>
+<li>已生成 43 类资源的 <strong>615 条字段路径</strong>说明。不同资源中重复字段分别保留。</li>
+<li>可从 <code>index.html</code> 搜索正文、PDF 提取文本和发布说明，并直接打开离线阅读页。原始文件位于 <code>source/</code>，成功/失败清单位于 <code>download-manifest.json</code>。</li>
+</ul>
+<h2>配置能力对应</h2>
+<p>以下路径均以 <code>/api/rest</code> 为前缀。“需原始 schema 核对”表示没有在本次规范中确认到完整的细分资源，不能理解为该功能完全不支持 API。</p>
+<table>
+<thead>
+<tr>
+<th>Hub 功能</th>
+<th>文档中确认的 REST 通道</th>
+<th>判断与边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>订单路由和 A/B Book 分配</td>
+<td><code>/settings/order-routing-mapping</code>、<code>/settings/order-routing-profile</code>，对应 profiles 与 Broker 子资源</td>
+<td>支持配置规则、对冲比例、数量约束、同步/异步对冲与 Warehouse 等参数。规则按顺序匹配，顺序本身属于业务配置。</td>
+</tr>
+<tr>
+<td>Gap Level/滑点与报价执行保护</td>
+<td><code>/settings/gap-level-mapping</code>、<code>/settings/gap-level-profile</code>，对应 profiles 与 Broker 子资源</td>
+<td>有完整资源操作及字段。</td>
+</tr>
+<tr>
+<td>Maker Pool 与 Maker Stream 规则</td>
+<td><code>/settings/maker-pools</code>、<code>/settings/maker-stream-rules</code></td>
+<td>配置流动性池、过滤、排序、流与品种映射等。</td>
+</tr>
+<tr>
+<td>Price Channel/定价规则</td>
+<td><code>/settings/price-channel-rule</code>、<code>/settings/price-channel-rule/profiles</code> 及嵌套 settings</td>
+<td>有标准配置资源；相关 Taker Spread、Volume Band 等设置的精确归属仍须结合品种设置和实例 schema 核对。</td>
+</tr>
+<tr>
+<td>风险 Skew</td>
+<td><code>/settings/skew-profile</code> 及 <code>/{profileId}/rules</code></td>
+<td>支持 Skew 配置；另有 Portfolio Skew Positions 查询。</td>
+</tr>
+<tr>
+<td>Portfolio 与系统化对冲</td>
+<td><code>/settings/portfolio</code>、<code>/settings/systematic-hedging-profile</code>、<code>/settings/systematic-hedge-trade-profile</code> 及 buckets</td>
+<td>配置与运行时持仓、Bucket 修改、手动触发对冲分属不同接口。</td>
+</tr>
+<tr>
+<td>信用限额</td>
+<td><code>/settings/credit-group</code>，<code>/credit-group/{id}/positions</code></td>
+<td>配置 Credit Group 并查询风险持仓。Prime Broker Controls 的完整字段须原始 schema 核对。</td>
+</tr>
+<tr>
+<td>Margin Account 系统</td>
+<td><code>/settings/margin-*</code> 的账户、基准利率、佣金、转换率、Margin、Risk、Swaps、Entity 与 Taker Login 资源</td>
+<td>配置覆盖较细；另有账本、持仓、行情和交易接口。</td>
+</tr>
+<tr>
+<td>MarginPlus</td>
+<td><code>/settings/marginplus-*</code> 的账户、组、保证金、点差、Swaps、品种权限</td>
+<td>同时有账户管理、订单/持仓、账本、报表与事件接口。</td>
+</tr>
+<tr>
+<td>用户权限组</td>
+<td><code>/settings/permission-groups</code></td>
+<td>支持组权限配置；不应据此推断任意 Hub 用户管理操作都已提供。</td>
+</tr>
+<tr>
+<td>品种/合成品种/Index</td>
+<td><code>/settings/index-instrument-definitions</code>、<code>/settings/symbol-display-settings</code>、<code>/core-symbol</code>；其他依赖 raw settings</td>
+<td>Index 定义和展示设置有细分资源；常规品种与所有 Instrument 字段需实际 schema 核对。</td>
+</tr>
+<tr>
+<td>Maker/Taker 连接与状态</td>
+<td><code>/maker</code>、<code>/maker/{id}</code>、Maker Symbols、Commands、Killswitch；<code>/taker</code>、Taker Symbols</td>
+<td>可以查询及部分运行时修改；完整 Adapter 启动配置需 raw settings 核对。</td>
+</tr>
+<tr>
+<td>Pricing Algo</td>
+<td><code>/pricing-algo-settings</code> GET/PATCH</td>
+<td>可读写 Algo Maker/Taker 配置数组；插件代码、SDK 开发与部署属于其他流程。</td>
+</tr>
+<tr>
+<td>Event Schedule</td>
+<td><code>/event-schedule/active</code>、<code>/event-schedule/manual</code></td>
+<td>确认的是活动事件查询及手动激活记录管理；完整计划配置需 schema 核对。</td>
+</tr>
+<tr>
+<td>RFQ</td>
+<td><code>/rfq-request-*</code>、<code>/rfq-cancel-*</code>、暂停/恢复报价接口</td>
+<td>支持 Taker/Portfolio RFQ 操作；RFQ UI 的全部展示与工作流不等于配置接口。</td>
+</tr>
+<tr>
+<td>风险、报价、敞口与状态</td>
+<td><code>/quotes</code>、<code>/multileg-quotes</code>、<code>/symbol-exposure</code>、<code>/currency-exposure</code>、Portfolio 多类 Positions、<code>/module-status</code></td>
+<td>查询与运行时功能独立于 Settings CRUD。</td>
+</tr>
+<tr>
+<td>Common、Behavior、Hub App、Web UI、System、Scheduled Settings</td>
+<td>说明章节的 <code>/hub-settings</code>、<code>/hub-settings-schema</code></td>
+<td>本次未确认全部细分 REST 资源；应导出实例 schema 逐项比对。</td>
+</tr>
+<tr>
+<td>Spot Rate Manager、Swap Curve Manager、Taker Order Depletion、Stream &amp; Symbol Attributes、Hybrid Maker、Match Maker、Trade Capture、Post Trade Reporter</td>
+<td>raw settings 入口需实例验证</td>
+<td>文档目录有对应功能，但不能据目录或接口名认定完整字段覆盖。</td>
+</tr>
+<tr>
+<td>OmniPlugin、OmniGateway、MT4/MT5 Remote Server Plugin</td>
+<td>独立帮助及开发者文档</td>
+<td>不能将 Hub 配置 API 当成 MT4/MT5 插件安装、部署和全部外部平台配置接口。</td>
+</tr>
+<tr>
+<td>Dashboards、Service Tiles、Data Source、监管报表</td>
+<td>状态与查询接口覆盖部分数据；另有独立文档</td>
+<td>UI 布局、分析产品和报表投递是否可自动化，需要各自接口与许可证核对。</td>
+</tr>
+</tbody>
+</table>
+<h2>认证与接入</h2>
+<p>支持门户账号和实际 Hub REST 账号是两个服务的账号体系。本次只用门户登录读取文档；没有获取或验证 Hub REST 凭据。</p>
+<p>文档要求在实际 Hub 的 Web UI Admin 中配置 REST 专用用户与组，组开启 <code>REST Access</code>，并根据使用场景配置权限；若要操作 Hub Settings，还需属于 <code>WebAdmin</code>。部分配置 GET 接口也允许开启 View Only Mode 的 Admin。</p>
+<p>认证方式是 OAuth 2.0 Resource Owner Password Credentials：向 <code>https://&lt;Hub Web Server&gt;/api/token</code> 发送表单 <code>grant_type=password</code>、<code>username</code>、<code>password</code>、<code>rest_version</code>。随后使用 <code>Authorization: Bearer &lt;access_token&gt;</code>。</p>
+<p>本次公开 REST 列表首项的 Hub/API 组合是 <code>10.18.0-v1.39</code>（另有 Hub 10.19 发布说明，但未列出对应 Swagger）；token 中 <code>rest_version</code> 是 API 版本号（例如 <code>1.39</code>），实际应匹配目标 Hub 支持版本。文档说明 token 24 小时失效，并返回 <code>expires_in</code>；客户端应按实际返回值续取。</p>
+<p>规范说明 REST 服务本身不原生提供 SSL，非受保护网络应使用如 STUNNEL 的加密封装。虽然 schema 的 <code>schemes</code> 同时列出 HTTPS 与 HTTP，部署时仍需确认实际 Hub TLS 终止位置与证书。</p>
+<h2>配置更新的正确流程</h2>
+<ol>
+<li>查询 Hub 版本，取得 schema、权限和可用资源；先备份磁盘设置与当前生效设置。</li>
+<li>GET 配置并保留 ETag。集合接口的 <code>appliedSettings=false</code>（默认）返回磁盘最新设置；<code>true</code> 返回已应用到内存的设置。</li>
+<li>局部修改使用 PATCH；PUT 会替换整个资源，未提交的字段会恢复默认值。创建使用 POST，ID 由 Hub 分配。</li>
+<li>并发修改使用 <code>If-Match</code>。资源被其他客户端改动时应处理 412，而不是直接覆盖。</li>
+<li>POST 按文档要求带 <code>Idempotency-Key</code>；同一次请求重试复用同一个键。文档规定键 48 小时后过期。</li>
+<li>多项配置可使用说明章节中的 POST <code>/api/rest/settings</code> 批处理，按顺序执行，失败整体回滚；此端点未列入本次 <code>paths</code>，接入前需实例验证。</li>
+<li>保存后，动态配置可使用 POST <code>/api/rest/admin/command/apply-dynamic-settings</code> 加载应用，或文档说明的 raw settings <code>applyDynamic=true</code>。非动态配置可能需要维护窗口重启。</li>
+<li>再次 GET <code>appliedSettings=true</code> 与状态接口，验证生效。保存成功不等于所有字段已经运行生效。</li>
+</ol>
+<p>订单/规则集合中 <code>_order</code> 为从零开始的顺序。涉及多条重排时，文档建议批处理按升序提交。价格、数量等 <code>decimal128</code> 字段通过 JSON 字符串传输，应保持字符串精度。</p>
+<h2>接入建议与尚需验证的项目</h2>
+<p>如果目标是从 CRM/管理后台统一配置 Hub，可以以 43 类细分 Settings 资源为第一阶段，配套版本检测、权限分组、ETag、幂等、配置差异审阅与生效状态验证；其余设置用原始 schema 通道逐项补齐。</p>
+<p>要确认“Hub 里面的所有功能都能通过 API 配置”，还需要：目标 Hub URL/版本、只读 REST 账号或脱敏的 <code>hub-settings-schema</code> 与设置导出、已启用 Adapter/模块与许可证清单，并将 Online Help 的配置项逐个映射到实际 schema。当前未做任何实际 Hub 配置变更，也未调用密码修改、交易或重启操作。</p>
+<h2>本地文件</h2>
+<ul>
+<li><code>rest-api/10.18.0-v1.39.json</code>：官方完整规范。</li>
+<li><code>rest-api/api-guide.md</code>：原始说明章节，含认证、并发、幂等、批处理、raw settings 和版本日志。</li>
+<li><code>rest-api/operation-index.md</code>、<code>operations.json</code>：376 个操作的索引与完整对象。</li>
+<li><code>rest-api/settings-field-catalog.md</code>、<code>settings-resources.json</code>：43 类资源及字段。</li>
+<li><code>online-help/topic-index.json</code>：605 个主题的标题与原始链接。</li>
+<li><code>library/document-index.json</code>：文档库入口清单。</li>
+<li><code>library/*.html</code> 与 <code>*_files/</code>：通过 Chrome 保存的页面及其配套资源。</li>
+<li><code>online-help/*.txt</code>：已保存帮助页面的正文提取。</li>
+</ul>
+<h2>最新版本对接前需要补齐的内容</h2>
+<p>Hub 10.19 发布说明新增 Forward Strips、软交易截止时间、按 USD 基础货币对分解远期风险、不对称 Volume Bands，以及 MarginPlus Commission Profiles REST 管理。其具体字段和端点路径不能从 10.18 Swagger 推测，接入时应从目标 Hub 获取 schema 或对应版本规范。</p>
+<p>这些更新进一步说明：可以使用原始设置通道覆盖更多配置，但“所有配置文件”不等于“所有界面功能、交易动作、安装部署与外部系统操作”。应按目标 Hub 版本、许可证和权限逐项确认。</p></html>

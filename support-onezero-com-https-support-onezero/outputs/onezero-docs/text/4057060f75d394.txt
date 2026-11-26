@@ -1,0 +1,36 @@
+# MarginPlus Good Till Time
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusTickets/MarginPlusGoodTillTime.htm
+
+MarginPlus Good Till Time
+
+Good Till Time (GTT) is an optional time and date limit that clients can add to pending Limit and Stop Limit orders in MarginPlus. If the ticket reaches the GTT without being filled, MarginPlus cancels it.
+
+GTT Ticket Behavior: If a ticket reaches the GTT without entering an Activating Open state, the ticket state changes to Canceled Open.
+
+If a ticket with a GTT has a status of Activating Open when the GTT is reached, it is not cancelled. It follows the regular MarginPlus ticket workflow.
+
+Notes:
+
+GTT values are always in UTC time.
+
+GTT values are always in UTC time.
+
+The GTT value must be set to a time and date in the future.
+
+The GTT value must be set to a time and date in the future.
+
+Example: Activating Open Ticket Reaches GTT
+
+Ticket Opened: A client opens a ticket on 2024-07-11 at 10:00 UTC. The ticket has a GTT set to 2024-07-12 at 17:00 UTC.
+
+Activating Open: The ticket progresses to Activating Open on 2024-07- 12 at 16:59 UTC. When the GTT is reached at 17:00 UTC, the ticket is not cancelled, as it has already progressed to an Activating Open status before the GTT. It continues to an open or rejected state depending on the result returned from the execution.
+
+Result: The ticket follows the normal MarginPlus workflow for its order type.
+
+Modify or Remove a Good Till Time Value
+
+Modify: A client can add or modify a Good Till Time (GTT) value on existing limit and stop limit orders in a Pending Open state. Once a GTT value is added to or edited in an existing ticket, if the new attempt passes validation, the ticket follows the regular GTT workflow.
+
+Remove: A client can remove a GTT value from existing limit and stop limit orders in a Pending Open state. The ticket then no longer adheres to any GTT setting. If the client decides to add a new GTT value to the ticket, as long as the new attempt passes validation, the ticket follows the standard GTT process.
+
+Note: Any modifications to the GTT value are recorded in the Hub logs for audit history.

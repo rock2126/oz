@@ -1,0 +1,604 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Maker Trades View Schema</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Maker Trades View Schema</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/MakerTradesView/MakerTradesView_Schema.htm">https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/MakerTradesView/MakerTradesView_Schema.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor99"></a>Maker Trades View Schema</h1>
+                                        <p>The following table shows the database schema for the external Trades View:</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1"><span>Field</span>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                        <p>Type</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Version</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">trade_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">bigint</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">B-tree indexed primary key.<br>Ex: 1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">execution_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">B-Tree indexed.<br>Ex: 1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">order_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">B-Tree indexed.<br>Ex: 1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_trade_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: "Trusted Liquidity One"</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">trade_time</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">timestamp(6) without time zone</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">B-Tree indexed<br>Ex: 2016-04-15 19:15:19.477</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">value_roll_time_utc</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">timestamp(6) without time zone</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The UTC time at which this fill’s value date (i.e. settlement date) has been reached.
+<br>The date portion of this field is most accurate representation of the “value date” for this fill. For example, this will contain a calculated valid value date even if the maker did not supply one. For this reason it is recommended that this be used instead of maker_value_date for most practical purposes.
+<br><b>Note:</b> this may be “1970-1-1 00::00:00” if the trade did not execute successfully; e.g. if the trade was rejected with no volume filled, or if an internal error was encountered during processing.<br>Ex: 2016-04-19 21:00:00</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_side</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Value</th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">0</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">None</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">1</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Buy</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">2</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">Sell</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_filled_volume</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">numeric(24,8)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: 1000.0000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><a name="kanchor100"></a>core_symbol</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><a name="kanchor101"></a><a name="kanchor102"></a>Ex: "EUR/USD"</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_executed_price</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">numeric(24,8)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: 1.12345</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><a name="kanchor103"></a>taker_executed_price</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">numeric(24,8)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: 1.12345</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_symbol</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: "EUR/USD"</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_order_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: "OZ-1"</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_mt_order_type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Value</th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">0</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">None</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">1</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">IE Open</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">2</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Req Open</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">3</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Mk Open</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">4</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Pending Open</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">5</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">IE Close</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">6</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Req Close</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">7</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Mk Close</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">8</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Modify</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">9</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Delete</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">10</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Close By</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">11</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Close All</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">12</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Entry Limit</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">13</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Activate SL</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">14</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Activate TP</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">15</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Activate SO</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">16</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Activate STOPLIMIT</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">17</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Activate Close</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">18</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Broker Open</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">19</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Broker Close</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">20</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Broker Modify</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">21</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Broker Delete</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">22</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Broker Activate</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">23</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Entry Stop</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">24</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">(MT5 only) Exchange Open</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">25</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">(MT5 only) Exchange Close</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_symbol</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: "EURUSD-fix"</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_order_side</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Value</th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">0</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">None</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">1</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Buy</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">2</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">Sell</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_order_type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Value</th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">0</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">None</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">1</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Market</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">2</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Limit</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">3</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Stop</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">4</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">Previously Quoted</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_created_time</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">timestamp(6) without time zone</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: 2016-04-15 19:15:19.45323</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p class="strikethrough">taker_name</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p class="strikethrough">character varying</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p class="strikethrough">Ex: "Taker_12345"</p>
+                                                        <p>This field was renamed to taker_connection_name starting in Maker Trades View Version 1.1</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p class="strikethrough">1.0 - 1.6</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p class="strikethrough">maker_name</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p class="strikethrough">character varying</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p class="strikethrough">Ex: "Maker1"</p>
+                                                        <p>This field was renamed to maker_stream_name starting in Maker Trades View Version 1.1</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p class="strikethrough">1.0 - 1.6</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_login</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: "TestUser"</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">trade_date</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">date</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: 2016-04-15</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_mt_group</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: "Group1"</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">request_type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Value</th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">0</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">None</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">1</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Taker Adapter</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">2</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Adjustment</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">3</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Broker</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">4</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Auto Liquidation</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">5</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Swap</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">6</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">Taker API</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">annotation_flags</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">A value consisting of the following bit flags are OR'd together:<br><table class="TableStyle-SimpleSquare" cellspacing="0"><col class="TableStyle-SimpleSquare-Column-Column1"><col class="TableStyle-SimpleSquare-Column-Column2"><thead><tr class="TableStyle-SimpleSquare-Head-Header1"><th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Value</th><th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th></tr></thead><tbody><tr class="TableStyle-SimpleSquare-Body-Body1"><td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">1</td><td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"><a name="kanchor104"></a>Failover</td></tr><tr class="TableStyle-SimpleSquare-Body-Body1"><td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">2</td><td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"><a name="kanchor105"></a><a name="kanchor106"></a>Simple Aggregation</td></tr><tr class="TableStyle-SimpleSquare-Body-Body1"><td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">4</td><td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"><a name="kanchor107"></a>Advanced Aggregation</td></tr><tr class="TableStyle-SimpleSquare-Body-Body1"><td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">8</td><td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"><a name="kanchor108"></a>Risk Management</td></tr><tr class="TableStyle-SimpleSquare-Body-Body1"><td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">16</td><td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"><a name="kanchor109"></a><a name="kanchor110"></a>Associated with Margin Account</td></tr><tr class="TableStyle-SimpleSquare-Body-Body1"><td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">32</td><td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">Warehoused</td></tr></tbody></table></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">term_currency</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Ex: </p>
+                                                        <ul class="OZlist">
+                                                            <li>"Provider1"</li>
+                                                            <li>"Bank of Valhalla"</li>
+                                                            <li>"LokiMarkets;Bank of Valhalla;ThorBank"</li>
+                                                        </ul>
+                                                        <p>Notes:</p>
+                                                        <ul class="OZlist">
+                                                            <li>May be empty</li>
+                                                            <li>When used with makers that support intermediate fills, it is expected that this will contain a single provider. Otherwise, it may contain an arbitrary string, since its value usually comes directly from the maker. In some aggregated liquidity scenarios it could also contain a semicolon-delimited list of providers.</li>
+                                                        </ul>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">provider_trade_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The provider's trade ID for the fill as specified by the maker. <p>Ex:</p><ul class="OZlist"><li>"e4dc6228-2b1a-42a8-bed2-12d84c9cb2bd"</li><li>"12"</li><li>"12; 13; 14"</li></ul><p>Notes:</p><ul class="OZlist"><li>May be empty</li><li>When used with makers that support intermediate fills, it is expected that this will contain a single provider trade ID. Otherwise, it may contain an arbitrary string, since its value usually comes directly from the maker. In some aggregated liquidity scenarios it could also contain a semicolon-delimited list of providers. </li></ul></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">provider_executed_price</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">numeric(24,8)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The provider executed price for the fill as specified by the maker.<p>Ex: 1.12345</p><p>Notes:</p><ul class="OZlist"><li>May be null</li><li>When used with makers that support intermediate fills, it is expected that this will contain a single provider executed price. Otherwise, it may contain an arbitrary string, since its value usually comes directly from the maker. In some aggregated liquidity scenarios it could also contain a semicolon-delimited list of providers. </li></ul></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">trade_request_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">bigint</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>B-Tree indexed.</p>
+                                                        <p>Ex: 9223372036854775807</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.0+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_connection_name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: “Taker_12345”</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.1+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_stream_name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: “Maker1”</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.1+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_entity_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">uuid</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">01234567-8901-2345-6789-012345678901</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.2+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_entity_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">uuid</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">12345678-9012-3456-7890-123456789012</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.2+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_portfolio_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">bigint</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Portfolio Id of the maker</p>
+                                                        <p>Ex: 3 or NULL</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.3+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_portfolio_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">bigint</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Portfolio Id of the taker</p>
+                                                        <p>Ex: 12 or NULL</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.3+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">broker_portfolio_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">bigint</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Portfolio Id of the broker</p>
+                                                        <p>Ex: 1 or NULL</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.3+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><a name="kanchor111"></a>instrument_type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <table class="TableStyle-NoShadeSimpleSquare" cellspacing="0">
+                                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                                            <thead>
+                                                                <tr class="TableStyle-NoShadeSimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Value</th>
+                                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadD-Column2-Header1">Flag</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">0</td>
+                                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyD-Column2-Body1">NA</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">1</td>
+                                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyD-Column2-Body1">Outright</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">2</td>
+                                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyD-Column2-Body1">NDF</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">3</td>
+                                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyA-Column2-Body1">Futures</td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.4+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">fixing_roll_time_utc</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">timestamp(6) without time zone</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">UTC market end-of-day for the fixing date.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.4+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">forward_price_delta</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">numeric(24,8)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The price delta from the spot price to the all-in price.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.4+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">instrument_asset_base_currency</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex. "AUD"</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.4+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">instrument_asset_term_currency</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex. "CAD"</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.4+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_credit_entity_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">uuid</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The maker credit entity identifier.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.5+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">asset_class</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See <a href="893c58e258e7a7.html">Asset Classes</a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.6+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">tenor_value</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">See <a href="d44a462532bcdc.html">Tenor Values</a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">1.6+</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </article></html>

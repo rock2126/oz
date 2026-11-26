@@ -1,0 +1,104 @@
+# Setting Up an Inverted Filter
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/QuoteFilters/InvertedFilters/InvertedFilter_Settings.htm
+
+Setting Up an Inverted Filter
+
+You can configure multiple quote filter settings for each Maker. Use the Inverted Filter settings to scan quotes and identify when the spread of the best bid/best offer is inverted.
+
+Settings can be applied to one core symbol or to a symbol group path to cover multiple symbols.
+
+Note: Settings are arranged in a hierarchy, which means that they are executed from the top (or first row) down.
+
+To configure Inverted Book Filter Mappings:
+
+Open the Hub web-based application.
+
+Click Settings >> Symbol Settings from the dropdown menu.
+
+Scroll to Inverted Book Filter Configuration and expand the section.
+
+Click Add Row and configure the settings as follows:
+
+Settings Description
+
+Settings
+
+Description
+
+Maker Stream ID Select the Maker, on which to apply Inverted quote filtering, from the dropdown.
+
+Maker Stream ID
+
+Select the Maker, on which to apply Inverted quote filtering, from the dropdown.
+
+Core Symbol Select the core symbol on which to apply Inverted quote filtering, from the dropdown. Guideline: regex and wildcard (*) are supported.
+
+Core Symbol
+
+Select the core symbol on which to apply Inverted quote filtering, from the dropdown.
+
+Guideline: regex and wildcard (*) are supported.
+
+Symbol Group Path Select the Symbol Group Path on which to filter. Guideline: Wildcard (*) is supported by itself, or within the path, e.g. BAML/MAJORS/
+
+Symbol Group Path
+
+Select the Symbol Group Path on which to filter.
+
+Guideline: Wildcard (*) is supported by itself, or within the path, e.g. BAML/MAJORS/
+
+Filter Name Type a unique and descriptive name for the Inverted filter. Guidelines: Alphanumeric characters are supported. Spaces are not supported.
+
+Filter Name
+
+Type a unique and descriptive name for the Inverted filter.
+
+Guidelines:
+
+Alphanumeric characters are supported.
+
+Spaces are not supported.
+
+Enabled Select to enable Inverted quote filtering.
+
+Select to enable Inverted quote filtering.
+
+Behavior Sets how the Hub handles quotes when an inversion is detected. Warning: Configuring both inverted filters and benchmark filters simultaneously may impact the available liquidity in the Hub. For further advice on optimal configuration of your filters, please reach out to your oneZero support team. Options include: None: If an inversion is detected, quotes are prevented from being propagated any further in the quote pipeline. . Strip Quote: If an inversion is detected, then both bid and ask quotes are disabled. Requires at least two liquidity providers streaming quotes for the selected core symbol. Use Last Quote: If an inversion is detected, the quote with the oldest received time is disabled. If both sides have an equal received time, both quotes are disabled. Requires at least two liquidity providers streaming quotes for the selected core symbol. Use Closest Quote: If an inversion is detected, top-of-book quotes are compared to the next available layer. The top-of-book quote with the greatest delta from the quote of the next layer is disabled. If both sides have an equal delta, both quotes are disabled. Requires at least three liquidity providers streaming quotes for the selected core symbol; if only two are active then the Strip Quote behavior is used.
+
+Sets how the Hub handles quotes when an inversion is detected.
+
+Warning: Configuring both inverted filters and benchmark filters simultaneously may impact the available liquidity in the Hub. For further advice on optimal configuration of your filters, please reach out to your oneZero support team.
+
+Options include:
+
+None: If an inversion is detected, quotes are prevented from being propagated any further in the quote pipeline. .
+
+Strip Quote: If an inversion is detected, then both bid and ask quotes are disabled. Requires at least two liquidity providers streaming quotes for the selected core symbol.
+
+Use Last Quote: If an inversion is detected, the quote with the oldest received time is disabled. If both sides have an equal received time, both quotes are disabled. Requires at least two liquidity providers streaming quotes for the selected core symbol.
+
+Use Closest Quote: If an inversion is detected, top-of-book quotes are compared to the next available layer. The top-of-book quote with the greatest delta from the quote of the next layer is disabled. If both sides have an equal delta, both quotes are disabled. Requires at least three liquidity providers streaming quotes for the selected core symbol; if only two are active then the Strip Quote behavior is used.
+
+Minimum Spread Check Value Enter a value specified in points. This is the inversion tolerance that the Broker is willing to accept. An inverted spread is always negative, so this is a "less than" check against the value. Guidelines: If the Top-of-Book spread for a quote is less than the value, the quote deactivates. Value must be '0' or less. Only inverted quotes with a spread less than '0' are checked.
+
+Enter a value specified in points. This is the inversion tolerance that the Broker is willing to accept. An inverted spread is always negative, so this is a "less than" check against the value.
+
+Guidelines:
+
+If the Top-of-Book spread for a quote is less than the value, the quote deactivates.
+
+Value must be '0' or less.
+
+Only inverted quotes with a spread less than '0' are checked.
+
+Duration Enter a value that sets the time period for when the Hub tracks a Maker's quotes after the inversion is detected. If the Maker is inverted on one side of the book, against multiple Makers on the other side of the book, and is inverted for the configured time period, then quotes from the Maker Stream for the core symbol are disabled. Note: Requires a minimum of 3 liquidity providers for streaming quotes for the selected symbol.
+
+Enter a value that sets the time period for when the Hub tracks a Maker's quotes after the inversion is detected. If the Maker is inverted on one side of the book, against multiple Makers on the other side of the book, and is inverted for the configured time period, then quotes from the Maker Stream for the core symbol are disabled.
+
+Note: Requires a minimum of 3 liquidity providers for streaming quotes for the selected symbol.
+
+Deactivation Alert Threshold Enter a value to indicate the number of filtered quotes, which, when exceeded, triggers an alert message. Guideline: Disabled if set to 0.
+
+Enter a value to indicate the number of filtered quotes, which, when exceeded, triggers an alert message.
+
+Guideline: Disabled if set to 0.

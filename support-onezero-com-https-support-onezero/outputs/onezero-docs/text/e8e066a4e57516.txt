@@ -1,0 +1,150 @@
+# Inverted Book Filter Configuration | Mappings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Maker%20Related%20Settings/Maker%20Quote%20Filtering%20Settings/InvertedMakerFilter_Configuration_Mappings.htm
+
+Inverted Book Filter Configuration | Mappings
+
+You can configure multiple inverted profiles on which to compare current quotes against one or more Makers' quotes.
+
+Note: Settings are arranged in a hierarchy, which means that they are executed from the top (or first row) down.
+
+To access Inverted Book Filter Profiles:
+
+Navigate to Settings.
+
+Choose Symbol Settings from the dropdown.
+
+Scroll to the Maker Related Settings section.
+
+Scroll to the Maker Quote Filter Behavior Settings section.
+
+Expand the Inverted Book Filter Configuration > Mappings section.
+
+Inverted Quote Filters must have at least one profile. Profiles can be scheduled in Scheduled Settings.
+
+To add a profile:
+
+Click  to add a new profile.
+
+Click  to name the profile.
+
+Rename the profile and click OK.
+
+To duplicate a profile:
+
+Click  on the profile you want to duplicate.
+
+A duplicate profile titled "New Profile" is created at the end of the profile tabs.
+
+To delete a profile:
+
+Click  on the profile you want to delete.
+
+In the Confirm window, click Yes.
+
+Setting Description Value / Example
+
+Setting
+
+Description
+
+Value / Example
+
+Maker Stream ID Maker this rule applies to. Must match the Maker Stream ID field in Maker Adapter Settings. Note: This rule only applies to quotes from the maker stream. It does not filter out makers from the combined quote book. Wildcard and regular expressions are supported in this field. Examples: regex[<expr>] = match symbol to regular expression * = any symbol
+
+Maker Stream ID
+
+Maker this rule applies to. Must match the Maker Stream ID field in Maker Adapter Settings.
+
+Note: This rule only applies to quotes from the maker stream. It does not filter out makers from the combined quote book.
+
+Wildcard and regular expressions are supported in this field.
+
+Examples:
+
+regex[<expr>] = match symbol to regular expression
+
+* = any symbol
+
+Core Symbol Filters Core Symbols that match this rule. Examples: * = any symbol regex[<expr>] = match symbol to regular expression
+
+Core Symbol
+
+Filters Core Symbols that match this rule.
+
+Examples:
+
+* = any symbol
+
+regex[<expr>] = match symbol to regular expression
+
+Symbol Group Path Filters Core Symbols by their Symbol Group Path. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups. FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-broup of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+Filters Core Symbols by their Symbol Group Path.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups.
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-broup of FOREX (e.g. FOREX/BAML/MINOR)
+
+Filter Name Unique name to identify this mapping. Note: This setting is required for Inverted Maker Stream Filter functionality. Alphanumeric
+
+Filter Name
+
+Unique name to identify this mapping. Note: This setting is required for Inverted Maker Stream Filter functionality.
+
+Alphanumeric
+
+Enabled Enable inverted quote filtering for this mapping. Note: Inverted filters cannot be enabled simultaneously with Benchmark filter or a warning message displays. Boolean
+
+Enabled
+
+Enable inverted quote filtering for this mapping.
+
+Note: Inverted filters cannot be enabled simultaneously with Benchmark filter or a warning message displays.
+
+Boolean
+
+Behavior Determines how the Hub handles inverted quotes. Options: None Strip Quote: Both the bid and ask quotes are disabled. Use Last Quote: The quote with the oldest received time is disabled. If two quotes have an equal received time, both quotes are removed. Use Closest Quote: The bid and ask top-of-book quotes are compared to the next available layer. The top-of-book quote on the side with the greatest price difference is disabled. If both sides have an equal price difference, both quotes are removed. Requires at least three liquidity providers streaming quotes for the selected core symbol. If less than three providers are detected, then the Strip Quote model is used.
+
+Determines how the Hub handles inverted quotes.
+
+Options:
+
+None
+
+Strip Quote: Both the bid and ask quotes are disabled.
+
+Use Last Quote: The quote with the oldest received time is disabled. If two quotes have an equal received time, both quotes are removed.
+
+Use Closest Quote: The bid and ask top-of-book quotes are compared to the next available layer. The top-of-book quote on the side with the greatest price difference is disabled. If both sides have an equal price difference, both quotes are removed.
+
+Requires at least three liquidity providers streaming quotes for the selected core symbol. If less than three providers are detected, then the Strip Quote model is used.
+
+Minimum Spread Check Value Specified in points. If the top-of-book spread is inverted by more than this value, the filter is triggered. This is used if the a broker wants to enable a small additional spread tolerance before triggering the inversion filters, i.e. isInverted = ( ask - bid ) < -tolerance
+
+Specified in points. If the top-of-book spread is inverted by more than this value, the filter is triggered.
+
+This is used if the a broker wants to enable a small additional spread tolerance before triggering the inversion filters, i.e. isInverted = ( ask - bid ) < -tolerance
+
+Duration The period of time the Hub tracks the quotes after an inversion is detected. If a single liquidity provider is consistently inverted against at least two other liquidity providers during this period of time, the provider stream is considered bad and quotes for that core symbol from that maker stream are disabled. Once disabled, if inversions are not detected for 10 seconds, the provider automatically re-activates. Note: A minimum of three liquidity providers are required for streaming quotes for the selected symbol.
+
+The period of time the Hub tracks the quotes after an inversion is detected.
+
+If a single liquidity provider is consistently inverted against at least two other liquidity providers during this period of time, the provider stream is considered bad and quotes for that core symbol from that maker stream are disabled. Once disabled, if inversions are not detected for 10 seconds, the provider automatically re-activates.
+
+Note: A minimum of three liquidity providers are required for streaming quotes for the selected symbol.
+
+Deactivation Alert Threshold When the number of filtered quotes exceeds this level, an alert message is logged. Disabled When set to 0, the threshold is disabled. Integer
+
+Deactivation Alert Threshold
+
+When the number of filtered quotes exceeds this level, an alert message is logged. Disabled When set to 0, the threshold is disabled.
+
+Integer
+
+Excluded Maker IDs Excludes the specified maker from being processed by the inverted book filter. Quotes for that maker remain unchanged.

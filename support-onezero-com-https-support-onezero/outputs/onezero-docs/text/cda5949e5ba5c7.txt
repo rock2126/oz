@@ -1,0 +1,204 @@
+# Benchmark Filter Configuration | Profiles and Mappings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Maker%20Related%20Settings/Maker%20Quote%20Filtering%20Settings/BenchmarkFilter_Configuration_Mappings.htm
+
+Benchmark Filter Configuration | Profiles and Mappings
+
+You can configure multiple benchmark profiles on which to compare current quotes against one or more Makers' quotes. There are two primary quote check methods for filtering quotes:
+
+Average: Averages TOB quotes from selected Makers, then compares them against the current quote from the mapped symbol or symbols. If the current quote is outside of the specified delta, it is deactivated (or filtered).
+
+Compare: Compares each incoming quote to the TOB quotes of the Makers within the profile, using the delta, and the sample subset size. If a quote falls outside the range, it is deactivated.
+
+Note: Settings are arranged in a hierarchy, which means that they are executed from the top (or first row) down.
+
+Benchmark Quote Filters must have at least one profile. Profiles can be scheduled in Scheduled Settings.
+
+To add a profile:
+
+Click  to add a new profile.
+
+Click  to name the profile.
+
+Rename the profile and click OK.
+
+To duplicate a profile:
+
+Click  on the profile you want to duplicate.
+
+A duplicate profile titled "New Profile" is created at the end of the profile tabs.
+
+To delete a profile:
+
+Click  on the profile you want to delete.
+
+In the Confirm window, click Yes.
+
+Benchmark Profiles
+
+Settings Description Value / Example
+
+Settings
+
+Description
+
+Value / Example
+
+Name Unique name for the Benchmark Profile. Alphanumeric
+
+Name
+
+Unique name for the Benchmark Profile.
+
+Alphanumeric
+
+Maker Stream ID Defines the quote Makers used to create the Benchmark Profile for the filter. Alphanumeric
+
+Maker Stream ID
+
+Defines the quote Makers used to create the Benchmark Profile for the filter.
+
+Alphanumeric
+
+Mappings
+
+Setting Description Value / Example
+
+Setting
+
+Description
+
+Value / Example
+
+Maker Stream ID Maker this rule applies to. Must match the Maker Stream ID field in Maker Adapter Settings. Wildcard and regular expressions are supported in this field. Examples: regex[<expr>] = match symbol to regular expression * = any symbol
+
+Maker Stream ID
+
+Maker this rule applies to. Must match the Maker Stream ID field in Maker Adapter Settings. Wildcard and regular expressions are supported in this field.
+
+Examples:
+
+regex[<expr>] = match symbol to regular expression
+
+* = any symbol
+
+Core Symbol Filters Core Symbols that match this rule. Examples: * = any symbol regex[<expr>] = match symbol to regular expression
+
+Core Symbol
+
+Filters Core Symbols that match this rule.
+
+Examples:
+
+* = any symbol
+
+regex[<expr>] = match symbol to regular expression
+
+Symbol Group Path Filters Core Symbols by their Symbol Group Path. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups. FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-broup of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+Filters Core Symbols by their Symbol Group Path.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups.
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-broup of FOREX (e.g. FOREX/BAML/MINOR)
+
+Filter Name Unique name to identify this mapping. This setting is required for Single Maker Stream Filter functionality. Alphanumeric
+
+Filter Name
+
+Unique name to identify this mapping. This setting is required for Single Maker Stream Filter functionality.
+
+Alphanumeric
+
+Enabled Enable benchmark quote filtering for this mapping. Note: Benchmark filters cannot be enabled simultaneously with Inverted filter or a warning message displays. Boolean
+
+Enabled
+
+Enable benchmark quote filtering for this mapping.
+
+Note: Benchmark filters cannot be enabled simultaneously with Inverted filter or a warning message displays.
+
+Boolean
+
+Quote Check Method Determines how the current quote is compared against the configured Benchmark Profile. Options: Average: Compares the current quote to the average of all Makers configured in the Benchmark Profile. If the current quote, in points or percentages, is different from the average of the Benchmark Makers by this filter value. Compare: Compares each incoming quote to the TOB quotes of the Makers within the profile, using the delta, and the sample subset size. If a quote falls outside the range, it is deactivated.
+
+Quote Check Method
+
+Determines how the current quote is compared against the configured Benchmark Profile.
+
+Options:
+
+Average: Compares the current quote to the average of all Makers configured in the Benchmark Profile. If the current quote, in points or percentages, is different from the average of the Benchmark Makers by this filter value.
+
+Compare: Compares each incoming quote to the TOB quotes of the Makers within the profile, using the delta, and the sample subset size. If a quote falls outside the range, it is deactivated.
+
+Filter Style Determines how the filter compares incoming quotes to the moving average or Benchmark Maker quote for comparison. Options: Percentage: Current quotes are compared to the moving average or benchmark Maker quote for comparison based on a percentage. Points: Current quotes are compared to the moving.
+
+Filter Style
+
+Determines how the filter compares incoming quotes to the moving average or Benchmark Maker quote for comparison.
+
+Options:
+
+Percentage: Current quotes are compared to the moving average or benchmark Maker quote for comparison based on a percentage.
+
+Points: Current quotes are compared to the moving.
+
+Filter Value The value, in points or percentages, used to compare the current quote to the moving average or benchmark Maker quote for comparison. If the current quote, in points or percentages, differs from the moving average or benchmark Maker quote for comparison by the filter value, then the quote becomes a deactivated quote. Notes: Deactivated quotes are prevented from entering quote books. The quote is still used in filter calculations but cannot be traded on, and is not factored in exposure / margin calculations. Quotes deactivated due to a Single Maker Stream Filter will not be factored into a related benchmark filter. Integer
+
+Filter Value
+
+The value, in points or percentages, used to compare the current quote to the moving average or benchmark Maker quote for comparison. If the current quote, in points or percentages, differs from the moving average or benchmark Maker quote for comparison by the filter value, then the quote becomes a deactivated quote.
+
+Notes:
+
+Deactivated quotes are prevented from entering quote books.
+
+The quote is still used in filter calculations but cannot be traded on, and is not factored in exposure / margin calculations.
+
+Quotes deactivated due to a Single Maker Stream Filter will not be factored into a related benchmark filter.
+
+Integer
+
+Benchmark Profile Name Benchmark Profile name associated with this mapping. Alphanumeric
+
+Benchmark Profile Name
+
+Benchmark Profile name associated with this mapping.
+
+Alphanumeric
+
+Benchmark Maker Comparison Check Inactive unless Quote Check Method is set to Compare. The number of benchmark Makers that current quote delta needs to be within to not be deactivated. The current quote delta is compared to each of the benchmark Makers individually. The number of quoting Benchmark Makers must be greater than or equal to the value configured in Benchmark Maker Comparison Check in order for the filter to be activated. When set to 0, the current quote delta is checked against every benchmark Maker currently quoting. The delta must be within all of the currently quoting Benchmark Makers in order for a quote to be promoted to the quote book. Integer Example: If the Benchmark Maker Comparison Check is set to 3 and there are 5 benchmark Makers, the current quote delta must be within 3 out of the 5 Benchmark Makers in order to not deactivate. If the current quote delta is within only 2 out of the 5 Benchmark Makers, it will be deactivated.
+
+Benchmark Maker Comparison Check
+
+Inactive unless Quote Check Method is set to Compare.
+
+The number of benchmark Makers that current quote delta needs to be within to not be deactivated.
+
+The current quote delta is compared to each of the benchmark Makers individually.
+
+The number of quoting Benchmark Makers must be greater than or equal to the value configured in Benchmark Maker Comparison Check in order for the filter to be activated.
+
+When set to 0, the current quote delta is checked against every benchmark Maker currently quoting.
+
+The delta must be within all of the currently quoting Benchmark Makers in order for a quote to be promoted to the quote book.
+
+Integer
+
+Example:
+
+If the Benchmark Maker Comparison Check is set to 3 and there are 5 benchmark Makers, the current quote delta must be within 3 out of the 5 Benchmark Makers in order to not deactivate. If the current quote delta is within only 2 out of the 5 Benchmark Makers, it will be deactivated.
+
+Deactivation Alert Threshold When the number of filtered quotes exceeds this level, an alert message gets logged. Disabled when set to 0. Integer
+
+Deactivation Alert Threshold
+
+When the number of filtered quotes exceeds this level, an alert message gets logged. Disabled when set to 0.
+
+Integer

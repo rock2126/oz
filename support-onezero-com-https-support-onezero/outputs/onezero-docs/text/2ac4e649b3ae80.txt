@@ -1,0 +1,26 @@
+# Broker Stream Routing
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SpreadBets/SpreadBet_BrokerStreamRouting.htm
+
+Broker Stream Routing
+
+Broker Stream Routing converts an existing Taker Stream into a Maker Stream. You can then use that Maker Stream to price spread bet instruments.
+
+Normally in the Hub, Maker Streams pass through the Hub and become Taker Streams, which are then passed on to takers for trading.
+
+Using Broker Stream Routing, those Taker Streams get passed back through a Broker Entity and become Maker Streams again. These Output Maker Streams feed pricing for the underlying instrument into the spread bet instrument.
+
+Configuration:
+
+You have a Taker Stream in your Hub, Main_Takers, that provides pricing for EUR/USD to your takers. You want to create a spread bet instrument using those prices, so you configure the following Broker Stream Routing Settings:
+
+Input Taker Stream ID Broker Entity Output Maker Stream ID Routing Type
+
+Broker Entity
+
+Routing Type
+
+Main_Takers Cyprus Entity Spread_Bet_Stream1 Spread Betting
+
+The Broker Stream Routing flow with the above configuration looks like this:
+
+Result: Your Output Maker Stream can be used to feed prices from an underlying instrument to a spread bet instrument.

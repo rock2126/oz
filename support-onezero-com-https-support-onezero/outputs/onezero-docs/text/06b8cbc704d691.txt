@@ -1,0 +1,62 @@
+# MarginPlus Symbol Attributes
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusSetUp/MarginPlusSymbolAttributes.htm
+
+MarginPlus Symbol Attributes
+
+Symbol Attributes allow you to configure additional symbol metadata. This metadata can be applied to user tickets and provides information to front-end applications for their own development and controls.
+
+MarginPlus Settings > Symbol Attributes
+
+Column Description
+
+Core Symbol The core symbol to which this rule applies.
+
+The core symbol to which this rule applies.
+
+Symbol Group Path The Symbol Group Path to which this rule applies.
+
+Lot Size (Optional) The number of notional units per 1 lot. Note: MarginPlus does not act on this value directly. It is only a configuration option set by a MarginPlus Administrator to inform the front end of the broker's preferred lot definition. Example: The Administrator configured this value as 10,000 for FX symbols. MarginPlus still expects ticket requests to specify notional units, but the front end can use the Lot Size configuration to display and manage tickets in lot sizes.
+
+The number of notional units per 1 lot.
+
+Note: MarginPlus does not act on this value directly. It is only a configuration option set by a MarginPlus Administrator to inform the front end of the broker's preferred lot definition.
+
+Example: The Administrator configured this value as 10,000 for FX symbols. MarginPlus still expects ticket requests to specify notional units, but the front end can use the Lot Size configuration to display and manage tickets in lot sizes.
+
+Min Order Volume (Optional) The minimum number of notional units that can be traded in a single ticket. Note: Attempts to open, partially close, or edit tickets for a volume less than the Min Order Volume do not pass validation. However, if a ticket is already open for a volume that is less than the Min Order Volume, it passes validation on an attempt to close, since a request to close does not require a volume to be passed on the request.
+
+The minimum number of notional units that can be traded in a single ticket.
+
+Note: Attempts to open, partially close, or edit tickets for a volume less than the Min Order Volume do not pass validation. However, if a ticket is already open for a volume that is less than the Min Order Volume, it passes validation on an attempt to close, since a request to close does not require a volume to be passed on the request.
+
+Max Order Volume (Optional) The maximum number of notional units that can be traded in a single ticket. Notes: Max Order Volume must be greater than zero and greater than the Min Order Volume, if set. Attempts to open, partially close, or edit tickets for a volume greater than the Max Order Volume do not pass validation. Attempts to close tickets are not validated against the Max Order Volume to prevent issues with any existing open tickets closing.
+
+The maximum number of notional units that can be traded in a single ticket.
+
+Notes:
+
+Max Order Volume must be greater than zero and greater than the Min Order Volume, if set.
+
+Max Order Volume must be greater than zero and greater than the Min Order Volume, if set.
+
+Attempts to open, partially close, or edit tickets for a volume greater than the Max Order Volume do not pass validation.
+
+Attempts to open, partially close, or edit tickets for a volume greater than the Max Order Volume do not pass validation.
+
+Attempts to close tickets are not validated against the Max Order Volume to prevent issues with any existing open tickets closing.
+
+Attempts to close tickets are not validated against the Max Order Volume to prevent issues with any existing open tickets closing.
+
+Order Volume Step Size (Optional) The step size that tickets for this symbol must adhere to. Note: Attempts to open, partially close, or edit tickets with a volume greater than the Min Order Volume but not in an increment of Order Volume Step Size do not pass validation. However, if a ticket is already open for a volume that does not adhere to the Order Volume Step Size, it passes validation on an attempt to close, as a request to close does not require a volume to be passed on the request.
+
+The step size that tickets for this symbol must adhere to.
+
+Note: Attempts to open, partially close, or edit tickets with a volume greater than the Min Order Volume but not in an increment of Order Volume Step Size do not pass validation.
+
+However, if a ticket is already open for a volume that does not adhere to the Order Volume Step Size, it passes validation on an attempt to close, as a request to close does not require a volume to be passed on the request.
+
+Default Order Volume (Optional) The default notional order size. Note: This value is informational only and is not used by MarginPlus. It allows the broker to specify a default notional order size that front-end platforms can reference when determining the default trade volume to display.
+
+The default notional order size.
+
+Note: This value is informational only and is not used by MarginPlus. It allows the broker to specify a default notional order size that front-end platforms can reference when determining the default trade volume to display.

@@ -1,0 +1,119 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Warehouse Order Behavior Settings</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Warehouse Order Behavior Settings</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/OrderRoutingSettings/Order_Routing_WarehouseOrderBehaviorSettings.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/OrderRoutingSettings/Order_Routing_WarehouseOrderBehaviorSettings.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Warehouse Order Behavior Settings</h1>
+                                        <p>Use these settings to determine, when an order's requested quantity exceeds available book quantity, whether:</p>
+                                        <ul class="OZlist">
+                                            <li>The order is filled using the price from the last layer, or</li>
+                                            <li>The order is partially filled.</li>
+                                        </ul>
+                                        <p><a name="kanchor245"></a>This behavior is determined based on the Order Type and Taker Type.</p>
+                                        <h5>Mappings</h5>
+                                        <p>Click <span></span><b>Add Row</b> to add a rule to the mappings. You may also import and export a CSV list of rules.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0" data-mc-conditions="General.8-2">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Order Type</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The type of order.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul class="OZlist">
+                                                            <li class="OZlist">Any</li>
+                                                            <li class="OZlist">Market</li>
+                                                            <li class="OZlist">Limit</li>
+                                                            <li class="OZlist">Previously Quoted</li>
+                                                            <li class="OZlist">Stop Limit</li>
+                                                            <li class="OZlist" data-mc-conditions="General.9-9">Peg Limit</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Taker Connection Type</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The type of Taker placing the order.</p>
+                                                        <h5>Taker Types:</h5>
+                                                        <ul class="OZlist">
+                                                            <li>Any</li>
+                                                            <li>MT4</li>
+                                                            <li><a name="kanchor246"></a>FIX</li>
+                                                            <li>MT5</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                        <p>When Requested Quantity Exceeds Book Quantity</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Determines how requests are handled when the requested quantity of a warehouse order exceeds the applicable quantity available in the order book.</p>
+                                                        <h5>Options:<br></h5>
+                                                        <ul class="OZlist">
+                                                            <li><b><a name="Fill_Remainder_"></a>Fill Remainder Using Price From Last Layer:</b> Fills remaining quantity from the last layer on the book.</li>
+                                                            <li><b>Partially Fill:</b> Partially fills orders using the available book quantity.</li>
+                                                        </ul>
+                                                        <p><b>Notes:</b>
+                                                        </p>
+                                                        <ul class="OZlist">
+                                                            <li>Applies only to warehoused orders.</li>
+                                                            <li>Set to <b>Fill Remainder Using Price From Last Layer</b> by default.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p data-mc-conditions="General.8-2">Default</p>
+                                        <p data-mc-conditions="General.8-2">Anything that does not match a specific rule uses this configuration.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0" data-mc-conditions="General.8-2">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                        <p>When Requested Quantity Exceeds Book Quantity</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Determines how requests are handled when the requested quantity of a warehouse order exceeds the applicable quantity available in the order book.<br></p>
+                                                        <ul class="OZlist">
+                                                            <li><b>Fill Remainder Using Price From Last Layer:</b> Fills remaining quantity from the last layer on the book.</li>
+                                                            <li><b>Partially Fill:</b> Partially fills orders with available book quantity.</li>
+                                                        </ul>
+                                                        <p><b>Notes:</b>
+                                                        </p>
+                                                        <ul class="OZlist">
+                                                            <li>Applies only to warehoused orders.</li>
+                                                            <li>Set to <b>Fill Remainder Using Price From Last Layer</b> by default.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

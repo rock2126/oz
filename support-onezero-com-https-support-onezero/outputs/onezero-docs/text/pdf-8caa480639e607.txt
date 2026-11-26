@@ -1,0 +1,1068 @@
+Request for Quotes (RFQ)
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to 
+customers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+RequestforQuotes(RFQ)FeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever 
+resulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this 
+document by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and 
+organization thereof, and documentation are protected by national copyright and other 
+intellectual property laws and international treaty provisions. This document is subject to U.S. 
+and other national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2026 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Request for Quotes (RFQ) 1
+Legal Information 2
+Table of Contents 3
+Request for Quote (RFQ) 5
+RFQ Session Parameters 6
+RFQ Actions 8
+Montage Actions 8
+RFQ Trading 9
+Summary and Detail Views 9
+Summary View 9
+Detail View 9
+RFQ Pricing and Liquidity Routing 11
+Setting Up Native RFQ Streams 12
+Setting Up Assets, Instruments, and Symbols 12
+Routing Liquidity 13
+RFQ Pricing Using ESP to RFQ Stream Construction 16
+Setting Up Assets, Instruments, and Symbols 16
+Routing Liquidity 18
+Managing Risk 19
+Calculating Cross Rates for FX Forwards 21
+Calculating Cross Forward Rates Based on USD Base Crosses 21
+Calculating Cross Forward Rates Based on USD Term Crosses 21
+RFQ Trade Monitoring 23
+RFQ Monitor Utilities 24
+RFQ Monitor Fields 26
+
+RFQ Stream Watch 30
+RFQ Stream Watch Procedures and Utilities 31
+Adding  RFQ Streams 31
+Removing RFQ Streams 31
+RFQ Stream Watch Utilities 31
+Credit Taker RFQ Streams 32
+Status and Utility Bar 32
+RFQ Parameters 32
+Pricing 33
+Taker Tab Pricing 33
+Maker Tab Pricing 34
+Pricing Diagnostics 35
+Makers Status 35
+Risk RFQ Streams 40
+Status and Utility Bar 40
+RFQ Parameters 40
+Pricing 41
+
+RequestforQuotes(RFQ)FeatureBooklet
+Request for Quote (RFQ)
+Request for Quote (RFQ) montages allow you to submit quotes requests for a specific asset and 
+instrument type combination. Makers respond directly to a request for quote with quotes for the 
+exact requested order quantity. This means quotes received using the RFQ montage often have 
+better prices than what might be available in the market.
+Use the RFQ session parameters to customize the instrument type for which you request a 
+trading session. Once a trading session is established with a Maker, you can attempt an order, 
+cancel the session, or let the session timer expire.
+To start an RFQ session:
+ 1. Open a Trade dashboard in the Hub.
+ 2. Click Add Montage on the top toolbar.
+ 3. Select either Credit RFQ Taker or Risk RFQ.
+Note: The differences between Credit and Risk RFQs are covered on the following page.
+-5-
+
+RequestforQuotes(RFQ)FeatureBooklet
+RFQ Session Parameters
+Using the RFQ montages, you can request quotes for a variety of asset and instrument type 
+combinations. This section covers the session parameters that you use to configure trade 
+requests.
+Setting Description
+Instrument
+Select the instrument to trade on from the dropdown. 
+Notes:
+ l The instrument you select determines the contents of the Instrument Type 
+dropdown. l This field displays the currency pair in the OTC Quoted Market Convention 
+Pair you are trading on.
+Instrument 
+Type
+Select the instrument type to trade on from the dropdown. 
+Available deliverable instrument types: 
+ l Spot l Forward Outright l Swaps
+Available non-deliverable instrument types:
+ l Non Deliverable Forwards (NDF) 
+Notes:
+ l  The contents of this dropdown are determined by the selection made in 
+the Instrument dropdown.  l If you select a deliverable currency pair, then Spot and Forward 
+Outright Instrument Types are available. l If you select a non-deliverable instrument type, then the NDF 
+Instrument Types are available. l If you select a Swap instrument, another row of session parameters 
+appears so that you can configure the near and far legs of the swap. For 
+each leg, configure the Dealt Side, Dealt Quantity, Tenor, and Value Date. l Near Leg - Configure the values in the top row. l Far Leg - Configure the values in the bottom row.
+-6-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Setting Description
+Request 
+Type
+Select the type of RFQ to submit. 
+The request type determines whether you request one or both sides of the quote 
+from the Maker, as well as which side is actionable for you. 
+ l 2-way - Submit a request for both the bid and ask side of the quote. You 
+can place an order on either side of the quote. From the Maker’s 
+perspective, you have submitted a request for both sides of the quote. l 2-way (hidden) - Submit a request for both sides of the quote. You can 
+place an order for only one side of the quote (selected using Dealt Side 
+before the RFQ is submitted). From the Maker’s perspective, you have 
+submitted a request for both sides of the quote. l 1-way - Submit a request for one side of the quote and place an order for 
+only that side. From the Maker’s perspective, you have submitted a 
+request for one side of the quote.
+Dealt Side Click to make the order placed either a buy or a sell. 
+Note: This parameter is only available for 1-way and 2-way (hidden) requests.
+Dealt 
+Quantity The requested quantity of currency.
+Tenor
+Select the tenor, which is the amount of time before the instrument settles, from 
+the dropdown. 
+Select “BRK” (Broken) if there are no standard tenors that contain the value date 
+you wish to trade for. The system will prompt you to specify the value date in the 
+value date field.
+Note: The value date field automatically updates based on the tenor selected.
+Value Date
+The value date for an order placed based on the selected instrument and tenor.
+To edit this field, click on the field and select a date. 
+Note: The Tenor field automatically updates to match a manually selected value 
+date, including Broken Dates.
+Fixing Date
+The date on which the comparison between the NDF rate and the prevailing 
+spot rate is made, usually two business days before the value date. 
+Note: The Fixing Date is only shown for NDF instruments.
+-7-
+
+RequestforQuotes(RFQ)FeatureBooklet
+RFQ Actions
+At the bottom of the RFQ montage, there are several actions in the Status panel that you can use 
+to submit and end a request for a trading session. The Status panel indicates how much time is 
+left in the session, whether a trade has occurred, and if the request has expired. 
+Note: The amount of time allowed for a trading session may vary depending on your Makers’ 
+settings.
+Montage Actions
+You can take the following actions on an RFQ trade montage:
+Action Description
+Start Click to begin the RFQ trading session.
+Nothing 
+Done Click to end the RFQ trading session without placing a trade.
+Restart Click to begin a new RFQ trading session for the instrument and parameters 
+previously requested.
+Clear Click to end the session and clear all actionable quotes in the montage, and reset 
+the montage, if needed.
+-8-
+
+RequestforQuotes(RFQ)FeatureBooklet
+RFQ Trading
+For both the RFQ Taker and Risk RFQ tiles, the large blue panels at the top of the montage 
+represent the top-of-book bid and ask. 
+ l Click the blue panel labeled buy to submit a trade request for the top-of-book offer.
+ l Click the blue panel labeled sell to submit a trade request for the top-of-book bid.
+Notes: 
+ l The spread is displayed in pips in between the buy and sell panels. 
+ l For swap trades, the midpoint rate is displayed in a row below the buy and sell panels. The 
+midpoint rate for the near leg is displayed first, and the midpoint rate for the far leg is 
+displayed second.
+ 
+Summary and Detail Views
+On the Risk RFQ and Taker RFQ tiles, you can also view and trade on quotes specific to liquidity 
+providers in the Summary or Detail Views. 
+Summary View
+In the Risk RFQ and Taker RFQ trade montages, the Summary view can also be used to view 
+and place orders for top-of-book prices from specific Liquidity Providers. The All-in/Spot Rate 
+columns show the rates associated offered by each LP. When you place a spot trade, the spot 
+rate is displayed. When you place a forward/outright or NDF trade, the all-in rate is displayed.
+ l Click a rate in the All-In/Spot Rate column on the left to submit a trade request for a sell 
+with a particular liquidity provider.
+ l Click a rate in the All-In/Spot Rate column on the right to submit a trade request for a buy 
+with a particular liquidity provider.
+Detail View
+In the Risk RFQ and Taker RFQ trade montages, the Detail view can be used to view in-depth 
+information about the quotes for Forward/Outright and NDF-type instruments. Columns in the 
+Detail view show the rates associated with each LP.
+-9-
+
+RequestforQuotes(RFQ)FeatureBooklet
+ l Click a rate in the All-In column on the left to place a sell with a particular liquidity provider.
+ l Click a rate in the All-In column on the right to place a buy with a particular liquidity 
+provider.
+Difference Column
+You may also have access to a Difference (titled 'Diff') column, if enabled in the User 
+Permissions. The Diff column displays the difference in USD between the LP quote displayed 
+and the best quote available. It is available on both the bid and ask side of the montage. 
+Example calculation: 
+The following quotes are available for 100,000 USD/JPY:
+LP Bid Mid Ask
+JP Morgan (Top-of-Book) 146.82 146.83 146.84
+UBS 146.81 146.84 146.87
+The Hub calculates the bid difference for the UBS quote as follows:
+Diff = (Best Quote - Quote For This LP)* Notional / Top-of-Book Mid
+Diff = (146.82 - 146.81) * 100,000 / 146.83
+Diff = 6.81
+The Hub calculates the ask difference for the UBS quote as follows:
+Diff = (Quote for this LP- Best Quote) * Notional / Top-of-Book Mid
+Diff = (146.87 - 146.84) * 100,000 / 146.83
+Diff = 20.43
+Note: Calculation formulas vary based on whether USD is the base currency, term currency, or 
+neither (cross-rate).
+ 
+-10-
+
+RequestforQuotes(RFQ)FeatureBooklet
+RFQ Pricing and Liquidity Routing
+The Hub supports two ways of pricing and routing liquidity for RFQs:
+ l Native RFQ Streams: Set up RFQ symbols natively in your Hub and configure routing and 
+liquidity for the symbols. l ESP to RFQ Price Contruction: Configure your Hub to fulfill RFQs by selecting the best 
+ESP (Executable Streaming Price) quote from an incoming taker stream. The Hub can 
+construct forward and swap prices from existing ESP streams using this method.
+ 
+-11-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Setting Up Native RFQ Streams
+To set up native RFQ streams in the Hub, you'll create an RFQ symbol, and route liquidity for it in 
+the RFQ Price Channel Rules. 
+Note: Some of the example tables may contain blank fields that are not relevant to the basic 
+configuration procedure described. 
+Setting Up Assets, Instruments, and Symbols
+To price an RFQ instrument, set up the following:
+ l An underlying asset l An underlying outright instrument  l Two symbols: one spot, and one RFQ
+Example:
+To set up an RFQ for EUR/USD, you do the following:
+ 1. Go to Instrument Settings > Assets and set up the following underlying asset:                 
+Name Asset 
+Class
+Sub Asset 
+Class Is Index Base 
+Currency
+Term 
+Currency
+EUR/USDFX NA disabled EUR USD
+ 2. Create the following instrument in the Instrument Definitions section:                  
+Name Asset 
+Name Type Price Precision 
+Decimal Places
+Volume Precision 
+Decimal Places
+EUR/USDEUR/USDOutright 5 0
+ 3. Go to Symbol Settings > Symbols and create the following symbols:                  
+Core 
+Symbol
+Instrument 
+Definition
+Stream 
+Type
+Tenor 
+Value
+Symbol 
+Group Path
+Reference 
+Currency
+EUR/USD EUR/USD Market 
+Data Spot FX/Spot USD
+-12-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Core 
+Symbol
+Instrument 
+Definition
+Stream 
+Type
+Tenor 
+Value
+Symbol 
+Group Path
+Reference 
+Currency
+EUR/USD-
+RFQ EUR/USD RFQ NA RFQ USD
+Notes: 
+ l It is important to set the Stream Type for the RFQ symbol. This stream type allows the 
+the Hub to open temporary RFQ instances in response to a taker request for one. 
+ l Creating an RFQ Symbol Group Path allows you to set rules for your RFQ symbols with 
+greater precision in later steps.
+Routing Liquidity
+To route liquidity for the RFQ symbol, you do the following: 
+ l Set up taker related rules that create specific downstream Taker Streams that can open 
+RFQs. l Set up a Maker Pool that sources liquidity for the symbol that you will offer as an RFQ.  l Connect the Taker Stream and the Maker Pool in the Price Channel Rules. 
+Configure Taker Stream Routing
+ 1. Go to Symbol Settings > Taker Related Settings > Taker Streams, and create a Taker 
+Stream for RFQ symbols. For example:                 
+Taker Stream 
+ID
+Taker Stream 
+Name
+Symbo
+l Suffix
+Internal 
+Trades 
+Only
+Institutiona
+l Trade
+Max 
+Subscription 
+Depth
+RFQTakerStrea
+m
+RFQTakerStrea
+m -RFQ disable
+d enabled N/A
+ 2. Go to RFQ Taker Stream Routing in the same settings section and associate a taker 
+connection with the stream you created. Associate the taker connection with the stream:
+Entity Name Taker Connection or OBO ID Taker Stream ID
+TakerEntity OZSBETaker RFQTakerStream
+-13-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Configure Maker Related Settings
+ 1. Go to Symbol Settings > Maker Related Settings > Maker Pools, and create a new 
+Maker Pool. For example:                  
+Maker Pool 
+Name
+Aggregation 
+Priority
+Additional Hedge Symbols 
+Enabled Type
+RFQMakerPoolMaker Priority disabled Advanced 
+Aggregation
+ 2. Expand the row, set the Liquidity Type Filter to match the type of liquidity provided by your 
+upstream liquidity providers, and add the Maker Entities that send RFQ instruments to your 
+Hub. 
+Example: You set the Liquidity Type Filter to Full Amount and set the Maker Entities in the 
+Pool to include the liquidity provider ABC Liquidity with the Maker Stream ID ABC_Quotes.
+ 3. Go to the RFQ Maker Stream Rules in the same settings section and, if necessary, create 
+rules for the ABC_Quotes Maker Stream.
+Example: If necessary, you can add rules for all symbols coming from the ABC_Quotes 
+Maker Stream that disable quotes with incorrect forward pricing and missing mid market 
+rates, as follows:                 
+Maker 
+Stream 
+ID
+Core 
+Symbol
+Symbol 
+Group 
+Path
+Disable 
+Quotes 
+with 
+Incorrect 
+Forward 
+Pricing
+Disable 
+Quotes with 
+Missing Mid 
+Market 
+Rates for 
+Forwards
+Disable 
+Date 
+Validation
+Disable 
+Quotes 
+with 
+Incorrect 
+Spot Rate 
+Precision
+ABC_
+Quotes * * enabled enabled disabled enabled
+Configure Price Channel Rules 
+Using the RFQ Price Channel Rules, you route liquidity from the RFQ Maker Pool to the RFQ 
+Taker Stream you set up in the preceding steps. 
+-14-
+
+RequestforQuotes(RFQ)FeatureBooklet
+ 1. Before you can configure the RFQ Price Channel Rules, you create a Forward Notional 
+Range Profile and a Spot Notional Range Profile. 
+ l The Forward Notional Range Profile allows you to set rules about how spread is 
+calculated for RFQ Price Channels. For instance, you might set bid and ask spreads to 
+2 points for a tenor value of Today, and 5 points for a Tenor value of 1 week.
+ l The Spot Notional Range Profile allows you to set rules about how spread is applied to 
+spot instruments. 
+ 2. To add a rule routing liquidity from the RFQ Maker Pool to the RFQ Taker Stream, you go to 
+Symbol Settings > Taker Related Settings > RFQ Price Channel Rules. In our example, 
+the rule would be as follows:
+Asset 
+Name  
+Core 
+Symbol
+Symbol 
+Group 
+Path
+Taker Stream ID Maker Pool
+Forward 
+Notional 
+Range 
+Profile
+Spot 
+Notional 
+Range 
+Profile
+* RFQ RFQTakerStream RFQMakerPool
+RFQ 
+Forward 
+Prof
+RFQ Spot 
+Prof
+Note: You can also Minimum and Maximum Tenor Range (for example, from Spot to 1 year), 
+as well as a minimum and maximum value to match RFQs passing through this price channel 
+rule. 
+-15-
+
+RequestforQuotes(RFQ)FeatureBooklet
+RFQ Pricing Using ESP to RFQ Stream 
+Construction
+ESP to RFQ Stream Construction allows the Hub to construct RFQ prices from existing ESP 
+market data streams instead of receiving complete RFQ quotes from liquidity providers. The Hub 
+subscribes to spot and forward points symbols from your ESP feeds, algorithmically combines 
+them to create RFQ prices for requested tenors, and publishes the results as a virtual maker 
+stream.
+The ESP to RFQ Price Construction feature can price RFQs for varying tenors    and instrument 
+types based on existing ESP quotes. For instance:
+ l Forward outright prices can be constructed from spot and forward point streams l Swap prices can be constructed from spot and forward point streams l Short-dated forward prices (TODAY, TOMORROW, TN, ON) can be constructed using     
+special calculations from TODAY and TOMORROW forward point streams l Uneven swap prices can be constructed where near leg and far leg have different     notional 
+amounts l Forward-forward swap prices can be constructed where both legs settle after spot l Forward and swap prices for inverted currency pairs (e.g., USD/EUR) can be     constructed 
+from base pairs (e.g., EUR/USD) when inverted instruments are configured l Cross rate forward prices (e.g., EUR/JPY) can be constructed from component     currency 
+pairs (e.g., EUR/USD and USD/JPY) l Forward prices for intermediate tenors can be interpolated between available     forward point 
+symbols (e.g., 2M interpolated between 1M and 3M) l Prices can optionally be interpolated between volume bands for more accurate     pricing at 
+intermediate notional amounts (notional band interpolation)
+Note: Some of the example tables may contain blank fields that are not relevant to the basic 
+configuration procedure described. 
+Setting Up Assets, Instruments, and Symbols
+To price an RFQ instrument, you'll need to set up the following:
+ l An underlying asset l An underlying outright instrument  l An underlying forwards instrument l A spot symbol, one or more forwards symbols, and an RFQ symbol
+Example:
+To set up an RFQ for EUR/USD, you do the following:
+-16-
+
+RequestforQuotes(RFQ)FeatureBooklet
+ 1. Go to Instrument Settings > Assets and set up the following underlying asset:                 
+Name Asset 
+Class
+Sub Asset 
+Class Is Index Base 
+Currency
+Term 
+Currency
+EUR/USDFX NA disabled EUR USD
+ 2. Create the following two instruments in the Instrument Definitions section:                  
+Name Asset 
+Name Type Price Precision 
+Decimal Places
+Volume Precision 
+Decimal Places
+EUR/USD EUR/USDOutright 5 0
+EUR/USD-
+FwdPts EUR/USDFwd Pts 5 0
+Note: The EUR/USD instrument (Outright type) is used for spot pricing,       while EUR/USD-
+FwdPts (Fwd Pts type) is used to calculate forward tenor pricing.      Both must reference the 
+same Asset Name (EUR/USD).
+ 3. Go to Symbol Settings > Symbols and create the following symbols:                  
+Core 
+Symbol
+Instrument 
+Definition
+Stream 
+Type
+Tenor 
+Value
+Symbol 
+Group Path
+Reference 
+Currency
+EUR/USD EUR/USD Market 
+Data Spot FX/Spot USD
+EUR/USD-
+1M
+EUR/USD-
+FwdPts
+Market 
+Data 1M FW USD
+EUR/USD-
+3M
+EUR/USD-
+FwdPts
+Market 
+Data 3M FW USD
+EUR/USD-
+1Y
+EUR/USD-
+FwdPts
+Market 
+Data 1Y FW USD
+EUR/USD-
+RFQ EUR/USD RFQ NA RFQ USD
+-17-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Routing Liquidity
+To price RFQs using the ESP to RFQ Stream Construction routing type, do the following:
+Configure Taker Streams and Maker Related Settings
+Taker Related Settings and Maker Related Settings are configured the same way for the ESP to 
+RFQ Construction method as they are for the native RFQ streams method. 
+Configure Broker Stream Routing
+Create a new output Maker Stream ID using the ESP to RFQ Stream Construction routing type. 
+To do this, go to Risk Related Settings > Broker Stream Routing and create a rule like the 
+following:
+Input Taker Stream 
+ID
+Broker 
+Entity
+Output Maker Stream 
+ID Routing Type
+RFQTakerStreamBrokerOneRFQOutputPrices ESP to RFQ Stream 
+Construction
+The Input Taker Stream ID (RFQTakerStream) identifies the Price Channel through which ESP 
+market data flows into the Hub. The pricing module subscribes to ESP symbols (spot and 
+forward points) arriving on this channel, constructs RFQ prices, and publishes them to the 
+Output Maker Stream ID (RFQOutputPrices).
+Create a New Maker Pool for the RFQ Output Stream
+Go to Maker Related Settings > Maker Pools, and add a new Maker Pool that offers a quote 
+stream from Broker1's RFQOutputPrices Maker Stream. 
+Maker Pool 
+Name
+Aggregation 
+Priority
+Additional Hedge Symbols 
+Enabled Type
+RFQPricerPoolMaker Priority disabled Advanced 
+Aggregation
+Expand the row and add BrokerOne's RFQOutputPrices to the Maker Entities section. Set the 
+Liquidity Type Filter to Full Amount.
+Configure Price Channel Rules 
+Price Channel Rules are configured similarly to the native RFQ streams method, in that you must 
+first create a Forward Notional Range Profile and a Spot Notional Range Profile. However, 
+-18-
+
+RequestforQuotes(RFQ)FeatureBooklet
+in this configuration, you set the RFQPricerPool as the Maker Pool for your RFQ Price Channel 
+Rule.
+Go to Symbol Settings > Taker Related Settings > RFQ Price Channel Rules. In our 
+example, the rule would be as follows:
+Asset Name 
+  Core 
+Symbol
+Symbol 
+Group 
+Path
+Taker Stream ID Maker Pool
+Forward 
+Notional 
+Range 
+Profile
+Spot 
+Notional 
+Range 
+Profile
+* RFQ RFQTakerStreamRFQPricerPool
+RFQ 
+Forward 
+Prof
+RFQ Spot 
+Prof
+Note: You can also set a Minimum and Maximum Tenor Range (for example, from Spot to 1 
+year), as well as a minimum and maximum value for RFQs passing through this price channel 
+rule. 
+Managing Risk
+Risk Stream Price Channel Rules
+Set up Risk Stream Price Channel Rules to determine which Maker Pools are used for risk 
+valuation. 
+Asset 
+Name  
+Portfolio
+Symbol 
+Group 
+Path
+PortfolioSweepable Maker 
+Pool
+Full Amount 
+Maker Pool
+Valuation 
+Maker 
+Pool
+* RFQ Default SweepableMakerPoolRFQPricerPoolFull 
+Amount
+Configure Order Routing Settings
+Determine how risk from RFQs is handled in the Order Routing Settings. To warehouse RFQs, 
+do the following:
+ 1. Go to the Order Routing Rules > Order Routing Profiles, and create an Order Routing 
+Profile for warehousing in the Default portfolio, such as the following:                 
+Profile Name Order Routing 
+Mode Percent for Hedge
+WarehouseProfile Warehouse 50
+-19-
+
+RequestforQuotes(RFQ)FeatureBooklet
+ 2. Create an Order Routing Mapping rule that handles your RFQ stream and warehouses any 
+risk from RFQ trades, such as the following rule:                   
+Taker Entity  Symbol 
+Group Path
+Stream 
+Type
+Order 
+Notional Side
+Order Routing 
+Profile Name
+Portfolio 
+Name
+* RFQ Any WarehouseProfileDefault
+-20-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Calculating Cross Rates for FX Forwards
+The Hub can calculate forward rates for currency pairs that lack direct forward point 
+subscriptions by using cross rate calculations. For example, if a taker requests EUR/GBP 1M but 
+the Hub only subscribes to EUR/USD 1M and GBP/USD 1M, the Hub combines these two 
+forward rates to derive the EUR/GBP cross forward rate.
+Calculating Cross Forward Rates Based on USD Base Crosses
+A taker places an RFQ for a EUR/GBP one month forward. The Hub can calculate  forward rates 
+for EUR/GBP if it has the rates for EUR/USD and GBP/USD on that date.
+Symbol Forward Rate Bid Forward Rate Ask
+EUR/USD 1.17815 1.17826
+GBP/USD  1.34506 1.34531
+The EUR/GBP bid is found by dividing the EUR/USD bid by the GBP/USD ask:
+1.17815 / 1.34531 = 0.87575
+The EUR/GBP ask is found by dividing the EUR/USD ask by the GBP/USD bid:
+1.17826 /  1.34506 = 0.87599
+Note: The bid uses the ask denominator (and vice versa) because dividing by a rate inverts the 
+bid/ask relationship.
+Calculating Cross Forward Rates Based on USD Term Crosses
+A taker places an RFQ for a CHF/JPY two month forward. The Hub can calculate  forward rates 
+for CHF/JPY if it has the rates for USD/CHF and USD/JPY on that date.
+Symbol Forward Rate Bid Forward Rate Ask
+ USD/CHF 0.77035  0.77067
+ USD/JPY 154.176 154.200
+The CHF/JPY bid is found by dividing the USD/JPY bid by the USD/CHF ask:
+154.176 / 0.77067 = 200.054
+The CHF/JPY ask is found by dividing the USD/JPY ask by the USD/CHF bid:
+154.200 /  0.77035 = 200.167
+-21-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Note: The bid uses the ask denominator (and vice versa) because dividing by a rate inverts the 
+bid/ask relationship.
+-22-
+
+RequestforQuotes(RFQ)FeatureBooklet
+RFQ Trade Monitoring
+You can monitor the status of your RFQ sessions using the RFQ Trade Monitor and the RFQ 
+Stream Watch tile. You can view both active and inactive quotes from your RFQ sessions as well 
+any orders placed against them. 
+-23-
+
+RequestforQuotes(RFQ)FeatureBooklet
+RFQ Monitor Utilities
+Utilities in the RFQ Monitor allow you to pin and auto size columns, filter rows for specific values, 
+and add and remove columns. 
+To use these tools:
+ 1. Click the icon with the three bars  to open the Utility window for the RFQ Monitor. 
+ 2. Select the tab containing the action you want to perform. 
+ 3. Click the action.
+You can use the following utilities to customize the RFQ Monitor:
+Utility Description
+Reorder 
+List
+Click the title of any column to reverse the order of the trades and quote requests 
+in the monitor based on the values in the column you have clicked.
+Adjust Column Sizing and Pin Columns 
+Pin Column
+To pin a column: 
+ 1. Click on the column. 
+ 2. Click Pin Column and select an option.
+Options: 
+ l Pin Left - Moves the selected column to the left side of the monitor table. l Pin Right - Moves the selected column to sthe right side of the monitor 
+table.  l No pin - Moves a pinned column back to its default location in the monitor 
+table. 
+Auto Size 
+This 
+Column
+Click to resize the column to best display its contents.
+Auto Size 
+All 
+Columns
+Click to resize all columns to best display contents.
+Reset 
+Columns
+Click to return the RFQ Monitor to its default display. 
+Note: This action unpins all pinned columns and auto sizes all columns to best fit 
+the monitor’s contents.
+-24-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Utility Description
+Filter and Search Columns
+Search Search values which can be used to filter the RFQ Monitor.
+Select 
+Filters
+Select the value you want to filter for or deselect the value you would like to 
+remove from the monitor table.
+Add or Remove Columns
+Search Search for the name of a specific column to remove it from or add it to the 
+monitor table.
+Select 
+Columns
+ l Select the checkbox next to the name of a column to add it to the monitor.  l Clear the checkbox next to the name of a column to remove it from the 
+monitor table
+-25-
+
+RequestforQuotes(RFQ)FeatureBooklet
+RFQ Monitor Fields
+The RFQ Monitor contains twenty-three columns described on the following page. Use these 
+columns to monitor active and inactive orders placed using a request for quote.
+The RFQ Monitor contains the following columns:
+Column Description
+Entity / Taker Entity
+The entity or on-behalf-of Taker 
+Entity that placed the request for 
+quote.
+Request ID The internal Hub identifier for the 
+request.
+Stream ID
+The identifier of the stream on 
+which the request for quote was 
+placed.
+Status
+Displays the Status of the request.
+Status options:
+ l Completed: The RFQ 
+session was completed with 
+a successful order. l Nothing Done: No trade was 
+placed. l Order Rejected: The RFQ 
+session was completed with 
+a rejected order. l Pending Quotes: The 
+maker has accepted the RFQ 
+but no prices have been 
+returned. l Rejected: The RFQ was 
+rejected by the maker. l Timed Out: The quote timed 
+out before a trade could be 
+placed.
+-26-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Column Description
+Request Type
+Displays whether the request for 
+quote is a 2-way request, a 1-way 
+buy, or a 1- way sell.
+Instrument
+The instrument for which the 
+request for quote was placed.
+ 
+Note: See the Instrument User 
+Guide to learn about available 
+instrument types in the Hub.
+Instrument Type The instrument type for which the 
+request for quote was placed.
+Tenor
+The amount of time before the 
+instrument settles expressed in 
+Days, Weeks, Months and Years.
+Examples: TOM (tomorrow), 1W 
+(1 week), 1M (1 month), 6M (6 
+months), 1Y (1 year), 18M (18 
+months), etc.
+Note: Some RFQs may not include 
+a tenor, in which case this field 
+does not display a value.
+Value Date
+The settlement date for the RFQ.
+Notes:
+ l This may be the Maker-
+supplied date or the internally 
+calculated date, depending 
+on Hub settings.
+ l Value date is determined by 
+the instrument and tenor 
+specified in the RFQ session.
+-27-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Column Description
+Fixing Date
+The date on which the comparison 
+between the NDF rate and the 
+prevailing spot rate is made, 
+usually two business days before 
+the value date.
+Note: This field is only relevant for 
+NDF-type instruments.
+Side Dealt Indicates whether the order or 
+quote request was a buy or sell.
+Req/Dealt CCY The currency requested in the 
+transaction.
+Req/Dealt QTY The quantity requested in the 
+transaction.
+Counter CCY The currency that is sold when 
+placing an order.
+Counter QTY The quantity of counter currency.
+Timestamp The time at which the request for 
+quote was submitted.
+Order Timestamp The time at which the order was 
+placed.
+Action Taken
+Indicates whether a session was 
+timed out or canceled, a trade was 
+placed, and if it was, whether the 
+trade was filled or rejected.
+Options:
+ l Nothing Done l Dealt l Rejected
+Reject Message Indicates the reason the order was 
+rejected, if applicable.
+Order ID The identifier for the order.
+-28-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Column Description
+Executed Price The price at which the order was 
+executed.
+Spot Rate The spot rate for the instrument.
+Forward Points
+The forward points applied to the 
+instrument.
+ 
+Note: Applies only to orders and 
+quote requests for any instrument 
+that does not have a spot tenor.
+All-in The final price for the order after 
+forward points are applied.
+Taker Request ID Unique identifier for the taker 
+request.
+Taker Login The trader that submitted the 
+request. 
+Venue1 The taker entity that the RFQ was 
+submitted on behalf of.
+Details Summarizes additional information 
+about swap deals.
+1The taker entity that the RFQ was submitted on behalf of.
+-29-
+
+RequestforQuotes(RFQ)FeatureBooklet
+RFQ Stream Watch
+Use the RFQ Stream Watch tile to monitor RFQs in the Hub. For any RFQ, you can open a view-
+only tile that displays details about the order and the live prices offered to the client. The most 
+recently opened stream is added to the top left of the RFQ Stream Watch tile. 
+The layout of the RFQ streams you add to the tile differs depending on the type of RFQ that was 
+originally submitted. There are different layouts for RFQs placed via the Risk RFQ and the Credit 
+Taker RFQ montages, as well for RFQs placed for swap instruments. 
+-30-
+
+RequestforQuotes(RFQ)FeatureBooklet
+RFQ Stream Watch Procedures and Utilities
+Add RFQ streams to the RFQ Stream Watch tile by double-clicking an RFQ order in the RFQ 
+Monitor. Once the tile is populated, there are several utilities available for you to organize the 
+RFQ streams on the tile.
+Adding  RFQ Streams
+To add an RFQ stream to the tile:
+ l Double-click on an  order in the RFQ Monitor.
+ Result: The most recently opened stream is added to the top left of the RFQ Stream Watch tile. 
+Note: Only one stream can be added to the tile for each RFQ. If you attempt to add the stream a 
+second time, it is brought to the top of the container.
+Removing RFQ Streams
+To remove an RFQ stream from the tile:
+ 1. Click the gear icon in the upper right corner of the RFQ stream you would like to remove.
+ 2. Click Delete.
+Result: The RFQ stream is deleted from the tile.
+RFQ Stream Watch Utilities
+Several  buttons are available to organize the RFQ Stream Watch tile:
+ l Clear all done - Removes all RFQ streams that  are no longer active.
+ l Clear all - Removes all RFQ streams from the tile.
+ l Organize tiles - Moves most recent tiles to the top of the RFQ Stream Watch.
+-31-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Credit Taker RFQ Streams
+Credit RFQ streams show information about RFQ parameters and pricing in two tabs: the Taker 
+tab and the Maker tab. Use the Taker tab to monitor the pricing and RFQ details for the initial 
+RFQ from the taker to the broker. Use the Maker tab to monitor pricing and RFQ details for the 
+RFQ from the broker to the maker, which is generated automatically by the synchronous hedge 
+system.
+Status and Utility Bar
+The top bar of the RFQ stream contains information about the status of the RFQ stream as well 
+as the settings utility, which is used to delete the stream.
+Statuses:
+ l Pricing - Indicates that the pricing session for the RFQ is active. During pricing, the status 
+bar also displays a countdown showing how much time is left in the session.
+ l Filled - Indicates that the RFQ was filled during its session.
+ l Nothing Done - Indicates that an order was not placed for the RFQ.
+RFQ Parameters
+The fields below the status bar display the parameters specified for the RFQ.
+Fields Description
+Instrument The requested instrument.
+Instrument Type
+The requested instrument type.
+Options:
+ l Spot  l Outright l Non Deliverable Forward (NDF) l Even Swaps l Uneven Swaps
+Quantity The requested quantity.
+-32-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Fields Description
+Side
+The requested side.
+Options: 
+ l Buy l Sell
+Dealt Currency The requested currency.
+Tenor The amount of time before the instrument settles.
+Value Date The date when the trade is settled.
+Entity Displays the entity that placed the RFQ.
+Portfolio Displays the risk portfolio the trade belongs to.
+Request ID Displays a unique identifier for the RFQ.
+Pricing
+Pricing in the RFQ Stream Watch tile is view-only. Pricing displays differ depending whether you 
+are viewing the RFQ stream for the taker or maker.
+Taker Tab Pricing
+Pricing in the Taker tab displays the real time prices offered to the taker that placed the RFQ. Bid 
+and ask prices are displayed in a table with the following details available:
+Field Description
+Client The current rate for the instrument with markup applied.
+Markup The markup applied to the price.
+Trader The current rate for the instrument offered by the Maker Pool.
+Mid The mid spot rate is displayed underneath the table.
+Below: The Taker tab of a Credit Taker RFQ stream
+-33-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Maker Tab Pricing
+Pricing in the Maker tab displays the real time prices for the hedge trade offered by each maker. 
+The Maker tab displays the top-of-book price in a bid and offer panel like the one a trader might 
+see on the Risk RFQ montage in the HUB UI.
+Underneath the top-of-book price is a pricing table which shows the rates offered by each maker.
+ l For spot trades, the spot rate is displayed.
+ l For forwards, the spot rate, tenor rate, and forward points are displayed.
+Below: The Maker tab of a Credit Taker RFQ stream (both Summary and Detail views).
+-34-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Pricing Diagnostics
+Makers Status
+Click Makers Status to view the Makers status and last quote window, which contains pricing 
+diagnostic information. The window has two tabs: Status and Last Quote. 
+Status Tab
+Shows per-maker RFQ participation/status information:
+ l Maker ID: Maker identifier. l Status: Maker status for the RFQ lifecycle (for example, RFQ 
+submitted/acknowledged/rejected/canceled; order submitted/filled/rejected; disengaged). l Detailed Status: Displays more detailed reasons for a maker's status. For instance, if an 
+RFQ was rejected, the Detailed Status field might explain why.  l Quoted: Indicates whether the maker submitted a quote transaction for the RFQ.
+Note: This column does not show the number of quotes. If true, the quote transactions are 
+greater than 0. If false, no quote transactions occurred. 
+Last Quote
+Shows each maker’s most recently received quote for the RFQ (bid/ask as applicable). The view 
+is configured to display raw prices and a quote timestamp, and columns may vary depending on 
+the instrument type. 
+For spot trades:
+ l Maker ID: The identifier for the maker. l Spot: The most recently quoted spot rate. l Timestamp: The time at which the quote was received.
+For forward/outrights:
+-35-
+
+RequestforQuotes(RFQ)FeatureBooklet
+ l Maker ID: The identifier for the maker. l Spot: The most recently quoted spot rate. l Points: The most recently received quote for forward points. l All-in: The most recently calculated all-in rate based on spot and forward points.  l Timestamp: The time at which the quote was received.
+Pricing Tool Tips
+You can hover over bid and ask trader prices in the spot rate and all-in rate fields to view a table 
+displaying how the rates were calculated. Columns may vary depending on the instrument type. 
+For instance, a straightforward RFQ for a major currency like EUR/USD displays the currency, 
+side, amount, and weight of the underlying quote on offer. However, quotes for instruments that 
+must be calculated using cross rates display rates for both underlying quotes used in the 
+calculation. 
+Example: Viewing Prices for a Cross Rate Instrument
+You are viewing a risk stream for an RFQ for 1,000,000 EUR/GBP 1 month forward. The ask rate 
+for spot is 0.825060. When you hover over the rate, you are shown two tables displaying the 
+cross rates used to calculate the rate:
+-36-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Currency Side Amount Weight
+EUR/USD ASK 1.0M 1
+-37-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Currency Side Amount Weight
+GBP/USD BID 10.0M 1
+-38-
+
+RequestforQuotes(RFQ)FeatureBooklet
+ 
+-39-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Risk RFQ Streams
+Risk RFQ streams displayed on the RFQ Stream Watch tile have several different sections that 
+provide information about the RFQ trade and pricing.
+Status and Utility Bar
+The top bar of the RFQ stream contains information about the status of the RFQ stream as well 
+as the settings utility, which is used to delete the stream.
+Statuses:
+ l Pricing - Indicates that the pricing session for the RFQ is active. During pricing, the status 
+bar also displays a countdown showing how much time is left in the session.
+ l Filled - Indicates that the RFQ was filled during its session.
+ l Nothing Done - Indicates that an order was not placed for the RFQ.
+RFQ Parameters
+The fields below the status bar display the parameters specified for the RFQ.
+Fields Description
+Instrument The requested instrument.
+Instrument Type
+The requested instrument type.
+Options:
+ l Spot  l Outright l Non Deliverable Forward (NDF) l Even Swaps l Uneven Swaps
+Quantity The requested quantity.
+Side
+The requested side.
+Options: 
+ l Buy l Sell
+Dealt Currency The requested currency.
+-40-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Fields Description
+Tenor The amount of time before the instrument settles.
+Value Date The date when the trade is settled.
+Entity Displays the entity that placed the RFQ.
+Portfolio Displays the risk portfolio the trade belongs to.
+Request ID Displays a unique identifier for the RFQ.
+Pricing
+Pricing in the RFQ Stream Watch tile is view-only, and updates with the prices shown to the taker 
+that placed the RFQ. The top-of-book price is displayed in the middle of the tile in a pair of bid 
+and offer panels like those a trader might see on the Risk RFQ montage in the HUB UI. 
+Below the top-of-book price is a Pricing Table that displays pricing breakdowns from specific 
+liquidity providers. For RFQs placed for NDF instrument types, the pricing table has a  Detail view 
+in addition to the Summary view available for all other instruments. More information about these 
+views is covered below.
+Summary View
+The Summary View displays the all-in rate offered by each maker.
+Below: A Risk RFQ stream with the Summary view open.
+Detail View
+The Detail View is available for RFQs placed for tenors other than spot/outright. The Detail View 
+contains a table that displays the spot, forward points, and all-in rates offered by each maker.
+-41-
+
+RequestforQuotes(RFQ)FeatureBooklet
+Field Description
+Spot The current price level in the market. 
+Forward 
+Points
+The number of basis points added to or subtracted from (depending on whether 
+the price is for the bid or ask)  the spot rate.
+All-In The spot rate for the instrument with forward points included.
+Below: A Risk RFQ stream with the Detail view open.
+-42-

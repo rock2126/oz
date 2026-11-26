@@ -1,0 +1,360 @@
+# Layered Position Hedging
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SystematicHedgeSettings/Profiles/LayeredPositionHedging.htm
+
+Layered Position Hedging
+
+Layered Position Hedging defines layered hedge rules for instrument positions in a systematic hedge profile.
+
+For Layered Position Hedging, this is where you configure the following:
+
+Instrument and Tenor: The instrument position that the Hub monitors.
+
+Instrument and Tenor: The instrument position that the Hub monitors.
+
+Hedge Symbol: The core symbol the Hub uses when placing hedge trades.
+
+Hedge Symbol: The core symbol the Hub uses when placing hedge trades.
+
+Notional rules: The notional bands and Layered Hedge Trade Methods that determine when hedge orders are created and how they are placed.
+
+Notional rules: The notional bands and Layered Hedge Trade Methods that determine when hedge orders are created and how they are placed.
+
+When Asymmetric is not selected, the Hub checks the size of the position, regardless of whether the position is long or short, against one Rules table. For example, a 5M long position and a 5M short position are both evaluated against the rule ranges as a 5M position. When Asymmetric is selected, the Hub evaluates long positions against Long Rules and short positions against Short Rules.
+
+Notes:
+
+Layered Position Hedging is available only when the Layered Systematic Hedging license is enabled.
+
+Layered Position Hedging is available only when the Layered Systematic Hedging license is enabled.
+
+A single systematic hedge profile can use only one hedge type. If a profile contains Layered Position Hedging entries, the other hedge sections in that profile must be empty.
+
+A single systematic hedge profile can use only one hedge type. If a profile contains Layered Position Hedging entries, the other hedge sections in that profile must be empty.
+
+Setting Description
+
+Enable Enables or disables the layered position hedge entry.
+
+Enables or disables the layered position hedge entry.
+
+Instrument The instrument definition that this layered hedge entry applies to.
+
+The instrument definition that this layered hedge entry applies to.
+
+Tenor The tenor for this layered hedge entry. Note: The value cannot be NA.
+
+The tenor for this layered hedge entry.
+
+Note: The value cannot be NA.
+
+Hedge Symbol The core symbol used for placing hedge trades.
+
+The core symbol used for placing hedge trades.
+
+Asymmetric Determines whether the default rule set uses the same hedge rules for long and short positions or independent rules for each side. When this setting is not selected, the Rules table applies to long and short positions. The Hub reflects the same ranges below zero when evaluating short positions, and Short Rules is not used. When this setting is selected, Rules is displayed as Long Rules and applies only to long positions. Short Rules applies only to short positions. You can copy rules from Long Rules to Short Rules or from Short Rules to Long Rules. Notes: This setting is not selected by default. When you clear Asymmetric, the Hub retains Long Rules as Rules and removes the configured Short Rules.
+
+Determines whether the default rule set uses the same hedge rules for long and short positions or independent rules for each side.
+
+When this setting is not selected, the Rules table applies to long and short positions. The Hub reflects the same ranges below zero when evaluating short positions, and Short Rules is not used.
+
+When this setting is not selected, the Rules table applies to long and short positions. The Hub reflects the same ranges below zero when evaluating short positions, and Short Rules is not used.
+
+When this setting is selected, Rules is displayed as Long Rules and applies only to long positions. Short Rules applies only to short positions.
+
+When this setting is selected, Rules is displayed as Long Rules and applies only to long positions. Short Rules applies only to short positions.
+
+You can copy rules from Long Rules to Short Rules or from Short Rules to Long Rules.
+
+Notes:
+
+This setting is not selected by default.
+
+This setting is not selected by default.
+
+When you clear Asymmetric, the Hub retains Long Rules as Rules and removes the configured Short Rules.
+
+When you clear Asymmetric, the Hub retains Long Rules as Rules and removes the configured Short Rules.
+
+Row-Level Settings
+
+Rules
+
+The default Rules settings define the notional bands and hedge strategy used by a Layered Position Hedging rule. When the size of the position enters a rule's range, the Hub creates hedge orders according to the rule's Start Value, End Value, Order Size, and Target Value.
+
+Note: Rules in the same Layered Position Hedging entry cannot have overlapping enabled ranges.
+
+Setting Description
+
+Enable Enables or disables the rule.
+
+Enables or disables the rule.
+
+Layered Hedge Trade Method The Layered Hedge Trade Method Profile that defines how hedge orders are executed for this rule. Note: This value must match the Name of a configured Layered Hedge Trade Method Profile.
+
+The Layered Hedge Trade Method Profile that defines how hedge orders are executed for this rule.
+
+Note: This value must match the Name of a configured Layered Hedge Trade Method Profile.
+
+Start Value The notional threshold at which this hedge rule becomes active. When the position size exceeds this value, the Hub creates hedge orders according to the configured rule values.
+
+The notional threshold at which this hedge rule becomes active. When the position size exceeds this value, the Hub creates hedge orders according to the configured rule values.
+
+End Value The notional upper limit for the rule. Notes: This setting is optional. If End Value is set, it must be greater than Start Value. If End Value is empty, the rule has no upper limit. Position values above End Value are capped at End Value for order count calculations.
+
+The notional upper limit for the rule.
+
+Notes:
+
+This setting is optional.
+
+This setting is optional.
+
+If End Value is set, it must be greater than Start Value.
+
+If End Value is set, it must be greater than Start Value.
+
+If End Value is empty, the rule has no upper limit.
+
+If End Value is empty, the rule has no upper limit.
+
+Position values above End Value are capped at End Value for order count calculations.
+
+Position values above End Value are capped at End Value for order count calculations.
+
+Order Size The notional size of each individual hedge order created by the rule. Notes: This setting is optional. If Order Size is set, the value must be greater than zero. If both Order Size and End Value are set, Order Size must not exceed the rule's band width, calculated as End Value minus Start Value. If Order Size is empty and End Value is set, the Hub uses End Value minus Start Value as the order size.
+
+The notional size of each individual hedge order created by the rule.
+
+Notes:
+
+This setting is optional.
+
+This setting is optional.
+
+If Order Size is set, the value must be greater than zero.
+
+If Order Size is set, the value must be greater than zero.
+
+If both Order Size and End Value are set, Order Size must not exceed the rule's band width, calculated as End Value minus Start Value.
+
+If both Order Size and End Value are set, Order Size must not exceed the rule's band width, calculated as End Value minus Start Value.
+
+If Order Size is empty and End Value is set, the Hub uses End Value minus Start Value as the order size.
+
+If Order Size is empty and End Value is set, the Hub uses End Value minus Start Value as the order size.
+
+Target Value The target position value to reduce to when the rule creates hedge orders. Notes: This setting is optional. If Target Value is empty, the Hub uses Start Value as the target. If Target Value is set, it must be greater than or equal to Start Value. If End Value is set, Target Value must be less than End Value.
+
+The target position value to reduce to when the rule creates hedge orders.
+
+Notes:
+
+This setting is optional.
+
+This setting is optional.
+
+If Target Value is empty, the Hub uses Start Value as the target.
+
+If Target Value is empty, the Hub uses Start Value as the target.
+
+If Target Value is set, it must be greater than or equal to Start Value.
+
+If Target Value is set, it must be greater than or equal to Start Value.
+
+If End Value is set, Target Value must be less than End Value.
+
+If End Value is set, Target Value must be less than End Value.
+
+Cancel Outstanding When enabled, the Hub cancels other outstanding hedge orders in the same instrument rule set before submitting a new order from this rule. Use this setting for a more aggressive rule that should replace orders from other rules in the same layered strategy. Notes: Cancel requests are submitted before the new hedge order is submitted. Orders from other Layered Position Hedging entries are not affected.
+
+When enabled, the Hub cancels other outstanding hedge orders in the same instrument rule set before submitting a new order from this rule. Use this setting for a more aggressive rule that should replace orders from other rules in the same layered strategy.
+
+Notes:
+
+Cancel requests are submitted before the new hedge order is submitted.
+
+Cancel requests are submitted before the new hedge order is submitted.
+
+Orders from other Layered Position Hedging entries are not affected.
+
+Orders from other Layered Position Hedging entries are not affected.
+
+Short Rules
+
+The default Short Rules settings define the notional bands and hedge strategy used for short positions when Asymmetric is selected. Enter rule values as positive amounts; the Hub evaluates the corresponding ranges below zero. For example, a rule from 0 to 1,000,000 applies to short positions between 0 and -1,000,000.
+
+Notes:
+
+Enabled rules in the same Short Rules table cannot have overlapping ranges.
+
+Enabled rules in the same Short Rules table cannot have overlapping ranges.
+
+If Short Rules is empty, short positions are not hedged by this Layered Position Hedging entry.
+
+If Short Rules is empty, short positions are not hedged by this Layered Position Hedging entry.
+
+Setting Description
+
+Enable Enables or disables the short-position rule.
+
+Enables or disables the short-position rule.
+
+Layered Hedge Trade Method The Layered Hedge Trade Method Profile that defines how hedge orders are executed for this rule. Note: This value must match the Name of a configured Layered Hedge Trade Method Profile.
+
+The Layered Hedge Trade Method Profile that defines how hedge orders are executed for this rule.
+
+Note: This value must match the Name of a configured Layered Hedge Trade Method Profile.
+
+Start Value The positive notional threshold at which this short-position hedge rule becomes active. When the size of the short position exceeds this value, the Hub creates hedge orders according to the configured rule values.
+
+The positive notional threshold at which this short-position hedge rule becomes active. When the size of the short position exceeds this value, the Hub creates hedge orders according to the configured rule values.
+
+End Value The positive notional upper limit for the rule. Notes: This setting is optional. If End Value is set, it must be greater than Start Value. If End Value is empty, the rule has no upper limit. Position sizes above End Value are capped at End Value for order count calculations.
+
+The positive notional upper limit for the rule.
+
+Notes:
+
+This setting is optional.
+
+This setting is optional.
+
+If End Value is set, it must be greater than Start Value.
+
+If End Value is set, it must be greater than Start Value.
+
+If End Value is empty, the rule has no upper limit.
+
+If End Value is empty, the rule has no upper limit.
+
+Position sizes above End Value are capped at End Value for order count calculations.
+
+Position sizes above End Value are capped at End Value for order count calculations.
+
+Order Size The notional size of each individual hedge order created by the rule. Notes: This setting is optional. If Order Size is set, the value must be greater than zero. If both Order Size and End Value are set, Order Size must not exceed the rule's band width, calculated as End Value minus Start Value. If Order Size is empty and End Value is set, the Hub uses End Value minus Start Value as the order size.
+
+The notional size of each individual hedge order created by the rule.
+
+Notes:
+
+This setting is optional.
+
+This setting is optional.
+
+If Order Size is set, the value must be greater than zero.
+
+If Order Size is set, the value must be greater than zero.
+
+If both Order Size and End Value are set, Order Size must not exceed the rule's band width, calculated as End Value minus Start Value.
+
+If both Order Size and End Value are set, Order Size must not exceed the rule's band width, calculated as End Value minus Start Value.
+
+If Order Size is empty and End Value is set, the Hub uses End Value minus Start Value as the order size.
+
+If Order Size is empty and End Value is set, the Hub uses End Value minus Start Value as the order size.
+
+Target Value The positive target position size that the Hub reduces the short position to when the rule creates hedge orders. Notes: This setting is optional. If Target Value is empty, the Hub uses Start Value as the target. If Target Value is set, it must be greater than or equal to Start Value. If End Value is set, Target Value must be less than End Value.
+
+The positive target position size that the Hub reduces the short position to when the rule creates hedge orders.
+
+Notes:
+
+This setting is optional.
+
+This setting is optional.
+
+If Target Value is empty, the Hub uses Start Value as the target.
+
+If Target Value is empty, the Hub uses Start Value as the target.
+
+If Target Value is set, it must be greater than or equal to Start Value.
+
+If Target Value is set, it must be greater than or equal to Start Value.
+
+If End Value is set, Target Value must be less than End Value.
+
+If End Value is set, Target Value must be less than End Value.
+
+Cancel Outstanding When enabled, the Hub cancels other outstanding hedge orders in the same instrument rule set before submitting a new order from this rule. Use this setting for a more aggressive rule that should replace orders from other rules in the same layered strategy. Notes: Cancel requests are submitted before the new hedge order is submitted. Orders from other Layered Position Hedging entries are not affected.
+
+When enabled, the Hub cancels other outstanding hedge orders in the same instrument rule set before submitting a new order from this rule. Use this setting for a more aggressive rule that should replace orders from other rules in the same layered strategy.
+
+Notes:
+
+Cancel requests are submitted before the new hedge order is submitted.
+
+Cancel requests are submitted before the new hedge order is submitted.
+
+Orders from other Layered Position Hedging entries are not affected.
+
+Orders from other Layered Position Hedging entries are not affected.
+
+Event Rules
+
+Use Event Rules to temporarily replace the default rule set for a layered position hedge entry when scheduled event conditions are met for the asset of the configured Instrument. Each Event Rule can use one Rules table for both long and short positions or independent Long Rules and Short Rules. The Hub evaluates Event Rules in order, uses the first Event Rule whose Event Condition is met, and uses the default rule set if no Event Condition is met.
+
+The Rules and Short Rules tables within each Event Rule use the same settings and validation as the default Rules and Short Rules tables described above. When Asymmetric is not selected for the Event Rule, Rules applies to long and short positions and Short Rules is not used. When Asymmetric is selected, Rules is displayed as Long Rules, and the Hub evaluates Long Rules and Short Rules independently.
+
+Note: Event Rules are available only when Event Schedule is licensed.
+
+Setting Description
+
+Name The display name for the Event Rule. Notes: Event Rule names must be unique. Default cannot be used as an Event Rule name because the default Rules table already uses that name.
+
+The display name for the Event Rule.
+
+Notes:
+
+Event Rule names must be unique.
+
+Event Rule names must be unique.
+
+Default cannot be used as an Event Rule name because the default Rules table already uses that name.
+
+Default cannot be used as an Event Rule name because the default Rules table already uses that name.
+
+Event Condition The event expression that determines when the Event Rule is active. The expression references event names configured in Event Schedule Settings. You can reference multiple event names using several expression options listed below. Options: AND (&&): The Event Rule is active when both event conditions are true. OR (||): The Event Rule is active when either event condition is true. NOT (!): The Event Rule is active when the event condition is not true. Notes: Referenced event names must exist in Event Schedule Settings. Event Conditions must be unique within the entry.
+
+The event expression that determines when the Event Rule is active. The expression references event names configured in Event Schedule Settings. You can reference multiple event names using several expression options listed below.
+
+Options:
+
+AND (&&): The Event Rule is active when both event conditions are true.
+
+OR (||): The Event Rule is active when either event condition is true.
+
+NOT (!): The Event Rule is active when the event condition is not true.
+
+Notes:
+
+Referenced event names must exist in Event Schedule Settings.
+
+Referenced event names must exist in Event Schedule Settings.
+
+Event Conditions must be unique within the entry.
+
+Event Conditions must be unique within the entry.
+
+Asymmetric Determines whether this Event Rule uses the same hedge rules for long and short positions or independent rules for each side. When this setting is not selected, the Rules table applies to long and short positions. The Hub reflects the same ranges below zero when evaluating short positions, and Short Rules is not used. When this setting is selected, Rules is displayed as Long Rules and applies only to long positions. Short Rules applies only to short positions. You can copy rules from Long Rules to Short Rules or from Short Rules to Long Rules. Notes: This setting is not selected by default. When you clear Asymmetric, the Hub retains Long Rules as Rules and removes the configured Short Rules for this Event Rule.
+
+Determines whether this Event Rule uses the same hedge rules for long and short positions or independent rules for each side.
+
+When this setting is not selected, the Rules table applies to long and short positions. The Hub reflects the same ranges below zero when evaluating short positions, and Short Rules is not used.
+
+When this setting is not selected, the Rules table applies to long and short positions. The Hub reflects the same ranges below zero when evaluating short positions, and Short Rules is not used.
+
+When this setting is selected, Rules is displayed as Long Rules and applies only to long positions. Short Rules applies only to short positions.
+
+When this setting is selected, Rules is displayed as Long Rules and applies only to long positions. Short Rules applies only to short positions.
+
+You can copy rules from Long Rules to Short Rules or from Short Rules to Long Rules.
+
+Notes:
+
+This setting is not selected by default.
+
+This setting is not selected by default.
+
+When you clear Asymmetric, the Hub retains Long Rules as Rules and removes the configured Short Rules for this Event Rule.
+
+When you clear Asymmetric, the Hub retains Long Rules as Rules and removes the configured Short Rules for this Event Rule.

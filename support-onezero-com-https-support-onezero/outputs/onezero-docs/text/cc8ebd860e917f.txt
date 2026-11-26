@@ -1,0 +1,42 @@
+# Feed Types
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/Topic%20Popups/Feed_Types.htm
+
+Feed Types
+
+Exchange
+
+Single feed from a list of Makers, ranked in order of precedence. The first Maker that is connected always determines the price feed.
+
+Note: If this type is used, the Aggregation Priority field must be set to Maker Priority.
+
+Failover
+
+Single feed with failover to a list of Makers, ranked in order of precedence. Failover from the first Maker to the second Maker is initiated on disconnect, or when OmniPlugin/OmniGateway setting QuoteFailoverThresholdTimes is reached. Feed reverts to higher ranking Makers in the precedence list when they reconnect or a new quote is received.
+
+Note: If this type is used, the Aggregation Priority field must be set to Maker Priority.
+
+Simple Aggregation
+
+Blended feed from a pool of Makers. Orders are routed only to the Maker offering top-of-book. Sweeping is allowed only on prices offered by the top-of-book Maker.
+
+Advanced Aggregation
+
+Blended feed from a pool of Makers. Sweeping is allowed on the prices from multiple Makers.
+
+Matching Aggregation
+
+A blended feed from pool of Makers, consisting of a Match Maker and a "seed" Maker or Makers, which provide floor and ceiling prices for the financial instrument being traded. Limit GTC orders rest at the Limit Order Book Maker Configuration until a counterparty enters the price channel with an opposing order that the resting orders can be executed against, or until the Limit order is canceled.
+
+Note: The LimitOrderBookMaker must be manually included in the list of configured Maker IDs for this rule.
+
+Related Topics:
+
+Match Maker Adapter
+
+Limit Order Book Maker Configuration
+
+Ticket
+
+A single maker feed that keeps MT4 Order IDs synchronized with Maker Order IDs for Makers that support it. When an MT4 Close Order occurs, the Maker will be provided with the original Maker Order ID for the specified MT4 Order. Makers that support this must have setting EnableTicketMatching enabled for this feature to function.
+
+Note: If this type is used, the Aggregation Priority field must be set to Maker Priority.

@@ -1,0 +1,294 @@
+Custom Index CFD Instruments
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+CustomIndexCFDInstrumentsFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Custom Index CFD Instruments 1
+Legal Information 2
+Table of Contents 3
+Custom Index CFD Instruments 4
+Setting Up Custom Index CFD Instruments 5
+Routing Custom Index CFD Instruments 7
+Pricing Custom Index CFD Instruments 9
+Hedging Custom Index CFD Instruments 11
+Monitoring Positions for a Custom Index CFD 12
+
+CustomIndexCFDInstrumentsFeatureBooklet
+Custom Index CFD Instruments
+Custom indexes are instruments built from multiple underlying component assets that can be 
+offered to clients for trading. 
+To set up and monitor a custom index instrument:
+ 1. Go to the Instrument settings page. Configure the Instrument Definitions for the custom 
+index instrument and its underlying component instruments.
+ 2. Go to the Index Instrument Definitions settings. Add the underlying component instruments 
+and assign weights for the underlying components of the custom index instrument. 
+ 3. Add the custom index instrument and its underlying component instruments to the Symbol 
+settings. 
+ 4. Create a CFD index stream for the custom index instrument in the Broker Stream Routing set-
+tings, then add it to a Maker Pool.
+ 5. Monitor your risk for the underlying component instruments in the Component Risk view on 
+the Portfolio tile.
+-4-
+
+CustomIndexCFDInstrumentsFeatureBooklet
+Setting Up Custom Index CFD Instruments
+To build a custom index CFD for FANG, you must set up asset and instrument definitions for the 
+custom index instrument as well as its underlying component instruments.
+To do this:
+ 1. Go to Settings > Instrument Settings.
+ 2. Add the following assets to the Assets table:
+Name Asset 
+Class
+Sub Asset 
+Class Is Index Base Cur-
+rency
+Term Cur-
+rency
+USFANG Equity NA Enabled  USD
+FACEBOOKEquity NA Disabled  USD
+APPLE Equity NA Disabled  USD
+NETFLIX Equity NA Disabled  USD
+GOOGLE Equity NA Disabled  USD
+Notes:
+ l Term currency must be the same for all underlying assets.
+ l Base currency is not required for these equity assets.
+ 3. Add the following instruments to the Instrument Definitions table:
+Name Asset Name Type Contract Size Pay Currency
+USFANG_CFD USFANG CFD  USD
+FACEBOOK FACEBOOK CFD  USD
+NETFLIX NETFLIX CFD  USD
+APPLE APPLE CFD  USD
+GOOGLE GOOGLE CFD  USD
+-5-
+
+CustomIndexCFDInstrumentsFeatureBooklet
+Notes:
+ l Pay Currency must be the same for all underlying assets.
+ l All instrument definitions must be classified as CFDs, Futures, or Perpetual CFDs.
+ l Contract size can be used to indicate the quantity of the custom index instrument that is 
+delivered for a single contract. For example, if contract size were set to 0.1, then a trade 
+placed for a quantity of 100 results in 10 contracts.
+ l Several columns in the Instrument Definitions have been omitted from the table above. 
+Depending on your organization's needs, the values you enter in the Instrument Defin-
+itions columns may vary.
+ 4. Create the custom index CFD by adding it to the Index Instrument Definition settings:
+Index Instrument Name Price Offset
+USFANG_CFD 55
+Note: Price Offset is added to the price of the index instrument. See "Pricing Custom Index 
+CFD Instruments" on page 9 for more information.
+ 5. Click  to open the row for the index instrument, and configure the underlying component 
+instruments  that make up the custom index CFD instrument:
+Instrument Name Instrument Weight
+FACEBOOK 0.2
+APPLE 0.3
+NETFLIX 0.1
+GOOGLE 0.4
+Result: The instrument is configured and can now be routed through the Hub.
+-6-
+
+CustomIndexCFDInstrumentsFeatureBooklet
+Routing Custom Index CFD Instruments
+Your instrument-backed custom index CFD instrument must be routed properly in the Hub in 
+order for it to be offered to clients. After you have set up asset, instrument, and index instrument 
+definitions for it, you can make the instrument available for trading by doing the following:
+ 1. Add the custom index CFD and the underlying CFDs to the Symbol settings. In this example, 
+the Symbol settings are configured as follows:
+Core 
+Symbol
+Instru-
+ment 
+Definition
+Strea-
+m 
+Type
+Ten-
+or 
+Value
+Symbol 
+Group Path
+Price 
+Pre-
+cision 
+Decimal 
+Places
+Volume 
+Pre-
+cision 
+Decimal 
+Places
+Refer-
+ence Cur-
+rency
+USFAN-
+G
+USFAN-
+G_CFD
+Mar-
+ket 
+Data
+Spot Mar-
+ketData/Equity  USD
+Face-
+book
+Face-
+book
+Mar-
+ket 
+Data
+Spot Mar-
+ketData/CFD 3 2 USD
+Apple Apple
+Mar-
+ket 
+Data
+Spot Mar-
+ketData/CFD 3 2 USD
+Netflix Netflix
+Mar-
+ket 
+Data
+Spot Mar-
+ketData/CFD 3 2 USD
+Google Google
+Mar-
+ket 
+Data
+Spot Mar-
+ketData/CFD 3 2 USD
+Note: Several blank fields in the Symbol settings that are not relevant to this type of instru-
+ment have been omitted from the table above.
+-7-
+
+CustomIndexCFDInstrumentsFeatureBooklet
+ 2. Go to the Risk Related Settings section of the page, and configure the Broker Stream Rout-
+ing settings. The rule you configure must have the Routing Type set to "CFD Index". In this 
+example, these settings are configured as follows:
+Input Taker Stream ID Broker Entity Output Maker Stream ID Routing 
+Type
+MyCFDInputStream BrokerEntity1CustomIndexOutputStreamCFD 
+Index
+ 3. Click  to set up the CFD Index Price Stream Notional Band Configurations for the instru-
+ment.  In this example, these settings are configured as follows:
+Instrument Definition Notional Bands
+USFANG_CFD 50,000 | 100,000 | 200,000
+ 4. Go to the Maker Related Settings section of the page, and add the new CFD Index stream to 
+a Maker Pool that generates liquidity. To do this, click  on the Maker Pool you would like to 
+add the custom index CFD to, open the Maker Entities section, and add the Maker Stream ID 
+you configured in step 2. 
+In this example, these settings are configured as follows: 
+Entity Maker Stream ID
+BrokerEntity1 CustomIndexOutputStream
+Result: The custom index CFD instrument for FANG has been routed through the Hub and can 
+be offered to clients.
+-8-
+
+CustomIndexCFDInstrumentsFeatureBooklet
+Pricing Custom Index CFD Instruments
+You set up a custom index instrument for FANG  which consists of the following component 
+instruments:
+Component Instrument Instrument 
+Weight
+Facebook 0.2
+Apple 0.3
+Netflix 0.1
+Google 0.4
+You configure a Price Offset for FANG of 5.
+A taker places a trade for 10,000 FANG. At the time, the prices for the underlying component 
+instruments is as follows:
+Component Instrument Current 
+Price
+Facebook 529
+Apple 225
+Netflix 710
+Google 169 
+The Hub calculates the price for the custom index using the following formula:
+Index Price = Sum Over All Component Instruments (Weight(Component Instrument) * Price
+(Component Instrument) + Price Offset
+For the FANG example, this works out as follows:
+ Facebook(0.2 * 429)
++ Apple(0.3 * 225)
++ Netflix (710 * 0.1)
++ Google(169 * 0.4)
++ Price Offset
+ = 133.02 + Price Offset (55)
+ = 138.02
+-9-
+
+CustomIndexCFDInstrumentsFeatureBooklet
+The taker pays 138.02 to buy 10,000 FANG.
+-10-
+
+CustomIndexCFDInstrumentsFeatureBooklet
+Hedging Custom Index CFD Instruments
+You can configure automatic hedge trades to minimize risk on the underlying component instru-
+ments for FANG using the Systematic Hedge system. 
+Note: Hedging Custom Index CFD Instruments is available as part of the Principal Component 
+Risk license. Contact oneZero support to obtain a license.
+To configure settings for automatic hedge trades, do the following:
+ 1. Go to Systematic Hedge settings > Profiles.
+ 2. Create a profile or open an existing one, then scroll to the Principal Component Risk section.
+ 3. Click Add Row and add the rules for the underlying component instruments. In our FANG 
+example, the following rules are added: 
+Enable Core Symbol Position Limit Alert Pct
+ Facebook 100,000 90%
+ Apple 200,000 90%
+ Netflix 300,000 90%
+ Google 400,000 90%
+ 
+Result: When the underlying component instruments for FANG reach the position limits you've 
+set, a hedge trade is automatically initiated to offset the risk. You can monitor the position-level 
+and overall risk for FANG using the Component Risk view of the Portfolio tile. 
+-11-
+
+CustomIndexCFDInstrumentsFeatureBooklet
+Monitoring Positions for a Custom Index CFD
+You monitor your overall position in the FANG index using the Component Risk tab on the Port-
+folio tile.
+Note: This tab is available as part of the Component Risk Systematic Hedge license. Contact 
+oneZero support to obtain a license.
+After the client’s 10,000 FANG trade, the Component Risk tab displays a row for the FANG instru-
+ment with a -10,000 position. Click the FANG row to display dropdown rows containing the fol-
+lowing values for your brokerage’s positions on the underlying component instruments:
+Instrument/Instance Position Instruments
+Facebook -2,000 1
+Apple -3,000 1
+Netflix -1,000 1
+Google -4,000 1
+The broker places a hedge trade to buy 4,000 Google and close the position.
+After these trades are placed, the Component Risk tab displays the following values:
+Instrument/Instance Position Instruments
+Facebook -2,000 1
+Apple -3,000 1
+Netflix -1,000 1
+Google 0 2
+The Instruments column for Google displays “2,” because the position comes from two instru-
+ments: the taker's trade for the FANG custom index instrument and the broker's trade directly for 
+Google.
+-12-

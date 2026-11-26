@@ -1,0 +1,94 @@
+# Quote Timeout Rules
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Maker%20Related%20Settings/Quote_Timeout_Rules_Table.htm
+
+Quote Timeout Rules
+
+The Quote Timeout Rules allows you to determine the behavior of quotes that have expired.
+
+The Quote Timeout Rules must have at least one profile. Profiles can be scheduled in Scheduled Settings.
+
+To add a profile:
+
+Click  to add a new profile.
+
+Click  to name the profile.
+
+Rename the profile and click OK.
+
+To duplicate a profile:
+
+Click  on the profile you want to duplicate.
+
+A duplicate profile titled "New Profile" is created at the end of the profile tabs.
+
+To delete a profile:
+
+Click  on the profile you want to delete.
+
+In the Confirm window, click Yes.
+
+Setting Description Value / Examples
+
+Setting
+
+Description
+
+Value / Examples
+
+Maker Stream ID Maker Stream ID associated with this symbol. Maker Stream ID
+
+Maker Stream ID
+
+Maker Stream ID associated with this symbol.
+
+Maker Stream ID
+
+Core Symbol The core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table. Examples: * = any symbol regex[<expr>] = match symbol to regular expression
+
+Core Symbol
+
+The core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table.
+
+Examples:
+
+* = any symbol
+
+regex[<expr>] = match symbol to regular expression
+
+Symbol Group Path The Symbol Group Path that the rule applies to. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups. FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path that the rule applies to.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups.
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Quote Failover Threshold Determines the timeout threshold before it is deleted or deactivated, as determined by the Behavior setting. Note: Quote failover threshold cannot go under 00:00:00.1000 (100 milliseconds). HHHH:MM:SS.UUUUUU (where UUUUUU = micro seconds)
+
+Quote Failover Threshold
+
+Determines the timeout threshold before it is deleted or deactivated, as determined by the Behavior setting.
+
+Note: Quote failover threshold cannot go under 00:00:00.1000 (100 milliseconds).
+
+HHHH:MM:SS.UUUUUU (where UUUUUU = micro seconds)
+
+Behavior Determines the behavior of expired quotes. Examples: Deactivate Quote: Upon timeout, flags quote as deactivated in the Quote Book An organizational space in the Hub where users can configure and resize tiles.. Delete Quote: Upon timeout, removes quote from the Quote Book An organizational space in the Hub where users can configure and resize tiles..
+
+Behavior
+
+Determines the behavior of expired quotes.
+
+Examples:
+
+Deactivate Quote: Upon timeout, flags quote as deactivated in the Quote Book An organizational space in the Hub where users can configure and resize tiles..
+
+Delete Quote: Upon timeout, removes quote from the Quote Book An organizational space in the Hub where users can configure and resize tiles..
+
+Incremental Refresh Resting Quotes Expiration If enabled, the resting quotes that are not updated by Incremental Refresh will expire after Quote Failover Threshold. Otherwise, the resting quotes will not expire as long as Incremental Refresh keeps updating any quote on the book.

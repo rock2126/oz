@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Core Stream Settings</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Core Stream Settings</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SpotRateManagerSettings/SRM_CoreStreamSettings.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SpotRateManagerSettings/SRM_CoreStreamSettings.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Core Stream Settings</h1>
+                                        <p><a name="kanchor1237"></a>Core Stream Settings define the SRM-managed core stream used by the Spot Rate Manager tile. The Hub applies core stream settings before applying taker stream settings.</p>
+                                        <p><a name="kanchor1238"></a><a name="kanchor1239"></a>These settings determine the core stream’s enabled state, spread multiplier, max amount, and symbol-level pricing model selection. Core stream pricing can also affect taker stream pricing, because taker stream pricing is derived from the core stream before taker-specific settings are applied.</p>
+                                        <p>Configure the following Core Stream Settings:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Field</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Taker Stream ID</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The Taker Stream ID of the output Taker Stream.
+</p>
+                                                        <p><b>Note</b>: Must match a Taker Stream ID configured in Symbol Settings.
+
+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Input Taker Stream ID</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>
+
+The  ID of the input Taker Stream whose prices are displayed as the input reference alongside the output stream's prices. 
+</p>
+                                                        <p><b>Note</b>: This is not the actual input stream and does not affect pricing.
+This setting only controls what appears on the left side of the Spot Rate Manager tile.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Spread Multiplier</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Optional core stream multiplier used to widen or tighten spreads before publishing prices. The default value is 1.0 and the spread is unchanged. Values below 1.0 tighten the spread; values above 1.0 widen the spread.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Max Amount</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Optional core stream maximum notional amount. If multiple levels define a max, the smallest applicable value is used.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">
+                                                        <p>Enables the taker stream definition for the core stream. If disabled, entries are ignored in pricing.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h3>Symbol Settings </h3>
+                                        <p>Symbol Settings are located in the Core Stream Settings when you expand a row.</p>
+                                        <p>Symbol Settings allow you to define symbol-level pricing controls for the core stream. These settings are combined with stream-level and core-stream settings to determine the effective taker stream output.</p>
+                                        <p>Configure the following Symbol Settings:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Field</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Symbol </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Symbol or currency pair to which the core stream pricing rule applies.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Spread Multiplier </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Optional symbol-level multiplier used to widen or tighten spreads before publishing prices. The default value is 1.0, which leaves the spread unchanged. Values below 1.0 tighten the spread. Values above 1.0 widen the spread. </p>
+                                                        <p><b>Note:</b> When stream-level and symbol-level multipliers both apply, the Hub uses the highest applicable multiplier.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Max Amount</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Optional core stream maximum notional amount. If multiple levels define a max, the smallest applicable value is used.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">
+                                                        <p>Enabled</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Enables or disables the SRM pricing definition for the symbol settings.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4 data-mc-conditions="10-17.0">Default</h4>
+                                        <p data-mc-conditions="10-17.0">The default settings (pricing model, spread multiplier, and max amount) applied when there is no matching event rule.</p>
+                                        <p data-mc-conditions="10-17.0">Configure the Default settings for the specific Symbol Settings:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0" data-mc-conditions="10-17.0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Field</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Default</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The pricing model used when there isn't a match for an event rule.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Spread Multiplier</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The spread multiplier override for the default rule. 1.0 leaves spread unchanged. Values below 1 tighten spread, above 1 widen it.
+</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Max Amount</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">The maximum notional amount override for the default rule.
+</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4 data-mc-conditions="10-17.0">Event Rules</h4>
+                                        <p>Even Rules are a list of event-based overrides. The first rule that matches the active events is used instead of the default.</p>
+                                        <p><b>Note</b>: When no event rule applies, the symbol uses the default values configured.</p>
+                                        <p data-mc-conditions="10-17.0">Configure the following Event Rules for the Symbol Settings:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0" data-mc-conditions="10-17.0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Field</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Rule Expression</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>A Boolean expression over event-schedule event names. The first matching rule wins.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Model Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The pricing model name used when this event rule matches.
+</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Spread Multiplier</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The spread multiplier override for this event rule. </p>
+                                                        <p><b>Note:</b> A value of 1.0 leaves the spread unchanged. Values below 1 tighten the spread. Values above 1 widen the spread.
+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Max Amount</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">The maximum notional amount override for this event rule.
+</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

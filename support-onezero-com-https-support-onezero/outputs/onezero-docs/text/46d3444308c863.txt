@@ -1,0 +1,760 @@
+# Location Connections
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/MakerAdapterSettings/MakerAdapters_LocationSettings.htm
+
+Location Connections
+
+These settings control logon messages when initiating FIX sessions.
+
+Setting Description
+
+Setting
+
+Description
+
+Quotes If selected, indicates that this logon is used for quote connections.
+
+Quotes
+
+If selected, indicates that this logon is used for quote connections.
+
+Orders If selected, indicates that this logon is used for order connections.
+
+Orders
+
+If selected, indicates that this logon is used for order connections.
+
+Username Enter a username if required for logon validation.
+
+Username
+
+Enter a username if required for logon validation.
+
+Password Enter a password if required for logon validation.
+
+Password
+
+Enter a password if required for logon validation.
+
+Use Sender Sub ID for Logon If selected, the Hub uses the Sender Sub ID (tag 50) as the logon.
+
+Use Sender Sub ID for Logon
+
+If selected, the Hub uses the Sender Sub ID (tag 50) as the logon.
+
+Configure the basic settings that connect the Hub to the Maker adapter.
+
+Setting Description
+
+Setting
+
+Description
+
+Quotes If selected, this session connection transmits quotes. Guideline: Only one session connection can be selected to transmit quotes.
+
+Quotes
+
+If selected, this session connection transmits quotes.
+
+Guideline: Only one session connection can be selected to transmit quotes.
+
+Orders If selected, this session connection transmits orders. Guideline: Only one session connection can be selected to transmit orders.
+
+Orders
+
+If selected, this session connection transmits orders.
+
+Guideline: Only one session connection can be selected to transmit orders.
+
+Host The IP address that the Hub accesses to connect to the Maker.
+
+Host
+
+The IP address that the Hub accesses to connect to the Maker.
+
+Port The port the Hub accesses to connect to the Maker.
+
+Port
+
+The port the Hub accesses to connect to the Maker.
+
+Sender Comp ID The session's Hub Sender Comp ID.
+
+Sender Comp ID
+
+The session's Hub Sender Comp ID.
+
+Sender Sub ID The session's Sender Sub ID (tag 50).
+
+Sender Sub ID
+
+The session's Sender Sub ID (tag 50).
+
+Target Comp ID The session's Target Comp ID (tag 56).
+
+Target Comp ID
+
+The session's Target Comp ID (tag 56).
+
+Target Sub ID The session's Target Sub ID.
+
+Target Sub ID
+
+The session's Target Sub ID.
+
+Qualifier A string used to validate the connection session (optional).
+
+Qualifier
+
+A string used to validate the connection session (optional).
+
+Force Seq Reset If selected, upon login, the Hub expects that the sequence number is reset when a session connection begins.
+
+Force Seq Reset
+
+If selected, upon login, the Hub expects that the sequence number is reset when a session connection begins.
+
+Reconnect Interval The number of seconds the Hub waits after disconnection from the Maker before attempting to reconnect.
+
+Reconnect Interval
+
+The number of seconds the Hub waits after disconnection from the Maker before attempting to reconnect.
+
+Specify Taker Spread in Orders If selected, the Taker's requested spread is passed to the Maker as part of the order. The custom field OZTakerRequestedSpread (8887) is used. Guideline: This setting can only be used on SpecificationVersion 1.8.0 or later. Earlier versions do not specify spread in orders.
+
+Specify Taker Spread in Orders
+
+If selected, the Taker's requested spread is passed to the Maker as part of the order. The custom field OZTakerRequestedSpread (8887) is used.
+
+Guideline: This setting can only be used on SpecificationVersion 1.8.0 or later. Earlier versions do not specify spread in orders.
+
+Addresses
+
+The backup connection addresses to use when the primary connection fails to connect. The connections are attempted in the order in which they are specified.
+
+Setting Description
+
+Setting
+
+Description
+
+Host The backup IP address that the Hub accesses to connect to the Maker.
+
+Host
+
+The backup IP address that the Hub accesses to connect to the Maker.
+
+Port The backup port the Hub accesses to connect to the Maker.
+
+Port
+
+The backup port the Hub accesses to connect to the Maker.
+
+Max Allowed Received Resent Request Message Count If greater than zero, ResendRequest messages are rejected if the number of messages in the requested range is greater than this value. If less than zero, this setting is disabled.
+
+Max Allowed Received Resent Request Message Count
+
+If greater than zero, ResendRequest messages are rejected if the number of messages in the requested range is greater than this value.
+
+If less than zero, this setting is disabled.
+
+These settings contain an ordered list of rules which define a set of order characteristics (Taker Entity, Taker Login, Taker Group, etc). A Classification ID for each rule set is applied to every order that matches the rule set. The Classification IDs can be used later on this page to apply Execution Method Settings and OnBehalfOfCompID Overrides. These settings are applied prior to further sorting and trade routing determined by the Symbol Settings.
+
+Setting Description
+
+Setting
+
+Description
+
+Taker Entity Taker identifier selected from the dropdown.
+
+Taker Entity
+
+Taker identifier selected from the dropdown.
+
+Taker Login The Login of the end user to which the rule applies.
+
+Taker Login
+
+The Login of the end user to which the rule applies.
+
+Taker Group The Taker group to which the rule applies.
+
+Taker Group
+
+The Taker group to which the rule applies.
+
+Credit Entity The Credit Entity to which the rule applies. Credit Entities must be configured in Entity Relationship Mappings to appear in this dropdown.
+
+Maker Symbol The symbol sent by the Maker, to which the rule applies.
+
+Maker Symbol
+
+The symbol sent by the Maker, to which the rule applies.
+
+Symbol Group Path The Symbol Group Path this rule applies to when Symbol is set to all (*).
+
+Symbol Group Path
+
+The Symbol Group Path this rule applies to when Symbol is set to all (*).
+
+Classification ID Identifier used to apply Execution Method Settings and OnBehalfOfCompID settings to the trades that match this rule.
+
+Classification ID
+
+Identifier used to apply Execution Method Settings and OnBehalfOfCompID settings to the trades that match this rule.
+
+Default
+
+Default
+
+Classification ID All orders that do not match any Order Classification rule sets are assigned this identifier.
+
+Classification ID
+
+All orders that do not match any Order Classification rule sets are assigned this identifier.
+
+Determine order type and time in force for orders sent to the Maker. Use Order Classification identifiers, as well as the Taker's requested execution method, requested Time-in-Force, and quote provider for a greater degree of control.
+
+Setting Description
+
+Setting
+
+Description
+
+Classification ID Identifier used to apply Execution Method Settings and OnBehalfOfCompID settings to the trades that match this rule.
+
+Classification ID
+
+Identifier used to apply Execution Method Settings and OnBehalfOfCompID settings to the trades that match this rule.
+
+Requested Execution Method The Taker's requested execution method. Options: Any Instant Market Limit Stop Previously Quoted Exchange
+
+Requested Execution Method
+
+The Taker's requested execution method.
+
+Options:
+
+Any
+
+Instant
+
+Market
+
+Limit
+
+Stop
+
+Previously Quoted
+
+Exchange
+
+Requested Time in Force The Taker's time-in-force method. Options: Any GTC IOC FOK
+
+Requested Time in Force
+
+The Taker's time-in-force method.
+
+Options:
+
+Any
+
+GTC
+
+IOC
+
+FOK
+
+Quote Provider For quotes coming from an aggregated feed, orders must be on quotes issued by the quote provider entered here.
+
+Quote Provider
+
+For quotes coming from an aggregated feed, orders must be on quotes issued by the quote provider entered here.
+
+Limit Slippage Delta Specifies the amount to adjust the limit price sent to the Maker. Positive values adjust the limit price into the market, negative values adjust away from the market. Notes: The default value is 0. This setting can be specified in Points or Percentage. This setting is only active if Output Execution Method and Time-in-Force are set to use a Limit execution method.
+
+Limit Slippage Delta
+
+Specifies the amount to adjust the limit price sent to the Maker. Positive values adjust the limit price into the market, negative values adjust away from the market.
+
+Notes:
+
+The default value is 0.
+
+This setting can be specified in Points or Percentage.
+
+This setting is only active if Output Execution Method and Time-in-Force are set to use a Limit execution method.
+
+Slippage Style Determines how the Limit Slippage Delta value is applied. Points (default) Percentage Note: This setting is only active if Output Execution Method and Time-in-Force are set to a Limit execution method.
+
+Slippage Style
+
+Determines how the Limit Slippage Delta value is applied.
+
+Points (default)
+
+Percentage
+
+Note: This setting is only active if Output Execution Method and Time-in-Force are set to a Limit execution method.
+
+Output Execution Method And Time-in-Force Determines one of various output methods and time-in-force settings. Options Market_GTC Market_IOC Market_FOK Limit_GTC Limit_IOC Limit_FOK Previously_Quoted_GTC Previously_Quoted_IOC Previously_Quoted_FOK
+
+Output Execution Method And Time-in-Force
+
+Determines one of various output methods and time-in-force settings.
+
+Options
+
+Market_GTC
+
+Market_IOC
+
+Market_FOK
+
+Limit_GTC
+
+Limit_IOC
+
+Limit_FOK
+
+Previously_Quoted_GTC
+
+Previously_Quoted_IOC
+
+Previously_Quoted_FOK
+
+Click to add a new passthrough execution method.
+
+Options:
+
+Market_GTC
+
+Market_IOC
+
+Market_FOK
+
+Limit_GTC
+
+Limit_IOC
+
+Limit_FOK
+
+Previously_Quoted_GTC
+
+Previously_Quoted_IOC
+
+Previously_Quoted_FOK
+
+Peg_Limit_GTC
+
+Controls settings relating to the Account tag on FIX messages sent to this Maker.
+
+Setting Description
+
+Setting
+
+Description
+
+Default Select a value to fill Account (tag 1). Options: Use Specific Value Use Taker Login Use Taker Groups Use Taker Comment Use Taker Login (Obfuscated) Use Executing Trader
+
+Default
+
+Select a value to fill Account (tag 1).
+
+Options:
+
+Use Specific Value
+
+Use Taker Login
+
+Use Taker Groups
+
+Use Taker Comment
+
+Use Taker Login (Obfuscated)
+
+Use Executing Trader
+
+Specific Value Type the value to use when Default is set to Use Specific Value.
+
+Specific Value
+
+Type the value to use when Default is set to Use Specific Value.
+
+Obfuscation Seed Enter a value to algorithmically create an obfuscated Account ID (tag 1)to send to the Maker. Note: This setting is only used if Default is set to Use Taker Login (Obfuscated). Guidelines: If you want identical raw values to be obfuscated using the same value across multiple adapters, make this value the same in each adapter. The entry here can be any value or phrase, and value itself is never exposed outside of settings.
+
+Obfuscation Seed
+
+Enter a value to algorithmically create an obfuscated Account ID (tag 1)to send to the Maker.
+
+Note: This setting is only used if Default is set to Use Taker Login (Obfuscated).
+
+Guidelines:
+
+If you want identical raw values to be obfuscated using the same value across multiple adapters, make this value the same in each adapter.
+
+The entry here can be any value or phrase, and value itself is never exposed outside of settings.
+
+Maker Quote ID Source Behavior Controls which field is used as the quote ID when a market data refresh has both a QuoteEntryID entry and an MDEntryID.
+
+Maker Quote ID Source Behavior
+
+Controls which field is used as the quote ID when a market data refresh has both a QuoteEntryID entry and an MDEntryID.
+
+Mappings
+
+Select (missing or bad snippet) to add a new Mapping.
+
+Setting Description
+
+Setting
+
+Description
+
+Value Enter a value to fill the Account ID tag.
+
+Value
+
+Enter a value to fill the Account ID tag.
+
+When sending a message on behalf of a client, these settings determine how the Comp ID tag is filled.
+
+Guidelines:
+
+For each rule, if the characteristics match the rule being evaluated, that rule's classification ID is on behalf of the order.
+
+If no rules match the order's characteristics, then the default classification ID is associated.
+
+Setting Description
+
+Setting
+
+Description
+
+Default Select a value to fill the Comp ID tag. Options: Use Specific Value Use Taker Login Use Taker Groups Use Taker Comment Use Taker Login (Obfuscated) Use Executing Trader
+
+Default
+
+Select a value to fill the Comp ID tag.
+
+Options:
+
+Use Specific Value
+
+Use Taker Login
+
+Use Taker Groups
+
+Use Taker Comment
+
+Use Taker Login (Obfuscated)
+
+Use Executing Trader
+
+Specific Value Value to use when Default is set to Use Specific Value.
+
+Specific Value
+
+Value to use when Default is set to Use Specific Value.
+
+Obfuscation Seed Enter a value to algorithmically create an obfuscated Comp ID tag to send to the Maker. Note: This setting is only used if Default is set to Use Taker Login (Obfuscated). Guidelines: If you want identical raw values to be obfuscated using the same value across multiple adapters, make this value the same in each adapter. The entry here can be any value or phrase, and value itself is never exposed outside of settings.
+
+Obfuscation Seed
+
+Enter a value to algorithmically create an obfuscated Comp ID tag to send to the Maker.
+
+Note: This setting is only used if Default is set to Use Taker Login (Obfuscated).
+
+Guidelines:
+
+If you want identical raw values to be obfuscated using the same value across multiple adapters, make this value the same in each adapter.
+
+The entry here can be any value or phrase, and value itself is never exposed outside of settings.
+
+Mappings
+
+Select (missing or bad snippet) to add a new Mapping.
+
+Setting Description
+
+Setting
+
+Description
+
+Classification ID Classification ID used in Selection order.
+
+Classification ID
+
+Classification ID used in Selection order.
+
+Value Enter a value to fill the Comp ID tag.
+
+Value
+
+Enter a value to fill the Comp ID tag.
+
+Use the Stream and Symbol Attributes settings to determine how liquidity and volume are handled on a per-instrument basis.
+
+Handle liquidity on a per instrument basis. Select (missing or bad snippet) to add a new Mapping.
+
+Setting Description
+
+Setting
+
+Description
+
+Stream Attributes Determines how the Hub handles quotes on a stream-by-stream basis. Note: Full Amount, Demo, and Axe stream attributes are licensed features available in version 9.0+. To obtain a license, contact oneZero Support support@onezero.com. Options: Sweepable — Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order. Sweepable, single use — Orders can sweep through liquidity and the entire volume can be depleted regardless of the execution's size. If the order quantity is smaller than the matched quote, the remaining quantity of the quote cannot be used for subsequent orders. This setting may potentially generate multiple executions at the Maker for a single order. Non-sweepable — Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most, which may not fill the entire requested quantity. Full-Volume Order Routing — The Hub receives an order and looks for a match at the requested price. Once the Hub encounters a quote with a volume above zero, the full amount of the order is sent in a single execution to the Maker. Once at the Maker, they sweep through the volume internally and execute on the trade in part or in full for the full volume. Full Amount — Orders can only be filled by one quote that satisfies the entire trade. An order matched to a full amount stream cannot be broken apart and filled using multiple quotes. Demo — Quotes that serve to provide a representation of markets to a prospective client without allowing them to trade. Demo quotes are actual quotes fed by a specified Maker but do not feed into risk management, credit, or margin calculations. Axe — Quotes that stream exclusively for broker use. Axe quotes allow the broker to place risk management trades to the Liquidity Provider, but do not allow the broker to advertise the stream to Takers. The quotes are included in risk management, credit, and margin calculations, but are not used as part of the profit and loss process for Taker margin accounts because they're not streamed to Takers.
+
+Determines how the Hub handles quotes on a stream-by-stream basis.
+
+Note: Full Amount, Demo, and Axe stream attributes are licensed features available in version 9.0+. To obtain a license, contact oneZero Support support@onezero.com.
+
+Options:
+
+Sweepable — Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order.
+
+Sweepable, single use — Orders can sweep through liquidity and the entire volume can be depleted regardless of the execution's size. If the order quantity is smaller than the matched quote, the remaining quantity of the quote cannot be used for subsequent orders. This setting may potentially generate multiple executions at the Maker for a single order.
+
+Non-sweepable — Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most, which may not fill the entire requested quantity.
+
+Full-Volume Order Routing — The Hub receives an order and looks for a match at the requested price. Once the Hub encounters a quote with a volume above zero, the full amount of the order is sent in a single execution to the Maker. Once at the Maker, they sweep through the volume internally and execute on the trade in part or in full for the full volume.
+
+Full Amount — Orders can only be filled by one quote that satisfies the entire trade. An order matched to a full amount stream cannot be broken apart and filled using multiple quotes.
+
+Demo — Quotes that serve to provide a representation of markets to a prospective client without allowing them to trade. Demo quotes are actual quotes fed by a specified Maker but do not feed into risk management, credit, or margin calculations.
+
+Axe — Quotes that stream exclusively for broker use. Axe quotes allow the broker to place risk management trades to the Liquidity Provider, but do not allow the broker to advertise the stream to Takers. The quotes are included in risk management, credit, and margin calculations, but are not used as part of the profit and loss process for Taker margin accounts because they're not streamed to Takers.
+
+Volume Mode How volume is determined for quotes on this symbol. Options: As Quoted: Uses the volume quoted by the Maker. Infinite: Replaces the volume quoted by the Maker with a value that is so large it is effectively infinite. User-Defined: Replaces volume quoted by the Maker with a specific value defined by the user. Note: These options take effect after the quote volume has been adjusted according to the Zero Volume Quote Behavior setting.
+
+Volume Mode
+
+How volume is determined for quotes on this symbol.
+
+Options:
+
+As Quoted: Uses the volume quoted by the Maker.
+
+Infinite: Replaces the volume quoted by the Maker with a value that is so large it is effectively infinite.
+
+User-Defined: Replaces volume quoted by the Maker with a specific value defined by the user.
+
+Note: These options take effect after the quote volume has been adjusted according to the Zero Volume Quote Behavior setting.
+
+User-Defined Volume The value entered here overrides quote volumes. Note: This setting is only used when Volume Mode is set to User-Defined.
+
+User-Defined Volume
+
+The value entered here overrides quote volumes.
+
+Note: This setting is only used when Volume Mode is set to User-Defined.
+
+Hedge Liquidity Type For hedge orders, determines how to handle quotes when scanning the book provided by this Maker.
+
+Hedge Liquidity Type
+
+For hedge orders, determines how to handle quotes when scanning the book provided by this Maker.
+
+Warehouse Liquidity Type For warehouse orders, determines how to handle quotes when scanning the book provided by this Maker.
+
+Warehouse Liquidity Type
+
+For warehouse orders, determines how to handle quotes when scanning the book provided by this Maker.
+
+For all instruments not covered in the Symbol Attributes Mappings, the Default settings determine how liquidity types are handled.
+
+Setting Description
+
+Setting
+
+Description
+
+Volume Mode How volume is determined for quotes on this symbol. Options: As Quoted: Uses the volume quoted by the Maker. Infinite: Replaces the volume quoted by the Maker with a value that is so large it is effectively infinite. User-Defined: Replaces volume quoted by the Maker with a specific value defined by the user. Note: These options take effect after quote volume has been adjusted according to the Zero Volume Quote Behavior setting.
+
+Volume Mode
+
+How volume is determined for quotes on this symbol.
+
+Options:
+
+As Quoted: Uses the volume quoted by the Maker.
+
+Infinite: Replaces the volume quoted by the Maker with a value that is so large it is effectively infinite.
+
+User-Defined: Replaces volume quoted by the Maker with a specific value defined by the user.
+
+Note: These options take effect after quote volume has been adjusted according to the Zero Volume Quote Behavior setting.
+
+User-Defined Volume The value entered here overrides quote volumes. Note: This setting is only used when Volume Mode is set to User-Defined.
+
+User-Defined Volume
+
+The value entered here overrides quote volumes.
+
+Note: This setting is only used when Volume Mode is set to User-Defined.
+
+Hedge Liquidity Type For hedge orders, determines how to handle quotes when scanning the book provided by this Maker.
+
+Hedge Liquidity Type
+
+For hedge orders, determines how to handle quotes when scanning the book provided by this Maker.
+
+Warehouse Liquidity Type For warehouse orders, determines how to handle quotes when scanning the book provided by this Maker.
+
+Warehouse Liquidity Type
+
+For warehouse orders, determines how to handle quotes when scanning the book provided by this Maker.
+
+For a given Maker symbol on a new order single, use these settings to override the currency symbol (tag 15) with a defined value.
+
+Mappings
+
+Setting Description
+
+Setting
+
+Description
+
+Maker Symbol The symbol, in Maker-recognized format, to which the override will apply.
+
+Maker Symbol
+
+The symbol, in Maker-recognized format, to which the override will apply.
+
+Currency Enter a value to which the currency field is overridden.
+
+Currency
+
+Enter a value to which the currency field is overridden.
+
+Default
+
+For all Maker Symbols not specified in the Mappings, the default currency override is used.
+
+Setting Description
+
+Setting
+
+Description
+
+Currency Enter a value to which the currency field is overridden.
+
+Currency
+
+Enter a value to which the currency field is overridden.
+
+For quotes from this Maker, these settings allow you to make adjustments to an instrument's contract size, and alter the incoming price by a multiple.
+
+Guidelines:
+
+A value of 1.0 in either the Contract Size or Price Multiplier fields means that no change is made to the instrument's contract size or price.
+
+To override the default value, add a row with Maker Symbol Filter set to wildcard (*).
+
+Notes:
+
+Any instrument that does not match a specific rule will use a default Contract Size of 1.0 and Price Multiplier of 1.0.
+
+If no specific value is entered for Contract Size or Price Multiplier, a value of 1.0 is assumed for the symbol.
+
+Setting Description Example / Value
+
+Setting
+
+Description
+
+Example / Value
+
+Maker Symbol Filter The Maker Symbol to which this rule applies. regex[<expr>] * <value>
+
+Maker Symbol Filter
+
+The Maker Symbol to which this rule applies.
+
+regex[<expr>]
+
+*
+
+<value>
+
+Contract Size Defines the size of the contract for this symbol, in raw units of the underlying instrument. Guidelines: The entered value must be greater than 0. A value of 1.0 should be used if no volume conversion is required. Background Your Maker quotes .BRENT in a contract size of 100 barrels of oil. A quote with a volume of 1 means that 100 units of .BRENT are available. In this case, the Contract Size for .BRENT should be set to 100. Example 1 A quote for .BRENT with a volume of 4 comes from the Maker. The Hub multiplies the quote by 100 because the Contract Size is set to 100. The Taker sees a quote with a volume of 400 .BRENT, meaning that 400 barrels of oil are available. Example 2 A Taker places an order for 400 barrels of oil (.BRENT). The Hub divides this order by the Contract Size of 100 so that the trade request sent to the Maker is for 4 units of .BRENT. The Maker confirms that is has filled 3 out of the requested 4 contracts of .BRENT. The Hub multiplies this by 100. The Taker is notified that 300 out of the requested 400 .BRENT was filled.
+
+Contract Size
+
+Defines the size of the contract for this symbol, in raw units of the underlying instrument.
+
+Guidelines:
+
+The entered value must be greater than 0.
+
+A value of 1.0 should be used if no volume conversion is required.
+
+Background
+
+Your Maker quotes .BRENT in a contract size of 100 barrels of oil. A quote with a volume of 1 means that 100 units of .BRENT are available.
+
+In this case, the Contract Size for .BRENT should be set to 100.
+
+Example 1
+
+A quote for .BRENT with a volume of 4 comes from the Maker.
+
+The Hub multiplies the quote by 100 because the Contract Size is set to 100.
+
+The Taker sees a quote with a volume of 400 .BRENT, meaning that 400 barrels of oil are available.
+
+Example 2
+
+A Taker places an order for 400 barrels of oil (.BRENT).
+
+The Hub divides this order by the Contract Size of 100 so that the trade request sent to the Maker is for 4 units of .BRENT.
+
+The Maker confirms that is has filled 3 out of the requested 4 contracts of .BRENT.
+
+The Hub multiplies this by 100.
+
+The Taker is notified that 300 out of the requested 400 .BRENT was filled.
+
+Price Multiplier Adjusts the incoming Maker price by a multiple before sending to the Hub. Notes: Value must be > 0. Value of 1.0 should be used if no price conversion is required. Background The London equity VMUK is priced in pence (GBX). Your clients expect to see the price of VMUK in pounds (GBP). In this case, the price multiplier for VMUK should be set to 0.01 in order to price it in GBP. Example A Maker provides a quote for VMUK at 110 GBX. The Hub multiplies this price by 0.01 to convert it to GBP. Takers logging in through MT4 or MT5 see a price of 1.1 GBP for VMUK.
+
+Price Multiplier
+
+Adjusts the incoming Maker price by a multiple before sending to the Hub.
+
+Notes:
+
+Value must be > 0.
+
+Value of 1.0 should be used if no price conversion is required.
+
+Background
+
+The London equity VMUK is priced in pence (GBX). Your clients expect to see the price of VMUK in pounds (GBP).
+
+In this case, the price multiplier for VMUK should be set to 0.01 in order to price it in GBP.
+
+Example
+
+A Maker provides a quote for VMUK at 110 GBX.
+
+The Hub multiplies this price by 0.01 to convert it to GBP.
+
+Takers logging in through MT4 or MT5 see a price of 1.1 GBP for VMUK.
+
+Zero Volume Quote Behavior Controls how the Hub deals with quotes with zero volume. Options: PassThrough — The volume is passed along as 0. TreatAsIndicative — The volume is passed along as 0, and the quote is tagged as indicative. TreatAsDelete — The volume is treated as a quote deletion. Note: When used with a full refresh transaction, the quote has no effect. TreatAsInfiniteVolume — The volume is set to infinite, even if forcing infinite volume is not enabled.
+
+Zero Volume Quote Behavior
+
+Controls how the Hub deals with quotes with zero volume.
+
+Options:
+
+PassThrough — The volume is passed along as 0.
+
+TreatAsIndicative — The volume is passed along as 0, and the quote is tagged as indicative.
+
+TreatAsDelete — The volume is treated as a quote deletion. Note: When used with a full refresh transaction, the quote has no effect.
+
+TreatAsInfiniteVolume — The volume is set to infinite, even if forcing infinite volume is not enabled.
+
+Enter the FIX message numbers to ignore during message latency checks.

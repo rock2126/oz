@@ -1,0 +1,1996 @@
+ 
+    
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+DataSource 
+Trades File 
+Specification 
+ 
+Confidential and Proprietary 
+All information contained in this document is proprietary information of oneZero Financial Systems LLC and 
+should only be distributed, shared or otherwise made available to customers and partners of oneZero 
+Financial Systems under an existing NDA agreement . 
+ 
+ 
+ 
+
+
+1 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+Contents 
+S3 Revision History ................................ ................................ ................................ ................................ ................................ ... 2 
+S3 Trades File / Snowflake VIEW_TRADES Schema ................................ ................................ ................................ ....................  8 
+Fields Only Present in Snowflake ................................ ................................ ................................ ................................ ............. 32 
+New Trades View Row Values ................................ ................................ ................................ ................................ ................. 35 
+Appendix ................................ ................................ ................................ ................................ ................................ ................ 38 
+Reject Reason Values ................................ ................................ ................................ ................................ ..........................  38 
+Understanding Annotation Flags ................................ ................................ ................................ ................................ ......... 40 
+Filtering Your Trade Data by Annotation Flag ................................ ................................ ................................ ......................  40 
+Annotation Flags Table................................ ................................ ................................ ................................ ........................  41 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+2 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+S3 Revision History 
+ 
+ 
+Added in 
+Hub 
+Version 
+Trades file version Change Description 
+8.5.0 v2 Added time_sent_to_maker to the trades file 
+8.5.13 v3 Added the following fields to the trades file: 
+• order_annotation_flags 
+• linked_order_id 
+Renamed the following fields in the trades file: 
+• taker_name to taker_connection_name 
+• maker_name to maker_stream_name 
+• auto_hedge_bucket_id to systematic_hedge_bucket_id 
+• auto_hedge_ccy2_bucket_id to systematic_hedge_ccy2_bucket_id 
+• auto_hedge_ref_currency_amount to 
+systematic_hedge_ref_currency_amount 
+8.6.0 v4 Added the following fields to the trades file: 
+• maker_adapter 
+• taker_contract_size 
+• taker_price_multiplier 
+• maker_contract_size 
+• maker_price_multiplier 
+• time_order_received 
+• time_order_sent 
+• time_order_placed_on_wire 
+• time_final_response_received_on_wire 
+• time_maker_order_quote_matched 
+8.8.0 v5 Added the following fields to the trades file: 
+• provider_prices 
+• provider_trade_ids 
+• time_maker_quote_received_on_wire 
+9.1.0 v6 Added Entity related fields to the schema: 
+• originating_taker_entity_id 
+• originating_taker_organization_id 
+• originating_taker_entity_flags 
+• taker_entity_id 
+• taker_organization_id 
+• taker_entity_flags 
+• maker_entity_id 
+• maker_organization_id 
+• maker_entity_flags 
+• core_order_time_in_force 
+
+3 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+9.2.0 v7 Added the Portfolio related fields to the schema: 
+• core_order_time_in_force 
+• taker_portfolio_id 
+• broker_portfolio_id 
+• maker_portfolio_id 
+• maker_credit_entity_id 
+9.3.0 v8 Added the following fields to the trades file: 
+• pricing_maker_pool 
+• executing_maker_pool 
+• taker_stream 
+• instrument_type 
+• fixing_roll_time_utc 
+• forward_price_delta 
+• instrument_annotation_flags 
+ 
+9.4.0 v9 Added the following fields to the trades file: 
+• external_risk_check_start_time_utc 
+• external_risk_check_end_time_utc 
+9.5.0 v10 Added the following fields to the trades file: 
+• taker_margin_account_id 
+• maker_margin_account_id 
+9.8.0 v11 Added ability to record rejected orders, so the following list of fields may be null 
+• maker_stream_name 
+• trade_status 
+• trade_date 
+• matched_volume 
+• maker_comment  
+• maker_execution_duration  
+• maker_value_date  
+• usd_amount 
+• annotation_flags  
+• core_maker_spread 
+• maker_ccy2_amount  
+• taker_ccy2_amount  
+• last_modified  
+• quote_maker_stream_name   
+• execution_reject_reason 
+• base_ref_conversion_ratio  
+• ref_currency  
+• term_ref_conversion_ratio  
+
+4 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+• term_currency  
+• matched_price 
+• time_sent_to_maker 
+• maker_adapter 
+• maker_contract_size  
+• maker_price_multiplier 
+• time_order_placed_on_wire  
+• time_final_response_received_on_wire  
+• time_maker_order_quote_matched  
+• time_maker_quote_received_on_wire 
+• maker_entity_id  
+• maker_organization_id  
+• maker_entity_flags 
+• maker_portfolio_id  
+• maker_credit_entity_id  
+• pricing_maker_pool  
+• executing_maker_pool 
+• taker_stream 
+• fixing_roll_time_utc 
+ 
+Added the following fields to the trades file: 
+• core_taker_type 
+• core_volume_band_spread 
+• applied_volume_band_target_spread 
+• taker_reported_target_spread 
+ 
+9.8.0 v12 Added the following field to the trades file: 
+• requested_applied_skew_spread 
+• applied_skew_spread 
+9.8.0 v13 Renamed the following fields:  
+• core_applied_min_spread → requested_applied_min_spread 
+• core_applied_max_spread → requested_applied_max_spread 
+ 
+Added the following fields to the trades file:  
+• requested_applied_target_spread 
+• applied_min_spread 
+• applied_max_spread 
+• applied_target_spread 
+• taker_reported_min_spread 
+• taker_reported_max_spread 
+ 
+
+5 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+9.9.0 v14 Added the following fields to the trades file:  
+• core_requested_external_maker_spread 
+• core_applied_external_maker_spread 
+• peg_type 
+• peg_distance 
+• quote_id 
+• quote_time_received 
+ 
+9.9.1 v15 Added the following fields to the trades file: 
+• decouple_quote_and_trade_vwam_spread 
+10.0.0 v16 Added the following fields to the trades file: 
+• maker_ccy1_amount 
+• taker_ccy1_amount 
+• is_term_currency_denominated 
+• core_quote_stream_id 
+• tenor_value 
+• core_quote_stream_creation_time 
+10.0.10 v17 Added the following fields to the trades file:  
+• order_reject_reason_details 
+• requested_applied_spot_spread 
+• requested_applied_forward_spread 
+10.0.20 v18 Added the following fields to the trades file:  
+• notional_amount 
+• counter_amount 
+• deal_type 
+• order_currency 
+• counter_currency 
+• ccy1_currency 
+ 
+Renamed the following fields: 
+• term_currency to ccy2_currency 
+10.1.10 v19 Added the following fields to the trades file: 
+• time_taker_to_broker_order_complete 
+• taker_friendly_reject_message 
+10.2.0 v20 Added the following fields to the trades file: 
+• usd_requested_amount 
+
+6 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+10.1.51, 
+10.2.21 
+v21 Added the following field to the trades file: 
+• taker_credit_entity_id 
+ 
+Added the following types of rows to the trades file: 
+• Adjustment 
+• Swap 
+• Trade Capture Adjustment 
+10.3.2 v22 Added the following field to the trades file: 
+• taker_avg_forward_price_delta 
+10.3.10 v23 Added the following fields to the trades file: 
+• broker_entity_id 
+• broker_organization_id 
+• broker_entity_flags 
+• execution_reject_reason_details 
+10.3.20 v24 Added the following field to the trades file: 
+• price_reporting_type 
+10.4.0 v25 Added the following field to the trades file: 
+• taker_trade_strategy_instance_name 
+10.3.40, 
+10.4.20 
+v26 Added the following fields to the trades file: 
+• taker_execution_price_breakdown_basis_price 
+• taker_execution_price_breakdown_taker_spread 
+• taker_execution_price_breakdown_max_spread 
+• taker_execution_price_breakdown_min_spread 
+• taker_execution_price_breakdown_skew_spread 
+• taker_execution_price_breakdown_decouple_quote_trade_vwam_spread 
+• taker_execution_price_breakdown_vb_spread 
+• taker_execution_price_breakdown_vb_target_spread 
+• taker_execution_price_breakdown_core_spread 
+• taker_execution_price_breakdown_maker_spread 
+• taker_execution_price_breakdown_spot_spread 
+• taker_execution_price_breakdown_forward_spread 
+• taker_execution_price_breakdown_slippage 
+• taker_execution_price_breakdown_vb_offset_spread 
+10.6.0 v27 Added the following field to the trades file: 
+• taker_request_status 
+
+7 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+10.7.0 v28 Added the following fields to the trades file: 
+• order_routing_profile_name 
+• matched_quote_is_skewed 
+• available_skew_volume_at_book_walk_time 
+10.3.70, 
+10.7.10, 
+10.8.5, 
+10.9.0 
+v29 Added the following field to the trades file: 
+• applied_taker_order_depletion_value 
+10.8.10, 
+10.9.4 
+v30 Added the following field to the trades file: 
+• maker_trade_strategy_instance_name 
+10.16.0 v31 Added the following fields to the trades file: 
+• applied_spot_rate_Trader_di_target_price_spread 
+• applied_spot_rate_sales_di_spread 
+• applied_forward_price_delta_trader_di_target_price_spread 
+• applied_forward_price_delta_di_spread 
+• time_maker_order_placed_on_wire_hub_lp 
+• time_maker_order_approved_to_warehouse 
+• warehouse_after_delay_pricing_planned_delay  
+• warehouse_after_delay_pricing_actual_delay 
+• taker_final_response_posted_time 
+• taker_trade_response_ack_received_time 
+10.17.0 v32 Added the following field to the trades file: 
+• taker_request_color 
+
+8 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+Schema Description 
+This view allows consistent and efficient external access to trade and order-related data through a .csv file. Please 
+contact oneZero support for anonymized and aggregated example files. 
+ 
+Specification Tables: 
+This file contains specifications for S3 and Snowflake, organized into the following tables: 
+• S3 Schema 
+o All S3 fields are present in Snowflake as well. Any name differences are noted in this table. 
+• Fields Only Present in Snowflake 
+o This table shows fields that are only present in Snowflake, not in S3.  
+ 
+Data Types: 
+• Number (X,Y): Allows X digits total, with Y digits allowed after the decimal point. 
+o Number (38,0): Allows 38 digits total, with 0 digits allowed after the decimal point. 
+o Number (24,8): Allows 24 digits total, including up to 8 digits after the decimal point. 
+• Timestamp without time zone (9): Allows a timestamp but does not include the time zone, uses UTC. 
+• Varchar (16777216): Allows a mix of letters and numbers. 
+• Date: Allows a date. 
+• Boolean: Allows yes or no. 
+ 
+S3 Trades File / Snowflake VIEW_TRADES Schema 
+All fields listed are present in S3 and Snowflake. 
+Field Type Description Added in 
+Trade file 
+Version 
+trade_id number (38,0) Unique ID to reference a 
+Broker to Maker trade 
+request. 
+v1 
+order_id number (38,0) Unique ID to reference a 
+Taker to Broker order. 
+v1 
+maker_trade_id varchar  Unique ID from the Maker for a trade_id. 
+This field may not always have a useful value 
+e.g., replace request rejection. 
+v1 
+trade_time timestamp 
+without 
+time zone 
+The time (UTC) at which the trade 
+response was received back from the 
+maker. 
+v1 
+value_roll_time_utc timestamp 
+without 
+time zone 
+If a maker provided a value date, this time 
+stamp will be that value date converted to a 
+close hour and UTC time. Otherwise, it will 
+be a standard T+2 settlement time 
+computed from the trade execution 
+timestamp. 
+v1 
+
+9 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+maker_side number (38,0) Side for this order. 
+0 None 
+1 Buy 
+2 Sell 
+v1 
+taker_requested_volume number (24,8) The volume being requested by the taker. v1 
+maker_filled_volume number (24,8) The total quantity successfully filled for this 
+order. The amount of volume actually filled 
+may differ based on how much was 
+successfully filled before the order was 
+completed or cancelled. 
+v1 
+core_symbol varchar Instrument symbol using core 
+symbology (potentially different to both 
+taker and maker symbologies). 
+v1 
+taker_requested_price number (24,8) This is the requested price from the taker, 
+without any Taker spread applied. Includes 
+all other spreads. 
+v1 
+maker_executed_price number (24,8) This is an average price: for a taker-to-broker 
+order, the average of all filled broker-to-
+maker orders; for broker-to-maker orders, 
+the average over all maker fills. 
+v1 
+taker_executed_price number (24,8) This will be the price that is reported back to 
+the taker, after we've run the 
+maker_executed_price through the price 
+reporting rule. 
+v1 
+maker_symbol varchar Symbol sent to the maker for the trade. v1 
+taker_order_id varchar Taker order identifier. The value of this 
+field may change from the original 
+identifier if any replace 
+operations are executed on the order. 
+v1 
+taker_mt_order_type number (38,0) Contains MetaTrader metadata regarding 
+the taker-to-broker order if the taker 
+order request originated from a 
+MetaTrader connection. 
+0 None 
+1 IE Open 
+v1 
+
+10 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+2 Req Open 
+3 Mk Open 
+4 Pending Open 
+5 IE Close 
+6 Req Close 
+7 Mk Close 
+8 Modify 
+9 Delete 
+10 Close By 
+11 Close All 
+12 Entry Limit 
+13 Activate SL 
+14 Activate TP 
+15 Activate SO 
+16 Activate STOPLIMIT 
+17 Activate Close 
+18 Broker Open 
+19 Broker Close 
+20 Broker Modify 
+21 Broker Delete 
+22 Broker Activate 
+23 Entry Stop 
+24 (MT5 only) Exchange Open 
+(MT5 only) Exchange Close 
+taker_symbol varchar Symbol received in the taker order v1 
+taker_avg_executed_price number (24,8) This is an average price: for a taker -to-broker 
+order, the average of all filled broker-to-maker 
+orders; for broker -to-maker orders, the 
+average over all maker 
+executions. 
+v1 
+core_order_side number (38,0) Side to indicate whether this is a buy 
+order, sell order, or neither. 
+2 
+v1 
+core_order_type number (38,0) Type code to indicate the execution model 
+of the order, i.e market order, limit order, 
+etc 
+0 None 
+1 Market 
+2 Limit 
+3 Stop 
+4 Previously Quoted 
+5 Stop Limit 
+v1 
+
+11 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+6 Peg Limit 
+core_created_time timestamp 
+without time 
+zone 
+Time (UTC) when this Taker to Broker order 
+record was created. 
+v1 
+order_result number (38,0) Final result of this order. Once this value is 
+not 
+“None”, order processing is complete. 
+0 – None 
+1 – Approve 
+2 – Reject 
+3 – Requote 
+4 – Out Trade 
+5 – Partial Fill 
+Note: This value is not known until an order is 
+completed and may be “None” initially. 
+Rejects are only available in v12, with a 
+value of 2. 
+v1-v12 
+taker_connection_name varchar Taker identifier for this Taker to Broker 
+request. 
+ 
+Note: This field was renamed in v3 but exists 
+in v1 and v2 and in Snowflake as 
+taker_name. 
+v1 
+maker_stream_name varchar Maker identifier for this maker-side order 
+ 
+Note: This field was renamed in v3 but exists 
+in v1 and v2 and in Snowflake as 
+maker_name. 
+v1 
+trade_status number (38,0) Status of the Broker to Maker trade. 
+0 None 
+1 Pending 
+2 Filled 
+3 Partial_Filled 
+4 Canceled 
+5 Error 
+6 Pending Cancel 
+7 Unexpectedly Interrupted 
+v1 
+taker_login varchar The Taker Login that defines the account. 
+Orders that originate from the account 
+Taker using this 
+Taker Login will belong to this account. 
+v1 
+
+12 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+trade_date date The trade date for this execution response 
+from the maker 
+v1 
+taker_mt_group varchar Contains MetaTrader metadata regarding 
+the taker-to-broker order if the taker order 
+request originated from a MetaTrader 
+connection. This is the MetaTrader group for 
+the taker. 
+v1 
+request_type number (38,0) Code to indicate the type of request.  
+0 None 
+1 Taker Adapter 
+2 Adjustment* 
+3 Broker 
+4 Auto Liquidation 
+5 Swap* 
+6 Taker API 
+7 Trade Capture Adjustment* 
+8 NDF Fixing 
+ 
+* = Added in version 21 
+v1 
+core_volume number (30,8) The full volume requested (after rounded to 
+the core_symbol's precision). For broker-to-
+maker orders, no rounding is required. 
+v1 
+matched_volume number (24,8) When a taker order is executed against a 
+quote book, this is the volume that was 
+matched in the quote book to generate a 
+broker-to-maker order. 
+v1 
+maker_provider varchar Delimited string-list of all provider names (if 
+multiple providers were used for a single 
+execution) that were used to fill the order. 
+However, if intermediate fills are not reported 
+by the maker, then this field might have a 
+single provider name. 
+ 
+Note: Do not assume that this contains a 
+single provider name. It may contain an 
+arbitrary string, since its value usually 
+comes directly from the maker. In some 
+aggregated liquidity scenarios, it could also 
+contain a semicolon-delimited list of 
+providers 
+v1 
+
+13 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+request_new_id number (38,0) This corresponds to the taker_order_id, or 
+the ID of the replacement request if a 
+replace has occurred. 
+v1 
+taker_order_type number (38,0) Type of price based execution requested 
+by the Taker 
+0 None 
+1 Market 
+2 Limit 
+3 Stop 
+4 Previously Quoted 
+5 Stop Limit 
+6 Peg Limit 
+v1 
+taker_spread number (24,8) Taker spread applied to a taker's order that 
+is tracked/applied outside of the Hub. 
+v1 
+core_spread number (24,8) This is the core spread for a taker-to-broker 
+order, and the maker spread for a broker-to-
+maker order. 
+v1 
+core_total_spread number (24,8) Summation of taker, core, maker, applied 
+min, applied max, and volumeband spreads 
+v1 
+maker_comment varchar Comment field in the Broker-to-Maker 
+request. 
+v1 
+maker_execution_duration varchar Time elapsed since the execution was sent 
+to the maker, till the time a response was 
+received. 
+v1 
+maker_value_date date The value date as originally supplied by the 
+maker, or epoch time (i.e. 1970-01-01 
+00:00:00.00000) if none was explicitly 
+specified. For executions that are still 
+PENDING, this value date corresponds to the 
+one supplied by the maker in its quote or 
+market data. Once an execution has been 
+filled, this 
+value date will be updated to the one 
+supplied by the maker in its execution 
+response. 
+v1 
+
+14 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+usd_amount number (24,8) Broker-to-Maker order amount converted to 
+USD. 
+v1 
+annotation_flags number (38,0) Flags used to give extra info about this 
+execution (e.g. feed type, cash margin). 
+See the appendix at the end of this 
+specification for a complete list of 
+annotation flags and information on 
+decoding this field. 
+v1 
+core_maker_spread number (24,8) Maker spread for a broker-to-maker order v1 
+requested_applied_min_spread number (24,8) The min spread markup applied to the quote 
+being executed against to generate the 
+maker trade. 
+Note: This field was renamed in v13. Prior to 
+v13 it was core_applied_min_spread. 
+v1 
+requested_applied_max_spread number (24,8) The max spread markup applied to the 
+quote being executed against to generate 
+the maker trade. 
+Note: This field was renamed in v13. Prior to 
+v13 it was core_applied_max_spread. 
+v1 
+maker_ccy2_amount number (24,8) After the execution completes, this is 
+computed as maker_filled_volume * 
+maker_executed_price 
+v1 
+taker_ccy2_amount number (24,8) After the execution completes, this is 
+computed as maker_filled_volume * 
+taker_executed_price 
+v1 
+last_modified timestamp 
+without time 
+zone 
+Last time when this Broker-to-maker order 
+record was modified 
+v1 
+quote_maker_stream_name varchar Quote’s maker identifier 
+NOTE: This is the maker that added the 
+quote we traded on into the books. Usually 
+the same as maker_name. 
+ 
+Note: This field was renamed in v3 but exists 
+in v1 and v2 and in Snowflake as 
+quote_maker_name. 
+v1 
+
+15 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+core_comment varchar For a broker-to-maker order, this is a 
+comment returned from the maker. 
+v1 
+execution_reject_reason number (38,0) For a broker-to-maker order, this is a 
+reason code for a reject/cancel. 
+See Reject Reason Values 
+v1 
+order_reject_reason number (38,0) For a taker-to-broker order, this is a reason 
+code for a reject/cancel. 
+See Reject Reason Values 
+v1 
+base_ref_conversion_ratio number (24,8) Ratio of the base currency to reference 
+currency in the currency pair. 
+v1 
+ref_currency varchar Currency used for 
+computing 
+base_ref_conversion_rat
+io and 
+term_ref_conversion_ratio 
+v1 
+term_ref_conversion_ratio number (24,8) Ratio of the term currency to reference 
+currency in the currency pair. 
+v1 
+ccy2_currency varchar Quote currency (or term currency) is the 
+currency that a market participant sells in 
+order to make a purchase. In a Spot FX pair of 
+the form CCY1/CCY2, the quote currency is 
+the second currency, CCY2. All instruments 
+have a quote / term currency. 
+ 
+For instruments that do not have a 
+CCY1/CCY2 form, this may be some other 
+currency. For example, the CFD instrument 
+with symbol ‘UKOIL’ has GBP as its quote 
+currency. 
+ 
+Note: In Snowflake, this field is named 
+term_currency. 
+v1 
+
+16 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+matched_price number (24,8) The matched price of the quote from the 
+maker, with no spreads applied (i.e., the 
+actual price the maker quoted us, before we 
+marked it up with any 
+spread rounded to our core symbol's 
+precision). 
+v1 
+provider_volumes varchar Delimited string-list of all provider volumes (if 
+multiple providers were used for a single 
+execution) that were used to fill the order. 
+However, if intermediate fills are not 
+reported by the maker, then this field might 
+have a single provider volume. 
+v1 
+time_sent_to_maker timestamp 
+without time 
+zone 
+The time when the execution exits the maker 
+adapter and hits the TCP wire 
+v2 
+systematic_hedge_bucket_id number (38,0) Id of the systematic hedge bucket this 
+execution was placed in, or NULL if not in 
+any bucket. 
+ 
+Note: This field was renamed in v3 but exists 
+in v1 and v2 and in Snowflake as 
+auto_hedge_bucket_id. 
+v3 
+systematic_hedge_ccy2_bucket_id number (38,0) Id of the systematic hedge bucket the ccy2 
+component of this execution was placed in, or 
+NULL if not in any bucket. This will only ever 
+be set if the execution used systematic hedge 
+cross-rate mappings. 
+ 
+Note: This field was renamed in v3 but exists 
+in v1 and v2 and in Snowflake as 
+auto_hedge_ccy2_bucket_id. 
+v3 
+systematic_hedge_ref_currency_amount number (24,8) If either systematic_hedge_bucket_id or 
+systematic_hedge_ccy2_bucket_id were set 
+using systematic hedge cross-rate mappings, 
+then this will store the amount of reference 
+currency used for the mapping. The 
+denomination of the currency amount can be 
+inferred from this executions core symbol + 
+the target buckets symbol, it will be the 
+"extra" currency that is not shared by both 
+symbols. 
+ 
+Note: This field was renamed in v3 but exists 
+in v1 and v2  and in Snowflake as 
+auto_hedge_ref_currency_amount. 
+v3 
+
+17 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+order_annotation_flags number (38,0) Flags to set extra information about this 
+order. 
+v3 
+linked_order_id number (38,0) Identifier that allows Taker-to-Broker orders 
+to be linked together. 
+v3 
+maker_adapter varchar Internal Hub component used for normalizing 
+Maker FIX packets to standard FIX 
+implementation. 
+v4 
+taker_contract_size number (24,8) Contract size multiplier applied to the taker-
+to-broker order. 
+v4 
+taker_price_multiplier number (24,8) Contract price multiplier applied to the taker-
+to- broker order. 
+v4 
+maker_contract_size number (24,8) Contract size multiplier applied to the broker-
+to- maker order. 
+v4 
+maker_price_multiplier number (24,8) Contract price multiplier applied to the 
+broker-to- maker order. 
+v4 
+time_order_received timestamp 
+without time 
+zone 
+The time that the taker-to-broker order was 
+pulled off the wire. 
+ 
+If this value cannot be determined, then it is 
+set to 1970-01-01 00:00:00.00000 
+v4 
+time_order_sent timestamp 
+without time 
+zone 
+The time that the taker-to-broker order 
+was sent, according to the sender. 
+If the sender didn’t include the field in the 
+incoming 
+message, then it is set to 
+1970-01-01 00:00:00.00000 
+v4 
+
+18 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+time_order_placed_on_wire timestamp 
+without time 
+zone 
+Timestamp set by the underlying connection 
+(e.g., in a QuickFIX session) right before the 
+message was placed on the wire to submit the 
+broker-to-maker order. 
+Note: This is not a timestamp for this execution. 
+It is instead a property of the order which 
+resulted in this execution. 
+v4 
+time_final_response_received_on_wire timestamp 
+without time 
+zone 
+Timestamp when final response from the 
+maker arrives back on the incoming wire. 
+v4 
+time_maker_order_quote_matched timestamp 
+without time 
+zone 
+Timestamp from when a taker order finds 
+a quote during a book walk. 
+v4 
+provider_prices varchar Delimited string-list of all provider prices(if 
+multiple providers were used for a single 
+execution) that were used to fill the order. 
+However, if intermediate fills are not reported 
+by the maker, then this field might have 
+a single provider price. 
+v5 
+provider_trade_ids varchar Delimited string-list of all provider trade-IDs (if 
+multiple providers were used for a single 
+execution) that were used to fill the order. 
+However, if 
+intermediate fills are not reported by the 
+maker, then this field might have a single 
+provider trade ID. 
+v5 
+time_maker_quote_received_on_wire timestamp 
+without time 
+zone 
+The timestamp that the quote that we're 
+trying to trade on was received from the 
+maker. This timestamp will be as close to 
+the wire as possible, as implemented by 
+the maker adapter that received the 
+quote. 
+v5 
+taker_entity_id varchar GUID sourced from the Entity Information File 
+for the Taker of the Order. 
+Ex: 10000000-0000-0000-0000-
+000000000057 
+ v6 
+taker_organization_id varchar If applicable, the GUID of the associated 
+Organization sourced from the Entity 
+Information File. This field may also be blank if 
+no Organization is mapped to the Taker Entity. 
+Ex: 10000000-0000-0000-0000-
+000000000011 
+Note: In Snowflake, this field is named 
+ v6 
+
+19 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+taker_orginization_id. 
+taker_entity_flags number (38,0) Determines whether the Taker Entity ID 
+represents a Counterparty or Channel Entity. 
+This is determined by the Participation Type in 
+the Entity Information File. 
+Ex: 1 
+ v6 
+maker_entity_id varchar GUID sourced from the Entity Information File 
+for the Maker of the Order. 
+Ex: 10000000-0000-0000-0000-
+000000000002 
+ v6 
+maker_organization_id varchar If applicable, the GUID of the associated 
+Organization sourced from the Entity 
+Information File. This field may also be blank if 
+no Organization is mapped to the Maker 
+Entity. 
+Ex: 10000000-0000-0000-0000-
+000000000010 
+ v6 
+maker_entity_flags number (38,0) Determines whether the Maker Entity ID 
+represents a Counterparty or Channel Entity. 
+This is determined by the Participation Type 
+in the Entity Information File. 
+ 
+This flag will help downstream systems 
+determine how to correctly use Entity ID. 
+Ex: 1 
+ v6 
+originating_taker_entity_id varchar GUID sourced from the Entity Information File 
+for the Originating Taker of the Order. 
+NOTE: If originating taker is the same as 
+taker, then all originating taker entity fields 
+should still be set using the same entity info 
+as taker. 
+Ex: 10000000-0000-0000-0000-
+000000000057 
+v6 
+originating_taker_organization_id varchar If applicable, the GUID of the associated 
+Organization sourced from the Entity 
+Information File. This field may also be blank if 
+no Organization is mapped to the Originating 
+Taker Entity. 
+Ex: 10000000-0000-0000-0000-
+000000000011 
+ v6 
+
+20 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+originating_taker_entity_flags number (38,0) This flag will help downstream systems 
+determine how to correctly use Entity ID. 
+Ex: 1 
+ v6 
+core_order_time_in_force number (38,0) Additional parameter for trade requests that 
+dictate how long an order will remain active 
+before it is executed or expires. 
+ 
+There are four supported modes: 
+None: No time-in-force setting. 
+GTC (Good-til-cancelled): Order will remain 
+in effect until it is executed, or explicitly 
+cancelled. 
+IOC (Immediate-or-cancel): Order will be 
+cancelled if it cannot be filled immediately. If 
+the order is partially filled, then the unfilled 
+portion will be cancelled immediately. 
+FOK (Fill-or-Kill): Order will be cancelled if it 
+cannot be filled in full immediately. 
+ v6 
+  taker_portfolio_id 
+ 
+number (38,0) Portfolio id of the taker, null if no portfolio 
+is configured with it 
+ v7 
+ broker_portfolio_id 
+ 
+number (38,0) Portfolio id of the broker, null if no 
+portfolio is configured with it 
+ v7 
+ maker_portfolio_id 
+ 
+number (38,0) Portfolio id for the maker, null if no 
+portfolio is configured with it 
+ v7 
+ maker_credit_entity_id 
+ 
+varchar The maker credit entity identifier  v7 
+ pricing_maker_pool 
+ 
+varchar The name of the maker pool that was 
+quoting the trade from. 
+ v8 
+ executing_maker_pool 
+ 
+varchar The name of the maker pool that was 
+actually traded on 
+ v8 
+
+21 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+ taker_stream 
+ 
+varchar Name of the taker_stream that the trade 
+occurred on (previously called price 
+channel) 
+ v8 
+ instrument_type 
+ 
+number (38,0) Instrument_type is an ID where:  
+1. Outright 
+2. NDF 
+3. Futures 
+4. CFD 
+5. Perpetual Futures 
+6. Perpetual CFD 
+7. Swap 
+8. NDSwap 
+9. Spread Bet 
+10. Forward Points 
+ v8 
+ fixing_roll_time_utc 
+ 
+timestamp 
+without time 
+zone 
+Conveys the fixing date and time for an 
+NDF. "The fixing date is the date at which 
+the difference between the prevailing spot 
+market rate and the agreed-upon rate is 
+calculated."  
+ v8 
+ forward_price_delta 
+ 
+number (24,8) Price delta between the spot rate and the 
+all-in rate 
+ v8 
+ instrument_annotation_flags 
+ 
+number (38,0) instrument_annotation_flags is a bitmask. 
+Only a single flag that may or may not be 
+set: 1 = BILLED_AS_CFD 
+ v8 
+ external_risk_check_start_time_utc 
+ 
+timestamp 
+without time 
+zone 
+The time that the risk check was sent to 
+the Credit Hub. This is an optional field and 
+will only be present if a risk check is done 
+for the order with an external Credit Hub.  
+ v9 
+ external_risk_check_end_time_utc 
+ 
+timestamp 
+without time 
+zone 
+The time that the risk check response was 
+received. This is an optional field and will 
+only be present if a risk check is done for 
+the order with an external Credit Hub. 
+ v9 
+ taker_margin_account_id number (38,0) Account id of the margin account 
+associated with the trades taker entity, or 
+null if no account 
+ v10 
+
+22 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+ maker_margin_account_id number (38,0) Account id of the margin account 
+associated with the trades maker entity, or 
+null if no account 
+ v10 
+ core_taker_type number (38,0) Value Flag 
+0 None 
+1 MetaTrader 4 
+2 FIX API 
+3 Warehouse 
+4 Native API 
+5 MetaTrader 5 
+6 Trade Capture 
+ 
+v11 
+ core_volume_band_spread number (24,8) The total applied spread of the trade. 
+Example: 0.00003 
+v11 
+ applied_volume_band_target_spread number (24,8) The spread from the execution’s applied 
+volume band spread, if any. 
+Example: 5 or NULL 
+v11 
+ taker_reported_target_spread number (24,8) The target spread applied to the trade.  
+Example: 0.00001 
+v11 
+requested_applied_skew_spread number (24,8) The TOB skew at the time when the trade 
+is initially processed.  
+v12 
+ applied_skew_spread number (24,8) The spread applied to incoming quotes to 
+skew them. 
+v12 
+requested_applied_target_spread number (24,8) The target spread markup applied to the 
+quote being executed against to generate 
+the maker trade. 
+v13 
+applied_min_spread number (24,8) The min spread applied to the quote used 
+to generate the broker-to-maker order. 
+v13 
+
+23 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+applied_max_spread number (24,8) The max spread applied to the quote used 
+to generate the broker-to-maker order. 
+v13 
+applied_target_spread number (24,8) The target spread applied to the quote 
+used to generate the broker-to-maker 
+order. 
+v13 
+taker_reported_min_spread number (24,8) The min spread applied to the taker executed 
+price reported to the taker (would either be 
+requested-applied or applied min spread).  
+ 
+v13 
+taker_reported_max_spread  
+ 
+number (24,8) The max spread applied to the taker executed 
+price reported to the taker (would either be 
+requested-applied or applied max spread).  
+ 
+v13 
+core_requested_external_maker_spread  
+ 
+number (24,8) The external maker spread markup which 
+was applied to the quote being executed 
+against to generate the maker trade 
+v14 
+core_applied_external_maker_spread number (24,8) The external maker spread markup which 
+was applied to the quote being executed 
+against to generate the maker trade. 
+v14 
+peg_type number (38,0) The rate relative to which the order is 
+pegged.  
+• 0 - Bid 
+• 1 - Ask 
+• 2 - Mid 
+v14 
+peg_distance number (24,8) The distance from the selected rate 
+(peg_type) in the same units as the rate. 
+Can be positive, negative, or zero. 
+v14 
+quote_id number (38,0) The id of the quote that the trade was 
+originally matched against. 
+v14 
+quote_time_received timestamp 
+without time 
+zone 
+The time at which the quote was received. v14 
+
+24 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+decouple_quote_and_trade_vwam_spread number (24,8) If the decoupled quote and trade feature 
+applies to this trade, then dynamic per-
+layer spreads applied in the taker book are 
+averaged by volume weighting and 
+captured here. 
+v15 
+ledger_entry_type number (38,0) Value Flag 
+0 Unknown 
+1 Cash 
+2 Cash Sweep 
+3 Settled P&L 
+4 Commission 
+5 Swap Charge 
+6 CFD Dividend 
+7 CFD Split Fractional 
+Share Liquidation 
+8 Credit 
+9 Finance Charge 
+ 
+ 
+maker_ccy1_amount number (24,8) CCY1 denominated trade amount for the 
+broker-to-maker order. 
+Note: This may not be the same as the 
+taker_requested_volume in the event 
+where an order is filled over multiple 
+executions. 
+v16 
+taker_ccy1_amount number (24,8) Taker-side CCY1 denominated trade amount 
+per broker-to-maker-order. 
+Note: This may not be the same as the 
+taker_requested_volume in the event 
+where an order is filled over multiple 
+executions. 
+v16 
+is_term_currency_denominated Boolean If true, then all volumes that are not 
+annotated by CCY1/CCY2 are expressed in 
+the term currency. Otherwise, the same 
+fields are expressed in the base currency. 
+v16 
+core_quote_stream_id number (38,0) A unique ID assigned for every quote stream 
+that is created for a taker quote request. 
+Note: This is only relevant for RFQ quote 
+streams at present 
+v16 
+tenor_value number (38,0) A date offset from now/spot used to 
+indicate the settlement date for forwards. 
+v16 
+core_quote_stream_creation_time timestamp 
+without time 
+zone 
+The time at which a quote stream is created for 
+a taker quote request. 
+Note: This is only relevant for RFQ quote 
+streams at present. 
+v16 
+
+25 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+requested_applied_spot_spread number (24,8) The spread configured in the spot range 
+notional profile 
+Note: This is only relevant for RFQ 
+streams, and then too whether it’s 
+relevant is dictated by whether the stream 
+is a single or multi leg stream, and whether 
+the significant leg is a spot or forward. 
+v17 
+requested_applied_forward_spread number (24,8) The spread configured in the forward range 
+notional profile 
+Note: This is only relevant for RFQ 
+streams, and then too whether it’s 
+relevant is dictated by whether the stream 
+is a single or multi leg stream, and whether 
+the significant leg is a spot or forward. 
+v17 
+order_reject_reason_details varchar An in-depth order rejection summary, with 
+details about the reason for the order 
+rejection 
+v17 
+notional_amount number (24,8) The amount that this trade was for. 
+Example: If a 100,000 EUR/USD trade is 
+executed at 1.12345, the notional amount 
+is 100,000. 
+v18 
+counter_amount number (24,8) The notional converted into the counter 
+currency. 
+Example: If a 100,000 EUR/USD trade is 
+executed at 1.12345, the counter quantity 
+is 112,345. 
+v18 
+deal_type number (38,0) The type of trade, either base currency or term 
+currency. 
+v18 
+order_currency varchar The currency in which the trade occurred. 
+Note: This field depends on deal_type; if it’s a 
+base currency trade, this is the base currency. If 
+it’s a term currency trade, this is the term 
+currency.  
+v18 
+counter_currency varchar The other part of the currency pair than the 
+dealt currency. 
+Example: If a base currency trade occurs with 
+EUR/USD, this would be USD. 
+v18 
+ccy1_currency varchar The amount of the base currency in the trade. v18 
+
+26 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+time_taker_to_broker_order_complete timestamp The time at which the TakerToBroker side of the 
+order was completed.  
+Note: This simply means that the order is 
+complete, but it does not necessarily mean that 
+a trade was executed. An order is complete 
+even if it was rejected. 
+v19 
+taker_friendly_reject_message varchar A human friendly version of the numeric code in 
+the order_reject_reason field. 
+v19 
+usd_requested_amount number (30,8) The taker requested volume converted to USD 
+using Risk Management ToB Mid-Rate pricing. 
+v20 
+taker_credit_entity_id varchar The credit entity id associated with the taker 
+adapter placing this order. 
+v21 
+taker_avg_forward_price_delta number (24,8) The forward price delta added (if applicable) to 
+the taker spot price when this order was filled. 
+v22 
+broker_entity_id varchar The entity ID of the broker entity. v23 
+broker_organization_id varchar The organization that the broker is attached to. v23 
+broker_entity_flags number (38,0) Any flags associated with the broker entity. v23 
+execution_reject_reason_details varchar Details about why the maker order was 
+rejected, if provided. 
+v23 
+price_reporting_type number (38,0) The type of price reported to the taker.  
+Values: 
+0 Executed with All 
+Spreads 
+v24 
+
+27 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+1 Executed with Applied 
+Min, Volume Band, 
+Core, and Maker 
+Spreads 
+2 Executed with Volume 
+Band, Core, and Maker 
+Spreads 
+3 Executed with Core and 
+Maker Spreads 
+4 Executed with Maker 
+Spread 
+5 Executed with No 
+Spread 
+6 Requested with All 
+Spreads 
+7 Requested with Applied 
+Min, Volume Band, 
+Core, and Maker 
+Spreads 
+8 Requested with Volume 
+Band, Core, and Maker 
+Spreads 
+9 Requested with Core 
+and Maker Spreads 
+10 Requested with Maker 
+Spread 
+11 Requested with No 
+Spread 
+12 Matched with All 
+Spreads 
+13 Matched with Applied 
+Min, Volume Band, 
+Core, and Maker 
+Spreads 
+14 Matched with Volume 
+Band, Core, and Maker 
+Spreads 
+15 Matched with Core and 
+Maker Spreads 
+16 Matched with Maker 
+Spread 
+17 Matched with No 
+Spread 
+ 
+taker_trade_strategy_instance_name varchar The name of the algorithmic trade strategy 
+used for this trade (if applicable). 
+v25 
+
+28 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+taker_execution_price_breakdown_basis_ 
+price 
+number (24,8) The base price used for calculating the 
+taker_executed_price. 
+v26 
+taker_execution_price_breakdown_taker_ 
+spread 
+number (24,8) The spread specified in the taker request. v26 
+taker_execution_price_breakdown_max_ 
+spread 
+number (24,8) The max spread configured on the executing 
+price channel. 
+v26 
+taker_execution_price_breakdown_min_ 
+spread 
+number (24,8) The min spread configured on the executing 
+price channel. 
+v26 
+taker_execution_price_breakdown_skew_ 
+spread 
+number (24,8) The skew spread applied based on the broker’s 
+positions and the skew parameters configured 
+in skew profiles.  
+v26 
+ 
+taker_execution_price_breakdown_ 
+decouple_quote_trade_vwam_spread 
+number (24,8) If this trade was executed on a different maker 
+pool than the one used to price the taker, then 
+this is the volume-weighted average of the per 
+layer, dynamic spreads that were in the pricing 
+book that will be applied uniformly to B2M 
+orders in the trade book. 
+v26 
+taker_execution_price_breakdown_vb_ 
+spread 
+number (24,8) The bid/ask spread configured in the VB profile 
+associated with the executing price channel. 
+v26 
+taker_execution_price_breakdown_vb_ 
+target_spread 
+number (24,8) The volume banded quote book target spread 
+currently applied to the band against which the 
+owning order is executing. 
+v26 
+taker_execution_price_breakdown_core_ 
+spread 
+number (24,8) The bid/ask spread configured on the executing 
+price channel. 
+v26 
+taker_execution_price_breakdown_ 
+maker_spread 
+number (24,8) The bid/ask spread configured for the maker in 
+the maker stream rules. 
+v26 
+
+29 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+taker_execution_price_breakdown_spot_sp
+read 
+number (24, 
+8) 
+The spread configured in the spot notional 
+profile (only applies to RFQ trades). 
+v26 
+taker_execution_price_breakdown_ 
+forward_spread 
+number (24, 
+8) 
+The spread configured in the forward notional 
+profile (only applies to RFQ trades). 
+v26 
+taker_execution_price_breakdown_ 
+slippage 
+number (24, 
+8) 
+The slippage that affects a taker's execution 
+price on account of broker settings. 
+v26 
+taker_execution_price_breakdown_vb_ 
+offset_spread 
+number (24, 
+8) 
+The offset between the VB matched price and 
+the marked up execution price. 
+v26 
+taker_request_status varchar The status provided as part of the taker 
+request. 
+Note: This column is blank in Hub version 
+10.6.0. 
+v27 
+order_routing_profile_name varchar The order routing profile to which this order 
+was matched based on the configured order 
+routing settings. 
+v28 
+matched_quote_is_skewed boolean Indicates if this order was matched with a 
+skewed quote during book walk. 
+v28 
+available_skew_volume_at_book_walk_ 
+time 
+number (24,8) The skew volume available while walking the 
+book. 
+v28 
+applied_taker_order_depletion_value number (24,8) The depletion value applied to the taker order 
+when selecting which quote(s) to use for 
+execution. 
+v29 
+maker_trade_strategy_instance_name varchar The name of the algorithmic trade strategy 
+used for this trade (if applicable). 
+v30 
+
+30 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+applied_spot_rate_Trader_di_target_price_
+spread 
+number (24,8) Trader DI target price spread applied to the 
+spot rate. 
+ 
+v31 
+applied_spot_rate_sales_di_spread number (24,8) Sales DI spread applied to the spot rate. v31 
+applied_forward_price_delta_trader_di_tar
+get_price_spread 
+number (24,8) Trader DI target price spread applied to the 
+forward price delta. 
+v31 
+applied_forward_price_delta_sales_di_spre
+ad 
+number (24,8) Sales DI spread applied to the forward price 
+delta. 
+v31 
+time_maker_order_placed_on_wire_hub_lp timestamp 
+(optional) 
+Timestamp when the maker order was placed 
+on the wire by the LP hub. 
+v31 
+time_maker_order_approved_to_warehous
+e 
+timestamp 
+(optional) 
+Timestamp set by TradeProcessor when order is 
+approved in 
+SendBrokerToMakerOrderToWarehouse.  
+v31 
+warehouse_after_delay_pricing_planned_d
+elay 
+time Duration between scheduling of warehouse 
+delay and scheduled timepoint at which 
+UpdateInProcessTradeAfterExpiryOfWarehouse
+ExecutionDelay should be called. 
+For orders other than warehoused with "After 
+Delay" pricing mode this is always zero. 
+ 
+v31 
+warehouse_after_delay_pricing_actual_dela
+y 
+time Duration between scheduling of warehouse 
+delay and actual execution of 
+UpdateInProcessTradeAfterExpiryOfWarehouse
+ExecutionDelay. 
+For orders other than warehoused with "After 
+Delay" pricing mode this is always zero. 
+ 
+v31 
+taker_final_response_posted_time timestamp 
+(optional) 
+The time we posted the final response to the 
+taker adapter thread. Only set when using 
+Taker Acknowledgements. 
+ 
+v31 
+
+31 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+taker_trade_response_ack_received_time timestamp 
+(optional) 
+The time we received a taker trade response 
+acknowledgement from the taker. Only set 
+when using Taker Acknowledgements. 
+ 
+v31 
+taker_request_color varchar Taker account color (RGB) in a web color format 
+(#rrggbb, e.g #c2f3a5) provided as part of the 
+taker request. 
+v32 
+
+32 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+ 
+Fields Only Present in Snowflake 
+These fields are only present in Snowflake. They do not appear in S3. S3 does not have any fields that do not appear in 
+Snowflake.  
+Field Type Description 
+normalized_trade_date date The trade date adjusted to the 
+standard trading day. 
+trade_session text The market session that the trade 
+occurred in. 
+broker_name text The broker that owns the trade. 
+machine_name text The Hub machine that processed the 
+trade. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+33 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+Slippage Overview 
+Hub Execution Duration = trade_time – core_created_time 
+Maker Execution Duration = maker_execution_duration 
+ 
+Type = Side-Based 
+Maker Slippage (Buy) = matched_price – maker_executed_price 
+Maker Slippage (Sell) = maker_executed_price – matched_price 
+Taker Slippage (Buy) = (taker_requested_price + taker_spread) – taker_avg_executed_price 
+Taker Slippage (Sell) = taker_avg_executed_price – (taker_requested_price + taker_spread) 
+ 
+Type = Slippage 
+Maker Slippage = maker_executed_price – matched_price 
+Taker Slippage = (taker_requested_price + taker_spread) – taker_avg_executed_price 
+ 
+In both slippage types, if maker filled volume = 0 OR request type = 2 (adjustment), 5 (swap), or 7 (trade capture 
+adjustment), maker slippage is always blank. If taker requested price = 0, taker slippage is always blank.  
+ 
+Example 
+An example AUD/CAD order from taker “FIX_001” is received by the Hub. The Hub then sends the order to maker “FD1”, 
+who is able to completely fill the order. The Hub receives the maker’s response, and in turn sends its own response back 
+to the FIX_001 taker. Below are the FIX messages involved in the order transaction, followed by the values of the new 
+trades view row. 
+     Taker Sends Order Request to Hub 
+8=FIX.4.4 9=160 35=D 34=3 49=FIX_001_T 52=20160926-19:09:33.767 56=oneZero_T 1=TestUser 11=OZ-0 21=1 38=100000 40=1 44=1.12357 54=1 
+55=AUDCAD-fix 59=1 60=20160926-19:09:33.766 10=117 
+ 
+Summary: OZOrderID: 0 TakerOrderID: "OZ-0"; New order from originating taker: "FIX_001" using executing taker [ID: 
+"FIX_001", Login: "TestUser", Group: ""], BUY Market (Taker OrderType: Market, Taker TimeInForce: GTC) 100000 
+AUDCAD-fix @ 1.12357 (core symbol: AUD/CAD). Requested maker routing: <any>; order received on 2016-09-26 
+19:09:33.769361UTC 
+     Hub Sends Acknowledgement to Taker 
+8=FIX.4.4 9=149 35=8 34=3 49=oneZero_T 52=20160926-19:09:33.770 56=FIX_001_T 6=0 11=OZ-0 14=0 17=1 37=0 38=100000 39=A 40=1 54=1 
+55=AUDCAD-fix 59=1 150=A 151=100000 10=022 
+ 
+Summary: OZOrderID: 0 OZExecutionID: 0 TradeRequestID: 0 sent FD1 a BUY [Market Execution Method] 100000 
+AUD/CAD @ 1.12351 for quote ID "6185590" (core symbol: AUD/CAD). Order sent to maker at 2016-09-26 
+19:09:33.774345UTC 
+     Hub Sends Request to Maker 
+8=FIX.4.4 9=195 35=D 34=2 49=TestDeals 50=OZSender 52=20160926-19:09:33.776 56=OZDealsFeed 11=OZ-0 15=AUD 38=100000 40=1 54=1 
+55=AUD/CAD 60=20160926-19:09:33.775 99=1.12351 117=6185590 7493=0.00006 7494=0.00006 10=149 
+ 
+Maker Sends Response to Hub 
+8=FIX.4.4 9=189 35=8 34=2 49=OZDealsFeed 52=20160926-19:09:33.782 56=TestDeals 6=1.12351 11=OZ-0 14=100000 17=1 31=1.12351 
+32=100000 37=0 38=100000 39=2 54=1 55=AUD/CAD 64=20160928 75=20160926 150=F 151=0 10=001 
+ 
+Summary: OZOrderID: 0 TradeRequestID: OZ-0 completely filled 100,000.0 AUD/CAD out of requested 100,000.0; 
+ 
+ 
+
+34 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+     Hub Sends Response to Taker 
+8=FIX.4.4 9=243 35=8 34=4 49=oneZero_T 52=20160926-19:09:33.793 56=FIX_001_T 1=TestUser 6=1.12357 11=OZ-0 14=100000 17=2 31=1.12357 
+32=100000 37=0 38=100000 39=2 40=1 44=1.12357 54=1 55=AUDCAD-fix 59=1 60=20160926-19:09:33 64=20160928 75=20160926 150=F 151=0 
+10=091 
+ 
+Summary: OZOrderID: 0 OZExecutionID: 0 MakerTradeID: 1 was approved by Maker FD1 with reported price: 1.12357 
+and executed price: 1.12351 and filled volume of 100,000.0; maker approval received at 2016-09-26 
+19:09:33.787398UTC 
+
+35 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+ 
+New Trades View Row Values 
+trade_id 0 
+order_id 0 
+maker_trade_id "1" 
+trade_time "2016-09-26 19:09:33.787398" 
+value_roll_time_utc "2016-09-28 21:00:00" 
+maker_side 1 
+taker_requested_volume 100000.00000000 
+maker_filled_volume 100000.00000000 
+core_symbol "AUD/CAD" 
+taker_requested_price 1.12357000 
+maker_executed_price 1.12351000 
+taker_executed_price 1.12357000 
+maker_symbol "AUD/CAD" 
+taker_order_id "OZ-0" 
+taker_mt_order_type 0 
+taker_symbol "AUDCAD-fix" 
+taker_avg_executed_price 1.12357000 
+core_order_side 1 
+core_order_type 1 
+core_created_time "2016-09-26 19:09:33.769361" 
+order_result 1 
+taker_connection_name "FIX_001" 
+maker_connection_name "FD1" 
+trade_status 2 
+
+36 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+taker_login "TestUser" 
+trade_date "2016-09-26" 
+taker_mt_group "" 
+request_type 1 
+core_volume 100000.00000000 
+matched_volume 100000.00000000 
+maker_provider Maker;Provider 
+request_new_id 0 
+taker_order_type 1 
+taker_spread 0.00000000 
+core_spread 0.00001000 
+core_total_spread 0.00007000 
+maker_comment "Filled" 
+maker_execution_duration "00:00:00.013053" 
+maker_value_date "2016-09-26" 
+usd_amount 93161.00000000 
+annotation_flags 1 
+core_maker_spread 0.00005000 
+core_applied_min_spread 0.00000000 
+core_applied_max_spread 0.00000000 
+maker_ccy2_amount 112351.00000000 
+taker_ccy2_amount 112357.00000000 
+last_modfied 2016-09-26 19:09:33.821673" 
+quote_maker_stream_name “FD1” 
+core_comment “” 
+execution_reject_reason 0 
+order_reject_reason 0 
+base_ref_conversion_ratio 1.2345000 
+ref_currency USD 
+term_ref_conversion_ratio 1.2345000 
+ccy2_currency CAD 
+matched_price 1.12351000 
+provider_volumes 100000;20000 
+systematic_hedge_bucket_id NULL 
+systematic_hedge_ccy2_bucket_id NULL 
+systematic_hedge_ref_currency_amount NULL 
+order_annotation_flags 0 
+linked_order_id -1 
+
+37 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+maker_adapter FirstDerivative 
+taker_contract_size 1 
+taker_price_multiplier 1 
+maker_contract_size 1 
+maker_price_multiplier 1 
+time_order_received 2016-04-15 19:15:19.45323 
+time_order_sent 2016-04-15 19:15:19.45323 
+time_order_placed_on_wire 2016-04-15 19:15:19.45323 
+time_final_response_received_on_wire 2016-04-15 19:15:19.45323 
+time_maker_order_quote_matched 2016-04-15 19:15:19.45323 
+provider_prices 1.90544;1.90544 
+provider_trade_ids 1;1 
+time_maker_quote_received_on_wire 2016-04-15 19:15:19.45323 
+originating_taker_entity_id 10000000-0000-0000-0000-000000000057 
+originating_taker_organization_id 10000000-0000-0000-0000-000000000011 
+originating_taker_entity_flags 1 
+taker_entity_id 10000000-0000-0000-0000-000000000057 
+taker_organization_id 10000000-0000-0000-0000-000000000011 
+taker_entity_flags 1 
+maker_entity_id 10000000-0000-0000-0000-000000000002 
+maker_organization_id 10000000-0000-0000-0000-000000000010 
+maker_entity_flags 1 
+  core_order_time_in_force 1 
+  taker_portfolio_id 1 
+  broker_portfolio_id 0 
+  maker_portfolio_id 1 
+  maker_credit_entity_id 1 
+  pricing_maker_pool Maker Pool_1 
+  executing_maker_pool Maker Pool_1 
+  taker_stream FIX 
+  instrument_type 3 
+  fixing_roll_time_utc  00:00.0 
+  forward_price_delta 1.23 
+  instrument_annotation_flags 1 
+ external_risk_check_start_time_utc 2022-04-20 17:49:33.748756 
+ external_risk_check_end_time_utc 2022-04-20 17:49:33.749384 
+ taker_margin_account_id 1 
+ maker_margin_account_id 1 
+ 
+
+38 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+core_taker_type 2 
+core_volume_band_spread 0 
+applied_volume_band_target_spread 0 
+taker_reported_target_spread 0 
+requested_applied_skew_spread 0 
+applied_skew_spread 0 
+ 
+  Appendix 
+Reject Reason Values 
+0 None 
+1 No Quote Found 
+2 Invalid Taker Command 
+3 Taker CloseBy Setting Disabled 
+4 Taker CloseAll Setting Disabled 
+5 Maker Reject 
+6 Invalid Request Type 
+7 Order rejected due to failed credit check 
+8 No Available Taker Stream 
+9 Order Canceled 
+10 Shutdown In Progress 
+11 No Quotes for the required symbol were found 
+12 Warehouse settings triggered a trade execution rejection 
+13 Failed to find matching volume at liquidity sources 
+14 Request contained invalid parameter(s) 
+15 Order rejected due to failed margin check. 
+16 Associated margin account was auto liquidated 
+17 Taker disconnected 
+18 Order replacement in progress 
+19 Maker disconnected 
+20 Replace request rejected by maker 
+21 System settings were reconfigured 
+22 Taker trade session is inactive 
+23 Warehouse Execution Gap Level Violation 
+24 Warehouse Execution Mode Reject 
+25 Warehouse Max Trade Volume Violation 
+26 Rate limit exceeded for incoming order 
+27 No Available Maker Pool 
+28 Invalid Order Routing Config 
+29 Specified quote not found for pass-through Previously Quoted order 
+ 
+30 
+For a sync hedge decoupled quote and trade scenario 
+(DecoupledQuoteTrade,SyncHedgeTradeMakerPool), the VWAM calculation encountered a 
+quote outside of the Max Spread (e.g. Gap Level) for this order type. 
+31 Taker order contains non-ASCII characters. 
+32 Taker order has invalid number of legs. 
+33 Taker order has empty taker ID. 
+34 Taker order has an unknown On Behalf Of Taker ID. 
+
+39 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+35 Taker order has invalid core order type. 
+36 Taker order has invalid requested tradable side. 
+37 Taker order has invalid time in force. 
+38 Taker order has some legs with pricing, and some without. 
+39 Taker order has too large order volume. 
+40 Taker order has zero or negative order volume. 
+41 Taker order has a leg with zero or negative volume. 
+42 Taker order type has a mandatory requested price and none was provided. 
+43 Taker order needs a trigger price and none was provided. 
+44 Taker peg order has provided no peg type. 
+45 Taker peg order has provided no peg distance. 
+46 Taker MID peg order provided nonzero peg distance. Peg type MID only allows peg distance of 0. 
+47 Taker peg order for side and bid is not allowed to be positive, and is. 
+48 Taker peg order is not annotated as pass-through, which is required of all peg orders. 
+49 Taker peg order failed to provide a peg limit. 
+50 Taker peg order provided a negative limit price. 
+51 Taker order has multiple institutional trade routing flags. 
+52 Taker order has invalid taker entity ID. 
+53 Taker order has invalid taker entity type. 
+54 Taker order has invalid taker ID. 
+55 Taker order used the taker ID of an inactive taker. 
+56 Taker order had unexpected entity ID. 
+57 Taker order has missing broker entity ID. 
+58 Taker order: no in process RFQ could be found with the specified stream ID/taker ID. 
+59 Taker order for Market Data Stream requested term currency denomination. 
+60 RFQ Stream already has received an order. 
+61 RFQ is in a state where it cannot receive new orders. 
+62 RFQ order is not Previously Quoted. 
+63 RFQ order Term Currency setting does not match the setting for the RFQ request. 
+64 A Swap order did not have exactly two legs. 
+65 An RFQ order had a different number of legs from were in the RFQ request. 
+66 RFQ order leg size did not match the volume in the RFQ request. 
+67 RFQ order tradable volume did not match the far leg volume. 
+68 RFQ order On Behalf Of Taker Id did not match the RFQ request. 
+69 RFQ order side is different than the side of the one-sided RFQ request. 
+70 Taker order specified an On Behalf Of Taker Id which the taker is not authorized for. 
+71 Risk order failed to specify a Portfolio Id. 
+72 Taker initiated order specified a Portfolio Id; only Risk Management trades should have one. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+40 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+Understanding Annotation Flags 
+Annotation flags are presented as one number that represents the sum of all annotation flags on the trade.  
+ 
+To understand which annotation flags are present on a trade, find the value in the Annotation Flags Table that is just less 
+than the value in your Annotation Flag column. Make a note of that flag, then subtract the value of that flag from the 
+value in the Annotation Flag column. Continue with this process until you reach a difference of zero. All the values you 
+marked down represent the annotation flags on the trade. 
+ 
+Example: The Annotation Flag column says 1057057.  
+1. The largest value in the Annotation Flags Table that is less than 1057057 is 1048576: Initiated by Taker Order.  
+a. Note that value, then subtract 1057057 - 1048576 = 8481. 
+2. The largest value that is less than 8481 is 8192: Warehouse Liquidity VWAP.  
+a. 8481 - 8192 = 289.  
+3. The largest value that is less than 289 is 256: Taker Executed Price Uses Taker Spread.  
+a. 289 - 256 = 33.  
+4. The largest value that is less than 33 is 32: Warehoused.  
+a. 33-32 = 1. 
+5. The remaining value is 1: Failover. 
+a. 1-1 = 0. 
+ 
+Result: Now that the difference is zero, the values noted are the annotation flags on the trade: 
+- Initiated by Taker Order 
+- Warehouse Liquidity VWAP 
+- Taker Executed Price Uses Taker Spread 
+- Warehoused 
+- Failover 
+ 
+Filtering Your Trade Data by Annotation Flag 
+You can use the BITAND SQL function to filter for, or filter out, trades with certain annotation flags. Use this clause to filter:  
+ 
+WHERE BITAND(annotation_flags, N) > 0  
+ 
+N is the value of the annotation flag you want to filter for.  
+Note: If you want to filter out trades with a certain annotation flag, replace the > with a =. 
+ 
+ Example: 
+WHERE BITAND(annotation_flags, 8) > 0 -- filter for only risk trades 
+WHERE BITAND(annotation_flags, 32) > 0 -- filter for only warehoused trades 
+ 
+WHERE BITAND(annotation_flags, 8) = 0 -- filter for only non-risk trades 
+WHERE BITAND(annotation_flags, 32) = 0 -- filter for only non-warehoused trades 
+ 
+ 
+ 
+ 
+
+41 | P a g e 
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+Annotation Flags Table 
+0 None 
+1 Failover 
+2 Simple Aggregation 
+4 Advanced Aggregation 
+8 Risk Management 
+16 Associated with Margin Account 
+32 Warehoused 
+64 Maker was OZ Internal 
+128 Exchange 
+256 Taker Executed Price Uses Taker Spread 
+512 Ticket 
+1024 Matching Aggregation 
+2048 Promoted to Order Book 
+4096 Replicated Trade Request 
+8192 Warehouse Liquidity VWAP 
+16384 Warehouse Liquidity Best Price for Volume 
+32768 Warehouse Liquidity Top of Book 
+65536 Full Volume Order Routing 
+131072 Warehoused with Liquidity Depletion Enabled 
+262144 Quote Book Recording Disabled due to High Memory Usage 
+524288 Core Spread Overridden by Target Spread 
+1048576 Initiated by Taker Order 
+2097152 Initiated by Incoming Quote 
+4194304 Initiated by Risk Manager 
+8388608 Order Edit 
+16777216 Edited 
+33554432 STP Redirected to Warehouse due to Matching Skewed 
+Quote 
+67108864 RFQ Order 
+ 

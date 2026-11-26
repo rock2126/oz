@@ -1,0 +1,378 @@
+# OZ Pricing Algorithm Taker Adapter
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/OZ_Pricing_Algorithm_Taker_Adapter.htm
+
+OZ Pricing Algorithm Taker Adapter
+
+The oneZero Pricing Algorithm Module is a plugin framework that allows you to write and compile your own price generation plugin DLL. You can use these plugins to build your own CFDs and more. This settings page allows you to create a Taker adapter to be used with the Pricing Algorithm Module. To learn more about setting up the Pricing Algorithm Module, contact support at support@onezero.com.
+
+Some settings are not contained in a dropdown section of the OZ Pricing Algorithm Taker Adapter page. Those settings are covered in the following table.
+
+Primary Settings
+
+Use the primary settings for high-level configuration of your Maker adapter.
+
+Setting Description
+
+Setting
+
+Description
+
+Enable If selected, the adapter is used. If not, it is ignored.
+
+Enable
+
+If selected, the adapter is used. If not, it is ignored.
+
+Maker Entity The Maker Entity associated with the adapter. This field must be configured before you input the Maker Stream ID.
+
+Taker ID A unique identifier for the Taker.
+
+Taker ID
+
+A unique identifier for the Taker.
+
+Trading Enabled If enabled and the plugin publishes basis conversion information, then trading support is enabled for this adapter. This setting must be enabled on Maker and Taker adapters with matching connection information. Note: Pricing Algorithm Adapter trading is a licensed feature. To obtain a license, contact support at support@onezero.com.
+
+If enabled and the plugin publishes basis conversion information, then trading support is enabled for this adapter. This setting must be enabled on Maker and Taker adapters with matching connection information.
+
+Note: Pricing Algorithm Adapter trading is a licensed feature. To obtain a license, contact support at support@onezero.com.
+
+Maker Connection Port The port that the Hub uses to connect to a Pricing Algorithm Maker Adapter.
+
+Module Name The Pricing Algorithm plugin DLL loaded by this adapter. Note: The Hub only needs the name of the DLL, not the file path or ".dll" suffix.
+
+The Pricing Algorithm plugin DLL loaded by this adapter.
+
+Note: The Hub only needs the name of the DLL, not the file path or ".dll" suffix.
+
+Send Indicative Quotes If selected, indicative quotes A quote that provides a price for an instrument for which the Maker is not currently filling orders. are published to the Taker.
+
+Apply Instrument Contract Size to Convert to Asset Size If enabled, the Hub uses asset sizes instead of instrument sizes. The volume of instrument-backed symbols with contract sizes gets converted to a volume of the underlying asset before it's sent to the plugin.
+
+Apply Best Tick Sized Based Price Rounding on Limit Orders If enabled, the Hub adjusts pricing streams for Futures Limit orders to match the tick size of the order.
+
+If enabled, the Hub adjusts pricing streams for Futures Limit orders to match the tick size of the order.
+
+Trade Volume Rounding Determines how fractional volumes are rounded on trade requests placed by the Pricing Algo Module's taker adapter. Fractional volumes may occur when placing trades for instruments with contract sizes of other than one contract per underlying asset.
+
+Message Logging Dictionary XML Filename The name of the XML file containing message type and field definitions for message logging.
+
+Taker Login The taker login name used by the Pricing Algo Taker to place trades.
+
+Trades Preserve Original Taker Login If enabled, the original taker login from the incoming client order is preserved on outgoing trades instead of being replaced with the configured Taker Login value.
+
+Message Logging Type The type of message logging used for this adapter.
+
+Should Include Plugin Logs In Message Log If enabled, logging related messages from the plugin are written to the FBL file.
+
+Determines rules for the rate at which quotes are sent to the Taker.
+
+Use these rules to control which symbols are throttled to specific Takers, and to specify the update period for throttling.
+
+Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.
+
+Setting Description
+
+Setting
+
+Description
+
+Taker Symbol Filter Symbol or regular expression used to identify which symbols to throttle. Examples: regex[<expr>] * <value>
+
+Taker Symbol Filter
+
+Symbol or regular expression used to identify which symbols to throttle.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Connection ID Filter Taker Connection ID or regular expression used to identify to which Takers quotes should be throttled. Examples: regex[<expr>] * <value>
+
+Taker Connection ID Filter
+
+Taker Connection ID or regular expression used to identify to which Takers quotes should be throttled.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Update Period Time, in seconds, between quote updates sent to the Taker.
+
+Update Period
+
+Time, in seconds, between quote updates sent to the Taker.
+
+Setting Description
+
+Setting
+
+Description
+
+Enable Quote Throttling and Latent Quote Dropping If selected, quotes are throttled to Takers using the rules above. Note: Enabled by default.
+
+Enable Quote Throttling and Latent Quote Dropping
+
+If selected, quotes are throttled to Takers using the rules above.
+
+Note: Enabled by default.
+
+These settings contain an ordered list of rules which define a set of order characteristics (Taker Connection ID, Taker Login, Taker Group, etc). A Classification ID for each rule set is applied to every order that matches the rule set. The Classification IDs can be used later on this page to apply Order Modification Settings (such as Time in Force and Order Type) as well as On Behalf Of Settings.
+
+Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.
+
+Notes:
+
+If no rules match the order's characteristics, the Default Classification ID is associated with the order.
+
+The Order Classification settings are not available in the OZFIX Taker Adapter settings.
+
+Setting Description
+
+Setting
+
+Description
+
+Taker Entity Taker identifier selected from the dropdown. Examples: regex[<expr>] * <value>
+
+Taker Entity
+
+Taker identifier selected from the dropdown.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Login The Login of the end user to which the rule applies. Examples: regex[<expr>] * <value>
+
+Taker Login
+
+The Login of the end user to which the rule applies.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Group The Taker group to which the rule applies. Examples: regex[<expr>] * <value>
+
+Taker Group
+
+The Taker group to which the rule applies.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Symbol The symbol requested by the Taker. Examples: regex[<expr>] * <value>
+
+Taker Symbol
+
+The symbol requested by the Taker.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Symbol Group Path The Symbol Group Path this rule applies to when Core Symbol is set to all (*).
+
+Classification ID Identifier used to apply Order Modification Settings to the trades that match this rule.
+
+Classification ID
+
+Identifier used to apply Order Modification Settings to the trades that match this rule.
+
+Default
+
+Default
+
+Classification ID Filter must match an order's classification ID to choose this entry.
+
+Classification ID
+
+Filter must match an order's classification ID to choose this entry.
+
+Use these settings to automatically modify the order type, time in force method, and On Behalf Of Taker Connection ID. You can make these modifications based on Classification ID, original order type, and original order time in force method, allowing you a greater degree of control.
+
+Settings Description
+
+Settings
+
+Description
+
+Classification ID The classification identifier assigned in the Order Classification settings. Examples: regex[<expr>] * <value>
+
+Classification ID
+
+The classification identifier assigned in the Order Classification settings.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Input Order Type The execution method of the incoming Taker trade request to which this rule applies. Options: Any Instant Market Limit Stop Previously Quoted Exchange
+
+Input Order Type
+
+The execution method of the incoming Taker trade request to which this rule applies.
+
+Options:
+
+Any
+
+Instant
+
+Market
+
+Limit
+
+Stop
+
+Previously Quoted
+
+Exchange
+
+Input Time in Force The time-in-force method of the incoming Taker trade request to which this rule applies. Options: Any GTC IOC FOK
+
+Input Time in Force
+
+The time-in-force method of the incoming Taker trade request to which this rule applies.
+
+Options:
+
+Any
+
+GTC
+
+IOC
+
+FOK
+
+Modified Order Type The modified order type to be applied to the request instead of the original Input Order Type. Options: Any Instant Market Limit Stop Previously Quoted Exchange
+
+Modified Order Type
+
+The modified order type to be applied to the request instead of the original Input Order Type.
+
+Options:
+
+Any
+
+Instant
+
+Market
+
+Limit
+
+Stop
+
+Previously Quoted
+
+Exchange
+
+Modified Time In Force The modified time-in-force method to be applied to the request instead of the original Input Time In Force. Options: Any GTC IOC FOK
+
+Modified Time In Force
+
+The modified time-in-force method to be applied to the request instead of the original Input Time In Force.
+
+Options:
+
+Any
+
+GTC
+
+IOC
+
+FOK
+
+Modified On Behalf Of Taker ID The modified identifier for the Taker which the trade is made on behalf of.
+
+Modified On Behalf Of Taker ID
+
+The modified identifier for the Taker which the trade is made on behalf of.
+
+Default
+
+Anything that does not match a specific rule Order Modification Rule uses this configuration.
+
+Setting Description
+
+Setting
+
+Description
+
+Modified Order Type The modified order type to be applied to trade requests by default. Options: Any Market Limit Previously Quoted
+
+Modified Order Type
+
+The modified order type to be applied to trade requests by default.
+
+Options:
+
+Any
+
+Market
+
+Limit
+
+Previously Quoted
+
+Modified Time In Force The modified time-in-force method to be applied to trade requests by default. Options: Any GTC IOC FOK
+
+Modified Time In Force
+
+The modified time-in-force method to be applied to trade requests by default.
+
+Options:
+
+Any
+
+GTC
+
+IOC
+
+FOK
+
+On Behalf of Taker Connection ID The modified identifier for the Taker the trade is made on behalf of.
+
+On Behalf of Taker Connection ID
+
+The modified identifier for the Taker the trade is made on behalf of.
+
+These settings are customized within the Pricing Algorithm Module. Note that the Taker settings surface on the Maker Adapter page, and the Maker settings surface on the Taker Adapter page.
+
+User Key Value Settings
+
+Setting Description
+
+Key A customizable key used to alter incoming data to the plugin.
+
+Value The custom value for each key.

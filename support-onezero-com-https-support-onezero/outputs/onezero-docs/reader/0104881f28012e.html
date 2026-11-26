@@ -1,0 +1,365 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>ESP Term Currency Conversions</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>ESP Term Currency Conversions</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/ESPTermCurrencyTrading/ESPTermCurrencyTrading.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/ESPTermCurrencyTrading/ESPTermCurrencyTrading.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>ESP Term Currency Conversions</h1>
+                                        <p>The Hub supports regular forex trades on ESP streams, as well as term currency trades on ESP streams. Term currency trades are trades placed for the term, or quote currency, which is the CCY2 currency in a CCY1/CCY2 pair. The topic walks through how the Hub finds a price for and fills a term currency order placed on an ESP stream.</p>
+                                        <p><a name="kanchor23"></a>The Hub receives a term currency order to buy 50,000 USD in exchange for euros. </p>
+                                        <p><a name="kanchor24"></a><a name="kanchor25"></a>The current quotes for EUR/USD are as follows:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor26"></a>CCY1 Ask Volume (EUR)</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ask</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">11,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1.23451</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">323</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1.23452</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">18939</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1.23453</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">190</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1.23454</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">7201</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1.23455</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">9</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1.23456</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">
+                                                        <p>800</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">1.23457</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The top-of-book mid rate for EUR/USD is <b>1.3</b>.</p>
+                                        <p><b>Note:</b><a name="kanchor27"></a><a name="kanchor28"></a><a name="kanchor29"></a><a name="kanchor30"></a> For ask and bid rates with spread applied, the conversion rate for the taker to broker trade is calculated as the top-of-book mid rate with the spreads included. For the broker to maker portion of the trade, the conversion rate is calculated as the top-of-book mid rate without spreads included.</p>
+                                        <h3>Conversion to Base Currency</h3>
+                                        <p>The Hub converts the order quantity to the base currency quantity using the top-of-book mid-rate for the stream without markup. In this case, the conversion rate is 1.3. </p>
+                                        <p>50,000 USD ÷ 1.3 = 38,461.53 EUR</p>
+                                        <p><b>Note:</b> For ask and bid rates with spread applied, the conversion rate for the taker to broker trade is calculated as the top-of-book mid rate with the spreads included. For the broker to maker portion of the trade, the conversion rate is calculated as the top-of-book mid rate without spreads included.</p>
+                                        <h4>Rounding the Conversion</h4>
+                                        <p><a name="kanchor31"></a>The Hub rounds the converted quantity half away from zero using the symbol's volume precision. This results in a base currency quantity of:</p>
+                                        <p><b>38,462</b>
+                                        </p>
+                                        <p><b>Note:</b> Rounding the converted base currency quantity can result in the term currency order being overfilled or underfilled later when the Hub walks the book. If the order is underfilled, the order execution on the quote with the maximum CCY2 amount is expanded. If the trade is overfilled, the execution is reduced on the order execution with the maximum CCY2 amount.</p>
+                                        <h3>Walking the Book</h3>
+                                        <p>The Hub walks the book in order to fill the CCY1 amount of 38,461.53 EUR.</p>
+                                        <p>The first quote allows it to fill for 11,000 (see the first row's CCY1 Ask Volume in the table above). </p>
+                                        <p>This layer has filled 28.599657% of the base amount for the trade. To determine the volume of the term currency that has been filled so far, the Hub multiplies the requested term currency quantity by the percent of the base currency that is filled so far.</p>
+                                        <p>.28599657 × 50,000 = 14,299.8284</p>
+                                        <p>The Hub rounds this value per the symbol's price precision to 14,300. </p>
+                                        <p>The Hub then does this for the rest of the quotes on the book until there is no remaining quantity to fill. </p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Layer</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Base Qty (CCY1) Filled</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">% of Base Filled</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Term * (% of Base)</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Rounded Term Qty Filled</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">11000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">28.599657</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">14299.8284</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">14300</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">323</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.8397899</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">419.8949613</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">420</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">18939</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">49.240809</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">24620.40456</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">24620</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">4</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">190</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.4939941</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">246.997036</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">247</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">5</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">7201</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">18.722375</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">9361.187666</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">9361</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">6</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">9</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.0233997</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">11.6998596</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">12</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">7</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">800</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2.079975</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1039.98752</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1040</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"><b>Total</b>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">38462 EUR</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">100%</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">50000 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">50000 USD</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Note:</b>In this example, there is neither an overfill nor an underfill, as the total rounded term quantity sums up to the requested amount of 50,000 USD. Therefore, the Hub does not need to adjust any of the term quantities, ensuring that the entire requested amount is fulfilled.</p>
+                                        <h3>Calculating the Price</h3>
+                                        <p>For each layer, the volume-weighted average price (VWAP) is calculated. This is calculated by taking the quantity filled by the layer, dividing it by the total amount requested in the trade and multiplying the result by the price for the layer. In the case of overfill or underfill, the Hub calculates VWAP based on the adjusted term quantity filled at each layer. Because there has been no overfill or underfill on this trade, the adjusted term quantities would be the same as the rounded term quantities. </p>
+                                        <p>VWAP for the rounded term quantity on layer 1 is calculated as follows:</p>
+                                        <p>14,300 ÷ 50,000  × 1.23451 = 0.3530699</p>
+                                        <p><b>Note:</b> The price for the layer (1.23451) was shown in the first table.</p>
+                                        <p>VWAP is calculated for all layers, as follows:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Rounded Term Quantity</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask Quote</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">VWAP for Rounded Term Quantity</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">14300</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.23451</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.35307</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">420</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.23452</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.01037</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">24620</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.23453</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.607883</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">247</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.23454</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.006099</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">9361</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.23455</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.231132</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">12</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.23456</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.000296</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1040</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.23457</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">0.025679</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The total of these VWAPs amounts to a price of 1.2345288 for the order. </p>
+                                        <h3>Example: Handling Underfill on an ESP Term Currency Conversion </h3>
+                                        <p>The Hub receives a term currency order to buy  1000 USD in exchange for euros. </p>
+                                        <p><a name="kanchor32"></a>There are three layers on the quote book:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">CCY1 Ask Volume (EUR)</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ask</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">118</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1.23451</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">118</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1.23452</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">600</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">1.23453</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The top-of-book mid rate for EUR/USD is <b>1.3</b>.</p>
+                                        <p>The Hub converts the order to the base currency quantity using the top-of-book mid-rate for the stream without markup.</p>
+                                        <p>1000 USD ÷ 1.3 = 769.23 EUR</p>
+                                        <p>The Hub sweeps the book from layer 1 to layer 3 for the CCY1 amount of 769.23 EUR and fills it. However, due to term, the order is underfilled:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Layer</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Base Qty (CCY1) Filled</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">% of Base Filled</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Term * (% of Base)</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Rounded Term Qty Filled</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Adjusted Term Qty</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">118 EUR</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">15.34002</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">153.40002 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">153 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">153 USD</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">118 EUR</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">15.34002</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">153.40002 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">153 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">153 USD</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">533 EUR</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">69.31997</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">693.19969 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">693 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">694 USD</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Total</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">999 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">1000 USD</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The order is underfilled at 999 USD. The missing 1 USD is added onto the trade execution with the maximum CCY2 amount. In this case it is the execution on layer 3. For layer 3, the adjusted term quantity is 694 USD. The adjusted term quantity is used to calculate the VWAP.</p>
+                                        <h3>Example: Handling Overfill on an ESP Term Currency Conversion</h3>
+                                        <p>The Hub receives a term currency order to buy  1000 USD in exchange for euros. The mid rate is 1.3, the same as the example above, and the converted base currency is also 769.23 EUR.</p>
+                                        <p>However, the three layers on the quote book are different:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">CCY1 Ask Volume (EUR)</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ask</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">222 </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1.23451</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">222</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1.23452</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">350</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">1.23453</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The Hub sweeps the book from layer 1 to layer 3 for the CCY1 amount of 769.23 EUR and fills it. This time, due to rounding, the trade is overfilled:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Layer</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Base Qty (CCY1) Filled</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">% of Base Filled</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Term * (% of Base)</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Rounded Term Qty Filled</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Adjusted Term Qty</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">222 EUR</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">28.86003</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">288.60029 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">289 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">289 USD</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">222 EUR</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">28.86003</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">288.60029  USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">289 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">289 USD</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">325 EUR</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">42.27994</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">422.79942 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">423 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">422 USD</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"><b>Total</b>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1001 USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">1000 USD</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The order is overfilled at 1001 USD. The additional 1 USD is subtracted from the trade execution with the maximum CCY2 amount. In this case it is the execution on layer 3. For layer 3, the adjusted term quantity is 422 USD. The adjusted term quantity is used to calculate the VWAP.</p>
+                                    </div>
+                                    </article></html>

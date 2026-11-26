@@ -1,0 +1,465 @@
+Risk Management Feed 
+Specification
+Version 14, October 6, 2025 
+Con fid en ti al and Prop rietary 
+All information contained in this document is proprietary information of oneZero Financial Systems LLC and 
+should only be distributed, shared, or otherwise made available to customers and partners of oneZero 
+Financial Systems under an existing NDA agreement. 
+
+ 
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+1 
+Contents 
+Contents .....................................................................................................................................................................1 
+Version History ...........................................................................................................................................................2 
+Introduction ................................................................................................................................................................3 
+Motivation and Functionality .................................................................................................................................3 
+References ..............................................................................................................................................................3 
+External Requirements ...............................................................................................................................................4 
+Recommended RabbitMQ Version .........................................................................................................................4 
+Configuration ..............................................................................................................................................................5 
+Testing ........................................................................................................................................................................7 
+Wireshark ...............................................................................................................................................................7 
+Amqp_listen ...........................................................................................................................................................7 
+Other Client Libraries..............................................................................................................................................7 
+Version Changes .........................................................................................................................................................8 
+Version 1.0 ..............................................................................................................................................................8 
+Version 1.1 ..............................................................................................................................................................9 
+Version 1.2 ..............................................................................................................................................................9 
+Version 1.3 ........................................................................................................................................................... 10 
+Version 1.4 ........................................................................................................................................................... 10 
+Version 1.5 ........................................................................................................................................................... 10 
+Version 1.6 ........................................................................................................................................................... 10 
+Version 1.7 ........................................................................................................................................................... 10 
+Version 1.8 ........................................................................................................................................................... 10 
+Version 1.9 ........................................................................................................................................................... 11 
+Version 1.10 ......................................................................................................................................................... 11 
+Custom Header Values ............................................................................................................................................ 11 
+Example ................................................................................................................................................................... 12 
+ 
+  
+
+ 
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+2 
+Version History 
+This document has been altered as detailed below: 
+Document 
+Version 
+Number 
+Feed 
+Version 
+Date Changes Introduced  
+In 
+Build 
+1 1.0 15 Sep 2017 Initial Version 6.1.0 
+2 1.0 21 Sep 2017 Added example message 6.1.0 
+3 1.0 22 Sep 2017 Added feed Version field 6.1.0 
+4 1.1 4 Jan 2018 Added feed version 1.1 6.2.0 
+5 1.2 23 Aug 2018 • Added feed version 1.2 
+• Output version can be configured 
+7.1.0 
+6 1.3 23 Oct 2018 Added feed version 1.3 7.2.0 
+7 1.4 7 Feb 2019 Added feed version 1.4 7.2.5 
+8 1.5 15 Nob 2019 Added feed version 1.5 8.2.0 
+9 1.6 22 May 2020 Added feed version 1.6 8.5.0 
+10 1.7 6 Nov 2020 Added feed version 1.7 8.6.0 
+11 1.8 4 Dec 2020 Added feed version 1.8 8.7.0 
+12 1.9 21 Sept 2021 Added feed version 1.9 9.2.0 
+13 1.10 12 Jan 2024 Added feed versions 1.0 & 1.10 9.6.90 
+14 1.10 6 Oct 2025 Updated recommended RabbitMQ version 10.10.0 
+  
+
+ 
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+3 
+Introduction 
+The purpose of this document is to outline the layout, assumptions, and intended use of the oneZero Risk 
+Management Feed. 
+Motivation and Functionality 
+The oneZero Risk Management Feed sends real-time trade-related messages to a RabbitMQ (Message Queue) 
+broker service. The bodies of these messages contain relevant information about the execution and associated 
+trade order, formatted in a JSON string. In addition, any of the message body’s fields can be configured to be 
+included as fields within the message header. 
+ 
+Figure 1 Architecture 
+As shown in Figure 1, both the oneZero Hub and the ultimate consumer program(s) must connect to an already-
+running RabbitMQ broker service. The oneZero Hub produces messages for a given trade, that are then sent to 
+the MQ for routing and distribution to any connected consumer programs. The consumer programs then receive 
+and process trade messages received from the MQ. Note that any of these software components – the Hub, the 
+MQ broker, and the consumer program(s) – may be run on the same machine, or different machines. The 
+connection and routing configuration details is covered below. 
+References 
+More information on oneZero Financial Systems, LLC and the oneZero Financial Systems’ Hub can be found at 
+our website www.onezero.com. 
+Documentation and standards for RabbitMQ are available via the website www.rabbitmq.com. 
+
+
+ 
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+4 
+External Requirements 
+Recommended RabbitMQ Version 
+Below are the minimum supported RabbitMQ versions. While older RabbitMQ versions may work with a given 
+oneZero Hub version, only versions specified here have been thoroughly tested.  
+oneZero Hub Version Minimum Supported RabbitMQ Version 
+10.9.x and earlier 3.6.x 
+10.10.0 and later 4.1.x 
+ 
+RabbitMQ and oneZero always recommend that users run the latest available minor release for whatever major 
+version is in use. 
+oneZero recommends using the pre-built binary distributions of RabbitMQ that are available from 
+www.rabbitmq.com. 
+Note that RabbitMQ depends on Erlang, which must be installed separately. Please refer to 
+https://www.rabbitmq.com/docs/which-erlang for the Erlang versions that are compatible with your version of 
+RabbitMQ. 
+  
+
+ 
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+5 
+Configuration 
+The Risk Management Feed is enabled and configured on the Bridge Settings page within the oneZero Hub  
+web UI: 
+ 
+Figure 2 Example configuration  
+
+
+ 
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+6 
+If Enabled is unchecked, then the Feed won't attempt to connect to the MQ service. If it's checked, then it will 
+constantly try to connect to the MQ, and will log errors for as long as the MQ service isn't running. 
+A specific version of the output feed can be selected. This is useful when backwards compatibility is required 
+(when older integrations are consuming the feed, for example). Otherwise, it’s recommended to leave the Auto 
+Upgrade To Latest Version checkbox selected. 
+The Broker ID is an optional field that can be used to identify trades from this particular bridge. If left 
+unspecified, a default broker ID will be auto-generated using other identifying bits of information available to 
+the bridge, such as the organization ID and machine name. 
+The Header Fields list specifies which fields from the message body will also be added as message headers. The 
+default header fields are as shown in Figure 2. Any field from the message body can be pulled into the header, 
+but note that all such header fields will have their names prefixed with "x-" when received by the eventual 
+listener. For example, if the "organization_id" field from the body is included in the header, then its header field 
+key will be "x-organization_id". 
+The Connection Settings, Routing Settings, and Publish Settings describe how to connect to the RabbitMQ broker 
+server, as well as how to route and persist any messages sent to it. The details of properties such as the 
+Exchange, RoutingKey, and Channel are better described by RabbitMQ's documentation. A good series of 
+primers can be found here: https://www.rabbitmq.com/getstarted.html 
+If the connection to the RabbitMQ is temporarily lost, the Reconnect Buffer will store a limited set of outgoing 
+messages that will be sent once the connection is reestablished. The Message Timeout and Memory Limit In MB 
+settings can be used to strike a balance between storing messages that are still interesting and relevant to 
+consumers without unreasonably expanding the Hub’s memory budget. 
+Finally, the Log Message Details will write verbose log info for each trade and message passed through the 
+system and may be useful when debugging issues with the feed. 
+  
+
+ 
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+7 
+Testing 
+Wireshark 
+Wireshark Wireshark can be used to listen to AMQP messages. More information can be found here: 
+https://www.rabbitmq.com/amqp-wireshark.html 
+Amqp_listen 
+The oneZero Hub uses the rabbitmq-c client library for integrating with RabbitMQ. This library can be freely 
+downloaded, and when built will generate an example program named amqp_listen.exe, which is a test 
+consumer program that can connect to a RabbitMQ broker service and will consume and load any messages that 
+are sent to a specific queue. The command line parameters following amqp_listen.exe are <Hostname> <Port> 
+<Exchange> <Routing Key>. 
+For example, if the oneZero Hub is configured to connect to a localhost RabbitMQ service as shown in the Figure 
+2 settings, then the following command line invocation will connect to that service and listen to that queue: 
+ 
+The stock amqp_listen program only logs information about the message bodies received from the queue. 
+Internally, oneZero uses a modified amqp_listen.exe for testing that can also display message header 
+information. This modified executable is available on request, and will log message header information when an 
+extra --headers command line parameter is specified: 
+ 
+Other Client Libraries 
+There are a large number of client libraries for various languages that are officially supported by RabbitMQ, as 
+well as many more community-supported client libraries, most of which ought to provide some example 
+listener/consumer code. 
+The official client libraries can be found on this page, under the “Official Clients” section: 
+https://www.rabbitmq.com/download.html 
+The community-supported client libraries and other developer tools can be found on this page: 
+https://www.rabbitmq.com/devtools.html  
+ 
+C:\path\to\rabbitmq-c\binaries> amqp_listen.exe localhost 5672 amq.direct "riskManagementTestQueue" 
+ 
+C:\path\to\rabbitmq-c\binaries> amqp_listen.exe localhost 5672 amq.direct "riskManagementTestQueue" --headers 
+ 
+ 
+ 
+OZ HEADER LOGGING ENABLED 
+ 
+
+ 
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+8 
+Version Changes 
+Version 1.0 
+Added the following fields: 
+• feedVersion 
+• trade 
+• organization_id 
+• broker_id 
+• is_warehoused 
+• execution_profile_name 
+• trade_id 
+• is_trade_finalized 
+• order_id 
+• maker_trade_id 
+• trade_time 
+• value_roll_time_utc 
+• maker_side 
+• taker_requested_volume 
+• maker_filled_volume 
+• core_symbol 
+• taker_requested_price 
+• maker_executed_price 
+• taker_executed_price 
+• maker_symbol 
+• taker_mt_order_type 
+• taker_symbol 
+• core_order_side 
+• core_order_type 
+• core_created_time 
+• taker_name 
+• maker_name 
+• trade_status 
+• taker_login 
+• trade_date 
+• taker_mt_group 
+• request_type 
+• core_volume 
+• matched_volume 
+
+ 
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+9 
+• maker_provider 
+• request_new_id 
+• taker_order_type 
+• taker_spread 
+• core_spread 
+• core_total_spread 
+• reject_reason 
+• maker_comment 
+• maker_execution_duration 
+• maker_value_date 
+• usd_amount 
+• annotation_flags 
+• core_maker_spread 
+• *core_applied_mm_spread - Renamed to 'core_applied_min_spread' in feed version 1.4. 
+• core_applied_min_spread 
+• core_applied_max_spread 
+• maker_ccy2_amount 
+• taker_ccy2_amount 
+• last_modified 
+• quote_maker_name 
+ Version 1.1 
+Timestamps 
+Version 1.1 changed the format of timestamp fields. In Version 1.0, timestamps were specified using a 
+microseconds- from-the-epoch (Jan 1, 1970) format: 
+"key":{"ticks":1515024000000000} 
+Version 1.1 formats timestamps as: 
+"key":"2018-01-04 00:00:00.000000" 
+Version 1.2 
+Added the following fields: 
+• instrument_type 
+• base_currency 
+• ref_currency 
+• term_currency 
+Version 1.2 also changed the format for custom header value types. See the Custom Header Values section. 
+
+ 
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+10 
+Version 1.3 
+Added the following field: 
+• core_volume_band_spread 
+Version 1.4 
+Added the following field: 
+• order_annotation_flags 
+Version 1.5 
+Added the following fields: 
+• core_requested_price 
+• requested_applied_min_spread 
+• requested_applied_max_spread 
+• taker_reported_min_spread 
+• taker_reported_max_spread 
+Version 1.6 
+taker_requested_price may be omitted if it wasn't sent by a taker 
+Version 1.7 
+core_requested_price may be omitted (related to taker_requested_price becoming optional in prior version) 
+Version 1.8 
+Added the following field: 
+• applied_volume_band_target_spread 
+ 
+Date formats changed from "YYYY/MM/DD" to ISO 8601 Extended "YYYY-MM-DD". This affects the following 
+fields: 
+• trade_date 
+• maker_value_date 
+  
+
+ 
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+11 
+Version 1.9 
+Added the following fields: 
+• taker_portfolio_id 
+• broker_portfolio_id 
+• maker_portfolio_id 
+Version 1.10 
+Added the following field: 
+• taker_order_id 
+Custom Header Values 
+Prior to 1.2, header values that represented decimals, dates, timestamps, and time durations were simply 
+encoded as string values without any type information (‘S’ in this table). 
+Example Key Example < 1.2 Value 
+MyDecimal “1.2345” 
+MyDate “2018/01/04” 
+MyUTCTimestamp “2018-01-04 00:00:00.000000” 
+MyDuration “00:00:00.018013” 
+In version 1.2+, header values for custom types are now encoded using byte arrays (‘x’ in this table). The first 
+several bytes up to but not including the first ‘:’ character describe the type. The remaining bytes after the ‘:’ 
+describes the value itself. For the existing four custom types, the remaining bytes are currently the same string 
+encoding as referenced above, but for future types a true binary encoding may be used, and each specific type 
+encoding will be described in future versions of this document. 
+As of 1.2, the following table describes the new header value encodings for custom types: 
+Example Key Example 1.2+ Value 
+MyDecimal ozDecimal:1.2345 
+MyDate ozDate:2018/01/04 
+MyUTCTimestamp ozTimestamp:2018-01-04 00:00:00.000000 
+MyDuration ozDuration:00:00:00.018013 
+Note that even though the AMQP header fields support Decimal (D) and Timestamp (T) types, we instead 
+custom encode these values because the precision of these built-in field values isn’t enough for our needs. 
+
+ 
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+12 
+Example 
+Below is an example message’s contents, assuming the default header fields.  
+Headers: 
+• 'x-organization_id', string, "example_organization" 
+• 'x-broker_id', string, "example_organization.example_machine_name" 
+• 'x-is_warehoused', boolean, false 
+• 'x-execution_profile_name', string, "" 
+• 'x-maker_trade_id', string, "4" 
+• 'x-maker_name', string, "FD1" 
+  
+
+ 
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+13 
+Body: 
+{ 
+"feedVersion":"1.1", 
+"trade":{ 
+"organization_id":"example_organization", 
+"broker_id":"example_organization.example_machine_name", 
+"is_warehoused":false, 
+"execution_profile_name":"", 
+"trade_id":1, 
+"is_trade_finalized":true, 
+"order_id":1, 
+"maker_trade_id":"4", 
+"trade_time:"2018-01-04 00:00:00.000000", 
+"value_roll_time_utc":"2018-01-04 00:00:00.000000", 
+"maker_side":"BUY", 
+"taker_requested_volume":"100000", 
+"maker_filled_volume":"100000", "core_symbol":"AUD/CAD", 
+"taker_requested_price":"1.12357", 
+"maker_executed_price":"1.12351", 
+"taker_executed_price":"1.12357", 
+"maker_symbol":"AUD/CAD", "taker_mt_order_type":"None", 
+"taker_symbol":"AUDCAD-test", "core_order_side":"BUY", 
+"core_order_type":"Market", "core_created_time":"2018-
+01-04 00:00:00.000000", "taker_name":"OZ_001", 
+"maker_name":"FD1",  
+"trade_status":"Filled", 
+"taker_login":"TestUser", 
+"trade_date":"2017-09-21", 
+"taker_mt_group":"", 
+"request_type":"Taker Adapter", 
+"core_volume":"100000", 
+"matched_volume":"100000", 
+"maker_provider":"", 
+"request_new_id":1, 
+"taker_order_type":"Market", 
+"taker_spread":"0", 
+"core_spread":"0.00001", "core_total_spread":"0.00006", 
+"reject_reason":"None", 
+"maker_comment":"Filled", 
+"maker_execution_duration":"00:00:00.018013", 
+"maker_value_date":"2017-09-25", "usd_amount":"93161", 
+"annotation_flags":257, "core_maker_spread":"0.00005", 
+"core_applied_min_spread":"0", 
+"core_applied_max_spread":"0", 
+"maker_ccy2_amount":"112351", 
+"taker_ccy2_amount":"112357", "last_modified":"2018-01-
+04 00:00:00.000000", 
+"quote_maker_name":"FD1", "instrument_type":"SpotFX", 
+"base_currency":"AUD", 
+"ref_currency":"USD", 
+"term_currency":"CAD", 
+"core_volume_band_spread":"0.00000, 
+"order_annotation_flags": 0, 
+"core_requested_price":"1.12358", 
+"requested_applied_min_spread":"0", 
+"requested_applied_max_spread":"0", 
+"taker_reported_min_spread":"0", 
+"taker_reported_max_spread":"0", 
+"vb_target_spread":"0" 
+ 

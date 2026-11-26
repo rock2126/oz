@@ -1,0 +1,492 @@
+Dealer Intervention Feature Booklet
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to 
+customers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+DealerInterventionFeatureBookletFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever 
+resulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this 
+document by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and 
+organization thereof, and documentation are protected by national copyright and other 
+intellectual property laws and international treaty provisions. This document is subject to U.S. 
+and other national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2026 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Dealer Intervention Feature Booklet 1
+Legal Information 2
+Table of Contents 3
+Dealer Intervention 4
+Setting Up Dealer Intervention 5
+Setting Up Dealer Intervention 5
+Sending RFQs that Fail Credit Check to Dealer Intervention 8
+Dealer Review of RFQs with Dealer Intervention 10
+RFQ Monitor 11
+RFQ Monitor Columns 11
+RFQ Stream Watch 16
+RFQ Information 16
+Reviewing RFQs 17
+Summary Information 18
+RFQ Pricing Diagnostic Info 19
+
+DealerInterventionFeatureBookletFeatureBooklet
+Dealer Intervention
+Dealer Intervention is a tool for manually reviewing RFQ streams as they come into your Hub. 
+You can set it up so that incoming RFQs are automatically paused, approved, or rejected based 
+on various conditions like the asset name or notional value. When an RFQ is flagged for Dealer 
+Intervention, the Hub pauses it so that a sales trader or dealer can inspect prices, adjust 
+markups or trader rates, and send a quote or reject the RFQ. The feature provides real-time tools 
+for monitoring RFQ activity and reviewing the prices and markups offered to taker entities. 
+Note: Dealer Intervention is a licensed feature. Contact support@onezero.com to learn more. 
+-4-
+
+DealerInterventionFeatureBookletFeatureBooklet
+Setting Up Dealer Intervention
+To set up Dealer Intervention, you create rules that match RFQs based on attributes such as:
+ l  Taker Entity l Asset Name l Trade Type l Venue l Spot or leg notional ranges l Settlement date ranges 
+Each rule specifies what should happen when an RFQ matches its conditions—for example, 
+sending the RFQ to a dealer for review or automatically rejecting it. When an RFQ is received, 
+the Hub checks the Dealer Intervention Rules from top to bottom, in the order they appear in the 
+settings table. It applies the first rule that matches the RFQ and stops checking any further rules. 
+If none of the rules match, the RFQ is processed normally without any dealer intervention.
+You can also configure Dealer Intervention for RFQs that fail Broker Credit Limit checks.
+Setting Up Dealer Intervention
+To set up Dealer Intervention:
+ 1. Go to Order Routing Settings > Dealer Intervention Rules.
+ 2. Click Add Row to create a new rule.
+ 3. Name the rule and determine what types of RFQs the rule should apply to:
+Setting Description
+Taker Entity
+Select one or more taker entities, use * so 
+that the rule applies to all, or enter a named 
+Taker Entities Group. Group names are 
+configured in the Taker Entities Groups list in 
+the Hub App Order Classification Settings.
+Asset Name
+Select one or more asset names (e.g., 
+EUR/USD), use * so that the rule applies to 
+all, or enter a named Asset Name Group. 
+Group names are configured in the Asset 
+Name Groups list in the Hub App Order 
+Classification Settings.
+-5-
+
+DealerInterventionFeatureBookletFeatureBooklet
+Setting Description
+Trade Type
+Select one or more trade types, use * so 
+that the rule applies to all, or enter a named 
+Trade Types Group. Group names are 
+configured in the Trade Types Groups list in 
+the Hub App Order Classification Settings.
+Options:
+ l NA - Applies to symbols without a 
+trade type assigned.
+ l Outright
+ l NDF
+ l Futures
+ l CFD
+ l Perpetual Futures
+ l Perpetual CFD
+ l Swap
+ l NDSwap
+ l FwdPoints
+Venue
+Select one or more venues, or use * so that 
+the rule applies to all venues.
+Options:
+ l Off Venue: The trade is executed 
+directly between counterparties 
+outside of a regulated trading facility.
+ l Swaps Execution Facility: The trade 
+is executed via a US-regulated trading 
+platform for swaps (requiring a venue 
+LEI and often a MIC code).
+ l Multilateral Trading Facility: The 
+trade is executed via a European-
+regulated trading platform (requires an 
+MIC code).
+-6-
+
+DealerInterventionFeatureBookletFeatureBooklet
+ 4. (Optional) Add minimum and maximum values for spot notional and leg notional values.
+Note: For these settings, check (Value) is Inclusive if the boundary value itself should 
+trigger the rule. For example, if you set a Maximum Leg Notional of 5,000,000 and set it to 
+inclusive, then the rule applies to RFQs with a leg notional of exactly 5,000,000. If you do not 
+set the value to inclusive, the rule applies only to RFQs with a leg notional below 5,000,000.
+ 5. (Optional) Add minimum and maximum values for the settlement date.
+Note: For these settings, check (Value) is Inclusive if the boundary value itself should 
+trigger the rule.
+ 6. Set the Status to one of the following:
+ l Dealer Intervention: Pauses the RFQ for manual dealer review.
+ l Automatic Processing: Processes the RFQ automatically without dealer 
+involvement.
+ l Rejection: Automatically rejects the RFQ.
+ 7. Select Enabled to enable the rule.
+Note: Disabled rules are ignored when processing RFQs, but their configuration is retained in 
+case they are re-enabled in the future.
+ 8. (Optional) Expand the row and enter a Description, which is a free-text reason recorded 
+when this rule matches an RFQ. This field does not affect rule matching behavior.
+Rules are evaluated in order from top to bottom until a match is found. This means that rule order 
+is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the 
+incoming trade request is processed normally or according to the default rule set, if applicable.
+Example: Off Venue RFQs Require Manual Review
+In this example, two rules are configured so that Off Venue RFQs are paused for dealer review    
+while SEF and MTF RFQs are processed automatically.   
+Rule Taker 
+Entities
+Asset 
+Names
+Trade 
+Types Venue Status
+1 * * * Off Venue Dealer 
+Intervention
+2 * * * Swaps Execution Facility, 
+Multilateral Trading Facility
+Automatic 
+Processing
+-7-
+
+DealerInterventionFeatureBookletFeatureBooklet
+Explanation:
+ l An Off Venue RFQ matches Rule 1 and is paused for manual dealer review. l A SEF or MTF RFQ does not match Rule 1, falls through to Rule 2, and is processed 
+automatically. l If an RFQ's venue type does not match any rule, no Dealer Intervention action is applied.
+Example: Tiered Spot Notional Handling
+In this example, three rules create a tiered approach based on spot notional size.    Small RFQs 
+are auto-approved, medium-sized RFQs require manual dealer review,    and very large RFQs are 
+automatically rejected.   
+Rule Taker 
+Entities
+Asset 
+Names
+Trade 
+Types Venue Spot Notional Status
+1 * * * * 0 to 100,000 
+(exclusive)
+Automatic 
+Processing
+2 * * * * 100,000 (inclusive) to 
+5,000,000 (exclusive)
+Dealer 
+Intervention
+3 * * * * 5,000,000 (inclusive) 
+and above Rejection
+Explanation:
+ l An RFQ with a spot notional of 50,000 matches Rule 1 and is processed automatically. l An RFQ with a spot notional of 1,000,000 matches Rule 2 and is paused for manual 
+dealer review. l An RFQ with a spot notional of 5,000,000 or more matches Rule 3 and is automatically 
+rejected.
+Note: Spot notional is the sum of net notional across all legs.     For a swap, this is the absolute 
+value of the difference of the two leg notionals.    Leave both boundaries empty to match any spot 
+notional.         
+Sending RFQs that Fail Credit Check to Dealer Intervention
+You can also trigger Dealer Intervention when an RFQ would exceed a broker credit limit.
+To set this up:
+ 1. Go to Credit Limits > Broker Credit Limits.
+ 2. Click Add Row to create a new credit limit.
+ 3. Name the credit limit and determine what symbols or symbol group path it should apply to.
+-8-
+
+DealerInterventionFeatureBookletFeatureBooklet
+ 4. Set an NOP (net open position) Limit by clicking Enable NOP Limit and entering a value, or 
+set a DSL (daily settlement limit) by clicking Enable DSL Limit and entering a value.
+Note: NOP limits set limits on your exposure to financial products or currencies across all 
+settlement dates and DSL sets a limit on your exposure to a currency or financial product for a 
+specific settlement date.
+ 5. Configure which Taker Entities, Maker Entities, Organizations, and/or Broker Entities the 
+limit should apply to.
+ 6. Expand the row, and enable Send RFQ Rejection to Dealer Intervention.
+Any RFQ that would cause the limit to be reached is sent to Dealer Intervention for dealer review.
+-9-
+
+DealerInterventionFeatureBookletFeatureBooklet
+Dealer Review of RFQs with Dealer Intervention
+Dealer Intervention provides real-time tools for monitoring RFQ activity and reviewing the prices 
+and markups offered to taker entities. 
+There are three UI tiles:
+ l RFQ Monitor: Provides a high-level overview of the status your active and recent RFQs. 
+Double clicking an RFQ in the monitor opens it in the RFQ Stream Watch tile for dealer 
+review. l RFQ Stream Watch Tile: Allows you to conduct dealer review on paused or active RFQs. 
+Depending on your permissions, you can adjust markups or directly edit trader rates before 
+submitting. Clicking a rate in the Pricing View section of the RFQ Stream Watch tile opens 
+detailed information about how the Hub calculated the price in the RFQ Pricing 
+Diagnostic Info tile. l RFQ Pricing Diagnostic Info: Displays a detailed breakdown of the underlying pricing 
+calculations that contributed to the rates offered on an RFQ, including per-leg bid and ask 
+price construction.
+Note: You must enable  View and either Edit Markup or Edit Trader Rates in User 
+Permissions Settings > Tile and Settings Permission Profiles > RFQ Stream Watch to 
+access these tiles.
+-10-
+
+DealerInterventionFeatureBookletFeatureBooklet
+RFQ Monitor
+This tile displays a high-level overview of the status of your active and recent RFQs. It is also 
+your starting point for initiating dealer review on a particular order. 
+To start reviewing an RFQ, double-click it in the RFQ Monitor to open it in the RFQ Stream 
+Watch tile. 
+ l RFQs that are pending dealer intervention display in red. l RFQs that are pricing to the taker display in orange.  l RFQs that are filled display in green.
+You can add or remove any columns in the tile by clicking Columns on the right hand side of the 
+tile, or filter the tile. 
+RFQ Monitor Columns
+Column Description
+Entity The taker entity that placed the RFQ.
+Stream ID
+A unique numeric identifier assigned by the 
+Hub when an RFQ request is accepted 
+identifying the RFQ throughout its lifecycle.
+Status
+The current status of the order.  
+Statuses: 
+ l Pending Quotes  l Pricing l In Process l Filled l Nothing Done l Timed Out l Pending DI (for users with DI visibility) l Indicative (for users without DI visibility) l Various "Request Failed" and "Order 
+Failed" statuses
+-11-
+
+DealerInterventionFeatureBookletFeatureBooklet
+Column Description
+Request Type
+The type of request placed.
+Options:
+ l Buy l Sell l Two-way: The taker requested quotes 
+for both a buy and a sell.
+Instrument The instrument for which the RFQ was placed.
+Instrument Type
+The type of instrument used for the order.
+Options:
+ l Spot l Outright l NDF l Fwd Pts l CFD l Futures l NDS l Swap l Uneven NDS l Uneven Swap l Perpetual Futures l Perpetual CFD l Spread Bet l NA
+Tenor
+The standardized settlement period of the 
+RFQ, indicating when the trade is expected to 
+settle.
+Note: For multi-leg RFQs (e.g., swaps), the 
+displayed tenor corresponds to the far leg.
+Value Date The value date of the order. 
+Fixing Date
+The date on which the comparison between 
+the NDF rate and the prevailing spot rate is 
+made, usually two business days before the 
+value date.  
+Note: This field is only relevant for NDF-type 
+instruments.
+-12-
+
+DealerInterventionFeatureBookletFeatureBooklet
+Column Description
+Taker Side Dealt
+The direction of the trade (Buy or Sell) 
+executed by the taker on the RFQ.
+Note: This field is only populated once an 
+order has been executed on the RFQ stream.
+Requested Currency The requested currency of the order.
+Requested Quantity The requested quantity of the order.
+Counter Currency The second currency or reference currency in 
+the currency pair.
+Counter Quantity
+The amount of the order's counter currency 
+(reference currency).
+Note: This field is only populated once an 
+order has been executed on the RFQ stream.
+Timestamp
+The time at which the RFQ stream was 
+created by the Hub. If the stream creation time 
+is unavailable (e.g., the request was rejected 
+before a stream was created), this falls back 
+to the time the request was received.
+Order Timestamp
+The time at which a trade order was executed 
+against the RFQ stream.
+Note: This field is only populated once an 
+order has been executed on the RFQ stream.
+Reject Message The reason the order was rejected (if 
+applicable).
+Order ID
+A numeric identifier assigned to the trade 
+order that results from an RFQ, if the RFQ 
+reaches the execution/dealing stage. 
+Note: This field is only populated once an 
+order has been executed on the RFQ stream.
+Executed Price
+The price at which the order resulting from the 
+RFQ was executed.
+Note: This field is only populated once an 
+order has been executed on the RFQ stream.
+-13-
+
+DealerInterventionFeatureBookletFeatureBooklet
+Column Description
+Spot Rate
+The spot rate component of the executed 
+price on the RFQ.
+Note: This field is only populated once an 
+order has been executed on the RFQ stream.
+Forward Points
+The forward points of the executed trade. 
+Note: This field is only populated once an 
+order has been executed on the RFQ stream. 
+Taker Request ID
+A unique identifier provided by the originating 
+taker system when submitting the RFQ 
+request, used to correlate the Hub's response 
+back to the original request.
+Taker Login The Taker Login of the user that submitted the 
+RFQ. 
+Venue
+The type of venue at which the trade would be 
+executed.
+Options:
+ l Off Venue: The trade is executed 
+directly between counterparties outside 
+of a regulated trading facility. l Swaps Execution Facility: The trade is 
+executed via a US-regulated trading 
+platform for swaps (requires a venue LEI 
+and often a MIC code). l Multilateral Trading Facility: The 
+trade is executed via a European-
+regulated trading platform (requires a 
+MIC code).
+Details 
+For swap and multi-leg RFQs, displays the 
+swap type classification. Indicates whether 
+the swap is Even (both legs have equal 
+notional) or Uneven (legs have different 
+notionals), and includes the swap subtype if it 
+is non-standard (e.g., Forward-Forward). This 
+field is blank for single-leg (non-swap) RFQs.
+-14-
+
+DealerInterventionFeatureBookletFeatureBooklet
+Column Description
+DI Reasons The reason the RFQ was sent for manual 
+dealer intervention. 
+-15-
+
+DealerInterventionFeatureBookletFeatureBooklet
+RFQ Stream Watch
+Use the RFQ Stream Watch tile to approve, reject, and adjust markup or trader rates for 
+individual RFQs. RFQ Stream Watch displays one RFQ stream at a time. Use the two tabs to 
+switch between the available RFQ streams: 
+ l Maker tab for monitoring pre-markup quotes from your liquidity providers. l Taker tab for reviewing the prices you offer to the taker. Most of the tasks you do when 
+manually reviewing are completed in the Taker tab. 
+To view an RFQ trades in the Stream Watch tile:
+ l Double-click on an RFQ in the RFQ Monitor.  l Since multiple RFQs can be viewed at once, it may be helpful to use the following bulk 
+settings: l Close all done: Removes all RFQs that are not pending or pricing from the tile. l Close all: Removes all RFQs from the tile. 
+Note: You can close individual open streams from the scroll bar at the top of the tile. 
+To reopen them, just click on the stream in the RFQ Monitor. l Scroll to active tab: Scrolls tab bar to the active stream. l Auto-close done: If enabled, RFQs that are complete (Filled, Timed Out, or Nothing 
+Done) are automatically removed from the tile after 10 seconds.
+RFQ Information
+Details about the RFQ are included at the very top of the RFQ in the Stream Watch tile. The tile 
+shows you how much time is remaining before the RFQ times out, as well as the state it is in.
+Available states:
+ l Pricing: Quotes are available from makers. You can interact with the RFQ by rejecting it, 
+editing markup or trader rates on the quotes, and sending a quote to the taker.  l Pending DI: The RFQ is paused for manual review. l Filled: The taker executed on the RFQ. l Nothing Done: The taker did not execute on the RFQ. l Timed Out: The RFQ timed out before the taker executed on the RFQ. 
+The following information is shown for the RFQ:
+ l Instrument  l Instrument Type
+-16-
+
+DealerInterventionFeatureBookletFeatureBooklet
+ l Side (for one-way RFQs) l Quantity l Request Currency l Tenor l Settlement Date l Taker Entity l Portfolio l Taker Request ID l DI Reason: Displays why the RFQ was flagged for dealer intervention based on the Dealer 
+Intervention Rules in place. For multi-leg RFQs, the DI Rule Details identify the affected leg 
+and the reason that triggered intervention, such as the leg notional or settlement date. A 
+triggered rule is displayed with the rule name and its associated details.
+Reviewing RFQs
+When an RFQ is pending dealer intervention, you can open it in the Stream Watch tile. 
+You can take any of the following actions: 
+ l Resume Quotes: Opens pricing information and sends indicative quotes to the taker. 
+After opening the pricing information, you can edit markup or trader rates before sending 
+the quote. l Reject request: Rejects the RFQ. l Send Quote: Sends the quotes to the taker so that the taker can execute a trade. 
+Editing Markups
+After you click Resume Quotes, editable pricing information appears in the tile, displaying the 
+bid and ask prices for the underlying spot instrument, the forward points, and the all-in rate. The 
+following rates are displayed for each:
+ l Bid: Bank Buys: The client sells to the bank. l Ask: Bank Sells: The client buys from the bank. l Trader: The pre-markup rate before any spread or markup is applied.  l Markup: The markup added to the rate. l Client: The rate offered to the taker once markup and spreads are applied. 
+Depending on your user permissions, you may be able to edit either the Markup or the Trader 
+rate. After editing, you have several options:
+ l Click Send Quote to send the edited quotes to the taker.  l Click Pull Quote to pause an active RFQ session, temporarily stopping quotes from 
+streaming to the taker. This allows you to review and adjust pricing before the taker sees 
+updated quotes. l Click Reset quotes to clear any of your edits to the prices.
+-17-
+
+DealerInterventionFeatureBookletFeatureBooklet
+If you want to view more detailed information about how the Hub calculates a rate, double click 
+the rate to view pricing diagnostic info in the RFQ Pricing Diagnostic Info tile.
+Completed Trades
+When a trade is completed, it shows in green and the completed trade direction is displayed in 
+client-versus-bank terms. When the client sells to the bank, the Bid / Bank Buys side is 
+highlighted and the Ask side is visually diminished but remains readable. When the client buys 
+from the bank, the Ask / Bank Sells side is highlighted and the Bid side is visually diminished but 
+remains readable.
+Summary Information 
+The tile displays your position in a currency on the date specified next to the rates on offer. From 
+the RFQ Summary tab, you can also view summaries of your RFQ wins and losses at the 
+bottom of each tile. 
+ l Wins are RFQs that the taker executed on.  l Losses are the RFQs that the taker did not execute on.
+You can also view the Positions and Orders tabs. 
+ l Positions displays the taker’s current positions for the RFQ currency pair by settlement 
+date, with color-coded amounts and a total row.  l Orders displays the taker’s completed order history, including instrument, direction, 
+notional, rate, settlement date, and execution time.
+-18-
+
+DealerInterventionFeatureBookletFeatureBooklet
+RFQ Pricing Diagnostic Info
+This tile allows you to inspect how the Hub internally constructs prices for an individual RFQ. To 
+open pricing information in the tile, click a price in the RFQ Stream Watch tile.
+The tile organizes pricing data into cards (for example, Bid Spot, Ask Near Leg, Bid Far Leg). 
+Each card displays:
+ l Settlement Date l Spread Multiplier (for instruments where a spread multiplier has been applied in the RFQ 
+Pricing Settings) l Tenor
+The tile indicates whether the price has come from direct pricing, or has been constructed 
+indirectly. For instance, the Hub can indirectly calculate prices from cross-instruments or by 
+interpolating forward rates. See RFQ Pricing Using ESP to RFQ Stream Construction for a list of 
+possibilities, and Calculating Cross Rates for FX Forwards for an example of cross-rate 
+calculations.
+Note: This tool is not available for external prices.
+Within each card, one or more price-component grids show the underlying inputs used in the 
+calculation:
+Column Description
+Currency Pair
+The currency pair (asset name) of the 
+instrument used as an input to the price 
+calculation.
+Weight
+The weighting factor applied to this input's 
+price when combining it into the final 
+calculated price.
+Inverted
+Indicates whether the currency pair's price is 
+inverted (reciprocal) for the calculation. This 
+column is only visible when at least one input 
+requires inversion.
+Example: If a taker requests JPY/USD but 
+the Hub only has a direct USD/JPY stream, 
+the Hub inverts the USD/JPY price (i.e., 
+computes 1 / USD/JPY) to produce the 
+JPY/USD rate. The Inverted column shows 
+"Yes" for those USD/JPY inputs.
+-19-
+
+DealerInterventionFeatureBookletFeatureBooklet
+Column Description
+Tenor
+The tenor of the input instrument (for 
+example, 1W, 1M, 3M). This column is only 
+visible when at least one input has a non-Spot 
+tenor.
+Side The side of the market (Bid, Ask, or Mid) from 
+which this input price is sourced.
+Amount The depth-of-book amount available at this 
+price level, displayed in abbreviated notation.
+-20-

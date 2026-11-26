@@ -1,0 +1,250 @@
+# Dealer Intervention Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/OrderRoutingSettings/OrderRouting_DealerInterventionRules.htm
+
+Dealer Intervention Settings
+
+Dealer Intervention Settings allow you to create rules that match RFQs, then define an action to apply when an RFQ matches, such as sending the RFQ for dealer review or automatically rejecting it. For every RFQ, the Hub traverses the Dealer Intervention Rules settings table in order, from top to bottom. The first rule that matches is applied, and no further rules are evaluated. If no rule matches, the RFQ proceeds without Dealer Intervention.
+
+Dealer Intervention Rules
+
+Setting Description
+
+Name The name of the rule.
+
+Taker Entity The Taker Entity or Taker Entities that the rule applies to. You can also enter a Taker Entity Group name, which is configured in the Taker Entities Groups list in the Hub App Order Classification Settings.
+
+Asset Name The currency pairs that the rule applies to. You can also enter an Asset Group name, which is configured in the Asset Groups list in the Hub App Order Classification Settings.
+
+Trade Type The type of trades that the rule applies to. You can also enter a Trade Type Group name, which is configured in the Trade Types Groups list in the Hub App Order Classification Settings. Options: NA - Applies to symbols without a trade type assigned. Outright NDF Futures CFD Perpetual Futures Perpetual CFD Swap NDSwap FwdPoints
+
+The type of trades that the rule applies to. You can also enter a Trade Type Group name, which is configured in the Trade Types Groups list in the Hub App Order Classification Settings.
+
+Options:
+
+NA - Applies to symbols without a trade type assigned.
+
+NA - Applies to symbols without a trade type assigned.
+
+Outright
+
+Outright
+
+NDF
+
+NDF
+
+Futures
+
+Futures
+
+CFD
+
+CFD
+
+Perpetual Futures
+
+Perpetual Futures
+
+Perpetual CFD
+
+Perpetual CFD
+
+Swap
+
+Swap
+
+NDSwap
+
+NDSwap
+
+FwdPoints
+
+FwdPoints
+
+Venue The venue type the rule applies to. Options: Off Venue: The trade is executed directly between counterparties outside of a regulated trading facility. Swaps Execution Facility: The trade is executed via a US-regulated trading platform for swaps (requiring a venue LEI and often a MIC code). Multilateral Trading Facility: The trade is executed via a European-regulated trading platform (requires a MIC code).
+
+The venue type the rule applies to.
+
+Options:
+
+Off Venue: The trade is executed directly between counterparties outside of a regulated trading facility.
+
+Off Venue: The trade is executed directly between counterparties outside of a regulated trading facility.
+
+Swaps Execution Facility: The trade is executed via a US-regulated trading platform for swaps (requiring a venue LEI and often a MIC code).
+
+Swaps Execution Facility: The trade is executed via a US-regulated trading platform for swaps (requiring a venue LEI and often a MIC code).
+
+Multilateral Trading Facility: The trade is executed via a European-regulated trading platform (requires a MIC code).
+
+Multilateral Trading Facility: The trade is executed via a European-regulated trading platform (requires a MIC code).
+
+Minimum Spot Notional The lower boundary of the spot notional for an RFQ. Spot notional is the sum of net notional across all legs. For a swap, this is the absolute value of the difference of the two leg notionals. Leave both boundaries empty to match any spot notional.
+
+Minimum Spot Notional Is Inclusive If enabled, the rule includes RFQs for the notional value entered in the Minimum Spot Notional setting. If disabled, the rule includes RFQS only for notional values greater than the value entered in the Minimum Spot Notional setting.
+
+If enabled, the rule includes RFQs for the notional value entered in the Minimum Spot Notional setting.
+
+If disabled, the rule includes RFQS only for notional values greater than the value entered in the Minimum Spot Notional setting.
+
+Maximum Spot Notional The upper boundary of the spot notional for an RFQ. Spot notional is the sum of net notional across all legs. For a swap, this is the absolute value of the difference of the two leg notionals.
+
+Maximum Spot Notional Is Inclusive If enabled, the rule includes RFQs for the notional value entered in the Maximum Spot Notional setting. If disabled, the rule includes RFQs only for notional values less than the value entered in the Maximum Spot Notional setting.
+
+If enabled, the rule includes RFQs for the notional value entered in the Maximum Spot Notional setting.
+
+If disabled, the rule includes RFQs only for notional values less than the value entered in the Maximum Spot Notional setting.
+
+Minimum Leg Notional The lower boundary of the notional for each individual leg of an RFQ. This value is checked against all legs, both spot and forward. Leave both boundaries empty to match any leg notional.
+
+Minimum Leg Notional Is Inclusive If enabled, the rule includes RFQs for the notional value entered in the Minimum Leg Notional setting. If disabled, the rule includes RFQs only for notional values greater than the value entered in the Minimum Leg Notional setting.
+
+If enabled, the rule includes RFQs for the notional value entered in the Minimum Leg Notional setting.
+
+If disabled, the rule includes RFQs only for notional values greater than the value entered in the Minimum Leg Notional setting.
+
+Maximum Leg Notional The upper boundary of the notional for each individual leg of an RFQ. This value is checked against all legs, both spot and forward.
+
+Maximum Leg Notional Is Inclusive If enabled, the rule includes RFQs for the notional value entered in the Maximum Leg Notional setting. If disabled, the rule includes RFQs only for notional values less than the value entered in the Maximum Leg Notional setting.
+
+If enabled, the rule includes RFQs for the notional value entered in the Maximum Leg Notional setting.
+
+If disabled, the rule includes RFQs only for notional values less than the value entered in the Maximum Leg Notional setting.
+
+Minimum Settlement Date The lower boundary of the settlement date for each individual leg of an RFQ. This value is checked against all legs, both spot and forward. Leave both boundaries empty to match any settlement date.
+
+Minimum Settlement Date Is Inclusive If enabled, the rule includes RFQs for the settlement date entered. If disabled, the rule includes RFQs only for settlement dates after the settlement date entered.
+
+If enabled, the rule includes RFQs for the settlement date entered.
+
+If disabled, the rule includes RFQs only for settlement dates after the settlement date entered.
+
+Maximum Settlement Date The upper boundary of the settlement date for each individual leg of an RFQ. This value is checked against all legs, both spot and forward.
+
+Maximum Settlement Date Is Inclusive If enabled, the rule includes RFQs for the settlement date entered. If disabled, the rule includes RFQs only for settlement dates before the settlement date entered.
+
+If enabled, the rule includes RFQs for the settlement date entered.
+
+If disabled, the rule includes RFQs only for settlement dates before the settlement date entered.
+
+Status Determines how RFQs matched by the rule are handled. Options: Dealer Intervention: Pauses the RFQ for manual dealer review. Automatic Processing: Processes the RFQ automatically without dealer involvement. Rejection: Automatically rejects the RFQ.
+
+Determines how RFQs matched by the rule are handled.
+
+Options:
+
+Dealer Intervention: Pauses the RFQ for manual dealer review.
+
+Automatic Processing: Processes the RFQ automatically without dealer involvement.
+
+Rejection: Automatically rejects the RFQ.
+
+Enabled Enables the rule. Note: Disabled rules are ignored when processing RFQs, but their configuration is retained in case they are re-enabled in the future.
+
+Enables the rule.
+
+Note: Disabled rules are ignored when processing RFQs, but their configuration is retained in case they are re-enabled in the future.
+
+Row-Level Settings
+
+Description Optional free-text reason recorded when this rule matches an RFQ. This field does not affect rule matching behavior.
+
+Taker Entities Groups
+
+Use these settings to group together Taker Entities. The groups you create here can be used to specify Dealer Intervention Rules for the Taker Entities you include in the group.
+
+To create a Taker Entity Group:
+
+Click Add Row.
+
+Click Add Row.
+
+Name the group.
+
+Name the group.
+
+Select Taker Entities from the dropdown to add them to the group.
+
+Select Taker Entities from the dropdown to add them to the group.
+
+Asset Names Groups
+
+Use these settings to group together specific assets or currency pairs. The groups you create here can be used to specify Dealer Intervention Rules for the assets you include in the group.
+
+To create an Asset Name Group:
+
+Click Add Row.
+
+Click Add Row.
+
+Name the group.
+
+Name the group.
+
+Select assets from the dropdown to add them to the group. Example: You name the group Major Currencies and add EUR/USD, GBP/USD, USD/JPY, USD/CHF, USD/CAD, AUD/USD, and NZD/USD to the Asset Name Group.
+
+Select assets from the dropdown to add them to the group. Example: You name the group Major Currencies and add EUR/USD, GBP/USD, USD/JPY, USD/CHF, USD/CAD, AUD/USD, and NZD/USD to the Asset Name Group.
+
+Trade Types Groups
+
+Use these settings to group together certain instrument types. The groups you create here can be used to specify Dealer Intervention Rules for the instrument types you include in the group.
+
+To create a Trade Types Group:
+
+Click Add Row.
+
+Click Add Row.
+
+Name the group.
+
+Name the group.
+
+Select trade types from the dropdown to add them to the group. Example: You name the group Forward Types and add NDF, Swap, NDSwap, and Fwd Pts to the group.
+
+Select trade types from the dropdown to add them to the group. Example: You name the group Forward Types and add NDF, Swap, NDSwap, and Fwd Pts to the group.
+
+Options:
+
+NA
+
+NA
+
+Outright
+
+Outright
+
+NDF
+
+NDF
+
+Futures
+
+Futures
+
+CFD
+
+CFD
+
+Perpetual Futures
+
+Perpetual Futures
+
+Perpetual CFD
+
+Perpetual CFD
+
+Swap (requires license)
+
+Swap (requires license)
+
+NDSwap (requires license)
+
+NDSwap (requires license)
+
+Spread Bet (requires license)
+
+Spread Bet (requires license)
+
+Fwd Pts
+
+Fwd Pts

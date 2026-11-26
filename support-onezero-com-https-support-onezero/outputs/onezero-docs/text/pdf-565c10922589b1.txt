@@ -1,0 +1,461 @@
+Risk-Based Skew
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+Risk-BasedSkewFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Risk-Based Skew 1
+Legal Information 2
+Table of Contents 3
+Risk Based Skew Pricing 4
+Risk Basked Skew Setup 5
+Use Case | Hub Skew Calculations 6
+Hub Skew Calculations in Action 8
+Use Case | VWAM Proposal 12
+Use Case | Limit VWAM 16
+
+Risk-BasedSkewFeatureBooklet
+Risk Based Skew Pricing 
+Note: Risk Based Skew is a licensed feature. To obtain a license, contact oneZero Support.
+Risk Based Skew Pricing dynamically adjusts an instrument's spread1. based on the state of a 
+Risk Portfolio's position for that instrument, encouraging Takers to take the opposite side of  a 
+position. When the Hub books the Taker's order against the position in the Risk Portfolio, it off-
+sets the risk in the portfolio. This can help cut down on fees you may ordinarily pay for placing 
+risk management hedge trades. 
+Risk Based Skew Pricing flexibly applies spread to one side of a quote or both sides, and is avail-
+able for full amount quote books and volume banded quote books using VWAP, worst price, and 
+price-per-size methods. You determine the circumstances for which pricing changes occur by 
+setting minimum and maximum risk position ranges, maximum applied spread, maximum quant-
+ity, and more.
+Benefits Include:
+ l Dynamic price adjustments based on portfolio risk
+ l Risk management without hedge trading
+ l At-a-glance view of skewed quotes in the Portfolio tile
+Monitoring Skewed Quotes
+Monitor your skewed quotes in real time on the Skew tab of the Portfolio tile. You can see which 
+Skew applied. Profiles are active for a given portfolio, their parameters, and the positions to 
+which spread has been applied.
+1Determines how large of an adjustment needs to be made to a price.
+-4-
+
+Risk-BasedSkewFeatureBooklet
+Risk Basked Skew Setup
+Skew  allows you to offset your risk by providing better prices to certain Takers in instruments that 
+you need to trade. Once you've configured your Skew settings,  you can connect them to a port-
+folio in the Portfolio settings on the Order Routing settings page. 
+When you create a Skew Profile, the Hub performs a number of configuration checks and cal-
+culations to select the quotes to skew1 and to identify the amount of spread2 to apply to them.  
+Note: Quotes are skewed after all other spreading (e.g. volume bands, min/max spread) occurs 
+in the Hub.
+1An adjustment to improve the pricing to favor the taker or broker depending on whether it is neg-
+ative or positive.2Determines how large of an adjustment needs to be made to a price.
+-5-
+
+Risk-BasedSkewFeatureBooklet
+Use Case | Hub Skew Calculations
+To understand how Hub calculations work, let's take a look at the following business case.
+Example:
+For our purposes, you configure a profile to add spread to AUD/USD quotes as follows:
+Profile 
+Name
+Core 
+Symbol
+Sym-
+bol 
+Group 
+Path
+Type
+Min-
+imum 
+Risk 
+Pos-
+ition 
+Range
+Max-
+imum 
+Risk 
+Position 
+Range
+Max-
+imum 
+Applied 
+Spread
+Max-
+imum 
+Quantity 
+to Apply 
+Spread
+Spread 
+Per-
+centage 
+Check
+AUD/US-
+D Skew
+AUD/US-
+D *
+One-
+Side-
+d
+250,000750,00015 600,00050
+Note: Additional settings such as Minimum Taker Stream Depth and Maximum Top-of-Book 
+Spread may impact how spread is applied.
+Configuring Order Routing Settings
+Skew Profiles must be associated with a Risk Portfolio in the Order Routings Settings to start 
+applying spread to quotes. In our example, the AUD/USD Skew profile is associated with 
+Default-Majors Portfolio.
+ID Portfolio Name Systematic Hedge 
+Profile Skew Profile Default
+1 Default-Majors  AUD/USD Skew  
+Explanation | Skew Configuration
+Which quotes are skewed?
+Skew is applied to quotes that are less than or equal to either the risk position that triggers skew-
+ing or the value of the Max QuanExcpl, the absolute value of the -500,000 AUD/USD risk pos-
+ition (shown on page 3) is less than the 600,000 Max Quantity to Apply Spread, so quotes less 
+than or equal to 500,000 are selected to be skewed. If the risk position were 650,000, quotes 
+less than the 600,000 Max Quantity to Apply Spread would be selected to be skewed.
+-6-
+
+Risk-BasedSkewFeatureBooklet
+How are quotes skewed?
+Minimum Risk Position Range, Maximum Risk Position Range, and Maximum Applied Spread 
+determine how quotes are skewed. The amount of spread applied increases linearly from 0 
+when the position is less than the Minimum Risk Position Range to the value set by Maximum 
+Applied Spread when the position is equal to Maximum Risk Position Range.
+-7-
+
+Risk-BasedSkewFeatureBooklet
+Hub Skew Calculations in Action
+The Default-Majors Risk Management Portfolio indicates that the AUD/USD position (highlighted 
+below in red) has reached -500,000, the absolute value of which is greater than the Minimum 
+Risk Position Range set for the profile. 
+Symbol Market Rate Position Team Currency 
+Amount
+AUD/USD 0.75127 -500,000 375,635
+EUR/AUD 1.50404 550,000 -827,239
+EUR/GBP 0.78449 -250,000 196,120
+To honor the skew profile you created and apply spread to the quotes pushed to Takers, the Hub 
+completes the process outlined on the below:
+Step 1: Selecting Quotes
+The following table shows a quote monitor for AUD/USD, quoting at Full Amount prices. Any bid 
+equal to or less than the portfolio risk position (-500,000) is selected to be skewed.
+Symbol Market Rate Position Team Currency 
+Amount
+AUD/USD 0.75127 -500,000 375,635
+EUR/AUD 1.50404 550,000 -827,239
+EUR/GBP 0.78449 -250,000 196,120
+Several factors in the skew profile configuration are involved in the Hub selecting these particular 
+quotes. These particular settings are listed below:
+ l Side: Bid quotes are increased because the the risk position of -500,000 is negative, indic-
+ating that the portfolio is short. To offset the position, Takers must be encouraged to sell 
+AUD/USD.
+Note: In this example, the bid quotes are selected, because the skew type is one-
+sided. For a two-sided skew type, both bid and ask quotes would be selected for 
+skewing. 
+ l Max Quantity to Apply Spread:The Max Quantity to Apply Spread setting is set to 600,000. 
+Because this value is greater than the risk position, the Hub ignores this setting and selects 
+-8-
+
+Risk-BasedSkewFeatureBooklet
+quotes that are less than the 500,000 risk position. The quote in the fourth layer, 1,000,000 
+from UBS, is greater than the risk position and is not selected.
+Step 2: Calculating Spread
+The following values are taken into account when the Hub calculates the potential spread:
+ l Maximum Applied Spread = 15
+ l Portfolio Risk Position = 500,000
+ l Minimum Risk Position Range = 250,000
+ l Maximum Risk Position Range = 750,000
+The Hub performs the following spread calculations:
+ 1. The Portfolio Risk Position must be greater than the Minimum Risk Position Range, in this 
+case  500,000 > 250,000.
+ 2. Potential Spread is calculated using the following function:
+Note: If the potential spread calculation results in a non-whole number, it is rounded down to 
+the nearest whole number.
+ 3. The potential spread is compared to the Spread Percentage Check value (50%), and the 
+lesser of the two value is selected to be skewed.
+Layer 0 Layer 1 Layer 2
+4.0 spread * 50% = 2.0 7.0 spread * 50% = 3.0 18 * 50% = 9.0
+8.0 potential spread > 2.0 8.0 potential spread > 3.0 8.0 potential spread < 9.0
+Spread = 2.0 Spread = 3.0 Spread = 8.0
+-9-
+
+Risk-BasedSkewFeatureBooklet
+Step 3: Applying Skew to the Quote Book
+Depending on whether skew type is set to be one-sided or two-sided, the quote book adjusts 
+either the bid quotes (one-sided) or both the bid and ask quotes (two-sided).
+Original Quote Book
+Bid 
+Maker 
+ID
+Bid 
+Volume Bid Symbol SpreadLayer Ask Ask 
+Volume
+Ask 
+Maker 
+ID
+UBS 150,000 0.75118AUD/USD4.0 0 0.75122200,000 SocGen
+BNP 250,000 0.75117AUD/USD6.0 1 0.75123300,000 UBS
+SocGen500,000 0.75111AUD/USD18.0 2 0.75129750,000 BNP
+UBS 1,000,0000.75110AUD/USD30.0 3 0.751401,500,000SocGen
+One-Sided Skew
+The spreads calculated above are applied to the corresponding bid layers. This means that two 
+is added to the Layer 0 bid, three is added to the Layer 1 bid, and eight is added to the Layer 2 
+bid. The resulting quotes are sent to Takers.
+Bid 
+Maker 
+ID
+Bid 
+Volume Bid Symbol SpreadLayer Ask Ask 
+Volume
+Ask 
+Maker 
+ID
+UBS 150,000 0.75120AUD/USD2.0 0 0.75122200,000 SocGen
+BNP 250,000 0.75120AUD/USD3.0 1 0.75123300,000 UBS
+SocGen500,000 0.75119AUD/USD10.0 2 0.75129750,000 BNP
+UBS 1,000,0000.75110AUD/USD30.0 3 0.751401,500,000SocGen
+Two-Sided Skew
+The spreads calculated above are applied to both the bid and ask side of the quote in the same 
+direction. This means that for the first layer, the bid is increased by two and the ask is increased 
+by two. As a result, the bid-ask spread remains the same as in the original quote book. The res-
+ulting quotes are sent to Takers.
+Note: Even though the Ask quote on layer 2 has a value greater than 500,000, the Hub applies 
+skew to this quote. The quantity of the relevant side of the quote determines whether two-sided 
+skew is applied to the whole layer. In this case, the Bid is relevant with a quantity of 500,000.
+-10-
+
+Risk-BasedSkewFeatureBooklet
+Bid 
+Maker 
+ID
+Bid 
+Volume Bid Symbol SpreadLayer Ask Ask 
+Volume
+Ask 
+Maker 
+ID
+UBS 150,000 0.75120AUD/USD4.0 0 0.75124200,000 SocGen
+BNP 250,000 0.75120AUD/USD6.0 1 0.75126300,000 UBS
+SocGen500,000 0.75119AUD/USD18.0 2 0.75137750,000 BNP
+UBS 1,000,0000.75110AUD/USD30.0 3 0.751401,500,000SocGen
+Result and Order Processing
+The first three top-of-book quotes for AUD/USD are skewed in the Taker's favor.  
+Note: This example uses one-sided skew.
+Bid 
+Maker 
+ID
+Bid 
+Volume Bid Symbol SpreadLayer Ask Ask 
+Volume
+Ask 
+Maker 
+ID
+UBS 150,000 0.75120AUD/USD2.0 0 0.75122200,000 SocGen
+BNP 250,000 0.75120AUD/USD3.0 1 0.75123300,000 UBS
+SocGen500,000 0.75119AUD/USD10.0 2 0.75129750,000 BNP
+UBS 1,000,0000.75110AUD/USD30.0 3 0.751401,500,000SocGen
+A Taker places a trade to sell 150,000 AUD/USD at 0.75120. Because the order is placed on a 
+skewed quote, it is filled by the warehouse on its default risk portfolio. Then the Hub books an 
+adjustment trade that moves the position to the Default-Majors portfolio. 
+The Default-Majors portfolio now has the following positions:
+Symbol Market Rate Position Team Currency 
+Amount
+AUD/USD 0.75125 -350,000 375,635
+EUR/AUD 1.50404 550,000 -827,239
+EUR/GBP 0.78449 -250,000 196,120
+Now that the AUD/USD value is -350,000, the Hub recalculates skew and applies a new spread 
+to quotes less than or equal to 350,000.
+-11-
+
+Risk-BasedSkewFeatureBooklet
+Use Case | VWAM Proposal 
+To understand how VWAM Proposal works and reduce the risk in a specific portfolio, let's take a 
+look at the following business case.
+Maker Quotes XAU/USD
+Bid 
+Maker Bid Volume Bid PriceSpread Ask Price Ask 
+Volume
+Ask 
+Maker
+Maker A 200 2657.27 0.16 2657.43 250 Maker A
+Maker A 250 2657.22 0.23 2657.45 500 Maker A
+Maker A 500 2657.20 0.32 2657.52 200 Maker A
+Volume Band Configuration 
+Type: VWAP 
+Bid Volume Spread Skew markup
+100 0.06 -0.06
+200 -0.01 0.01
+500 -0.04 0.04
+1000 -0.07 0.07
+5000 -0.20 0.20
+10000 -0.40 0.40
+Taker Stream
+Bid Volume Bid Price Spread Ask Price Ask Volume
+100 2657.33 0.04 2657.37 100
+200 2657.26 0.18 2657.44 200
+500 2657.20 0.28 2657.48 500
+950 2657.15 0.38 2657.53 950
+Skew Profile
+-12-
+
+Risk-BasedSkewFeatureBooklet
+Core Symbol XAU/USD
+Type one-sided
+Minimum Position 0
+Maximum Position 2500
+Maximum Applied Spread 2
+Spread Percentage Check 50%
+Skew Position -208
+Taker Stream (Skewed)
+ Bid Volume Bid Price Spread Ask Price Ask Volume
+Skewed 100 2657.34 0.03 2657.37 100
+Skewed 200 2657.27 0.17 2657.44 200
+ 500 2657.20 0.28 2657.48 500
+ 950 2657.15 0.38 2657.53 950
+Order Routing Mapping
+Minimum Order Quantity 0
+Maximum Order Quantity 100
+Order Routing Mode Warehouse
+Portfolio FX-Metals
+Example 1:
+Market Sell for 200
+Result:
+ l The ToB quote is skipped because the quote volume is less than the order volume.
+ l Layer 2 is used. The quote volume equals the order volume.
+ l The order matches the second layer offering of 200.00 @ 2657.27.
+ l The order is greater than the maximum order quantity and should be synch hedged.
+-13-
+
+Risk-BasedSkewFeatureBooklet
+ l The quote is marked as skewed and the Hub snapshots the skew markup: 0.01.
+ l Skewed Volume 200 l Total Order Quantity 200 l Percentage Skewed 100.00% l Skew Markup 0.01 l Applied Skew 0.01
+ l The Hub snapshots the VB markup: -0.01.
+ l The skew position is -208 and VWAM is calculated for skew.
+ l The applied skew is 0.01 and because it's greater than 0, synch hedge is changed to ware-
+house.
+ l The Hub attempts to execute in maker quotes: 200 @ 2657.27.
+ l The order is filled by warehouse.
+ l The Hub adds the VB markup: 2657.27 + (-0.01) = 2657.26.
+ l The Hub adds the skew markup: 2657.26 + 0.01 = 2657.27
+ l The taker receives the fill of 200 @ 2657.27 and the skew position is updated to -8.0.
+ l The Risk module does not update the quotes and the ToB and Layer 1 are still flagged as 
+skewed.
+Example 2:
+Market Sell for 100 
+Result:
+ l The ToB Quote is used because the quote volume equals order volume.
+ l The o  rder matches the ToB layer offering of 100.00 @ 2657.34.     
+ l The order is less than the maximum order quantity and should be warehoused.    
+ l This quote is marked as skewed and the Hub snapshots skew markup at 0.01. 
+ l Skewed Volume 8  l Total Order Quantity 100  l Percentage Skewed 8.00%  l Skew Markup 0.01  l Applied Skew 0.00
+ l The Hub snapshots the VB Markup at 0.06. 
+ l The skew position is -8.0  and the VWAM for skew is calculated.
+-14-
+
+Risk-BasedSkewFeatureBooklet
+ l The applied skew is 0.00. 
+ l The applied skew equals 0 and honors the Order Routing Settings in the warehouse  . 
+ l The Hub attempts to execute in maker quotes: 200 @ 2657.27.     
+ l The order is filled by the warehouse.
+ l The Hub adds the applied skew markup: 2567.33 + 0.00 = 2567.33. 
+ l The taker receives the full fill: 100 @ 2567.33 and the skew position is updated to 92.0.
+-15-
+
+Risk-BasedSkewFeatureBooklet
+Use Case | Limit VWAM
+To understand how limit VWAM works, let's take a look at the following business case.
+Maker Quotes XAU/USD
+Bid 
+Maker Bid Volume Bid PriceSpread Ask Price Ask 
+Volume
+Ask 
+Maker
+Maker A 200 2657.27 0.16 2657.43 250 Maker A
+Maker A 250 2657.22 0.23 2657.45 500 Maker A
+Maker A 500 2657.20 0.32 2657.52 200 Maker A
+Volume Band Configuration
+Type: VWAP 
+Bid Volume Spread Skew 
+Markup
+100 0.06 -0.06
+200 -0.01 0.01
+500 -0.04 0.04
+1000 -0.07 0.07
+5000 -0.20 0.20
+10000 -0.40 0.40
+Taker Stream
+Bid Volume Bid Price Spread Ask Price Ask Volume
+100 2657.33 0.04 2657.37 100
+200 2657.26 0.18 2657.44 200
+500 2657.20 0.28 2657.48 500
+950 2657.15 0.38 2657.53 950
+Skew Profile
+-16-
+
+Risk-BasedSkewFeatureBooklet
+Core Symbol XAU/USD
+Type one-sided
+Minimum Position 0
+Maximum Position 2500
+Maximum Applied Spread 2
+Spread Percentage Check 50%
+Skew Position -208
+Taker Stream (Skewed)
+ Bid Volume Bid Price Spread Ask Price Ask Volume
+Skewed 100 2657.34 0.03 2657.37 100
+Skewed 200 2657.27 0.17 2657.44 200
+ 500 2657.20 0.28 2657.48 500
+ 950 2657.15 0.38 2657.53 950
+Order Routing Mapping
+Minimum Order Quantity 0
+Maximum Order Quantity 100
+Order Routing Mode Warehouse
+Portfolio FX-Metals
+Example:
+Limit Sell for 200 @ 2657.27
+Explanation:
+ l The order matches the second layer offering 200.00 @ 2657.27. 
+ l The order is greater than the Maximum Order Quantity and should be synch hedged. 
+ l This quote is marked as skewed and the Hub snapshots the skew markup: 0.01. 
+ l Allow VB Matched Price is enabled and the Hub snapshots the matched price: 2657.27.      
+-17-
+
+Risk-BasedSkewFeatureBooklet
+ l The Hub snapshots VB markup: -0.01.
+ l The skew position is -208 and    is calculated for VWAM.
+ l The a   pplied skew: 0.01 
+ l Skewed Volume 200 l Total Order Quantity 200  l Percentage Skewed 100.00%  l Skew Markup 0.01  l Applied Skew 0.01
+ l The applied skew is greater than 0 and changes synch hedge to warehouse. 
+ l The Hub creates a core requested price: 2657.27 - (0.01) - (-0.01) = 2657.27.      
+ l The Hub attempts to execute in the maker quotes using the core requested price: 200 @ 
+2657.27.
+ l The order is filled by the warehouse and the    VB matched price is enabled and the taker 
+receives fill of 200 @ 2657.27. 
+ l The skew position is updated to -8.0 and the Risk module does not updated quotes. 
+ l The ToB and Layer 1 are still flagged as skewed. 
+-18-

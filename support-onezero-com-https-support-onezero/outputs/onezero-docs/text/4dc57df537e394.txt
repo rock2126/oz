@@ -1,0 +1,164 @@
+# Ticket Mode
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/TradeCapturePlugin/Ticket_Mode.htm
+
+Ticket Mode
+
+When you configure the TCP to use Ticket Mode, instead of netting orders, it tracks incoming orders to the plugin as individual tickets. You can enable the Ticket Mode setting using the Hub web app >> FIX PTR >> Individual Report Modes Configuration >> Reporting Mode setting.
+
+In addition to Ticket Mode, you can configure the TCP to use Ticket Simple Mode. In Ticket Simple Mode, the TCP always attempts to net incoming orders against the oldest order first. If the oldest order has been removed from the position tracking queue, the TCP nets incoming orders against the next oldest order. Because of this behavior, the TCP only generates new tickets if they are the same side as the existing tickets or if there are no additional tickets to net against. This means that in Ticket Simple Mode, the TCP only tracks one side at a time.
+
+Ticket Mode in Action
+
+In our example, the TCP is set up to record all orders placed by two FIX connections: FIX_2-General and FIX_3-General.
+
+Orders in the FIX_2-General classifier come from Taker Entity FIX_2.
+
+Orders in the FIX_3-General classifier come from Taker Entity FIX_3.
+
+The TCP records orders to Account 333.
+
+Connections: FIX_2-General, FIX_3-General
+
+TCP Target Taker Login: Account 333
+
+Reporting Mode: Ticket Simple
+
+Order 1
+
+The FIX_2 Taker Connection places a buy for 100,000 EUR/USD at 1.16428.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR identifies that the order matches the FIX_2-General Classification ID, and routes it through the appropriate Trade Capture Settings.
+
+This generates a new Trade Capture Report to buy 100,000 EUR/USD at 1.16428, which is sent to the Trade Capture Plugin.
+
+The Trade Capture Plugin books the orders to MetaTrader Account 333.
+
+Result: The order is booked to the MetaTrader Account 333 as follows:
+
+Order ID Symbol Side Size Price
+
+1 EUR/USD Buy 1.0 1.16428
+
+Order 2
+
+The FIX_2 Taker Connection places a buy for 75,000 EUR/USD at 1.16427.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR processes and sends the order to the Trade Capture Plugin, outlined in steps 2-4 of Order 1. This process remains the same for every order placed by the FIX_2 or FIX_3 Taker connections.
+
+Result: The order is booked to MetaTrader Account 333. Because the Trade Capture Plugin is set to Ticket Simple mode, the plugin records this as a new position as follows:
+
+Order ID Symbol Side Size Price
+
+1 EUR/USD Buy 1.0 1.16428
+
+2 EUR/USD Buy 0.75 1.16427
+
+Order 3
+
+The FIX_3 Taker Connection places a sell for 50,000 EUR/USD at 1.16411.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR processes and sends the order to the Trade Capture Plugin.
+
+Result: The order is booked to MetaTrader Account 333. Because the Trade Capture plugin is set to Ticket Simple mode, the plugin nets this order against the oldest position, Order 1, as follows:
+
+Order ID Symbol Side Size Price
+
+1 EUR/USD Buy 0.5 1.16422
+
+2 EUR/USD Buy 0.75 1.16427
+
+Order 4
+
+The FIX_2 Taker Connection places a sell for 175,000 EUR/USD at 1.16420.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR identifies that the order matches the FIX_2-General Classification ID, and processes and sends the order to the Trade Capture Plugin, outlined in steps 2-4 above.
+
+Result: The order is booked to MetaTrader Account 333. Because the Trade Capture plugin is set to Ticket Simple mode, the sell offsets existing buys, starting with the oldest. Order 1, the first position, is closed. Order 2, the second position changes sides when this order is netted with it. The result is as follows:
+
+Order ID Symbol Side Size Price
+
+3 EUR/USD Sell 0.5 1.16423
+
+Order 5
+
+The FIX_2 Taker Connection places a sell for 100,000 EUR/USD at 1.16418.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR identifies that the order matches the FIX_2-General Classification ID, and processes and sends the order to the Trade Capture Plugin, outlined in steps 2-4 above.
+
+Result: The order is booked to MetaTrader Account 333. Because the Trade Capture plugin is set to Ticket Simple mode, the plugin records this as a new order, as follows:
+
+Order ID Symbol Side Size Price
+
+3 EUR/USD Sell 0.5 1.16420
+
+4 EUR/USD Sell 1.0 1.16418
+
+Order 6
+
+A trader logs into Account 333, which is the TCP's target Taker login account, and attempts to close Order ID 3.
+
+The order is filled successfully and Order ID 3 is closed.
+
+Result: The order is netted with Order ID 3, and Order ID 4 remains, as follows:
+
+Order ID Symbol Side Size Price
+
+4 EUR/USD Sell 1.0 1.16418
+
+Order 7
+
+The FIX_2 Taker Connection places a sell for 200,000 EUR/USD at 1.16428.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR processes and sends the order to the Trade Capture Plugin.
+
+Result: The order is booked to MetaTrader Account 333 as a new position as follows:
+
+Order ID Symbol Side Size Price
+
+4 EUR/USD Sell 1.0 1.16407
+
+5 EUR/USD Sell 2.0 1.16428
+
+Order 8
+
+A trader logs into Account 333 and attempts to close Order ID 4. The Maker rejects the order.
+
+Result: Regardless of this order's success, Order ID 4 is locked in the position tracking queue. Now that the target MetaTrader account has placed an order attempt that would net with Order ID 4, future orders cannot be netted with this position.
+
+Order ID Symbol Side Size Price
+
+4 EUR/USD Sell 1.0 1.16407
+
+5 EUR/USD Sell 2.0 1.16428
+
+Order 9
+
+The FIX_2 Taker Connection places a buy for 300,000 EUR/USD at 1.16411.
+
+The Hub fills the order and records it in the database.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR processes and sends the order to the Trade Capture Plugin.
+
+The FIX PTR processes and sends the order to the Trade Capture Plugin.
+
+Result: The order is booked to MetaTrader Account 333. Because the Trade Capture plugin is set to Position Mode and the first position is locked, the plugin nets the order into the second position, as follows:
+
+Order ID Symbol Side Size Price
+
+4 EUR/USD Sell 1.0 1.16407
+
+6 EUR/USD Buy 1.0 1.16418

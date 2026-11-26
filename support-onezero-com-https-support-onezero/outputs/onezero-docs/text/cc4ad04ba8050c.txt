@@ -1,0 +1,138 @@
+# Order Lifetime Management Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/HubAppSettings/Hub_App_OrderLifeMngmtSettings.htm
+
+Order Lifetime Management Settings
+
+Order Lifetime Management Settings allow you to determine how long an order should exist in the system before timing out. Use the Order Classification Settings to determine which orders the timeout rules apply to, and specify the order type and time in force here.
+
+Setting Description
+
+Setting
+
+Description
+
+Classification ID The classification identifier assigned in the Order Classification Settings above. Examples: regex[<expr>] * <value>
+
+Classification ID
+
+The classification identifier assigned in the Order Classification Settings above.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Order Type The order type to match against. Options: Any Market Limit Previously Quoted Stop Limit Peg Limit
+
+Order Type
+
+The order type to match against.
+
+Options:
+
+Any
+
+Market
+
+Limit
+
+Previously Quoted
+
+Stop Limit
+
+Peg Limit
+
+Time in Force The time in force type to which this rule applies. Options: Any IOC GTC FOK
+
+Time in Force
+
+The time in force type to which this rule applies.
+
+Options:
+
+Any
+
+IOC
+
+GTC
+
+FOK
+
+Passthrough When enabled, the quote matching process is skipped and externally rested. Passthrough orders are routed directly to a Liquidity Provider.
+
+Order Timeout The amount of time before the order is automatically timed out in HHHH:MM:SS.UUUUUU. Note: A value of 00:00:00.00000 will never timeout.
+
+Order Timeout
+
+The amount of time before the order is automatically timed out in HHHH:MM:SS.UUUUUU.
+
+Note: A value of 00:00:00.00000 will never timeout.
+
+Order Replace (Modify) Timeout When modifying an order to replace it with one using different parameters, this setting determines how long the Hub should wait for the replacement to be approved or rejected before abandoning the replacement attempt. This setting is determined in HHHH:MM:SS.UUUUUU. This is necessary for the following reasons: Validating an order replacement may require canceling orders that are in-progress at external Makers, which may not respond immediately. The Hub does not allow subsequent replacement requests on an order until the current request is approved or rejected.
+
+Order Replace (Modify) Timeout
+
+When modifying an order to replace it with one using different parameters, this setting determines how long the Hub should wait for the replacement to be approved or rejected before abandoning the replacement attempt. This setting is determined in HHHH:MM:SS.UUUUUU.
+
+This is necessary for the following reasons:
+
+Validating an order replacement may require canceling orders that are in-progress at external Makers, which may not respond immediately.
+
+The Hub does not allow subsequent replacement requests on an order until the current request is approved or rejected.
+
+Maker Response To Cancel Request Timeout When an order is being canceled, this setting determines how long the Hub should wait until a Maker responds before reporting the order as canceled back to the Taker and reporting it as an out-trade to the broker.
+
+Maker Response To Cancel Request Timeout
+
+When an order is being canceled, this setting determines how long the Hub should wait until a Maker responds before reporting the order as canceled back to the Taker and reporting it as an out-trade to the broker.
+
+Default
+
+Default
+
+Order Timeout The default timeout value for orders that do not match the mappings in HHHH:MM:SS.UUUU.
+
+Order Timeout
+
+The default timeout value for orders that do not match the mappings in HHHH:MM:SS.UUUU.
+
+Order Replace (Modify) Timeout When modifying an order to replace it with one using different parameters, this setting is the default that determines how long the Hub should wait for the replacement to be approved or rejected before abandoning the replacement attempt. This setting is determined in HHHH:MM:SS.UUUUUU. This is necessary for the following reasons: Validating an order replacement may require canceling orders that are in-progress at external Makers, which may not respond immediately. The Hub does not allow subsequent replacement requests on an order until the current request is approved or rejected.
+
+Order Replace (Modify) Timeout
+
+When modifying an order to replace it with one using different parameters, this setting is the default that determines how long the Hub should wait for the replacement to be approved or rejected before abandoning the replacement attempt. This setting is determined in HHHH:MM:SS.UUUUUU.
+
+This is necessary for the following reasons:
+
+Validating an order replacement may require canceling orders that are in-progress at external Makers, which may not respond immediately.
+
+The Hub does not allow subsequent replacement requests on an order until the current request is approved or rejected.
+
+Maker Response to Cancel Request Timeout Determines duration before timeout when Maker reports an order as canceled to a Taker and out-trade to a broker.
+
+Maker Response to Cancel Request Timeout
+
+Determines duration before timeout when Maker reports an order as canceled to a Taker and out-trade to a broker.
+
+Order Cancel After Maker Disconnect Timeout Determines duration before timeout after attempting to reconnect to a disconnected Maker. Timeout cancels and terminate all process executions for that Maker.
+
+Order Cancel After Maker Disconnect Timeout
+
+Determines duration before timeout after attempting to reconnect to a disconnected Maker. Timeout cancels and terminate all process executions for that Maker.
+
+Ignore Cancel Request Timeout Trade Types Determines whether default Order Lifetime Management settings apply to systematic hedge, or algo-specific, orders. Options: Disabled: The default Order Lifetime Management settings do not apply to systematic hedge orders. Algo-specific Trades: The default Order Lifetime Management settings do not apply to systematic hedge orders (algo-specific trades).
+
+Determines whether default Order Lifetime Management settings apply to systematic hedge, or algo-specific, orders.
+
+Options:
+
+Disabled: The default Order Lifetime Management settings do not apply to systematic hedge orders.
+
+Disabled: The default Order Lifetime Management settings do not apply to systematic hedge orders.
+
+Algo-specific Trades: The default Order Lifetime Management settings do not apply to systematic hedge orders (algo-specific trades).
+
+Algo-specific Trades: The default Order Lifetime Management settings do not apply to systematic hedge orders (algo-specific trades).

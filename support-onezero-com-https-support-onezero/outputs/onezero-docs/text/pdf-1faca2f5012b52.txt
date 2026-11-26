@@ -1,0 +1,171 @@
+Session Profiles
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+SessionProfilesFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Session Profiles 1
+Legal Information 2
+Table of Contents 3
+Session Profiles 4
+Setting Up a Session Profile 5
+Use Case | Maker Stream Rule 8
+
+SessionProfilesFeatureBooklet
+Session Profiles
+Session Profiles give you the ability to define session times for quotes and trades (combined or 
+separately), and then apply those profiles on a core symbol, or on Maker Stream or Taker Con-
+nection rules. 
+In the Hub settings, you can configure one or more profiles to define the sessions for enabling 
+and disabling pricing and trading based on the trading trends you’ve identified.
+-4-
+
+SessionProfilesFeatureBooklet
+Setting Up a Session Profile
+Settings in the Hub are used to create your Session Profiles so that you can apply them to Core 
+Symbols, Maker Stream and Taker Connection rules.
+Note: Trading is not possible when quotes are disabled. We recommend constraining Trading 
+session times within Quoting session times.
+Session Profile Options
+Option Description
+Session Profile
+ l Days and times to enable and dis-
+able quotes and/or trades. l Session Profiles can be applied to a 
+Core Symbol, Maker or Taker Con-
+nection rule in the Symbol Settings 
+on the Hub. l More than one profile can be con-
+figured to cover a wide array of days 
+and times to create windows when 
+quotes and/or trades are either 
+opened up or shut down.
+Quotes
+ l Can be enabled and disabled in the 
+Session Profile. l While disabled, quotes are pre-
+vented from entering the QuoteBook 
+and appearing in the aggregated 
+price stream.
+Trades
+ l Can be enabled or disabled in the 
+Session Profile. l While disabled, trades are prevented 
+on the selected Symbol, Maker, or 
+Taker Connection rule.
+Note: When Trades are disabled and 
+Quotes are enabled, this results in an indic-
+ative quote. Quotes are still recorded in 
+the Hub and used to assess risk, but are 
+not sent to Takers or used to place trades.
+-5-
+
+SessionProfilesFeatureBooklet
+Option Description
+Core Symbol
+Session Profile can be applied to a core 
+symbol, which applies to every quote on 
+the selected symbol—regardless of the 
+Maker or Taker.
+Maker Stream Rule Session Profile can be applied to a Maker 
+with an optional core symbol filter.
+Taker Connection Rule Session Profile can be applied to a Taker 
+with an optional core symbol filter.
+Creating Session Profiles
+ 1. Go to Settings > Symbol Settings.
+ 2. Scroll down to Session Profiles and do the following:
+Option Description
+Session Profiles
+Name Enter a descriptive name for the profile.
+Time Zone Select the time zone for the profile from the dropdown.
+Session Entries
+-6-
+
+SessionProfilesFeatureBooklet
+Option Description
+Session Profiles
+ l Quotes
+ l Trades
+ 1. Use the arrow to expand the section.
+ 2. Select Quotes to enable for the profile.
+ 3. Select Trades to enable for the profile.
+Notes:
+ l Sessions are opened and closed.
+ l Session times are 08:00 AM to 15:00 PM.
+ l From 08:00 AM to 15:00 PM, the session is open.
+ l At 15:01 PM, the session is closed.
+ l You can add separate sessions for Quotes and Trades by clearing 
+one of the checkboxes, adding the Session Times and then adding 
+a new row.
+ l When both Quotes and Trades are selected, you cannot add 
+another row. The Sessions Times will be the same for both.
+Session Times
+Session 
+Times
+ 1. Use the arrow to expand the section.
+ 2. Click Add Row.
+ 3. Enter each of the options to define the session days, start and end 
+times.
+ l Start Time of Day
+ l Start Day of the Week
+ l End Time of Day
+ l End Day of the Week
+ 4. Continue adding rows as needed until the profile is complete.
+ 3. Click Save and Apply Dynamic Settings. The Session Profile is configured and saved.
+-7-
+
+SessionProfilesFeatureBooklet
+Use Case | Maker Stream Rule
+To better understand how Session Profiles 
+work, let’s take a look at a business case 
+where you notice an inconsistency in pricing 
+on a particular cryptocurrency that occurs 
+around the same time period each day. The 
+pricing trend is showing that one of the 
+Maker’s quotes is not updating quickly 
+enough and causing a distortion in the 
+aggregated pricing for your clients. In this 
+case, you’ll want to devise a Session Profile 
+to stop both quotes and trades from the 
+Maker for that symbol at the same time each 
+day.
+Example: You want to prevent both quotes 
+and trades from Maker-B on the symbol: 
+CryptoA at 14:35 each trading day. You con-
+figure a Session Profile in the settings to 
+enable quotes and trades at the start of nor-
+mal trading and disable them at 14:35 for 
+Monday through Friday, which is your 
+weekly trading schedule. You apply the pro-
+file in the Maker Stream Rules to Maker-B 
+for symbol CryptoA.
+Result:
+As you can see in the timeline to the right, 
+once the quotes are eliminated from the 
+QuoteBook, the average price smooths out 
+to reflect consistent pricing from other 
+Makers and trading is halted on the outlier 
+quotes.
+-8-

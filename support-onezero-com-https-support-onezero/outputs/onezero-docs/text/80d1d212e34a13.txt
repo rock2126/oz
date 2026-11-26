@@ -1,0 +1,48 @@
+# Post Trade Reporters
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/PTRs/PTR_Overview.htm
+
+Post Trade Reporters
+
+Post Trade Reporters (PTRs) are used to retrieve post-trade data from the database and pass it along to a downstream platform. This can be useful if you need to pass trade data to a back office, a third-party risk management system, or a reporting tool.
+
+oneZero provides PTRs that can deliver post-trade data in the following formats:
+
+FIX
+
+CSV
+
+XML
+
+If you have one or more PTRs enabled on the Hub, there are a few settings pages you'll want to pay attention to:
+
+Use the Post Trade Reporter Settings page to configure database connections, alerts, and other settings. This page is shared across the various PTRs you have enabled.
+
+Each PTR also has an individual settings page. See the FIX Post Trade Reporter Adapter page as an example.
+
+Database connections configured on the Post Trade Reporter Settings page autofill on the individual PTR settings pages.
+
+Connecting to the OZFIX Replication Trade Capture Adapter
+
+The OZFIX Replication Trade Capture Adapter (RTCA) is used to replicate trades pulled from the database using the FIX Post Trade Reporter (FIX PTR).
+
+Manage the PTR Settings
+
+The FIX PTR communicates with the RTCA via a FIX Trade Capture Report. The connection settings are linked to the RTCA to form the connection between the two.
+
+Enable the FIX PTR settings to do the following:
+
+Select Include Replicated Trade Request Flag to include the Trade Capture Request FIX tag in the replication trade capture report.
+
+Select Skip Maker Side Reports so the Replication Trade Capture Adapter does not act on Maker side reports. (In most cases, the Replication Trade Capture Adapter acts on Taker Side reports.)
+
+Configure the Replication Trade Capture Adapter Connection Settings
+
+Select Replication Trade Capture Adapter > Connection, to configure a row to connect to a Session Instance in FIX Post Trade Reporter Adapter > Session Settings.
+
+Each field should be configured to match a session instance.
+
+Guidelines
+
+Fill Sender Comp ID with the Session Instance's Target Comp ID.
+
+Fill Target Comp ID with the Session Instance's Sender Comp ID.

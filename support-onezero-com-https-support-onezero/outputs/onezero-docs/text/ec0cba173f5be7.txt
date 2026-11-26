@@ -1,0 +1,34 @@
+# Stream & Symbol Attributes
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/Stream_&_Symbol_Attributes.htm
+
+Stream & Symbol Attributes
+
+Setting Description
+
+Setting
+
+Description
+
+Stream Attributes Determines how the Hub handles quotes on a stream-by-stream basis. Options: Sweepable: Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order. Sweepable, single use: Orders can sweep through liquidity and the entire volume can be depleted regardless of the execution's size. If the order quantity is smaller than the matched quote, the remaining quantity of the quote cannot be used for subsequent orders. This setting may potentially generate multiple executions at the Maker for a single order. Non-sweepable: Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most, which may not fill the entire requested quantity. Full-Volume Order Routing :The Hub receives an order and looks for a match at the requested price. Once the Hub encounters a quote with a volume above zero, the full amount of the order is sent in a single execution to the Maker. Once at the Maker, they sweep through the volume internally and execute on the trade in part or in full for the full volume. Full Amount: Orders can only be filled by one quote that satisfies the entire trade. An order matched to a full amount stream cannot be broken apart and filled using multiple quotes. Demo :Quotes that serve to provide a representation of markets to a prospective client without allowing them to trade. Demo quotes are actual quotes fed by a specified Maker but do not feed into risk management, credit, or margin calculations. Axe , Sweepable : Quotes that stream exclusively for broker use. Axe, Sweepablequotes allow the broker to place risk management trades to the Liquidity Provider, but do not allow the broker to advertise the stream to Takers. The quotes are included in risk management, credit, and margin calculations, but are not used as part of the profit and loss process for Taker margin accounts because they're not streamed to Takers. Axe, Full Amount: Quotes that stream exclusively for broker use. Axe, Full Amount quotes behave similarly to Axe, Sweepable quotes, except that orders can only be filled by one quote that satisfies the entire trade. They are not advertised to Takers. Note: Full Amount, Demo, and Axe stream attributes are licensed features. To obtain a license, contact oneZero Support support@onezero.com.
+
+Determines how the Hub handles quotes on a stream-by-stream basis.
+
+Options:
+
+Sweepable: Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order.
+
+Sweepable, single use: Orders can sweep through liquidity and the entire volume can be depleted regardless of the execution's size. If the order quantity is smaller than the matched quote, the remaining quantity of the quote cannot be used for subsequent orders. This setting may potentially generate multiple executions at the Maker for a single order.
+
+Non-sweepable: Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most, which may not fill the entire requested quantity.
+
+Full-Volume Order Routing :The Hub receives an order and looks for a match at the requested price. Once the Hub encounters a quote with a volume above zero, the full amount of the order is sent in a single execution to the Maker. Once at the Maker, they sweep through the volume internally and execute on the trade in part or in full for the full volume.
+
+Full Amount: Orders can only be filled by one quote that satisfies the entire trade. An order matched to a full amount stream cannot be broken apart and filled using multiple quotes.
+
+Demo :Quotes that serve to provide a representation of markets to a prospective client without allowing them to trade. Demo quotes are actual quotes fed by a specified Maker but do not feed into risk management, credit, or margin calculations.
+
+Axe , Sweepable : Quotes that stream exclusively for broker use. Axe, Sweepablequotes allow the broker to place risk management trades to the Liquidity Provider, but do not allow the broker to advertise the stream to Takers. The quotes are included in risk management, credit, and margin calculations, but are not used as part of the profit and loss process for Taker margin accounts because they're not streamed to Takers.
+
+Axe, Full Amount: Quotes that stream exclusively for broker use. Axe, Full Amount quotes behave similarly to Axe, Sweepable quotes, except that orders can only be filled by one quote that satisfies the entire trade. They are not advertised to Takers.
+
+Note: Full Amount, Demo, and Axe stream attributes are licensed features. To obtain a license, contact oneZero Support support@onezero.com.

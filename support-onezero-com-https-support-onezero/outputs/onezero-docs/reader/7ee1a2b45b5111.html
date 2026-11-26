@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>MarginPlus Margin Swaps Profiles</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>MarginPlus Margin Swaps Profiles</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusSetUp/MarginPlusMarginSwapsProfiles.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusSetUp/MarginPlusMarginSwapsProfiles.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h3>
+                                            <madcap:conditionaltext data-mc-conditions="Default.ScreenOnly">MarginPlus </madcap:conditionaltext>Margin Swaps Profiles</h3>
+                                        <p>Margin Swaps Profiles allow you to configure how swap charges
+are applied. MarginPlus processes swap charges at the Daily Swap
+Processing Time. Any open position at that moment has the applicable
+swap charge applied.
+</p>
+                                        <p><a name="kanchor474"></a>In Points Mode, swap charges are calculated in the term/denomination
+currency of the traded symbol.
+If the term/denomination currency differs from the Account Currency,
+the charge is immediately converted to the Account Currency and added
+to the ticket's accrued swap amount, which is always displayed in the
+Account Currency.
+</p>
+                                        <p>In Percentage mode, swap charges are calculated based on the position
+value of the open ticket in the Account Currency and added to the
+ticket's accrued swap amount.
+</p>
+                                        <p>Click here to see an example of each swaps mode.</p>
+                                        <p><b>Notes:</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>Swap charges accrue as long as the ticket is open.</p>
+                                            </li>
+                                            <li>
+                                                <p>Swap charges can be debits or credits, depending on your Margin
+Swaps Profiles settings configuration.</p>
+                                            </li>
+                                            <li>
+                                                <p>You can see the total life-to-date swap charges accrued on a ticket in the ticket’s Swap Charge field.</p>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                        <h4>Long and Short Values</h4>
+                                        <p>You can set Long and Short values for any core symbol to which you want to apply swap charges. These values factor into the swap charge formulas shown below.</p>
+                                        <ul>
+                                            <li>
+                                                <p><b>Long Position (Points Mode)</b>: Volume x Day Multiplier x (Long Points x price precision of symbol in decimals)</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Short Position (Points Mode)</b>: Volume x Day Multiplier x (Short Points x price precision of symbol in decimals)</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Percentage Mode</b>: (Long or Short Percentage Value/100) x position amount of the ticket in account currency x number of days to charge swaps</p>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                        <h4>Profit and Loss Implications</h4>
+                                        <ul>
+                                            <li>
+                                                <p><a name="kanchor475"></a>At the individual ticket level, Ticket Trade P&amp;L does not include swap charges.</p>
+                                            </li>
+                                            <li>
+                                                <p><a name="kanchor476"></a>At the account level, unrealized P&amp;L does include unrealized swap charges from all open tickets.</p>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                        <h5>MarginPlus Settings &gt; Margin Swaps Profile Settings</h5>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Column</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The name of the Margin Swaps Profile to be used when configuring the Account Group.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Core Symbol</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The core symbol to which this rule applies. Values in this field must exist in the Core Symbol column of the <a href="bec933d8fdbdba.html" class="MCXref xref" data-mc-exclude-action="unbind" data-mc-conditions="Default.PrintLink">Symbols</a> table.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Symbol Group Path</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The Symbol Group Path to which this rule applies. Symbol Group Paths are configured in the <a href="3178d4e5dd4f7b.html" data-mc-exclude-action="unbind" data-mc-conditions="Default.PrintLink">core Symbol settings</a>.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Long</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Points or percentage used in the swap calculation at EOD on open long tickets. Point values are defined by <a href="bec933d8fdbdba.html#PricePrecDecPlace" data-mc-exclude-action="unbind" data-mc-conditions="Default.PrintLink">Price Precision settings</a> in the <span class="mc-variable Variables.ProductName variable">Hub</span>. </p>
+                                                        <p><b>Note:</b> Positive points create a positive swap, increasing the swap value on an open long ticket. Negative points create a negative swap.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Short</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Points or percentage used in the swap calculation at EOD on open short tickets. Point values are determined by <a href="bec933d8fdbdba.html#PricePrecDecPlace" data-mc-exclude-action="unbind" data-mc-conditions="Default.PrintLink">Price Precision settings</a> in the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                                        <p><b>Note:</b> Positive points create a positive swap, increasing the swap value on an open long ticket. Negative points create a negative swap.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Swaps Mode</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The method used by MarginPlus to apply swap charges to positions
+held at end of day. Both modes use the Long and Short values.</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Points:</b> Applies the configured long and short values as points based
+swap charges to the ticket.
+</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Percentage:</b> Applies the configured long and short values as percentages of the ticket value in the account currency as swap charges to the ticket.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Days to Charge and Multiplier</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">
+                                                        <p>The amount of the swap charge to post each day.</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>If a day is left blank, MarginPlus does not apply swap charges
+for that day, as the values are multiplied by zero.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If it’s set to 1, MarginPlus posts the values in the long and short
+points fields.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If it’s set to greater than 1, MarginPlus multiplies the values in
+the long and short points fields by this field and then applies
+them.
+</p>
+                                                                <p> </p>
+                                                            </li>
+                                                        </ul>
+                                                        <p><b>Note:</b> This field is most commonly used to charge for a position over
+the weekend. You might set Wednesday’s multiplier to 3, so you can
+charge for weekend days when the value date moves from Friday to
+Monday.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

@@ -1,0 +1,181 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>MarginPlus Take Profit/Stop Loss</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>MarginPlus Take Profit/Stop Loss</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusTickets/MarginPlusTakeProfitStopLoss.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusTickets/MarginPlusTakeProfitStopLoss.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h2>
+                                            <madcap:conditionaltext data-mc-conditions="Default.ScreenOnly">MarginPlus </madcap:conditionaltext>Take Profit/Stop Loss</h2>
+                                        <p>Take Profit/Stop Loss (TP/SL) conditional close requests allow clients to
+set a Take Profit or Stop Loss Rate on an order. An example workflow is
+as follows:
+</p>
+                                        <ol>
+                                            <li value="1">
+                                                <p>A client creates a request for a market order. They include a Take
+Profit and/or Stop Loss Rate in their ticket details.
+</p>
+                                            </li>
+                                            <li value="2">
+                                                <p>MarginPlus receives the order request and validates the Take Profit
+and/or Stop Loss based on the criteria on listed here.
+</p>
+                                            </li>
+                                            <li value="3">
+                                                <p>If the order request passes validation, MarginPlus generates a ticket
+and creates an order that it passes to the downstream Hub for
+execution.
+</p>
+                                            </li>
+                                            <li value="4">
+                                                <p>When the downstream Hub executes the order, the MarginPlus ticket
+moves to an Open status with an attached Take Profit and/or Stop
+Loss Rate.
+</p>
+                                            </li>
+                                            <li value="5">
+                                                <p>MarginPlus monitors market prices to see if they reach the Take
+Profit or Stop Loss Rate. If so, MarginPlus attempts to close the ticket
+by passing an order to the downstream Hub for execution.
+</p>
+                                            </li>
+                                            <li value="6">
+                                                <p>If the order executes successfully, the MarginPlus ticket moves to a
+Closed state.
+</p>
+                                            </li>
+                                        </ol>
+                                        <h4>Order Types
+</h4>
+                                        <p>The following order types can include a TP/SL Rate:</p>
+                                        <ul>
+                                            <li>
+                                                <p>Market Order</p>
+                                            </li>
+                                            <li>
+                                                <p>Limit Order</p>
+                                            </li>
+                                            <li>
+                                                <p>Stop Limit Order</p>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                        <h4>Take Profit/Stop Loss Request Validation</h4>
+                                        <p>MarginPlus uses the following validation rules to ensure that the Take Profit and/or Stop Loss Rate is valid before a Take Profit or Stop Loss Rate is added to a ticket.</p>
+                                        <p>The following validation rules apply to the TP/SL Rate of <b>market</b> orders:</p>
+                                        <p><b>Take Profit:</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p><a name="kanchor1871"></a>Buy Order: Take Profit Rate &gt; Current Ask Price.</p>
+                                            </li>
+                                            <li>
+                                                <p><a name="kanchor1872"></a>Sell Order: Take Profit Rate &lt; Current Bid Price.</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Stop Loss:</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>Buy Order: Stop Loss Rate &lt; Current Bid Price.</p>
+                                            </li>
+                                            <li>
+                                                <p>Sell Order: Stop Loss Rate &gt; Current Ask Price.</p>
+                                            </li>
+                                        </ul>
+                                        <p>If this TP/SL validation fails on any market order, MarginPlus alerts the client and does not create a ticket.</p>
+                                        <p> </p>
+                                        <p>The following validation rules apply to the TP/SL Rate of <b>limit</b> and <b>stop limit</b> orders:</p>
+                                        <p><b>Take Profit:</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>Buy Order: Take Profit Rate &gt; Limit Price.</p>
+                                            </li>
+                                            <li>
+                                                <p>Sell Order: Take Profit Rate &lt; Limit Price.</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Stop Loss:</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>Buy Order: Stop Loss Rate &lt; Limit Price.</p>
+                                            </li>
+                                            <li>
+                                                <p>Sell Order: Stop Loss Rate &gt; Limit Price.</p>
+                                            </li>
+                                        </ul>
+                                        <p>If this TP/SL validation fails on a new limit or stop limit order, MarginPlus alerts the client and does not create a ticket. If the validation fails when adding a TP/SL Rate to an existing Open limit or stop limit order, MarginPlus alerts the client and the Open ticket is not updated with the TP/SL Rate.</p>
+                                        <p> </p>
+                                        <h4>Take Profit/Stop Loss Activation</h4>
+                                        <p>When one of the activation criteria listed below passes on an Open ticket with a Take Profit or Stop Loss Rate, MarginPlus sends the order to the Hub for execution.</p>
+                                        <p>When a ticket is closed as a result of Take Profit or Stop Loss, MarginPlus adds a comment to the ticket noting that TP/SL caused the ticket to close.</p>
+                                        <p>MarginPlus creates an order to be sent to the Hub when the following criteria are met when a MarginPlus ticket with an Open status has a <b>Take Profit Rate</b> set:</p>
+                                        <ul>
+                                            <li>
+                                                <p>Buy Ticket: Current Bid Price ≥ Take Profit Rate.</p>
+                                            </li>
+                                            <li>
+                                                <p>Sell Ticket: Current Ask Price ≤ Take Profit Rate.</p>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                        <p>MarginPlus creates an order to be sent to the Hub when the following criteria are met when a MarginPlus ticket with an Open status has a <b>Stop Loss Rate</b> set :</p>
+                                        <ul>
+                                            <li>
+                                                <p>Buy Order: Current Bid Price ≤ Stop Loss Rate.</p>
+                                            </li>
+                                            <li>
+                                                <p>Sell Order: Current Ask Price ≥ Stop Loss Rate.</p>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                        <p>If a TP/SL Rate is activated, but the Hub does not close the ticket by filling the order, the ticket returns to an Open status with Take Profit and Stop Loss Rates intact.</p>
+                                        <p><b>Note:</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>For Take Profit, MarginPlus sends a Limit Immediate-or-Cancel (IOC) order to the Hub.</p>
+                                            </li>
+                                            <li>
+                                                <p>For Stop Loss, MarginPlus sends a Market IOC order to the Hub.</p>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                        <h4>Modifying Take Profit/Stop Loss Prices</h4>
+                                        <p>Clients can add, modify, or remove Take Profit/Stop Loss Rates from tickets with an Open status, and on Limit or Stop Loss tickets with a Pending status. Any modifications to these prices are noted in the Hub Log.</p>
+                                        <p>In order to modify the Take Profit Rate on an open ticket, the following criteria must be met:</p>
+                                        <ul>
+                                            <li>
+                                                <p>Buy Ticket: Take Profit Rate ≥ Current Bid Price.</p>
+                                            </li>
+                                            <li>
+                                                <p>Sell Ticket: Take Profit Rate ≤ Current Ask Price.</p>
+                                            </li>
+                                        </ul>
+                                        <p>In order to modify the Stop Loss Rate on an open ticket, the following criteria must be met:</p>
+                                        <ul>
+                                            <li>
+                                                <p>Buy Ticket: Stop Loss Rate ≤ Current Bid Price.</p>
+                                            </li>
+                                            <li>
+                                                <p>Sell Ticket: Stop Loss Rate ≥ Current Ask Price.</p>
+                                            </li>
+                                        </ul>
+                                        <p>In order to modify the Take Profit Rate on a pending limit or stop limit ticket, the following criteria must be met:</p>
+                                        <ul>
+                                            <li>
+                                                <p>Buy Ticket: Take Profit Rate &gt; Limit Price.</p>
+                                            </li>
+                                            <li>
+                                                <p>Sell Ticket: Take Profit Rate &lt; Limit Price.</p>
+                                            </li>
+                                        </ul>
+                                        <p>In order to modify the Stop Loss Rate on a pending limit or stop limit ticket, the following criteria must be met:</p>
+                                        <ul>
+                                            <li>
+                                                <p>Buy Ticket: Stop Loss Rate &lt; Limit Price.</p>
+                                            </li>
+                                            <li>
+                                                <p>Sell Ticket: Stop Loss Rate &gt; Limit Price.</p>
+                                            </li>
+                                        </ul>
+                                        <p>If activation fails on any ticket, the API returns an error with the reject reason, and the ticket remains unchanged.</p>
+                                    </div>
+                                    </article></html>

@@ -1,0 +1,218 @@
+# Synthetic Symbols
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/SymbolsSettings/Synthetic_Symbols.htm
+
+Synthetic Symbols
+
+A synthetic symbol is a unique symbol that you create from two core symbols. A synthetic symbol has most of the characteristics of a core symbol, but it is quotable and tradable to the Taker via the warehouse only. Synthetic quotes should be traded under the corresponding Synthetic Maker Stream ID, which is created and identified in these settings. If you do not use synthetic symbols for quoting or trading, they can help calculate exposure, margin, and risk.
+
+Synthetic symbols can be used for reference pricing when calculating:
+
+Exposure to USD
+
+Margin equity to the associated account currency
+
+Synthetic symbols are created using either a triangulation or a formula method.
+
+Triangulation: Creates a synthetic symbol from two core symbols in the Symbol Settings in Liquidity Hub. The core symbols must be valid core symbols which can be defined in any order. Pricing is derived by applying a fixed calculation to the symbols. Example: A EUR/JPY synthetic symbol is created by triangulating the existing EUR/USD and USD/JPY core symbols.
+
+Triangulation: Creates a synthetic symbol from two core symbols in the Symbol Settings in Liquidity Hub. The core symbols must be valid core symbols which can be defined in any order. Pricing is derived by applying a fixed calculation to the symbols.
+
+Example: A EUR/JPY synthetic symbol is created by triangulating the existing EUR/USD and USD/JPY core symbols.
+
+Formula: Creates a synthetic symbol using a formula that identifies subsets of a currency, like cents to dollars or pence to pounds, among many other possibilities, and then use supported operations to derive pricing. Example: GBX/USD (Pence Sterling to US dollar) can be derived from the formula GBP/USD * .01.
+
+Formula: Creates a synthetic symbol using a formula that identifies subsets of a currency, like cents to dollars or pence to pounds, among many other possibilities, and then use supported operations to derive pricing.
+
+Example: GBX/USD (Pence Sterling to US dollar) can be derived from the formula GBP/USD * .01.
+
+Important:
+
+Synthetic symbols cannot be hedged.
+
+Synthetic symbols should be used for reference prices when a price does not exist on-book and must be referenced through Maker currency.
+
+A Synthetic symbol cannot be traded if there is a core symbol in the core Symbol settings table with the same name.
+
+Make sure that the Order Routing Profiles in the Warehouse Settings for your synthetic symbols are 100% Warehoused.
+
+Setting Description
+
+Setting
+
+Description
+
+Synthetic Core Symbol Name of the synthetic core symbol resulting from the two source core symbols. How a synthetic symbol is used (i.e. tradable via the warehouse, or simply as a reference) depends on whether the Allow Trading setting is enabled. Example: XXX/YYY where XXX and YYY are valid currencies. Note: Synthetic symbols can also be CFDs.
+
+Synthetic Core Symbol
+
+Name of the synthetic core symbol resulting from the two source core symbols. How a synthetic symbol is used (i.e. tradable via the warehouse, or simply as a reference) depends on whether the Allow Trading setting is enabled.
+
+Example: XXX/YYY where XXX and YYY are valid currencies.
+
+Note: Synthetic symbols can also be CFDs.
+
+Instrument Definition The Instrument to which the Synthetic Symbol is mapped. Instruments are the explicit definitions of core symbols and their underlying assets. Note: The Instrument you select will populate some of the fields in this table. You can override some of these fields, like the Price and Volume precision.
+
+The Instrument to which the Synthetic Symbol is mapped. Instruments are the explicit definitions of core symbols and their underlying assets.
+
+Note: The Instrument you select will populate some of the fields in this table. You can override some of these fields, like the Price and Volume precision.
+
+Synthetic Core Symbol Method The method by which the synthetic core symbol is calculated. Options: Triangulation: Use this method to specify source core symbols and apply a fixed calculation. Formula: Use this method to create a formula to derive a synthetic core symbol.
+
+Synthetic Core Symbol Method
+
+The method by which the synthetic core symbol is calculated.
+
+Options:
+
+Triangulation: Use this method to specify source core symbols and apply a fixed calculation.
+
+Formula: Use this method to create a formula to derive a synthetic core symbol.
+
+Source Core Symbols The symbols that construct the Synthetic Core Symbol when using the Triangulation method. The source core symbols must meet the following requirements: Exist in the core Symbols list. Contain, in either base currency or quote currency, an overlapping currency which is noted in the Reference Currency column. Example: The synthetic symbol EUR/JPY is composed of source core symbols EUR/USD and USD/JPY, which use the reference currency USD as defined in the core Symbols table. Note: The inverse rate of any symbol is automatically used if required. The field should only be filled when using the Triangulation Method.
+
+Source Core Symbols
+
+The symbols that construct the Synthetic Core Symbol when using the Triangulation method.
+
+The source core symbols must meet the following requirements:
+
+Exist in the core Symbols list.
+
+Contain, in either base currency or quote currency, an overlapping currency which is noted in the Reference Currency column.
+
+Example: The synthetic symbol EUR/JPY is composed of source core symbols EUR/USD and USD/JPY, which use the reference currency USD as defined in the core Symbols table.
+
+Note:
+
+The inverse rate of any symbol is automatically used if required.
+
+The field should only be filled when using the Triangulation Method.
+
+Formula The formula that constructs the Synthetic Core Symbol when using the Formula Method. When writing a formula, you can only use one core symbol in this field. Supported operations are: () — parenthesis for grouping + — add - — subtract * — multiply / — divide Guideline: Negative numbers are not supported in formulas; as such, -3 + 5 is incorrect. Use 5-3 instead. Example: Your brokerage has a stock that quotes in pence, and you need create synthetic currency GBX/USD to correctly price it. So you write a formula to do this that multiplies the pound by 0.01 Therefore, the formula for GBX/USD is GBP/USD * 0.01
+
+Formula
+
+The formula that constructs the Synthetic Core Symbol when using the Formula Method. When writing a formula, you can only use one core symbol in this field.
+
+Supported operations are:
+
+() — parenthesis for grouping
+
++ — add
+
+- — subtract
+
+* — multiply
+
+/ — divide
+
+Guideline: Negative numbers are not supported in formulas; as such, -3 + 5 is incorrect. Use 5-3 instead.
+
+Example:
+
+Your brokerage has a stock that quotes in pence, and you need create synthetic currency GBX/USD to correctly price it. So you write a formula to do this that multiplies the pound by 0.01
+
+Therefore, the formula for GBX/USD is GBP/USD * 0.01
+
+Taker Symbol The identifier used by the Taker to subscribe to symbols. If their subscription requires a different name than the Core Symbol value, enter the alternative symbol here. Note: When the Core Symbol is an FX currency pair, Hub automatically removes the forward slash separator (/) from the Taker Symbol when feeding the symbol to Takers (e.g. EURUSD, GBPUSD). There is no need to input Taker Symbol entries for this change.
+
+Taker Symbol
+
+The identifier used by the Taker to subscribe to symbols. If their subscription requires a different name than the Core Symbol value, enter the alternative symbol here. Note: When the Core Symbol is an FX currency pair, Hub automatically removes the forward slash separator (/) from the Taker Symbol when feeding the symbol to Takers (e.g. EURUSD, GBPUSD). There is no need to input Taker Symbol entries for this change.
+
+Symbol Group Path The Symbol Group Path that the rule applies to. For synthetic symbols, you may enter a Symbol Group Path already existing for the Core Symbols or create an entirely new Symbol Group Path. Guidelines: Paths are defined similar to a file directory structure. Forward slashes (/) create subgroups. Alphanumeric strings are supported. Spaces are not supported. Examples: FOREX/BAML/MAJOR = Major FX symbols for Maker Bank of America (BAML) CFD = Contract for difference Exchange = Equities symbols on an exchange FOREX/CITI/MINOR = Minor FX symbol for Maker Citibank (CITI)
+
+Symbol Group Path
+
+The Symbol Group Path that the rule applies to. For synthetic symbols, you may enter a Symbol Group Path already existing for the Core Symbols or create an entirely new Symbol Group Path.
+
+Guidelines:
+
+Paths are defined similar to a file directory structure.
+
+Forward slashes (/) create subgroups.
+
+Alphanumeric strings are supported.
+
+Spaces are not supported.
+
+Examples:
+
+FOREX/BAML/MAJOR = Major FX symbols for Maker Bank of America (BAML)
+
+CFD = Contract for difference
+
+Exchange = Equities symbols on an exchange
+
+FOREX/CITI/MINOR = Minor FX symbol for Maker Citibank (CITI)
+
+Price Precision Decimal Places The maximum number of digits after the decimal point in prices for this symbol. Incoming quotes, incoming trade prices, and outgoing trade prices round to this number of indicated decimal places. Examples: 5=.00000 3=.000
+
+Price Precision Decimal Places
+
+The maximum number of digits after the decimal point in prices for this symbol. Incoming quotes, incoming trade prices, and outgoing trade prices round to this number of indicated decimal places.
+
+Examples:
+
+5=.00000
+
+3=.000
+
+Volume Precision Decimal Places The maximum number of significant digits allowed after the decimal point in trade volumes for this symbol.Notes:Valid Input Range: 0 to 8Trades whose volumes require more precision than are rejected.If trades are executed using Percentage Controlled Warehousing, the hedge portion of the trade is rounded to this many decimal places. Examples: 5=.00000 3=.000
+
+Volume Precision Decimal Places
+
+The maximum number of significant digits allowed after the decimal point in trade volumes for this symbol.Notes:Valid Input Range: 0 to 8Trades whose volumes require more precision than are rejected.If trades are executed using Percentage Controlled Warehousing, the hedge portion of the trade is rounded to this many decimal places.
+
+Examples:
+
+5=.00000
+
+3=.000
+
+Reference Currency The reference currency used when calculating conversion ratios for the synthetic symbol. Not used in standard currency pairs.
+
+Reference Currency
+
+The reference currency used when calculating conversion ratios for the synthetic symbol. Not used in standard currency pairs.
+
+Allow Trading If enabled, allows Takers to trade on the synthetic symbol. Takers view the identifier entered in the Taker Symbol column. When Allow Trading is set to: Off: XXX/YYY is used for reference pricing that determines conversion rates for exposure and margin. This functionality is useful when up-to-date pricing on the core symbol is not available. On: Quote is available to Takers for warehoused trades only. Note: Synthetic symbols can be represented in the core Symbols table when used as a cross-rate where Allow Trading is set to off.
+
+Allow Trading
+
+If enabled, allows Takers to trade on the synthetic symbol. Takers view the identifier entered in the Taker Symbol column.
+
+When Allow Trading is set to:
+
+Off: XXX/YYY is used for reference pricing that determines conversion rates for exposure and margin. This functionality is useful when up-to-date pricing on the core symbol is not available.
+
+On: Quote is available to Takers for warehoused trades only.
+
+Note: Synthetic symbols can be represented in the core Symbols table when used as a cross-rate where Allow Trading is set to off.
+
+Market Depth Artificially creates depth of market for a synthetic symbol. This setting is only enabled if Allow Trading is set to on. All layers use the Risk Management TOB pricing, which can be configured using Volume Bands.
+
+Market Depth
+
+Artificially creates depth of market for a synthetic symbol. This setting is only enabled if Allow Trading is set to on. All layers use the Risk Management TOB pricing, which can be configured using Volume Bands.
+
+Synthetic Quote Maker Stream ID Sets a Quote Maker Stream ID used to allow synthetic quoting on a Taker Stream for all synthetic symbols with Allow Trading is set to on.
+
+Synthetic Quote Maker Stream ID
+
+Sets a Quote Maker Stream ID used to allow synthetic quoting on a Taker Stream for all synthetic symbols with Allow Trading is set to on.
+
+Use Last Available Price When Session Closed Determines how synthetic symbols handle pricing when one source core symbol is receiving quotes and one is not. If enabled, the synthetic symbol uses the last available price for the symbol with a closed quote session. If disabled, the synthetic symbol does not price. Note: When both core symbols are not pricing, the synthetic symbol does not price and cannot be traded.
+
+Determines how synthetic symbols handle pricing when one source core symbol is receiving quotes and one is not.
+
+If enabled, the synthetic symbol uses the last available price for the symbol with a closed quote session.
+
+If enabled, the synthetic symbol uses the last available price for the symbol with a closed quote session.
+
+If disabled, the synthetic symbol does not price.
+
+If disabled, the synthetic symbol does not price.
+
+Note: When both core symbols are not pricing, the synthetic symbol does not price and cannot be traded.

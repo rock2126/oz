@@ -1,0 +1,178 @@
+# Swaps Profiles
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/MarginAccountsSettings/MarginAccts_SwapProfiles.htm
+
+Swaps Profiles
+
+Create Swaps Profiles to control settings related to swap values, which are applied to open positions at EOD when positions are rolled forward to the next spot value date. Apply these profiles to individual margin accounts created in Entity Accounts and Taker Login Accounts.
+
+Example: An account holds a long position on EUR/USD for value T+2. At the end of the day, the position remains open and rolls to the new spot value date. The Hub executes a swap transaction to close the position on what was the T+2 value date, and opens on the new T+2 value date.
+
+Setting Description
+
+Setting
+
+Description
+
+Name A unique name for the profile.
+
+Name
+
+A unique name for the profile.
+
+Use Multiple Day Markup If selected, long and short points for both Swap and Ledger Mode are automatically multiplied by the number of days the value date shifts during a roll. Example: For FX symbols with a post-value date of T+2, a three-day swap takes place on Wednesdays because the value date shifts from Friday to Monday (not including holidays). When this option is selected, the long and short points applied on Wednesdays are automatically multiplied three times their normal value( to reflect the value date moving 3 days).
+
+Use Multiple Day Markup
+
+If selected, long and short points for both Swap and Ledger Mode are automatically multiplied by the number of days the value date shifts during a roll.
+
+Example: For FX symbols with a post-value date of T+2, a three-day swap takes place on Wednesdays because the value date shifts from Friday to Monday (not including holidays). When this option is selected, the long and short points applied on Wednesdays are automatically multiplied three times their normal value( to reflect the value date moving 3 days).
+
+For each Swaps Profile, configure the following settings in the Items table.
+
+Setting Description
+
+Setting
+
+Description
+
+Mode Select the mode from the dropdown. Options: Swap: Points are added or subtracted from the far leg price when a position is rolled. As such, the swap points adjust the P&L of the position and aren't realized until settlement. It is converted to the account currency after settlement by the account cash sweep. Example:Long 100,000 EUR/USD (Precision 5)Long Points = 3Base Swap Price = 1.10145Near Leg is rolled @ 1.10145Far Leg is rolled @ 1.10145 + 0.00003 Ledger: The credit or debit is calculated during roll and immediately converted from the term currency into the account currency, and then charged to the account ledger. Example:Short 100,000 USD/JPY (Precision 3)Short Points = -7Account Currency = EURAmount = -0.007 x 100,000 = -700 JPY700 JPY is immediately converted to EUR and subtracted from the account ledger
+
+Mode
+
+Select the mode from the dropdown.
+
+Options:
+
+Swap: Points are added or subtracted from the far leg price when a position is rolled. As such, the swap points adjust the P&L of the position and aren't realized until settlement. It is converted to the account currency after settlement by the account cash sweep. Example:Long 100,000 EUR/USD (Precision 5)Long Points = 3Base Swap Price = 1.10145Near Leg is rolled @ 1.10145Far Leg is rolled @ 1.10145 + 0.00003
+
+Long 100,000 EUR/USD (Precision 5)
+
+Long Points = 3
+
+Base Swap Price = 1.10145
+
+Near Leg is rolled @ 1.10145
+
+Far Leg is rolled @ 1.10145 + 0.00003
+
+Ledger: The credit or debit is calculated during roll and immediately converted from the term currency into the account currency, and then charged to the account ledger. Example:Short 100,000 USD/JPY (Precision 3)Short Points = -7Account Currency = EURAmount = -0.007 x 100,000 = -700 JPY700 JPY is immediately converted to EUR and subtracted from the account ledger
+
+Short 100,000 USD/JPY (Precision 3)
+
+Short Points = -7
+
+Account Currency = EUR
+
+Amount = -0.007 x 100,000 = -700 JPY
+
+700 JPY is immediately converted to EUR and subtracted from the account ledger
+
+Core Symbol The core symbol to which this rule applies. Examples:regex[<expr>]*<value>
+
+Core Symbol
+
+The core symbol to which this rule applies. Examples:regex[<expr>]*<value>
+
+Symbol Group Path The Symbol Group Path that the rule applies to. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path that the rule applies to.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Long Points The points applied to long positions when they are swapped. Note: Whether this value is positive or negative is interpreted differently based on the profile's Mode. Swap: +/- determines if the points are added (+) or subtracted (-) to the far leg swap price. Ledger: +/- determines if the points are credited (+) or charged (-) the ledger.
+
+Long Points
+
+The points applied to long positions when they are swapped.
+
+Note: Whether this value is positive or negative is interpreted differently based on the profile's Mode.
+
+Swap: +/- determines if the points are added (+) or subtracted (-) to the far leg swap price.
+
+Ledger: +/- determines if the points are credited (+) or charged (-) the ledger.
+
+Short Points The points applied to short positions when they are swapped. Note: Whether this value is positive or negative is interpreted differently based on the profile's Mode. Swap: +/- determines if the points are added (+) or subtracted (-) to the far leg swap price. Ledger: +/- determines if the points are credited (+) or charged (-) the ledger.
+
+Short Points
+
+The points applied to short positions when they are swapped.
+
+Note: Whether this value is positive or negative is interpreted differently based on the profile's Mode.
+
+Swap: +/- determines if the points are added (+) or subtracted (-) to the far leg swap price.
+
+Ledger: +/- determines if the points are credited (+) or charged (-) the ledger.
+
+For each Swap Charge, configure the following settings in the CFD Financing Markup Rates table.
+
+Setting Description
+
+Setting
+
+Description
+
+Core Symbol The core symbol to which this rule applies. Examples:regex[<expr>]*<value>
+
+Core Symbol
+
+The core symbol to which this rule applies. Examples:regex[<expr>]*<value>
+
+Symbol Group Path The Symbol Group Path that the rule applies to. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path that the rule applies to.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Long Markup The markup applied to the benchmark rate for a long position. This value is a percentage.
+
+Long Markup
+
+Short Markup The markup applied to the benchmark rate for a short position. This value is a percentage.
+
+Short Markup
+
+The broker defined benchmark rates used for each currency.
+
+Setting Description
+
+Setting
+
+Description
+
+Currency The value Hub used to match the CFD denomination (or Term Currency of Asset). This determines the day count and benchmark rate to use for the CFDs financing charge.
+
+Currency
+
+The value Hub used to match the CFD denomination (or Term Currency of Asset). This determines the day count and benchmark rate to use for the CFDs financing charge.
+
+Day Count Convention The number of days in the CFD financing charge calculation (360 or 365). Note: For most currencies, this is 360 with the exception of GBP, SGD and ZAR denominated markets.
+
+Day Count Convention
+
+The number of days in the CFD financing charge calculation (360 or 365).
+
+Note: For most currencies, this is 360 with the exception of GBP, SGD and ZAR denominated markets.
+
+Benchmark Rate The rate used in the CFD financing charge calculation. Note: The value is a percentage and is divided by 100 during the calculation.
+
+Benchmark Rate
+
+The rate used in the CFD financing charge calculation.
+
+Note: The value is a percentage and is divided by 100 during the calculation.

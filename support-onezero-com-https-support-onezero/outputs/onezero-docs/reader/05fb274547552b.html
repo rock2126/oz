@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Pricing Models</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Pricing Models</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SpotRateManagerSettings/SRM_PricingModels.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SpotRateManagerSettings/SRM_PricingModels.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Pricing Models</h1>
+                                        <p>Pricing models are used with the Spot Rate Manager tile. The Hub applies the selected pricing model and returns the effective pricing tiers used by the tile. Pricing models may be shared across multiple symbols.</p>
+                                        <p>This section defines the base pricing model settings and volume tiers that can be selected for SRM-managed symbols.</p>
+                                        <h3>Pricing Model Settings</h3>
+                                        <p>Configure the following Pricing Model Settings:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Unique name for the pricing model. This gets assigned to a currency pair and displayed in the SRM tile as the active model details.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Target Spreading Option</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Determines the type of volume band pricing used by the model. </p>
+                                                        <p><b>Note</b>: This setting is ignored if the Consolidation Type is set to TOB Mid Price. </p>
+                                                        <p>Options include:</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Allow Narrowing</b>: If the market spread is wider than the target, the system narrows it to the target. Target acts as a maximum spread. </p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Widen This Band Only</b>: If the market spread is wider than the target, the system leaves that band at the wider spread and higher bands are unaffected.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Widen and Propagate to  Higher Bands</b>: If the market spread is wider than the target, the system leaves that band at the wider spread. The difference between the market spread and the target (the excess) is then added to each higher band, making them wider by the same amount.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <p><b>Note</b>: This setting only applies to VWAP Volume Bands. </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Consolidation Type</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p><a name="kanchor399"></a>The consolidation method to use to build the volume banded quotes.</p>
+                                                        <p>Options include:</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>VWAP</b>: For each band, underlying quotes are accumulated starting from the ToB until the band is filled and the final banded quote price will be a VWAP of the prices of those underlying quotes.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Top-of-Book Mid Price</b>: For each band, underlying quotes are accumulated until the band is filled and the final banded quote price will be ToB mid-price from the underlying book (all layers will have the same price).</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Max Incoming Liquidity</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Sets the maximum amount of underlying liquidity the Hub can use when building volume bands. </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Allow Build Larger Than Incoming</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">
+                                                        <p>If enabled, allows the Hub to publish larger configured volume bands even when incoming liquidity is smaller, using extrapolation.   </p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h3>Volume Tier Settings </h3>
+                                        <p>Volume Tier Settings define the notional tiers and spread values used by the pricing model. The Spot Rate Manager tile uses the tiers to show the pricing for each configured volume.</p>
+                                        <p>Configure the following Volume Tier Settings:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Field</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Volume </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Defines the notional amount for the tier. Each volume tier represents a published pricing level in the volume band book. If Max Notional removes higher tiers, those tiers are not shown or published for that stream or symbol.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Spread Pips</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Defines the target spread for the tier. The value is shown in pips on the Spot Rate Manager tile.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

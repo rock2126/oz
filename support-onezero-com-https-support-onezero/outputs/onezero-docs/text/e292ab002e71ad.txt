@@ -1,0 +1,40 @@
+# Use Case | Strip Quote
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/QuoteFilters/InvertedFilters/UseCase_Strip_Quote.htm
+
+Use Case | Strip Quote
+
+A Strip Quote removes both the Bid and Ask. When an Inverted quote is determined, the Hub can bring the quote back into a state where the top-of-book is no longer inverted. One option is to use a Strip quote which requires at least two Maker streams providing quotes for the symbol that's analyzed. Setting up an Inverted Quote using Strip Quote behavior can help you to remove quotes that become inverted.
+
+Example: You want to filter inverted quotes with a minimum spread check value of 0 using Strip Quote behavior. Configure the following settings:
+
+Combined Book
+
+Bid Maker ID Bid Time Bid Volume Bid Symbol Spread Layer Ask Ask Volume Ask Time Ask Maker ID
+
+BAML 14:45:51 750,000 0.75127 AUD/USD 1.0 0 0.75128 250,000 14:45:54 CITI
+
+MS 14:45:53 225,000 0.75126 AUD/USD 3.0 1 0.75129 450,000 12:45:51 BAML
+
+CITI 14:45:54 250,000 0.75125 AUD/USD 5.0 2 0.75130 300,000 12:45:52 MS
+
+Combined Book
+
+Bid Maker ID Bid Time Bid Volume Bid Symbol Spread Layer Ask Ask Volume Ask Time Ask Maker ID
+
+BAML 14:45:55 750,000 0.75131 AUD/USD -2.0 0 0.75129 250,000 14:45:56 CITI
+
+MS 14:45:55 225,000 0.75127 AUD/USD 9.0 1 0.75136 450,000 12:45:55 BAML
+
+CITI 14:45:56 250,000 0.75124 AUD/USD 14.0 2 0.75138 300,000 12:45:56 MS
+
+Combined Book
+
+Bid Maker ID Bid Time Bid Volume Bid Symbol Spread Layer Ask Ask Volume Ask Time Ask Maker ID
+
+MS 14:45:55 750,000 0.75127 AUD/USD 9.0 1 0.75136 450,000 14:45:55 BAML
+
+CITI 14:45:56 225,000 0.75124 AUD/USD 14.0 2 0.75138 250,000 12:45:56 MS
+
+Explanation:
+
+BAML sends in a new quote: 0.75131 / 0.75136. This causes the top-of-book of the combined book quotes to become inverted to -2.0 and trigger the inversion filter. Both the top-of-book bid and ask are removed resulting in a new top-of-book quote with a spread of 9.0.

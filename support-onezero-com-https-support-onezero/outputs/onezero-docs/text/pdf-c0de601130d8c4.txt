@@ -1,0 +1,2504 @@
+MarginPlus Trade Server
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to 
+customers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+MarginPlusTradeServerFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever 
+resulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this 
+document by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and 
+organization thereof, and documentation are protected by national copyright and other 
+intellectual property laws and international treaty provisions. This document is subject to U.S. 
+and other national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2026 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+MarginPlus Trade Server 1
+Legal Information 2
+Table of Contents 3
+MarginPlus 5
+Chapter 1: MarginPlus Hub Setup 6
+Settings Profiles 7
+Margin Profiles 8
+Margin Swaps Profiles 10
+Commission Profiles 12
+Spread Group Profiles 14
+Symbol Attributes 15
+Symbol Permission Profiles 17
+User Accounts 18
+Account Groups 20
+Permissions 23
+Liquidity Sourcing and Global Settings 24
+Chapter 2: MarginPlus Tickets 27
+Order Types 29
+Stop Limit Orders 30
+Take Profit/Stop Loss 33
+Trailing Stop Loss 36
+Take Profit Slippage Tolerance 38
+Take Profit/Stop Loss Volume 39
+Take Profit/Stop Loss Good Till Time 46
+Good Till Time 50
+
+Partial Fills 51
+Close By 53
+Close By Examples 54
+Partial Close By 58
+Stop Out 60
+Dividends 63
+Splits and Reverse Splits 64
+Splits Examples 68
+Quote and Trade Session Times 72
+Daily Cumulative Trading Limit 73
+Chapter 3: Monitor MarginPlus Accounts 76
+Accounts Tile 77
+MarginPlus Ticket Log 80
+Performing Ticket Actions on Behalf of a Client 85
+Adjustments 87
+Ledger 90
+Filters 93
+Archiving MarginPlus Accounts 94
+Front-End MarginPlus Account Group Changes 95
+MarginPlus Statements 96
+Withdrawal Protection 97
+
+MarginPlusTradeServerFeatureBooklet
+MarginPlus
+MarginPlus is oneZero’s ticket-based margin trading platform. As the MarginPlus administrator, 
+you can configure a number of settings to tailor a MarginPlus account to meet your clients’ 
+needs. Once your system is configured, clients can open and close tickets, track their profit and 
+loss and more, directly in the MarginPlus front-end interface.
+For Developers working with MarginPlus:
+Graph QL Documentation
+Client Gateway
+-5-
+
+MarginPlusTradeServerFeatureBooklet
+Chapter 1: MarginPlus Hub Setup
+MarginPlus is oneZero’s ticket-based margin trading platform. As the MarginPlus administrator, 
+you can configure a number of settings to tailor a MarginPlus account to meet your clients’ 
+needs. Once your system is configured, clients can open and close tickets, track their profit and 
+loss and more, directly in the MarginPlus front-end interface.
+Setting up MarginPlus involves creating and defining Settings Profiles, assigning them to 
+Account Groups, and then creating User Accounts to be added to your Account Groups. The 
+settings you configure in your Settings Profiles apply to all User Accounts in the connected 
+Account Group.
+In order to set up a MarginPlus system, do the following:
+ 1. Configure Settings Profiles to define how specific components of the MarginPlus system 
+apply to clients.
+ 2. Link these settings profiles to an Account Group.
+ 3. Add User Accounts to the Account Group.
+Result: The profiles applied to each Account Group define how the MarginPlus system applies 
+the relevant MarginPlus settings to the User Account.
+Note: In the MarginPlus system, a User Account represents an individual client.
+Important: MarginPlus Hubs cannot be shut down or restarted from 16:55-17:05 New York 
+Time, when critical calculations and processes occur.
+ 
+-6-
+
+MarginPlusTradeServerFeatureBooklet
+Settings Profiles
+MarginPlus Settings Profiles define the behavior of a client using a MarginPlus User Account, 
+and are linked to User Accounts through Account Groups. They allow you to configure settings in 
+a centralized location, then apply those settings to any number of User Accounts in your 
+MarginPlus system.
+Learn more about each settings profile:
+Margin Profiles 8
+Margin Swaps Profiles 10
+Commission Profiles 12
+Spread Group Profiles 14
+Symbol Attributes 15
+Symbol Permission Profiles 17
+-7-
+
+MarginPlusTradeServerFeatureBooklet
+Margin Profiles
+Margin Profiles allow you to configure the margin requirements on a given symbol. These 
+requirements then extend to all User Accounts in the Account Group to which you assign the 
+profile. 
+Example: Margin Profile Setup 
+Settings: You set margin percentage to 1%, or 100:1 leverage, on all core symbols (*). 
+Client 1 deposits $50,000 and places an order for 1,000,000 EUR/USD. 
+Margin Requirement: MarginPlus checks the current market price and available free margin 
+before attempting to open a ticket. In this case, the market price is 1.10, so the margin 
+requirement on the ticket is 1% of 1,100,000, or $11,000. 
+Client 1 has $50,000 of available free margin, so this attempt to open a ticket passes the margin 
+check. 
+Result: Client 1 opens a ticket for 1,000,000 EUR/USD. The open ticket uses $11,000 of the 
+available $50,000 in free margin, leaving $39,000.
+ 
+Important:
+ l Floating P&L losses, widening spreads, swaps, and dividends can all affect your equity, 
+which can cause your margin level to drop below 100%. l Margin requirements may fluctuate due to exchange rate changes for the symbols that are 
+used to calculate the account position and the account currency.
+ 
+MarginPlus Settings > Margin Profiles
+Column Description
+Name The name of the margin profile to be used when configuring the Account Group.
+Core SymbolThe core symbol to which this rule applies. Values in this field must exist in the 
+Core Symbol column of the Symbols table.
+Symbol 
+Group Path
+The Symbol Group Path to which this rule applies. Symbol Group Paths are 
+configured in the core Symbol settings.
+Margin Pct The margin requirement for the symbol expressed as a percentage.
+Example: 2.5% = 40:1 leverage.
+-8-
+
+MarginPlusTradeServerFeatureBooklet
+Column Description
+Margin 
+Calculation 
+Mode
+Determines whether the Hub calculates an account's margin requirement from 
+the net position or from the gross long and short positions for each symbol.
+Options:
+ l MARGIN_NET_POSITION: The Hub calculates margin from the net open 
+position for each symbol. Opposite long and short positions in the same 
+symbol offset each other, and the applicable margin is calculated from the 
+remaining net open position. l MARGIN_GROSS_POSITIONS: The Hub calculates margin for the 
+aggregated long position and aggregated short position independently for 
+each symbol, then adds the resulting margin requirements. Long and 
+short positions in the same symbol do not offset each other for margin 
+calculation.
+Notes:
+ l The default is MARGIN_NET_POSITION. l When MARGIN_GROSS_POSITIONS requires currency conversion to 
+the account currency, the Hub converts the long and short positions 
+independently using the appropriate side before adding their margin 
+requirements.
+Notes:
+• Margin requirements apply to the client's overall Net Open Position (NOP) in the given symbol. 
+The margin requirement is not calculated on a per-ticket basis.
+• Any new open ticket request that would cause margin utilization to fall below 100% upon 
+execution is rejected due to a failed margin check.
+• New open tickets that increase margin utilization are always accepted, even if margin utilization 
+is currently below 100%.
+• It's always possible to close open tickets regardless of margin utilization. Closing open tickets 
+may increase the margin requirement if the MarginPlus Hub has hedged positions in the 
+opposite direction.
+-9-
+
+MarginPlusTradeServerFeatureBooklet
+Margin Swaps Profiles
+Margin Swaps Profiles allow you to configure how swap charges are applied. MarginPlus 
+processes swap charges at the Daily Swap Processing Time. Any open position at that moment 
+has the applicable swap charge applied. 
+In Points Mode, swap charges are calculated in the term/denomination currency of the traded 
+symbol. If the term/denomination currency differs from the Account Currency, the charge is 
+immediately converted to the Account Currency and added to the ticket's accrued swap amount, 
+which is always displayed in the Account Currency. 
+In Percentage mode, swap charges are calculated based on the position value of the open ticket 
+in the Account Currency and added to the ticket's accrued swap amount. 
+Click here to see an example of each swaps mode.
+Notes:
+ l Swap charges accrue as long as the ticket is open. l Swap charges can be debits or credits, depending on your Margin Swaps Profiles settings 
+configuration. l You can see the total life-to-date swap charges accrued on a ticket in the ticket’s Swap 
+Charge field.
+ 
+Long and Short Values
+You can set Long and Short values for any core symbol to which you want to apply swap 
+charges. These values factor into the swap charge formulas shown below.
+ l Long Position (Points Mode): Volume x Day Multiplier x (Long Points x price precision of 
+symbol in decimals) l Short Position (Points Mode): Volume x Day Multiplier x (Short Points x price precision 
+of symbol in decimals) l Percentage Mode: (Long or Short Percentage Value/100) x position amount of the ticket 
+in account currency x number of days to charge swaps
+ 
+Profit and Loss Implications
+ l At the individual ticket level, Ticket Trade P&L does not include swap charges. l At the account level, unrealized P&L does include unrealized swap charges from all open 
+tickets.
+ 
+-10-
+
+MarginPlusTradeServerFeatureBooklet
+MarginPlus Settings > Margin Swaps Profile Settings
+Column Description
+Name The name of the Margin Swaps Profile to be used when configuring the 
+Account Group.
+Core SymbolThe core symbol to which this rule applies. Values in this field must exist in the 
+Core Symbol column of the Symbols table.
+Symbol Group 
+Path
+The Symbol Group Path to which this rule applies. Symbol Group Paths are 
+configured in the core Symbol settings.
+Long
+Points or percentage used in the swap calculation at EOD on open long 
+tickets. Point values are defined by Price Precision settings in the Hub. 
+Note: Positive points create a positive swap, increasing the swap value on an 
+open long ticket. Negative points create a negative swap.
+Short
+Points or percentage used in the swap calculation at EOD on open short 
+tickets. Point values are determined by Price Precision settings in the Hub.
+Note: Positive points create a positive swap, increasing the swap value on an 
+open long ticket. Negative points create a negative swap.
+Swaps Mode
+The method used by MarginPlus to apply swap charges to positions held at 
+end of day. Both modes use the Long and Short values.
+ l Points: Applies the configured long and short values as points based 
+swap charges to the ticket.  l Percentage: Applies the configured long and short values as 
+percentages of the ticket value in the account currency as swap charges 
+to the ticket.
+Days to 
+Charge and 
+Multiplier
+The amount of the swap charge to post each day.
+ l If a day is left blank, MarginPlus does not apply swap charges for that 
+day, as the values are multiplied by zero. l If it’s set to 1, MarginPlus posts the values in the long and short points 
+fields. l If it’s set to greater than 1, MarginPlus multiplies the values in the long 
+and short points fields by this field and then applies them. 
+ 
+Note: This field is most commonly used to charge for a position over the 
+weekend. You might set Wednesday’s multiplier to 3, so you can charge for 
+weekend days when the value date moves from Friday to Monday.
+-11-
+
+MarginPlusTradeServerFeatureBooklet
+Commission Profiles
+Commission Profiles allow you to configure commission behavior for your MarginPlus Account 
+Groups. When a client opens a ticket, MarginPlus calculates a one-time commission charge 
+based on your configured settings. 
+Example: Commission Charges 
+Settings: You configure your settings as follows: 
+ l Commission Charge for EUR/USD = 10  l Charge Currency = USD  l Commission Volume = 1,000,000  l Commission Mode = Per Volume/Base.
+Client 1 places an order to buy 2,000,000 EUR/USD. 
+Result: The one-time commission charge, which is calculated based on the formulas listed 
+below, is 2,000,000 (Per Volume/Base) x 10 (Commission Charge) / 1,000,000 (Commission 
+Volume) = 20 USD (Charge Currency). 
+Profit and Loss: While the ticket is open, the Ticket Trade P&L does not reflect this commission 
+charge, but the Unrealized P&L at the account level does reflect the charge. When the ticket is 
+closed, both the ticket's P&L and the commission charge are realized in the client's cash 
+balance. 
+Note: Commission impacts the available remaining free margin.
+ 
+Commission Mode Formulas
+ l Per Volume / Base: (Trade Volume x Commission Charge) / Commission Volume = 
+Commission in Charge Currency l Per Volume / USD: (USD Volume x Commission Charge) / Commission Volume = 
+Commission in Charge Currency
+Note: USD Volume is the USD equivalent value of the trade volume.
+In both modes, if the Charge Currency is different than the Deposit Currency, the commission in 
+charge currency is converted to the Deposit Currency of the account.
+ 
+ 
+Important:
+-12-
+
+MarginPlusTradeServerFeatureBooklet
+ l At the account level, Unrealized Profit and Loss values include the commission applied to 
+open tickets. l At the ticket level, Ticket Trade Profit and Loss values do not include commission.
+ 
+MarginPlus Settings > Commission Profile Settings
+Column Description
+Profile Name The name of the commission profile to be used when configuring 
+the Account Group.
+Core Symbol The core symbol to which this rule applies. Values in this field must 
+exist in the Core Symbol column of the Symbols table.
+Symbol Group Path The Symbol Group Path to which this rule applies. Symbol Group 
+Paths are configured in the core Symbol settings.
+Commission Charge
+The amount charged per commission volume.
+Note: Positive points debit the account, and negative points credit 
+the account.
+Commission Volume
+The volume used to charge commission.
+Example: If this field is set to 1,000,000 with a commission charge 
+of 10, then a commission charge of 10 is applied to every 
+1,000,000 volume of a ticket.
+Charge Currency
+The currency in which commission is charged. This field can be set 
+to either Deposit Currency or USD.
+Note: If the Charge Currency is set to USD,it is converted into the 
+Deposit Currency immediately.
+Commission Mode
+The method used by MarginPlus to handle commission charge 
+calculations.
+ l Per Volume/Base: MarginPlus calculates commission 
+purely on the trade volume, then directly charges it to the 
+account in the Charge Currency. l Per Volume/USD: MarginPlus converts the trade volume 
+from the symbol's Base Currency into USD, then calculates 
+commission on the converted volume and directly charges it 
+to the account in the Charge Currency.
+-13-
+
+MarginPlusTradeServerFeatureBooklet
+Spread Group Profiles
+Spread Group profiles allow you to set bid and ask spread points. These points are applied to 
+pricing for Account Groups linked to the Spread Group Profile. 
+A point is defined by the the Price Precision Decimal Places setting in the Hub Symbol Settings. 
+ 
+Spread Group Example 
+Settings: You configure a Spread Group with -1 Bid Spread Point on a given symbol. 
+ 
+Result: If the symbol is a 1-digit Price Precision symbol as defined in Symbol Settings > 
+Symbols > Price Precision Decimal Places, this spread reflects a price change of -0.1 to the 
+bid price on pricing and captures 0.1 in the spread markup on execution. If the symbol is a 2-digit 
+Price Precision symbol, the change is -0.01. For 3 digits, the change is -0.001.
+ 
+MarginPlus Settings > Spread Group Profiles
+Column Description
+Name The name of the spread group profile to be used when configuring the Account 
+Group.
+Core 
+Symbol
+The core symbol to which this rule applies. Values in this field must exist in the 
+Core Symbol column of the Symbols table.
+Symbol 
+Group Path
+The Symbol Group Path to which this rule applies. Symbol Group Paths are 
+configured in the core Symbol settings.
+Bid Spread 
+Points Spread points added to the bid on a Taker quote.
+Ask Spread 
+Points Spread points added to the ask on a Taker quote.
+-14-
+
+MarginPlusTradeServerFeatureBooklet
+Symbol Attributes
+Symbol Attributes allow you to configure additional symbol metadata. This metadata can be 
+applied to user tickets and provides information to front-end applications for their own 
+development and controls.
+ 
+MarginPlus Settings > Symbol Attributes
+Column Description
+Core 
+Symbol The core symbol to which this rule applies.
+Symbol 
+Group Path The Symbol Group Path to which this rule applies.
+Lot Size 
+(Optional)
+The number of notional units per 1 lot.
+ 
+Note: MarginPlus does not act on this value directly. It is only a configuration 
+option set by a MarginPlus Administrator to inform the front end of the broker's 
+preferred lot definition.
+ 
+Example: The Administrator configured this value as 10,000 for FX symbols. 
+MarginPlus still expects ticket requests to specify notional units, but the front end 
+can use the Lot Size configuration to display and manage tickets in lot sizes.
+Min Order 
+Volume 
+(Optional)
+The minimum number of notional units that can be traded in a single ticket.
+ 
+Note: Attempts to open, partially close, or edit tickets for a volume less than the 
+Min Order Volume do not pass validation. However, if a ticket is already open for 
+a volume that is less than the Min Order Volume, it passes validation on an 
+attempt to close, since a request to close does not require a volume to be passed 
+on the request.
+-15-
+
+MarginPlusTradeServerFeatureBooklet
+Column Description
+Max Order 
+Volume 
+(Optional)
+The maximum number of notional units that can be traded in a single ticket. 
+ 
+Notes:
+ l Max Order Volume must be greater than zero and greater than the Min 
+Order Volume, if set. l Attempts to open, partially close, or edit tickets for a volume greater than 
+the Max Order Volume do not pass validation. l Attempts to close tickets are not validated against the Max Order Volume 
+to prevent issues with any existing open tickets closing.
+Order 
+Volume 
+Step Size 
+(Optional)
+The step size that tickets for this symbol must adhere to. 
+ 
+Note: Attempts to open, partially close, or edit tickets with a volume greater than 
+the Min Order Volume but not in an increment of Order Volume Step Size do not 
+pass validation. 
+However, if a ticket is already open for a volume that does not adhere to the 
+Order Volume Step Size, it passes validation on an attempt to close, as a request 
+to close does not require a volume to be passed on the request.
+Default 
+Order 
+Volume 
+(Optional)
+The default notional order size. 
+ 
+Note: This value is informational only and is not used by MarginPlus. It allows 
+the broker to specify a default notional order size that front-end platforms can 
+reference when determining the default trade volume to display.
+-16-
+
+MarginPlusTradeServerFeatureBooklet
+Symbol Permission Profiles
+Symbol Permission Profiles allow you to configure profiles that dictate which symbols are 
+available to an Account Group. If a symbol is not enabled in the assigned Symbol Permission 
+Profile, then User Accounts in the Account Group cannot receive pricing or request new trades 
+on that symbol.
+ 
+Disabling Symbols with Existing Tickets
+When you disable a symbol with Open tickets:
+ l The client's tickets remain in the Open state. l The client can close the tickets. l The client cannot request a new ticket on the symbol.
+When you disable a symbol with Pending tickets:
+ l MarginPlus automatically cancels the tickets and changes the status to Cancelled Open. l MarginPlus adds an Annotation Flag to the ticket indicating that the ticket was cancelled 
+because the corresponding symbol was disabled.
+ 
+Note: MarginPlus checks Symbol Permission Profiles from the top down.
+MarginPlus Settings > Symbol Permission Profiles
+Column Description
+Name The name of the symbol permission profile to be used when configuring the 
+Account Group.
+Core 
+Symbol
+The core symbol to which this rule applies. Values in this field must exist in the 
+Core Symbol column of the Symbols table.
+Symbol 
+Group 
+Path
+The Symbol Group Path to which this rule applies. Symbol Group Paths are 
+configured in the core Symbol settings.
+Taker 
+Symbol
+The Taker Symbol to which this rule applies. You can use this field to apply 
+permissions to different Taker Symbols for the same core symbol.
+Enabled If enabled, the Account Group has access to the symbols that match the selected 
+Core Symbol and Symbol Group path.
+-17-
+
+MarginPlusTradeServerFeatureBooklet
+User Accounts
+To create a User Account in MarginPlus, you need the User ID and email address of the user. 
+Important: The User ID and email address must already exist in the User Management System 
+before the MarginPlus account can be created. For more information on creating users in the 
+User Management System, see the REST API documentation.
+ 
+Note: If you want to move a User Account from one Account Group to another, the deposit 
+currency of the current and new Account Groups must match.
+ 
+MarginPlus Settings > User Accounts
+Column Description
+Account 
+ID The auto-generated ID for the MarginPlus User Account.
+User ID The User ID from the User Management System.
+Email The email address associated with the User ID from the User Management 
+System.
+Enabled
+ l If enabled, the User Account can access MarginPlus normally. l If disabled: l The User Account cannot submit new trades or pending orders via the 
+client gateway. l The User Account cannot edit/close Open tickets or edit/delete 
+pending orders. l The User Account can still log in to see the account. l Any existing pending orders, take profit/stop loss prices, and stop out 
+events are still activated as normal. l Statements are still generated by default. l Deposits and withdrawals can still be submitted.
+Note: A MarginPlus Administrator with the MarginPlus Ticket Operation 
+permission enabled can still operate the account as usual. To fully suspend the 
+account, you can archive it.
+Close 
+Only
+ l If enabled, the User Account can only close tickets, not open them. l If disabled, the User Account can access MarginPlus normally.
+-18-
+
+MarginPlusTradeServerFeatureBooklet
+Column Description
+Account 
+Group Select the Account Group to be used for the account.
+Margin 
+Profile 
+Override
+ l If set, the account uses the selected Margin Profile instead of the profile 
+attached to the Account Group. l If not set, the account uses the Margin Profile attached to the Account 
+Group.
+Notes: 
+ l This setting uses Margin Profiles that already exist in the MarginPlus 
+system. l Changing the Margin Profile associated with an account or a group 
+recalculates all margin calculations on open positions.
+External 
+Link ID
+Enter an identifier to connect the MarginPlus account within the Hub to an external 
+account in a Customer Relationship Management system.
+-19-
+
+MarginPlusTradeServerFeatureBooklet
+Account Groups
+Once you’ve defined your MarginPlus Settings Profiles, you can link one of each profile to an 
+Account Group, which acts as a collection of your configured settings profiles. These groups 
+define the behavior of your MarginPlus User Accounts.
+ 
+MarginPlus Settings > Account Groups
+Column Description
+Account 
+Group Name
+The name of the Account Group used to add User Accounts to the Account 
+Group.
+Deposit 
+Currency
+The base currency of the Account Group, in which: 
+ l all deposits and withdrawals occur l realized PnL is posted l unrealized PnL is calculated l swap charges are accrued l commissions are charged
+Margin Call 
+Percentage
+If a User Account’s margin level falls below this percentage, MarginPlus sends 
+a margin call risk event email to the broker via the Risk Alert emails configured 
+in the Common Settings. Only trades that increase margin level are processed 
+until the margin level rises above this percentage.
+Stop Out 
+Level 
+Percentage
+If a User Account’s margin level matches or falls below this percentage, 
+MarginPlus triggers a stop-out event. The stop-out event closes open tickets 
+on the account, starting with the largest loss-making tickets; and, if needed, 
+continuing into the smallest profit-making tickets, until the margin level rises 
+above this level.
+Skip Stop Out 
+Event
+If enabled, the Hub does not initiate a stop-out event, even if margin level 
+matches or falls below the Stop Out Level Percentage.
+Enable Close 
+By
+If enabled, User Accounts in the Account Group can perform a Close By. 
+Close By allows a client to choose to close a ticket by netting it against one or 
+more tickets on the opposite side.
+-20-
+
+MarginPlusTradeServerFeatureBooklet
+Column Description
+Restrict 
+Hedged 
+Tickets
+If enabled, User Accounts in the Account Group cannot open a ticket on a 
+symbol in one direction when they have an open or pending ticket on that 
+same symbol in the opposite direction.
+ 
+When an account with hedged tickets is moved from a Group with the Restrict 
+Hedge Tickets setting disabled to a Group with Restrict Hedge
+Tickets enabled, the following occurs:
+ l Existing hedged tickets remain in the account. l New open tickets cannot be created in any symbol that still has open 
+hedged tickets. The restriction remains in place until all hedged tickets 
+for that symbol are closed. l When the account only has tickets that are either long or short for that 
+symbol, it can create new non-hedged tickets.
+Auto Close-by 
+tickets on fully 
+hedged 
+Accounts with 
+negative 
+equity
+If enabled, MarginPlus automatically closes all open tickets via CloseBy when 
+an account is fully hedged, has open tickets, has zero margin requirement, 
+and its equity falls below zero. Tickets are closed per symbol at the VWAP 
+rate, and closed tickets are annotated with Close Fully Hedged With Negative 
+Equity.
+If disabled, fully hedged accounts continue to operate normally. Because 
+there is zero margin requirement, the account does not enter stop out and may 
+continue to accrue swap charges on long and short positions, including while 
+in negative equity.
+Notes: 
+ l This setting is enabled by default. l This setting does not apply to accounts using the MARGIN_GROSS_
+POSITIONS mode. Because long and short positions are calculated 
+independently in this mode, a fully hedged account does not have a zero 
+margin requirement under this mode. Standard Stop Out remains 
+applicable.
+Margin Profile 
+Name
+Controls the margin requirements for the Account Group and all User 
+Accounts within it.
+ 
+Notes: 
+ l Margin Profile Name is mandatory.  l Changing the Margin Profile associated with an account or a group 
+recalculates all margin calculations on open positions.
+-21-
+
+MarginPlusTradeServerFeatureBooklet
+Column Description
+Swap Profile 
+Name
+Controls the swap settings for the Account Group and all User Accounts within 
+it.
+Commission 
+Profile Name
+Controls the commission settings for the Account Group and all User 
+Accounts within it.
+Spread Profile 
+Name Controls spreads for the Account Group and all User Accounts within it.
+Symbol 
+Permission 
+Profile Name
+Controls symbol permissions for the Account Group and all User Accounts 
+within it. 
+Maximum 
+Active Tickets
+The maximum amount of tickets allowed in each MarginPlus account. Active 
+tickets include those with a status of Pending, Open, Activating Open, and 
+Activating Close.
+ 
+Note: This field prevents an account from opening new tickets if the opening 
+of the ticket would increase the number of active tickets above the maximum 
+set here. If this value is lowered below the current number of active tickets in 
+an account, then the account is unable to open new tickets and the existing 
+tickets in the account are unaffected.
+Daily 
+Cumulative 
+Trading Limit
+The maximum absolute value of volume from new Open tickets that an 
+account can accumulate in a single day.
+ 
+Note: This value resets to 0 at the Daily Cumulative Trading Limit Reset Time.
+Daily 
+Cumulative 
+Trading Limit 
+Percentage
+Sends an email alert to the administrator if the account reaches this 
+percentage of the Daily Cumulative Trading Limit.
+ 
+Example: With a Daily Cumulative Trading Limit of 20,000,000 and a 
+percentage of 75%, an alert email is sent when the account hits 15,000,000, 
+which is 75% of the set limit.
+-22-
+
+MarginPlusTradeServerFeatureBooklet
+Permissions
+The MarginPlus Permissions sections of the Hub User Permissions settings provides 
+permissions options for MarginPlus administrators. 
+To access and configure MarginPlus Permissions: 
+ 1. Open the Hub web-based application. 
+ 2. Select Settings > User Permission Settings. 
+ 3. Scroll to Tile and Settings Permission Profiles and click the arrow on the left of the row. 
+ 4. Navigate to the MarginPlus Permissions or the Tile Permissions > MarginPlus section. 
+The following permissions options are available:
+Setting Description
+MarginPlus 
+Ticket 
+Operation
+If enabled, the administrator account can:
+ l Perform ticket actions on behalf of a client. l Make adjustments to an account. 
+MarginPlus 
+Account 
+Admin
+If enabled, the administrator account has access to the REST marginplus-
+account-admin endpoints. For more information, see the REST API section of 
+the oneZero client portal.
+MarginPlus 
+Account 
+Overview
+If enabled, the administrator account has access to the MarginPlus Account 
+Overview tile.
+MarginPlus 
+Ledger If enabled, the administrator account has access to the MarginPlus Ledger tile.
+MarginPlus 
+Ticket Log
+If enabled, the administrator account has access to the MarginPlus Ticket Log 
+tile.
+MarginPlus 
+Account 
+Group
+Any MarginPlus Account Groups listed here are managed by the MarginPlus 
+administrator. Accounts that belong to the Account Groups listed in this section 
+are displayed in the MarginPlus-related tiles for the MarginPlus administrator to 
+monitor. The administrator can also manage these accounts using the Hub 
+REST API.
+Note: This field is located in the MarginPlus Permissions dropdown.
+-23-
+
+MarginPlusTradeServerFeatureBooklet
+Liquidity Sourcing and Global Settings
+Liquidity Sourcing
+In the Hub margin system, liquidity can be provided by multiple Taker Entities based on the 
+configured settings. MarginPlus works differently, in that one global Taker Entity provides 
+liquidity for all MarginPlus User Accounts. 
+Tip: Even though one Taker Entity provides liquidity for all User Accounts, you can use Spread 
+Group Profiles to refine the markups that apply to each Account Group.
+ 
+MarginPlus Settings > Liquidity Sourcing
+Column Description
+Taker Entity The Taker Entity used to stream prices for your MarginPlus accounts.
+Taker Connection ID The Taker Connection ID configured for the Taker Entity.
+ 
+Global Settings
+The following settings apply to the entire MarginPlus Hub. You can find these settings on the 
+MarginPlus Settings page.
+ 
+Field Description
+Account Valuation 
+Interval
+The frequency with which MarginPlus revalues open tickets and 
+margin requirements based on current market rates.
+Note: This field can be set to a value between 100 milliseconds and 
+60 seconds.
+-24-
+
+MarginPlusTradeServerFeatureBooklet
+Field Description
+Execution to Symbol 
+Price Precision 
+Rounding Mode
+The method that the Hub uses to handle executed prices that have 
+greater price precision than the symbol price precision.
+Options:
+ l Normal: The Hub rounds 1-4 down and 5-9 up. l Broker Favor: The Hub rounds buy-side executions up and 
+sell-side executions down. l None: The Hub does not round prices, and books tickets at the 
+Hub executed price even if the tickets have greater price 
+precision than the symbol.
+Daily Swap Processing 
+Time
+Defines the time of day and time zone of the Daily Swaps Processing 
+Task. Open tickets held at the Daily Swaps Processing Time go 
+through the swaps charge process.
+MarginPlus Canceled 
+Open Ticket Archiving 
+Configuration
+If enabled, the time period after which canceled tickets are archived. 
+ 
+Notes:
+ l The minimum value for archiving after <n> months is 1. l The default archive time is Saturday at 17:12 NY EST. Click 
+Weekly Scheduled Archive Time to choose a different time.
+MarginPlus Rejected 
+Open Ticket Archiving 
+Configuration
+If enabled, the time period after which rejected tickets are archived. 
+ 
+Notes:
+ l The minimum value for archiving after <n> months is 1.  l The default archive time is Saturday at 17:12 NY EST. Click 
+Weekly Scheduled Archive Time to choose a different time.
+-25-
+
+MarginPlusTradeServerFeatureBooklet
+Field Description
+Account ID Range
+The range of numbers to be used for MarginPlus account IDs. 
+ 
+Notes:
+ l The range is defined between a Start and End value. l The End value must be greater than the Start value. 
+ 
+Editing Values:
+ l The Start value becomes fixed once records are generated. If 
+no records have been generated, the Start value can be edited. l The End value can be edited to be greater without validation, 
+and to be lesser if no current account IDs are affected.
+Daily Cumulative Limit 
+Reset Time The time at which the Daily Cumulative Trading Limit resets. 
+-26-
+
+MarginPlusTradeServerFeatureBooklet
+Chapter 2: MarginPlus Tickets
+With MarginPlus tickets, clients can track and interact with their positions at the per-request 
+ticket level. The information related to these transactions, including profit and loss, swap 
+charges, commission, and more is stored in these tickets.
+Note: MarginPlus includes internal safeguards to help selected in-progress ticket and ledger 
+operations recover after an unexpected application restart. This recovery behavior is handled by 
+MarginPlus and does not require any client or administrator action.
+Opening a ticket:
+ l MarginPlus receives a request to create a ticket as either a market or pending order. l MarginPlus creates a ticket to track the request. l If the request passes the configured criteria check, MarginPlus sends an order to the Hub, 
+which attempts to fill the request. l If the order is filled and returned to MarginPlus, that ticket now has an Open status.
+ 
+Closing a ticket: 
+The client can close an open ticket at any time, by sending a close request to attempt to close the 
+ticket. This request prompts MarginPlus to send an order to the Hub in the opposite direction of 
+the ticket. If the order is filled by the Hub, the ticket is moved to the Closed state. If the order is 
+not filled, the ticket is moved back to an Open state.
+ 
+Notes:
+ l Tickets may comprise multiple orders as needed to fill the trade request. l If a symbol is removed from the Hub’s Symbol Settings list but still has tickets in an open or 
+pending state in MarginPlus, the account cannot load until the symbol is added back to the 
+Symbol Settings list. l All calculations on tickets, including profit and loss, commission, margin level, swap 
+charges, and pricing are applied in the account’s deposit currency, as configured in the 
+Account Groups settings.
+ 
+Warning: Do not change any Symbol Volume or Price Precision values while the MarginPlus 
+Hub has pending or open tickets on the symbol. Contact oneZero Support for more information.
+ 
+Ticket Statuses
+-27-
+
+MarginPlusTradeServerFeatureBooklet
+MarginPlus Tickets have one of the following statuses:
+Ticket 
+Status Description
+Pending 
+Open
+A ticket for a new trade is created but has not activated an order attempt in the 
+Hub.
+Activating 
+Open A ticket for a new trade has activated an order in the Hub, pending execution.
+Rejected 
+Open
+An attempt to open a new ticket wasn't completed and is rejected. The ticket is no 
+longer live.
+Canceled 
+Open A ticket to open a new buy or sell trade is canceled by the client or broker.
+Open A ticket for a new trade is now open after an order has been executed in the Hub.
+Activating 
+Open A close request is received for an open ticket and is being processed.
+Closed
+A close request on an open ticket is completed. The ticket is now fully closed, 
+and the client's cash balance reflects the ticket's realized P&L, commissions, and 
+swap charges. 
+ 
+Pending vs Activating Tickets
+ l A Pending status indicates that an order has not yet been attempted in the Hub. This status 
+usually applies to limit orders. l An Activating status indicates that an order has been attempted in the Hub, but is pending 
+execution.
+Pending Order Activation: Pending orders (Limit, Stop Limit, Take Profit, and Stop Loss) are 
+event-driven. They are only evaluated for activation when a new price tick arrives after the Hub 
+receives the order. They do not trigger based on the last known price.
+Example: If you place a Buy Limit at 1.10000 and the existing Ask on MarginPlus is 1.09999, it 
+does not activate immediately based on that price. The order only activates when a new tick 
+arrives at 1.10000 or lower.
+ 
+-28-
+
+MarginPlusTradeServerFeatureBooklet
+Order Types
+Clients can create tickets with the following order types in MarginPlus:
+ l Market Order: A buy or sell order to be executed immediately at market price. l Limit Order: A buy or sell order to be executed at a specific price or better. l Stop Limit Order: A ticket that triggers a limit order in the Hub whenthe instrument hits the 
+Stop Price. 
+-29-
+
+MarginPlusTradeServerFeatureBooklet
+Stop Limit Orders
+If a client’s strategy involves confirmation of a market move or direction via a stop trigger, they 
+can use a stop limit order. Stop limit orders involve two prices, the Stop Price and the Limit Price.
+When the price of the instrument reaches the Stop Price, MarginPlus sends a limit order to the 
+Hub at the Limit Price.
+ 
+Stop Limit Request Validation
+The following validation rules apply to the Stop Price and Limit Price of stop limit orders:
+ l Buy Stop Limit: l Stop Price ≥ Current Top-of-Book Ask price. l Limit Price ≥ Stop Price. l Sell Stop Limit: l Stop Price ≤ Current Top-of-Book Bid price. l Limit Price ≤ Stop Price.
+If any of these validations fail, MarginPlus does not create a ticket. The API returns a validation 
+error with the reject reason.
+ 
+Stop Limit Hub Order Execution
+MarginPlus sends the stop limit order to the Broker Hub when the following criteria is met in the 
+MarginPlus system:
+ l Buy Stop Limit: l Current Top-of-Book Ask Price of the Instrument ≥ Stop Price. l Sell Stop Limit: l Current Top-of-Book Bid Price of the Instrument ≤ Stop Price.
+When these criteria are met, the Broker Hub receives a Limit Order at the Limit Price for 
+attempted execution.
+ 
+Example: Executed Stop Limit Order
+Order Placed: A client initiates a sell stop limit ticket for 1,000,000 EUR/ USD. The Stop Price 
+= $1.05 and the Limit Price = $1.00.
+The current bid price of EUR/USD = $1.09.
+ 
+-30-
+
+MarginPlusTradeServerFeatureBooklet
+Ticket Creation: MarginPlus validates that the Stop Price is less than or equal to the current bid 
+price and creates a Sell ticket in MarginPlus. However, as the current bid price is greater than the 
+Stop Price, MarginPlus does not activate this ticket. It has a status of Pending Open.
+ 
+Price Movement: The current bid price of EUR/USD moves to $1.04. Since this price is less 
+than or equal to the Stop Price, MarginPlus triggers a limit order in the Broker Hub to sell 
+1,000,000 EUR/USD at the Limit Price, $1.00. The MarginPlus ticket status moves to Activating 
+Open.
+ 
+Result: The Broker Hub finds liquidity to execute the limit order, which is a likely outcome on a 
+sell limit order of $1.00 when the market price is $1.04. Because the order was filled, the 
+MarginPlus ticket status moves to Open.
+ 
+Example: Non-Executed Stop Limit Order
+Order Placed: A client initiates a buy stop limit ticket for 1,000,000 EUR/ USD. The Stop Price 
+= $1.15 and the Limit Price = $1.20.
+The current ask price of EUR/USD = $1.09.
+ 
+Ticket Creation: MarginPlus validates that the Stop Price is greater than or equal to the current 
+ask price, and creates a Buy ticket in MarginPlus. However, as the current ask price is less than 
+the Stop Price, MarginPlus does not activate this ticket. It has a status of Pending Open.
+ 
+Price Movement: The current ask price of EUR/USD moves to $1.22. Since this price is greater 
+than or equal to the Stop Price, MarginPlus triggers a limit order in the Broker Hub at the Limit 
+Price, $1.20. The MarginPlus ticket status moves to Activating Open.
+ 
+Result: The Broker Hub does not find liquidity to execute the limit order, which is a likely 
+outcome on a buy limit order of $1.20 when the market price is $1.22. Because the order was not 
+filled, the MarginPlus ticket status moves to Canceled.
+Important: The default time-in-force for Stop Limit orders is Immediate-or-Cancel (IOC). If the 
+current price is outside the limit price set, the order is immediately canceled.
+ 
+-31-
+
+MarginPlusTradeServerFeatureBooklet
+Modify or Cancel a Limit or Stop Limit Order
+You can modify or cancel a Limit or Stop Limit order that has a Pending Open ticket status.
+The following fields can be modified:
+ l Volume l Limit Price l Stop Price (Stop Limit Order only)
+Any of these fields that are not modified remain at their original values. The stop limit request 
+validation rules still apply when attempting to modify an order. Any successful modifications are 
+captured in the MarginPlus logs.
+If you cancel a MarginPlus ticket:
+ l The ticket’s order status changes to Canceled. l No order is initiated or executed in the Hub.
+-32-
+
+MarginPlusTradeServerFeatureBooklet
+Take Profit/Stop Loss
+Take Profit/Stop Loss (TP/SL) conditional close requests allow clients to set a Take Profit or 
+Stop Loss Rate on an order. An example workflow is as follows: 
+ 1. A client creates a request for a market order. They include a Take Profit and/or Stop Loss 
+Rate in their ticket details. 
+ 2. MarginPlus receives the order request and validates the Take Profit and/or Stop Loss based 
+on the criteria on listed here. 
+ 3. If the order request passes validation, MarginPlus generates a ticket and creates an order 
+that it passes to the downstream Hub for execution. 
+ 4. When the downstream Hub executes the order, the MarginPlus ticket moves to an Open 
+status with an attached Take Profit and/or Stop Loss Rate. 
+ 5. MarginPlus monitors market prices to see if they reach the Take Profit or Stop Loss Rate. If 
+so, MarginPlus attempts to close the ticket by passing an order to the downstream Hub for 
+execution. 
+ 6. If the order executes successfully, the MarginPlus ticket moves to a Closed state. 
+Order Types 
+The following order types can include a TP/SL Rate:
+ l Market Order l Limit Order l Stop Limit Order
+ 
+Take Profit/Stop Loss Request Validation
+MarginPlus uses the following validation rules to ensure that the Take Profit and/or Stop Loss 
+Rate is valid before a Take Profit or Stop Loss Rate is added to a ticket.
+The following validation rules apply to the TP/SL Rate of market orders:
+Take Profit:
+ l Buy Order: Take Profit Rate > Current Ask Price. l Sell Order: Take Profit Rate < Current Bid Price.
+Stop Loss:
+ l Buy Order: Stop Loss Rate < Current Bid Price. l Sell Order: Stop Loss Rate > Current Ask Price.
+-33-
+
+MarginPlusTradeServerFeatureBooklet
+If this TP/SL validation fails on any market order, MarginPlus alerts the client and does not create 
+a ticket.
+ 
+The following validation rules apply to the TP/SL Rate of limit and stop limit orders:
+Take Profit:
+ l Buy Order: Take Profit Rate > Limit Price. l Sell Order: Take Profit Rate < Limit Price.
+Stop Loss:
+ l Buy Order: Stop Loss Rate < Limit Price. l Sell Order: Stop Loss Rate > Limit Price.
+If this TP/SL validation fails on a new limit or stop limit order, MarginPlus alerts the client and 
+does not create a ticket. If the validation fails when adding a TP/SL Rate to an existing Open limit 
+or stop limit order, MarginPlus alerts the client and the Open ticket is not updated with the TP/SL 
+Rate.
+ 
+Take Profit/Stop Loss Activation
+When one of the activation criteria listed below passes on an Open ticket with a Take Profit or 
+Stop Loss Rate, MarginPlus sends the order to the Hub for execution.
+When a ticket is closed as a result of Take Profit or Stop Loss, MarginPlus adds a comment to 
+the ticket noting that TP/SL caused the ticket to close.
+MarginPlus creates an order to be sent to the Hub when the following criteria are met when a 
+MarginPlus ticket with an Open status has a Take Profit Rate set:
+ l Buy Ticket: Current Bid Price ≥ Take Profit Rate. l Sell Ticket: Current Ask Price ≤ Take Profit Rate.
+ 
+MarginPlus creates an order to be sent to the Hub when the following criteria are met when a 
+MarginPlus ticket with an Open status has a Stop Loss Rate set :
+ l Buy Order: Current Bid Price ≤ Stop Loss Rate. l Sell Order: Current Ask Price ≥ Stop Loss Rate.
+ 
+-34-
+
+MarginPlusTradeServerFeatureBooklet
+If a TP/SL Rate is activated, but the Hub does not close the ticket by filling the order, the ticket 
+returns to an Open status with Take Profit and Stop Loss Rates intact.
+Note:
+ l For Take Profit, MarginPlus sends a Limit Immediate-or-Cancel (IOC) order to the Hub. l For Stop Loss, MarginPlus sends a Market IOC order to the Hub.
+ 
+Modifying Take Profit/Stop Loss Prices
+Clients can add, modify, or remove Take Profit/Stop Loss Rates from tickets with an Open 
+status, and on Limit or Stop Loss tickets with a Pending status. Any modifications to these prices 
+are noted in the Hub Log.
+In order to modify the Take Profit Rate on an open ticket, the following criteria must be met:
+ l Buy Ticket: Take Profit Rate ≥ Current Bid Price. l Sell Ticket: Take Profit Rate ≤ Current Ask Price.
+In order to modify the Stop Loss Rate on an open ticket, the following criteria must be met:
+ l Buy Ticket: Stop Loss Rate ≤ Current Bid Price. l Sell Ticket: Stop Loss Rate ≥ Current Ask Price.
+In order to modify the Take Profit Rate on a pending limit or stop limit ticket, the following criteria 
+must be met:
+ l Buy Ticket: Take Profit Rate > Limit Price. l Sell Ticket: Take Profit Rate < Limit Price.
+In order to modify the Stop Loss Rate on a pending limit or stop limit ticket, the following criteria 
+must be met:
+ l Buy Ticket: Stop Loss Rate < Limit Price. l Sell Ticket: Stop Loss Rate > Limit Price.
+If activation fails on any ticket, the API returns an error with the reject reason, and the ticket 
+remains unchanged.
+-35-
+
+MarginPlusTradeServerFeatureBooklet
+Trailing Stop Loss
+Unlike a Stop Loss order at a given price which remains fixed, a trailing stop loss adjusts the 
+Stop Loss Rate automatically when the price moves in the client’s favor. These automatic 
+adjustments can help clients lock in profits while limiting risk and reducing the need for continual 
+manual adjustments of a stop loss price. They can also help protect clients against market 
+reversals. 
+Trailing Stop Loss Distance is an optional decimal number that can be set on Open tickets. It 
+represents the price distance for the trailing stop loss. A stop loss price with a Trailing Stop Loss 
+Distance value set only moves in one direction, when the current close price moves in favor of 
+the client’s position.
+ 
+Trailing Stop Loss Distance Example 1 - Buy Ticket
+Ticket Parameters: The client has an open buy EUR/USD ticket with no Stop Loss Rate set. 
+The current close price of EUR/USD is 1.12200.
+The client sets a Trailing Stop Loss Distance of 0.00500. MarginPlus adds a Stop Loss Rate of 
+1.11700, which is 0.00500 from the current market close price.
+Price Movement:
+EUR/USD rises to 1.12500, so the Stop Loss Rate moves to 1.12000, maintaining the Trailing 
+Stop Loss Distance of 0.00500 from the current close price since the price moved in favor of the 
+client.
+Then, EUR/USD falls to 1.12100. The Stop Loss Rate remains at 1.12000, as the current close 
+price did not move in favor of the client.
+Finally, EUR/USD falls to 1.12000, so the Stop Loss Rate is activated and a limit order is sent to 
+attempt to close the ticket.
+ 
+Trailing Stop Loss Distance Example 2 - Sell Ticket
+Ticket Parameters: The client has an open sell EUR/USD ticket with no Stop Loss Rate set. 
+The current close price of the ticket is 1.13200.
+The client sets a Trailing Stop Loss Distance of 0.00500. MarginPlus adds a Stop Loss Rate of 
+1.13700, which is 0.00500 from the current market close price.
+Price Movement:
+-36-
+
+MarginPlusTradeServerFeatureBooklet
+EUR/USD falls to 1.12500, so the Stop Loss Rate moves to 1.13000, maintaining the Trailing 
+Stop Loss Distance of 0.00500 from the current close price since the price moved in favor of the 
+client.
+Then, EUR/USD rises to 1.12900. The Stop Loss Rate remains at 1.13000, as the current close 
+price did not move in favor of the client.
+Finally, EUR/USD rises to 1.13000, so the Stop Loss Rate is activated and a limit order is sent to 
+attempt to close the ticket.
+ 
+Adding or Removing a Trailing Stop Loss Distance
+ l If MarginPlus receives a Stop Loss Rate when a Trailing Stop Loss Distance has been set, 
+the Trailing Stop Loss Distance is removed from the ticket. l If a client sets a Trailing Stop Loss Distance, MarginPlus clears any existing Stop Loss 
+Rate. It then sets a new Stop Loss Rate based on the Trailing Stop Loss Distance from the 
+current close price. l If a client clears an existing Trailing Stop Loss Distance, the Stop Loss Rate remains intact. l A client cannot add a Stop Loss Rate and a Trailing Stop Loss Distance in the same 
+request.
+ 
+Trailing Stop Loss Validation
+ l Trailing Stop Loss Distances can only be received on tickets in an Open state. MarginPlus 
+rejects attempts on tickets in any other state, including Activating Open. l Trailing Stop Loss Distances must be greater than zero, and never greater than the price 
+precision decimal places for the symbol.
+-37-
+
+MarginPlusTradeServerFeatureBooklet
+Take Profit Slippage Tolerance
+Clients can set a Take Profit Slippage Tolerance (TPST) value on MarginPlus tickets with a Take 
+Profit Rate set. The tolerance value is a decimal number that represents the distance from the 
+Take Profit Rate that, when the Take Profit is activated, the subsequent limit order is adjusted by 
+when it is submitted to the market for execution.
+Including a tolerance value on a ticket can increase the likelihood of the close being executed 
+successfully.
+ 
+Important: The Take Profit still activates at the Take Profit Rate. The tolerance value only 
+affects the limit order attempt, not the activation point.
+ 
+Validation
+ l A TPST value can only be set if a Take Profit Rate is also set on the ticket. l The TPST value cannot be negative. l The price of the limit order created after the tolerance is applied cannot be negative. l The TPST value must be greater than or equal to the price precision of the instrument.
+ 
+How is the slippage tolerance threshold applied?
+For a buy ticket, the tolerance value is subtracted from the Take Profit Rate when MarginPlus 
+submits the sell limit order.
+For a sell ticket, the tolerance value is added to the Take Profit Rate when MarginPlus submits 
+the buy limit order.
+ 
+-38-
+
+MarginPlusTradeServerFeatureBooklet
+Take Profit Slippage Tolerance Examples
+TPST on FX Symbols
+Existing Ticket: A client has an Open Buy ticket for 1,000,000 EUR/USD that was opened at 
+1.12000 with a Take Profit Rate of 1.12050.
+ 
+Take Profit Slippage Tolerance: The Client submits a Take Profit Slippage Tolerance of 
+0.00010 on the ticket. EUR/USD has a Price Precision of 5 decimals.
+ 
+Result: The Take Profit is activated when the EUR/USD price is at or above 1.12050, so a Sell 
+limit order is sent for execution. With a Take Profit Slippage Tolerance of 0.00010, the Sell Limit 
+Order is sent at 1.12040.
+ 
+TPST on Commodities
+Existing Ticket: A client has an Open Sell ticket for 10oz XAU/USD that was opened at 4001.00 
+with a Take Profit Rate of 3989.80.
+ 
+Take Profit Slippage Tolerance: The client submits a Take Profit Slippage Tolerance of 0.50 
+on the ticket.
+XAU/USD has a Price Precision of 2 decimals.
+ 
+Result: The Take Profit is activated when the XAU/USD price is at or below 3989.80, so a Buy 
+limit order is sent for execution. With a Take Profit Slippage Tolerance of 0.50, the Buy limit order 
+is sent at 3990.30.
+ Take Profit/Stop Loss Volume
+The Take Profit Volume and Stop Loss Volume (TP/SL Volume) fields allow clients to set a 
+volume connected to their  Take Profit or Stop Loss Price on Open tickets. If the Take Profit or 
+Stop Loss Price is reached and MarginPlus attempts to close the ticket, then the close attempt is 
+sent for the volume specified in the Take Profit or Stop Loss Volume field. These fields are 
+optional.
+ 
+-39-
+
+MarginPlusTradeServerFeatureBooklet
+Take Profit/Stop Loss Volume Activation
+When an Open ticket with a TP/SL Volume value  is moved into Activating Close status, 
+MarginPlus sends an order to close for the volume specified. 
+ l If  the filled close volume is equal to the total volume of the Open ticket: l The ticket is closed. l If the filled close volume is less than the total volume on the ticket: l The ticket is closed and a new ticket is opened at the same open price for the 
+remainder of the volume. l The TP/SL Volume on the new ticket is reduced by the filled volume on the close. If 
+the close reduces the TP/SL volume to less than or equal to 0, the TP/SL price and 
+volume fields are cleared.  l If a ticket is moved into Activating Close but the close order has no volume filled: l The ticket is moved back to Open status. l The TP/SL values remain intact.
+-40-
+
+MarginPlusTradeServerFeatureBooklet
+Example: Take Profit/Stop Loss Volume - Single Value Order Filled
+Adding volume values: A client has an Open ticket for 1,000,000 EUR/USD. The current price 
+of EUR/USD is 1.12.
+They add a Take Profit Price of 1.15 and a Take Profit Volume of 500,000 EUR/USD. 
+Price moves: 
+ l The price of EUR/USD moves to 1.15.  l The ticket moves to an Activating Close status, and MarginPlus sends a close order 
+attempt for the Take Profit Volume of 500,000.  l The close order is filled and the initial ticket is closed for 500,000 EUR/USD at 1.15. 
+Result: 
+ l A new ticket is opened for the remaining 500,000 EUR/USD at the open price.  l The Take Profit Price and Volume values are cleared on the new ticket, since the filled 
+order volume reduces the TP Volume from 500,000 to 0.
+-41-
+
+MarginPlusTradeServerFeatureBooklet
+Example: Take Profit/Stop Loss Volume -  Double Value Order Filled
+Adding volume values: A client has an Open ticket for 1,000,000 EUR/USD. The current price 
+of EUR/USD is 1.12.
+They add a Take Profit Price of 1.15 and a Take Profit Volume of 500,000 EUR/USD. 
+They add a Stop Loss Price of 1.10 and a Stop Loss Volume of 800,000 EUR/USD.
+Price moves: 
+ l The price of EUR/USD moves to 1.15.  l The ticket moves to an Activating Close status, and MarginPlus sends a close order 
+attempt for the Take Profit Volume of 500,000.  l The close order is filled and the initial ticket is closed for 500,000 EUR/USD at 1.15. 
+Result: 
+ l A new ticket is opened for the remaining 500,000 EUR/USD at the open price.  l The Take Profit Price and Volume values are cleared on the new ticket, since the filled 
+order volume reduces the TP Volume from 500,000 to 0. l The Stop Loss Volume is reduced by the filled volume on the close, from 800,000 (initial 
+SL Volume) - 500,000 (volume filled on the take profit close) = 300,000 (remaining 
+SL Volume).
+-42-
+
+MarginPlusTradeServerFeatureBooklet
+Example: Take Profit/Stop Loss Volume - Order Partially Filled
+Adding volume values: A client has an Open ticket for 1,000,000 EUR/USD. The current price 
+of EUR/USD is 1.12.
+They add a Take Profit Price of 1.15 and a Take Profit Volume of 500,000 EUR/USD. 
+Price moves: 
+ l The price of EUR/USD moves to 1.15.  l The ticket moves to an Activating Close status, and MarginPlus sends a close order 
+attempt for the Take Profit Volume of 500,000.  l The close order is partially filled and the initial ticket is closed for 300,000 EUR/USD at 
+1.15. 
+Result: 
+ l A new ticket is opened for the remaining 700,000 EUR/USD at the open price.  l The Take Profit Volume value is modified to account for the volume closed: 500,000 - 
+300,000 = 200,000. This ensures that the initial volume set on the TP/SL is still honored.
+-43-
+
+MarginPlusTradeServerFeatureBooklet
+Example: Take Profit/Stop Loss Volume - Order Unfilled
+Adding volume values: A client has an Open ticket for 1,000,000 EUR/USD. The current price 
+of EUR/USD is 1.12.
+They add a Stop Loss Price of 1.09 and a Stop Loss Volume of 500,000 EUR/USD. 
+Price moves: 
+ l The price of EUR/USD moves to 1.09.  l The ticket moves to an Activating Close status, and MarginPlus sends a close order for a 
+volume of 500,000 EUR/USD.  l The close order is not filled and the initial ticket moves back to an Open status. 
+Result: The Stop Loss Volume value remains intact at 500,000 EUR/USD, since no volume was 
+filled.
+-44-
+
+MarginPlusTradeServerFeatureBooklet
+Validation Rules
+ l The value of the TP/SL Volume must be greater than 0 and less than or equal to the 
+volume of the open ticket.  l The values must adhere to the minimum and step size rules set in the Symbol Attributes.  l The TP/SL Volumes can be the same volume or different volumes, and they can be 
+provided together or independently. l The values can only be added to or edited on tickets with an Open status. l The values can only be set if a price exists or is supplied in the same request. l If a price is removed, any volume stop loss or volume take profit is cleared.
+ 
+Notes:
+ l TP/SL Volume works with Trailing Stop Loss values. l During a split or reverse split, TP/SL volume values are cleared.
+-45-
+
+MarginPlusTradeServerFeatureBooklet
+Take Profit/Stop Loss Good Till Time
+Good Till Time Take Profit/Stop Loss (TP/SL GTT) values are optional fields that allow clients to 
+add a Good Till Time (GTT) to their Take Profit and Stop Loss (TP/SL) values. If the Good Till 
+Time is reached and the TP/SL values have not been reached, the TP/SL Price, TP/SL Volume 
+(if set), and TP/SL GTT values are cleared from the ticket. 
+Note: 
+ l TP/SL Good Till Times are always in UTC.  l Take Profit and Stop Loss values are independent. If a Take Profit price or volume is 
+cleared because the TP Good Till Time is reached, any Stop Loss values are unaffected, 
+and vice versa.
+ 
+TP/SL GTT Activation
+ l If a ticket is closed for any reason before the TP/SL GTT is reached, the values remain on 
+the Closed ticket. Since the ticket is closed, the values have no bearing on the ticket. l If a ticket is moved to an Activating Close status before the TP/SL GTT is reached and the 
+ticket is partially filled, the TP/SL GTT values carry over to the new Open ticket that is 
+created for the remaining volume. l If a ticket is in an Activating Close status when the TP/SL GTT is reached, the TP/SL order 
+attempt continues through the normal MarginPlus fill process. MarginPlus does not attempt 
+to expire the TP/SL while the order is in an Activating Close status. l If a ticket is in a Pending Open status when the TP/SL GTT is reached, the relevant TP/SL 
+values are cleared. If the order subsequently fills, the resulting Open has no record of 
+these expired TP/SL values.
+ 
+-46-
+
+MarginPlusTradeServerFeatureBooklet
+TP/SL GTT Example - Good Till Time is Activated
+A client has an Open Buy ticket for 1,000,000 EUR/USD. The current price of EUR/USD is 1.12.
+Take Profit Price and GTT added: On 24 February 2026 at 13:00 UTC they add a Take Profit 
+Price of 1.17 and a Take Profit Good Till Time of 24 February 2026 at 17:00 UTC.
+Take Profit Price is reached: On 24 February 2026 at 15:00 UTC, the bid price of EUR/USD is 
+1.17. MarginPlus sends a close order attempt for the ticket, and the ticket is filled.
+Result: The ticket is closed because the price of EUR/USD reached the Take Profit price before 
+the Take Profit Good Till Time.
+ 
+TP/SL GTT Example - Good Till Time is Reached Before Take Profit
+A client has an Open Buy ticket for 1,000,000 EUR/USD. The current price of EUR/USD is 1.12.
+Take Profit Price and GTT added: On 24 February 2026 at 13:00 UTC they add a Take Profit 
+Price of 1.17 and a Take Profit Good Till Time of 24 February 2026 at 17:00 UTC.
+Take Profit Price is not reached by the TP GTT: On 24 February 2026 at 17:00 UTC, the 
+price of EUR/USD is 1.14.
+Result: The Take Profit Price wasn't reached before the Take Profit Good Till Time, so the Good 
+Till Time and the Take Profit price are removed from the ticket. The ticket remains open.
+ 
+TP/SL GTT Example - Close Order Attempt Fails
+A client has an Open Buy ticket for 1,000,000 EUR/USD. The current price of EUR/USD is 1.12.
+Stop Loss Price and GTT added: On 24 February 2026 at 13:00 UTC they add a Stop Loss 
+Price of 1.07 and a Stop Loss Good Till Time of 24 February 2026 at 17:00 UTC.
+Close Order Attempt Fails: On 24 February 2026 at 16:00 UTC, the bid price of EUR/USD is 
+1.07. MarginPlus attempts a close order for the ticket, but it is not filled. The ticket returns to an 
+open status. By the SL GTT of 24 February 2026 at 17:00 UTC, the price of EUR/USD is 1.09. 
+Result: The ticket wasn't successfully filled before the Stop Loss Good Till Time, so the Good 
+Till Time and the Stop Loss price are removed from the ticket at the SL Good Till Time. The ticket 
+remains open.
+ 
+-47-
+
+MarginPlusTradeServerFeatureBooklet
+TP/SL GTT Example - Partial Fill with Take Profit Volume
+A client has an Open Buy ticket for 1,000,000 EUR/USD. The current price of EUR/USD is 1.12.
+Take Profit/Stop Loss Price and GTT added: On 24 February 2026 at 13:00 UTC they add a 
+Take Profit Price of 1.17, a Take Profit Volume of 300,000, and a Take Profit Good Till Time of 24 
+February 2026 at 17:00 UTC. They set a Stop Loss price of 1.07 and a SL GTT of of 24 February 
+2026 at 17:00 UTC.
+Take Profit price is reached: On 24 February 2026 at 15:00 UTC, the bid price of EUR/USD is 
+1.17. The Take Profit price activated a close order attempt for the ticket based on the Take Profit 
+Volume of 300,000.
+Partial Fill: The ticket is partially filled for 300,000 EUR/USD. A new ticket is opened for the 
+remaining 700,000 EUR/USD, and the Stop Loss price and SL Good Till Time carry over to the 
+new ticket. The Take Profit Price filled as requested in full, so the new ticket opens with no Take 
+Profit values.
+Result: The new ticket retains the Stop Loss Price and GTT.
+ 
+TP/SL GTT Example - Partial Close Not Completely Filled
+A client has an Open Buy ticket for 1,000,000 EUR/USD. The current price of EUR/USD is 1.12.
+Take Profit/Stop Loss Price and GTT added: On 24 February 2026 at 13:00 UTC they add a 
+Take Profit Price of 1.17, a Take Profit Volume of 300,000, and a Take Profit Good Till Time of 24 
+February 2026 at 17:00 UTC. They set a Stop Loss price of 1.07, a Stop Loss Volume of 
+300,000, and a SL GTT of 24 February 2026 at 17:00 UTC.
+Stop Loss price is reached: On 24 February 2026 at 15:00 UTC, the bid price of EUR/USD is 
+1.07. The Stop Loss price activates a close order attempt for the ticket based on the Stop Loss 
+Volume of 300,000.
+Partial Fill: The ticket is partially filled for 100,000 EUR/USD. 
+ l A new ticket is opened for the remaining 900,000 EUR/USD, and the Take Profit price 
+and TP Good Till Time carry over to the new ticket. The Take Profit Volume is reduced to 
+200,000, since the 100,000 filled on the Stop Loss reduces the volume on the Take Profit.
+ l The Stop Loss price filled only part of the requested volume, so the new ticket opens with 
+the same Stop Loss price and SL GTT values, and a modified Stop Loss volume of 
+200,000 representing the unfilled requested Stop Loss volume.
+Result: The new ticket retains the Stop Loss price, modified Stop Loss volume, and Stop Loss 
+GTT. The Take Profit values are carried over with the modified Take Profit volume.
+-48-
+
+MarginPlusTradeServerFeatureBooklet
+ 
+TP/SL GTT Validation
+ l TP/SL Good Till Time values are optional, and if set must be a time in the future. l The Take Profit and Stop Loss Good Till Times can be the same time or different times, 
+and they can be provided together or independently. l A Take Profit or Stop Loss price must already exist on the ticket for the corresponding GTT 
+to be added, or the Take Profit or Stop Loss price must be submitted at the same time with 
+the GTT. l A Stop Loss Good Till Time can't be set if the ticket already has a Trailing Stop Loss value. 
+If a Trailing Stop Loss value is added to a ticket with a SL GTT, the SL GTT is cleared.
+-49-
+
+MarginPlusTradeServerFeatureBooklet
+Good Till Time
+Good Till Time (GTT) is an optional time and date limit that clients can add to pending Limit and 
+Stop Limit orders in MarginPlus. If the ticket reaches the GTT without being filled, MarginPlus 
+cancels it. 
+GTT Ticket Behavior: If a ticket reaches the GTT without entering an Activating Open state, the 
+ticket state changes to Canceled Open. 
+If a ticket with a GTT has a status of Activating Open when the GTT is reached, it is not 
+cancelled. It follows the regular MarginPlus ticket workflow. 
+Notes: 
+ l GTT values are always in UTC time. l The GTT value must be set to a time and date in the future. 
+Example: Activating Open Ticket Reaches GTT 
+Ticket Opened: A client opens a ticket on 2024-07-11 at 10:00 UTC. The ticket has a GTT set to 
+2024-07-12 at 17:00 UTC. 
+Activating Open: The ticket progresses to Activating Open on 2024-07- 12 at 16:59 UTC. When 
+the GTT is reached at 17:00 UTC, the ticket is not cancelled, as it has already progressed to an 
+Activating Open status before the GTT. It continues to an open or rejected state depending on 
+the result returned from the execution. 
+Result: The ticket follows the normal MarginPlus workflow for its order type.
+ 
+Modify or Remove a Good Till Time Value
+Modify: A client can add or modify a Good Till Time (GTT) value on existing limit and stop limit 
+orders in a Pending Open state. Once a GTT value is added to or edited in an existing ticket, if 
+the new attempt passes validation, the ticket follows the regular GTT workflow.
+Remove: A client can remove a GTT value from existing limit and stop limit orders in a Pending 
+Open state. The ticket then no longer adheres to any GTT setting. If the client decides to add a 
+new GTT value to the ticket, as long as the new attempt passes validation, the ticket follows the 
+standard GTT process.
+Note: Any modifications to the GTT value are recorded in the Hub logs for audit history.
+-50-
+
+MarginPlusTradeServerFeatureBooklet
+Partial Fills
+If a ticket is sent to the Hub for execution, and the returned fill is not for the full amount of the 
+ticket request, then the MarginPlus system handles the partial fill as follows for Open and Close 
+requests. 
+Partial Fills on Open Requests 
+A client submits a request to open a ticket, and the ticket is sent for execution to the Hub. If the 
+returned fill is not for the full requested volume, MarginPlus does the following:
+ l Opens a ticket for the volume filled by the Hub. l Calculates the commission charge based on the filled volume on the ticket. 
+If the client wants to attempt to fill the unfilled volume, they must submit a new ticket in 
+MarginPlus.
+ 
+Partial Fills on Close Requests
+A client submits a request to close an existing open ticket, and the ticket is sent for execution to 
+the Hub. If the returned fill is not for the full requested volume to close, MarginPlus does the 
+following:
+ l Updates the volume of the existing ticket to the filled volume returned from the Hub, and 
+closes the ticket. l Opens a new ticket with the remaining unfilled volume and an Open status. The new 
+ticket’s open executed rate is the same as the partially closed ticket. l Adds a comment to the new ticket with the partial close details and a LinkedTicketID to the 
+closed ticket. l Replicates any Take Profit/Stop Loss Rates from the closed ticket on the new ticket.
+Note: The client must request to close the new ticket. MarginPlus does not automatically request 
+a close on the new ticket.
+-51-
+
+MarginPlusTradeServerFeatureBooklet
+Example: Partial Fill on a Close Order
+Before Partial Fill on Close: A client has Ticket 123 for EUR/USD in an Open state, with the 
+following parameters:
+Ticket 
+ID Side Volume
+Open 
+Executed 
+Rate
+Symbol 
+Price
+Swap 
+Charge Commission
+Ticket 
+Trade 
+P&L
+123 Buy 1,000,0001.02 1.05 10 4.5 +30,000
+Close Request: The client attempts to close Ticket 123, and MarginPlus sends a request to the 
+Hub to sell 1,000,000 EUR/USD.
+Partial Fill: MarginPlus receives a fill from the Hub for 250,000 EUR/USD on the order request 
+to close Ticket 123. It closes Ticket 123 with the volume updated to reflect the partially closed 
+filled volume of 250,000 EUR/USD.
+MarginPlus then opens a new ticket, Ticket 456, for the remainder of the volume that was not 
+filled in the request to close Ticket 123. Ticket 456 opens with the same Open Executed Rate as 
+Ticket 123.
+Ticke
+t ID
+Statu
+s Side Volum
+e
+Open 
+Execute
+d Rate
+Close 
+Execute
+d Rate
+Symbo
+l Price
+Swap 
+Charg
+e
+Commissi
+on
+Realize
+d 
+Ticket 
+Trade 
+P&L
+Unrealize
+d Ticket 
+Trade 
+P&L
+123 Close
+d Buy 250,00
+0 1.02 1.05 1.05 2.5 1.13 +7,500  
+456 Open Buy 750,00
+0 1.02  1.05 7.5 3.37  +22,500
+Result: Ticket 123 is closed with the filled volume of the original close request. Ticket 456 is 
+opened with the remaining unfilled volume from the original close request.
+MarginPlus does not automatically try to close any remainder of partially filled closed tickets. If 
+the client wants to attempt to close the remainder, they must submit a new close attempt on 
+Ticket 456.
+Calculating Swap Charge on Partial Fills: The Swap Charge is distributed between the two 
+tickets based on the volume of each ticket. In this case, Ticket 123’s swap charge is 2.5 on 
+250,000 EUR/USD, and Ticket 456’s is 7.5 on 750,000 EUR/USD. The Open ticket’s swap 
+charge starts accruing daily from the day the ticket is opened.
+-52-
+
+MarginPlusTradeServerFeatureBooklet
+Close By
+Close By allows a client to close open tickets on the opposite side against one another. This 
+process involves selecting an open ticket as the Close By ticket, then selecting one or more open 
+tickets on the opposite buy/sell side that are used to close the tickets against one another.
+The following rules apply to the Close By process:
+ l The Close By ticket must have the opposite side as any tickets it is being closed against. l Example: If a client selects a Buy ticket for a Close By, it must be closed against one 
+or more Sell tickets. l The volume of all selected tickets should net to 0. Click here to learn more about 
+performing a partially-netted Close By.
+Close By Price Rules
+When tickets are closed using Close By, all tickets are closed at the price of the Close By ticket:
+ l 1 Buy ticket selected to Close By against 1 or more Sell ticket: all tickets are closed at the 
+open price of the Buy ticket. l 1 Sell ticket selected to Close By against 1 or more Buy tickets: all tickets are closed at the 
+open price of the Sell ticket.
+Profit and Loss
+P&L calculation on all tickets in the Close By process follow the existing MarginPlus standards. 
+However, the overall realized P&L on all tickets involved is usually different than the previous 
+Ticket Trade P&L on the ticket involved.
+This change occurs because open tickets that are closed individually by new trades on the 
+opposite side have to cross the spread. In the Close By process, MarginPlus uses the price from 
+the Close By ticket to close all tickets, according to the price rules described above.
+Notes: 
+ l Performing a Close By does not generate any trade executions to be sent to the market. l The close times on all closed tickets represent the time at which the Close By is performed 
+in MarginPlus. l Swap charges, commission charges, and margin level are not directly impacted by a Close 
+By. They follow existing MarginPlus standards. l All involved tickets have a final status of Closed when the Close By is completed. An 
+annotation flag on each closed ticket indicates that the ticket was closed using Close By. l The LinkedTicketID on tickets closed against a Close By ticket is set to the Close By 
+ticket’s ID. l For example, if a client performs a Close By on a Buy ticket with two Sell tickets, the 
+LinkedTicket ID on both Sell tickets is set to the Buy ticket’s ID.
+-53-
+
+MarginPlusTradeServerFeatureBooklet
+Close By Examples
+The following examples explain different iterations of the Close By process.
+Example 1: One Buy Ticket Against One Sell Ticket
+Before Close By: A client has two open tickets on symbol AAPL, one buy and one sell:
+Ticket 
+ID Side Volume Symbol Open Executed 
+Rate
+Symbol 
+Price
+Ticket Trade 
+P&L
+123 Buy 100,000 AAPL 220 223 +300,000
+456 Sell 100,000 AAPL 215 225 -1,000,000
+The client's total Ticket Trade P&L is -700,000.
+Note:
+ l Buy Ticket Total Trade P&L = (Symbol Price - Open Executed Rate) x Volume l Sell Ticket Total Trade P&L = - (Symbol Price - Open Executed Rate) x Volume
+ 
+Close By: The client decides to Close By the Buy ticket against the Sell ticket. MarginPlus uses 
+the open executed rate of the Buy ticket to close both tickets:
+Ticket 
+ID Side Volume Symbol Open 
+Executed Rate
+Close 
+Executed Rate
+Ticket Trade 
+P&L
+123 Close 
+Buy 100,000 AAPL 220 220 0
+456 Close 
+Sell 100,000 AAPL 215 220 -500,000
+Result: The Buy ticket is closed at the same rate it was opened, giving it a realized P&L of 0. 
+Because the Sell ticket is closed out using the open executed rate of the Buy ticket, its realized 
+P&L is -500,000.
+ 
+-54-
+
+MarginPlusTradeServerFeatureBooklet
+Example 2: One Buy Ticket Against Multiple Sell Tickets
+Before Close By: A client has three open tickets on symbol AAPL, one buy and two sells:
+Ticket 
+ID Side Volume Symbol Open Executed 
+Rate
+Symbol 
+Price
+Ticket Trade 
+P&L
+123 Buy 100,000 AAPL 220 223 +300,000
+456 Sell 50,000 AAPL 215 225 -500,000
+789 Sell 50,000 AAPL 217 225 -400,000
+The client's total Ticket Trade P&L is -600,000.
+Note:
+ l Buy Ticket Total Trade P&L = (Symbol Price - Open Executed Rate) x Volume l Sell Ticket Total Trade P&L = - (Symbol Price - Open Executed Rate) x Volume
+ 
+Close By: The client decides to Close By the Buy ticket against the Sell tickets. MarginPlus uses 
+the open executed rate of the Buy ticket to close all tickets:
+Ticket 
+ID Side Volume Symbol Open 
+Executed Rate
+Close 
+Executed Rate
+Ticket Trade 
+P&L
+123 Close 
+Buy 100,000 AAPL 220 220 0
+456 Close 
+Sell 50,000 AAPL 215 220 -250,000
+789 Close 
+Sell 50,000 AAPL 217 220 -150,000
+Result: The Buy ticket is closed at the same rate it was opened, giving it a realized P&L of 0. 
+Because the Sell tickets are closed out using the open executed rate of the Buy ticket, their 
+realized P&Ls are -250,000 and -150,000, respectively.
+ 
+-55-
+
+MarginPlusTradeServerFeatureBooklet
+Example 3: One Sell Ticket Against One Buy Ticket
+Before Close By: A client has two open tickets on symbol AAPL, one sell and one buy:
+Ticket 
+ID Side Volume Symbol Open Executed 
+Rate
+Symbol 
+Price
+Ticket Trade 
+P&L
+123 Sell 100,000 AAPL 215 225 -1,000,000
+456 Buy 100,000 AAPL 220 223 +300,000
+The client's total Ticket Trade P&L is -700,000.
+Note:
+ l Buy Ticket Total Trade P&L = (Symbol Price - Open Executed Rate) x Volume l Sell Ticket Total Trade P&L = - (Symbol Price - Open Executed Rate) x Volume
+ 
+Close By: The client decides to Close By the Sell ticket against the Buy ticket. MarginPlus uses 
+the open executed rate of the Sell ticket to close both tickets:
+Ticket 
+ID Side Volume Symbol Open 
+Executed Rate
+Close 
+Executed Rate
+Ticket Trade 
+P&L
+123 Close 
+Sell 100,000 AAPL 215 215 0
+456 Close 
+Buy 100,000 AAPL 220 220 -500,000
+Result: The Sell ticket is closed at the same rate it was opened, giving it a realized P&L of 0. 
+Because the Buy ticket is closed out using the open executed rate of the Sell ticket, its realized 
+P&L is -500,000.
+ 
+-56-
+
+MarginPlusTradeServerFeatureBooklet
+Example 4: One Sell Ticket Against Multiple Buy Tickets
+Before Close By: A client has three open tickets on symbol AAPL, one sell and two buys:
+Ticket 
+ID Side Volume Symbol Open Executed 
+Rate
+Symbol 
+Price
+Ticket Trade 
+P&L
+123 Sell 100,000 AAPL 217 225 -800,000
+456 Buy 50,000 AAPL 220 223 +150,000
+789 Buy 50,000 AAPL 215 223 +400,000
+The client's total Ticket Trade P&L is -250,000.
+Note:
+ l Buy Ticket Total Trade P&L = (Symbol Price - Open Executed Rate) x Volume l Sell Ticket Total Trade P&L = - (Symbol Price - Open Executed Rate) x Volume
+ 
+Close By: The client decides to Close By the Sell ticket against the Buy tickets. MarginPlus uses 
+the open executed rate of the Sell ticket to close all tickets:
+Ticket 
+ID Side Volume Symbol Open 
+Executed Rate
+Close 
+Executed Rate
+Ticket Trade 
+P&L
+123 Close 
+Sell 100,000 AAPL 217 217 0
+456 Close 
+Buy 50,000 AAPL 220 217 -150,000
+789 Close 
+Buy 50,000 AAPL 215 217 +100,000
+Result: The Sell ticket is closed at the same rate it was opened, giving it a realized P&L of 0. 
+Because the Buy tickets are closed out using the open executed rate of the Sell ticket, their 
+realized P&Ls are -150,000 and +100,000, respectively.
+-57-
+
+MarginPlusTradeServerFeatureBooklet
+Partial Close By
+It is possible to perform a Close By using tickets that do not net to 0 volume. The process is 
+similar to a fully netted Close By, with the following differences:
+ l The Close By ticket must have a greater volume than the sum of all of the tickets it’s being 
+closed against. l MarginPlus creates a new open ticket for the remaining volume, using the open executed 
+rate of the original Close By ticket. l The new ticket has its own ticket ID, but the linked ticket ID is set to the Close By ticket’s ID.
+ 
+Scenarios 
+A Partially Netted Close By can be performed in the following scenarios:
+ l One Buy ticket against one Sell ticket l One Buy ticket against multiple Sell tickets l One Sell ticket against One Buy ticket l One Sell ticket against multiple Buy tickets 
+Profit and Loss
+Profit and Loss on Partially Netted Close By tickets follows the existing MarginPlus standards. 
+However, the final realized P&L on tickets involved in a Close By can be different than it would be 
+if they were closed individually, as the tickets in a Close By do not cross the spread. Instead, they 
+use the Close By Price rules as normal. 
+Commission and Swap Charges
+Commission and Swap Charges on Partially Netted Close By tickets follow the existing 
+MarginPlus procedures for Close By operations.
+ 
+-58-
+
+MarginPlusTradeServerFeatureBooklet
+Partial Close By Example: One Buy Ticket Against One Sell Ticket
+Before Close By: A client has two open tickets on symbol AAPL, one buy and one sell:
+Ticket 
+ID Status Side Volume Symbol
+Open 
+Executed 
+Rate
+Symbol 
+Price
+Ticket 
+Trade P&L
+123 Open Buy 100,000 AAPL 220 223 +300,000
+456 Open Sell 50,000 AAPL 215 225 -500,000
+The client’s total Ticket Trade P&L for AAPL is -200,000.
+Note:
+ l Buy Ticket Total Trade P&L = (Symbol Price - Open Executed Rate) x Volume l Sell Ticket Total Trade P&L = - (Symbol Price - Open Executed Rate) x Volume
+Close By: The client attempts to Close By the Buy ticket against the Sell ticket. Because the Sell 
+ticket has a smaller volume than the Buy ticket, this is a Close By on partially netted tickets. 
+MarginPlus follows the standard partial close process, but uses the open executed rate of the 
+Buy ticket to close both tickets:
+Ticket 
+ID Status Side VolumeSymbol
+Open 
+Executed 
+Rate
+Symbol 
+Price
+Close 
+Executed 
+Rate
+Realized 
+Ticket 
+Trade 
+P&L
+Unrealized 
+Ticket 
+Trade P&L
+123 Closed Buy 100,000AAPL 220  220 0  
+456 Closed Sell 50,000 AAPL 215  220 -250,000 
+789 Open Buy 50,000 AAPL 220 223   +150,000
+Result: The Buy ticket is closed at the same rate it was opened, giving it a realized P&L of 0. 
+Because the Sell ticket is closed using the open executed rate of the Buy ticket, its realized P&L 
+is -250,000. MarginPlus opens a Buy ticket with the remaining volume at the open executed rate 
+of the Close By Buy ticket.
+-59-
+
+MarginPlusTradeServerFeatureBooklet
+Stop Out
+Stop Out events can be configured to automatically close Open tickets to raise a MarginPlus 
+account’s margin level. Stop Out events occur when the account’s margin level is lower than or 
+equal to the Stop Out Level Percentage, an administrator-managed setting in the Account 
+Groups settings. 
+Account Groups settings have two columns for Stop Out configuration:
+ l Stop Out Level Percentage l Skip Stop Out Event 
+Both columns relate to a Stop Out event. 
+Stop Out Level Percentage 
+Use the Stop Out Level Percentage column to assign an auto-liquidation level for your 
+MarginPlus accounts.
+If an account’s margin level is equal to or lower than this percentage, MarginPlus triggers a Stop 
+Out event. 
+Skip Stop Out 
+If enabled, the Hub ignores the Stop Out process for accounts in this Account Group.
+ 
+Stop Out Event
+The Stop Out Event initiates the following process to identify which tickets to close.
+-60-
+
+MarginPlusTradeServerFeatureBooklet
+-61-
+
+MarginPlusTradeServerFeatureBooklet
+Important: 
+ l While a Stop Out event is active, no orders can be placed. l If a symbol’s Trade Session is closed when an account enters Stop Out, its tickets are 
+skipped during the selection of tickets to close. However, if the account remains in Stop 
+Out when the Trade Session reopens, those tickets are eligible for closure.
+-62-
+
+MarginPlusTradeServerFeatureBooklet
+Dividends
+You can issue dividends on Open MarginPlus tickets using the existing Hub Corporate Actions 
+system. These dividends are displayed in the MarginPlus Ledger tile. 
+The following fields are required to initiate a dividend that applies to MarginPlus tickets:
+ l Issue Per (Must be set to Taker Entity) l Taker Entity (Must be set to the Taker Entity that the MarginPlus quote stream is 
+connected to) l Symbol l Short Value (per unit) l Long Value (per unit) l Currency l Send to Takers (Must be enabled) 
+The following fields can be added in the CFD Dividend window, but are not required: 
+ l Comment l Schedule for Later l Scheduled Action Date and Time 
+Note: Dividends can only be applied to Open tickets.
+Tip: To learn more about the Hub Corporate Actions system, see the Hub Online Help on the 
+oneZero client portal. 
+ 
+Dividends in the Ledger
+When a dividend is issued, MarginPlus creates an entry in the ledger with a type of CFD_
+Dividend. The ledger can be filtered by Type to view only CFD Dividends that have been issued.
+Important: Dividends are calculated in the currency specified in the Dividend input window in 
+the Hub. They are then immediately converted into the MarginPlus account currency before 
+being written to the ledger.
+-63-
+
+MarginPlusTradeServerFeatureBooklet
+Splits and Reverse Splits
+You can initiate splits and reverse splits for MarginPlus tickets in your Hub by using the Hub 
+Corporate Actions system. These splits affect your clients’ MarginPlus tickets on the selected 
+symbol. 
+Definitions: Split and Reverse Split 
+Split: A split is the process of increasing the number of shares of a symbol while proportionally 
+decreasing the price of each share. 
+Reverse Split: A reverse split is the process of decreasing the number of shares of a symbol 
+while proportionally increasing the price of each share. 
+To open the CFD Split window in the Hub: 
+ 1. Open the Corporate Actions tile.
+ 2. Click Split. 
+Result: The CFD Split window opens.
+The following fields are required to initiate a split that applies to MarginPlus tickets:
+ l Symbol l Initial Shares l Resulting Shares l Comment l Send to Takers (Must be enabled) l Taker Entity (Must be set to the Taker Entity that the MarginPlus quote stream is 
+connected to)
+The following fields can be added to a split, but are not required:
+ l Pre-Split Price l Post-Split Price l Liquidate Fractional Shares l Schedule for Later l Scheduled Action Date and Time (UTC)
+Profit and Loss & Margin Level
+Though there may be small differences due to rounding, P&L and margin level are unchanged 
+during the split or reverse split process.
+ 
+-64-
+
+MarginPlusTradeServerFeatureBooklet
+Deriving Volume and Price for Splits and Reverse Splits
+Post-Split Volume
+The Hub uses the following formula and the values set by the client to calculate the post-
+split/reverse split volume:
+ l Post-Split/Reverse Split Volume = Pre-Split Volume x (Resulting Shares/Initial Shares)
+ 
+Pre- and Post-Split Price
+The Hub uses the following formulas and any values set by the client to calculate the pre- and 
+post-split/reverse split prices:
+ l If both Pre- and Post-Split Price are set by the client, MarginPlus uses those values. l If neither Pre- or Post-Split Price is set by the client, MarginPlus uses the following 
+formulas: l Pre-Split Price = The last price received by the Hub on the symbol l Post-Split Price = Pre-Split Price x (Resulting Shares/Initial Shares) l If Pre-Split Price is set by the client and Post-Split Price is not, MarginPlus uses the client’s 
+value for Pre-Split Price and the formula above for Post-Split Price. l If Post-Split Price is set by the client and Pre-Split Price is not, MarginPlus uses the client’s 
+value for Post-Split Price and the following formula for Pre-Split Price: l Pre-Split Price with Post Split Price set by the client = Post-Split Price ÷ 
+(Resulting Shares/Initial Shares)
+ 
+-65-
+
+MarginPlusTradeServerFeatureBooklet
+Ticket Statuses for Splits
+Open
+MarginPlus tickets must be in an Open state for a split or reverse split to be applied. The Open 
+ticket is closed at the pre-split price, and a new Open ticket is created at the post-split volume 
+and post-split price.
+ l Commission and Swap Charges are realized on the original ticket. The new Open ticket 
+starts with 0 commission and 0 swap charge. l Stop Loss and Take Profit Rates are not carried over to the new ticket.
+ 
+Pending
+If a ticket is in a Pending state when MarginPlus receives the split or reverse split, no split or 
+reverse split is applied. The Pending ticket’s status changes to Canceled Open and MarginPlus 
+leaves a comment noting that a split was the reason for cancellation.
+ 
+Activating Open
+If a ticket is in an Activating Open state when MarginPlus receives the split or reverse split, no 
+split or reverse split is applied. MarginPlus sends a cancel order to the Broker Hub and the 
+ticket’s status changes to Canceled Open. If MarginPlus receives a fill on the cancelled ticket, 
+the fill is treated as an out-trade.
+Note: It is very unlikely for this scenario to occur.
+ 
+Activating Close
+If a ticket is in an Activating Close state when MarginPlus receives the split or reverse split, the 
+ticket is split as if it were an Open ticket. MarginPlus sends a cancel order to the Broker Hub for 
+the Close request. If MarginPlus receives a fill on the closed pre-split ticket, the fill is treated as 
+an out-trade.
+Note: It is very unlikely for this scenario to occur.
+ 
+-66-
+
+MarginPlusTradeServerFeatureBooklet
+Liquidate Fractional Shares
+If the Liquidate Fractional Shares setting is enabled when configuring a split in the Hub 
+Corporate Actions CFD Split system, MarginPlus liquidates fractional shares by rounding the 
+post-split volume down.
+The liquidated fractional volume is then converted to cash using the following formula:
+ l Cash Conversion: Fractional Volume x Post Split Price
+MarginPlus converts this cash into the MarginPlus Account Currency and posts it to the ledger 
+on a per-ticket basis. It also adds a comment on the cash ledger entry with details on the split.
+If the setting is disabled, any fractional shares involved in the split use the following rounding 
+rules:
+ l 0 to 0.4 are rounded down l 0.5 to 1 are rounded up
+-67-
+
+MarginPlusTradeServerFeatureBooklet
+Splits Examples
+Example 1: MarginPlus Stock Split
+Pre-Split: A client has two Open tickets on symbol AAPL:
+Ticket 
+ID Status Side Volume Symbol
+Open 
+Executed 
+Rate
+Symbol 
+Price
+Ticket 
+Trade P&L
+123 Open Buy 1,000 AAPL 100 120 +20,000
+456 Open Buy 2,000 AAPL 100 120 +40,000
+Split: Apple issues a stock split with a split ratio of 2:1, meaning the holder receives two shares 
+for every one pre-split share held. The MarginPlus Administrator sets the following values in the 
+Hub Corporate Actions CFD Split system to process the split:
+ l Inital Shares: 1 l Resulting Shares: 2 l Pre Split Price: $120 l Post Split Price: $60
+ 
+The Ticket Log shows the results of the split:
+Ticket 
+ID Status Side VolumeSymbol
+Open 
+Executed 
+Rate
+Close 
+Executed 
+Rate
+Symbol 
+Price
+Ticket 
+Trade 
+P&L
+123 ClosedBuy 1,000 AAPL 100 120 120 +20,000
+456 ClosedBuy 2,000 AAPL 100 120 120 +40,000
+789 Open Buy 2,000 AAPL 60  60 0
+495 Open Buy 4,000 AAPL 60  60 0
+Result: MarginPlus closes the two Open tickets and opens two new tickets with the split applied. 
+Ticket 789 is the result of the split on Ticket 123, and Ticket 495 is the result of the split on Ticket 
+456.
+Profit and Loss & Margin Level: Profit and Loss and Margin Level do not inherently change 
+after a split, but there may be small changes due to rounding or market movement.
+ 
+-68-
+
+MarginPlusTradeServerFeatureBooklet
+Example 2: MarginPlus Reverse Stock Split without Liquidation of 
+Fractional Shares
+Pre-Split: A client has two Open tickets on symbol AAPL:
+Ticket 
+ID Status Side Volume Symbol
+Open 
+Executed 
+Rate
+Symbol 
+Price
+Ticket 
+Trade P&L
+123 Open Buy 1,000 AAPL 100 120 +20,000
+456 Open Buy 2,500 AAPL 100 120 +50,000
+Reverse Split: Apple issues a reverse stock split with a split ratio of 1:3, meaning the holder 
+receives one share for every three pre-split shares held. The MarginPlus Administrator sets the 
+following values in the Hub Corporate Actions CFD Split system to process the split:
+ l Inital Shares: 3 l Resulting Shares: 1 l Pre Split Price: $120 l Post Split Price: $360
+ 
+The Ticket Log shows the results of the split:
+Ticket 
+ID Status Side VolumeSymbol
+Open 
+Executed 
+Rate
+Close 
+Executed 
+Rate
+Symbol 
+Price
+Ticket 
+Trade 
+P&L
+123 ClosedBuy 1,000 AAPL 100 120 120 +20,000
+456 ClosedBuy 2,500 AAPL 100 120 120 +50,000
+789 Open Buy 333 AAPL 360  360 0
+495 Open Buy 833 AAPL 360  360 0
+Result: MarginPlus closes the two Open tickets and creates two new Open tickets with the 
+reverse split applied. Ticket 789 is the result of the reverse split on Ticket 123, and Ticket 495 is 
+the result of the reverse split on Ticket 456. The post-split volume of Ticket 123 is 333.33, but 
+because the reverse split did not include Liquidation of Fractional Shares, the 0.33 is rounded 
+down. The same logic applies to Ticket 789.
+Profit and Loss & Margin Level: Profit and Loss and Margin Level do not inherently change 
+after a reverse split, but there may be small changes due to rounding or market movement.
+-69-
+
+MarginPlusTradeServerFeatureBooklet
+ 
+Example 3: MarginPlus Reverse Stock Split with Liquidation of 
+Fractional Shares
+Pre-Split: A client has two Open tickets on symbol AAPL:
+Ticket 
+ID Status Side Volume Symbol
+Open 
+Executed 
+Rate
+Symbol 
+Price
+Ticket 
+Trade P&L
+123 Open Buy 1,000 AAPL 100 120 +20,000
+456 Open Buy 2,500 AAPL 100 120 +50,000
+Reverse Split: Apple issues a reverse stock split with a split ratio of 1:3, meaning the holder 
+receives one share for every three pre-split shares held. The MarginPlus Administrator sets the 
+following values in the Hub Corporate Actions CFD Split system to process the split:
+ l Inital Shares: 3 l Resulting Shares: 1 l Pre Split Price: $120 l Post Split Price: $360 l Liquidate Fractional Shares: Enabled
+ 
+The Ticket Log shows the results of the split:
+Ticket 
+ID Status Side VolumeSymbol
+Open 
+Executed 
+Rate
+Close 
+Executed 
+Rate
+Symbol 
+Price
+Ticket 
+Trade 
+P&L
+123 ClosedBuy 1,000 AAPL 100 120 120 +20,000
+456 ClosedBuy 2,500 AAPL 100 120 120 +50,000
+789 Open Buy 333 AAPL 360  360 0
+495 Open Buy 833 AAPL 360  360 0
+Liquidation of Fractional Shares: Using the liquidation of fractional shares formula, MarginPlus 
+calculates the post-split volume as follows:
+ l Ticket 123: 1000 x (1/3) = 333.33 l Ticket 456: 2500 x (1/3) = 833.33
+-70-
+
+MarginPlusTradeServerFeatureBooklet
+MarginPlus converts the fractional amounts of each volume to cash in the account currency, 
+using the post-split price:
+ l 0.33 x 360 = $118.80 for each ticket
+MarginPlus posts two cash ledger entries for $118.80, one for each ticket, with a note that they 
+resulted from fractional liquidation on a reverse split.
+ 
+Result: MarginPlus closes the two Open tickets and creates two new Open tickets with the 
+reverse split applied. Ticket 789 is the result of the reverse split on Ticket 123, and Ticket 495 is 
+the result of Ticket 456.
+Profit and Loss & Margin Level: Profit and Loss and Margin Level do not inherently change 
+after a split, but there may be small changes due to rounding or market movement.
+-71-
+
+MarginPlusTradeServerFeatureBooklet
+Quote and Trade Session Times
+You can configure Quote and Trade session times for MarginPlus symbols using Session 
+Profiles, which are available in the standard oneZero Hub. 
+Tip: To learn more about Session Profiles, see the Hub Online Help on the oneZero client portal.
+ 
+Ticket Behavior Outside Trade Session Hours 
+Some ticket behavior is affected while the trade session is closed. MarginPlus Hubs handle each 
+scenario as follows: 
+The following actions are rejected:
+ l New market tickets l Close attempts l New Stop Limit tickets 
+The following scenarios can not be activated while the trade session is closed:
+ l New Limit tickets l Existing pending Limits, Stop Limits, and Take Profit/Stop Losses on Open tickets 
+The following actions are allowed:
+ l Ticket edits l Adjustment tickets l Close By operations l Good Till Time (GTT) values expire as normal, even if the time is outside of Trade Session 
+hours. l Stop Outs 
+Note: Symbols with closed trade sessions are skipped during a Stop Out event when 
+determining which tickets are marked for closure. These skipped symbols remain part of margin 
+calculations. If the account remains in Stop Out status when the trade session opens, these 
+symbols may be marked for closure.
+-72-
+
+MarginPlusTradeServerFeatureBooklet
+Daily Cumulative Trading Limit
+To assist with risk management, the Daily Cumulative Trading Limit (DCTL) sets the maximum 
+volume from new Open tickets that an account can accumulate in a single day. The Daily 
+Cumulative Amount Used  column in the Accounts tile counts the absolute value of the tickets 
+opened in the account in the account currency, regardless of the instrument being traded. It 
+resets to 0 at the Daily Cumulative Trading Limit Reset Time. 
+If an account with an account currency of USD opens a buy ticket  with a notional value of 
+1,000,000 USD and a sell ticket with a notional value of 1,000,000 USD, those tickets count for 
+2,000,000 USD against the DCTL. The Daily Cumulative Amount Used column  shows 
+2,000,000. New Open ticket attempts that would take the Daily Cumulative Amount Used above 
+the DTCL are rejected.
+ 
+Example: Daily Cumulative Trading Limit
+You want to manage your risk and set a limit of 10,000,000 on the absolute value that accounts 
+in a certain account group can trade each day in the form of new Open tickets. The limit of 
+10,000,000 is in the account currency, in this case USD.
+ 
+Configuration: In the MarginPlus Account Groups settings, you find the account group that you 
+want to limit and do the following:
+ 1. You configure a Daily Cumulative Trading Limit of 10,000,000. 
+ l This setting limits the accounts in the account group to a total of 10,000,000 USD in 
+new Open tickets since the last DCTL reset time. 
+ 2. You configure a Daily Cumulative Trading Limit Percentage of 75%. 
+ l This setting sends an email alert when an account in the account group reaches 75% 
+of the DCTL in any given day, which in this case is 7,500,000 USD in new Open tickets.
+ 
+In the MarginPlus settings, you leave the default Daily Cumulative Trading Limit Reset Time 
+as 17:00 New York time.
+ 
+Reaching the Limit: Account 123 is in the account group with the above DCTL set.
+ 1. At 14:00 New York time, Account 123 has opened 7,500,000 USD in new Open tickets since 
+the last reset time, which was yesterday at 17:00 New York time. An alert email is sent that 
+-73-
+
+MarginPlusTradeServerFeatureBooklet
+the account has hit 75% of the DCTL.
+ 2. At 15:00 New York time, Account 123 has opened 9,500,000 USD in new Open tickets since 
+the last reset time, which was yesterday at 17:00 New York time. The Daily Cumulative 
+Amount Used is 9,500,000. The account can only open new tickets up to a value of 500,000 
+USD.
+ 3. At 16:00 New York time, Account 123 attempts to open a new ticket worth 600,000 USD. 
+Because this new Open ticket would take the Daily Cumulative Amount Used above the 
+DCTL, the new ticket attempt is rejected and receives an annotation flag specifying that it was 
+rejected due to the DCTL being breached.
+ 
+Reset Time: At 17:00 New York time, the Daily Cumulative Trading Limit Reset Time is reached. 
+The account can open another 10,000,000 USD worth of Open tickets, regardless of the current 
+volume of Open tickets. 
+ 
+Setting Up a Daily Cumulative Trading Limit 
+1. Go to the MarginPlus Account Groups settings.
+2. In a specific account group, configure a Daily Cumulative Trading Limit and a Daily 
+Cumulative Trading Limit Percentage. 
+3. The default DCTL reset time is 17:00 New York time. If you want to modify it, go to the 
+MarginPlus settings and configure the Daily Cumulative Trading Limit Reset Time.
+Result: Each account in the account group has a Daily Cumulative Trading Limit set.
+ 
+Notes: 
+ l The absolute value in the account currency of the requested volume of an Activating Open 
+ticket is calculated and added to the existing Daily Cumulative Amount Used. If this value 
+does not cause the Daily Cumulative Amount Used to breach the DCTL, the attempt to 
+open the ticket passes. If it is filled and moved to an Open status, the Daily Cumulative 
+Amount Used is updated with the filled volume of the ticket. Once the ticket is filled, the 
+volume in the account currency associated with it for the Daily Cumulative Amount Used 
+stays the same, even if the value of the ticket changes.  l If you adjust the DCTL lower than the current Daily Cumulative Amount Used, existing 
+tickets are not automatically closed. New Open tickets are rejected because they would 
+cause the Daily Cumulative Amount Used to breach the DCTL.
+-74-
+
+MarginPlusTradeServerFeatureBooklet
+ l Tickets that are rejected because they fail the DCTL limit check are moved to a Rejected 
+Open status with an annotation flag noting that the rejection was caused by the DCTL limit 
+check failing.
+ 
+Account Groups:
+ l If you move an account from one group to another, the new group's DCTL applies to the 
+account. l If the account is already over the DCTL of the new group, existing tickets are not 
+automatically closed. New attempted Open tickets are rejected because the account's 
+Daily Cumulative Amount Used is above the DCTL of the new group. l If you remove the DCTL from a group, the volume limit is infinite.
+ 
+Tickets that do not contribute to the Daily Cumulative Amount Used:
+ l Splits l Close tickets l Pending Open tickets l Tickets opened as a result of a partial fill
+ 
+-75-
+
+MarginPlusTradeServerFeatureBooklet
+Chapter 3: Monitor MarginPlus Accounts
+Once your MarginPlus account is configured, you can view and monitor your MarginPlus User 
+Accounts and Account Groups by their balance and margin level on the MarginPlus Account 
+Overview tile. You can also use the MarginPlus Ticket Log to keep track of the tickets inside the 
+MarginPlus system, and the Marginplus Ledger to track cash, credit, splits, and dividends.
+-76-
+
+MarginPlusTradeServerFeatureBooklet
+Accounts Tile
+The MarginPlus Accounts tile on the Margin dashboard shows you a breakdown of your 
+MarginPlus accounts, their balances, and their margin level. You can also add or remove credit 
+or cash from each account individually on this tile.
+To access the MarginPlus Account Overview tile:
+ 1. Open the Hub web-based application.
+ 2. Select a Margin dashboard from the sidebar.
+ 3. Click Add Tile > MarginPlus Account Overview.
+-77-
+
+MarginPlusTradeServerFeatureBooklet
+Column Description
+Status The status of the account.
+ l Offline: The client is not actively 
+using the account. l Disabled: The account has been 
+disabled via MarginPlus User 
+Accounts settings. This doesn't 
+mean the account is deleted, just 
+inactive. l Online: The client is connected 
+to the account.
+ID The account ID associated with the 
+margin account.
+Username The username on the account.
+Account Group The active Account Group used by the 
+account.
+Email The email address associated with the 
+account.
+Currency The account currency for the account.
+Cash Balance The current balance of the client's 
+margin account.
+Credit Balance The credit that has been extended to 
+the margin account.
+Equity The equity balance of the account.
+Note: Equity = Cash + Credit 
++ Unrealized PnL.
+Unrealized PnL The current unrealized profit and loss 
+of the account.
+Margin Level The current margin level of the 
+account. The margin level is impacted 
+by changes to your equity or used 
+-78-
+
+MarginPlusTradeServerFeatureBooklet
+Column Description
+margin.
+The following factors can cause your 
+margin level to drop below 100%:
+ l Increased margin requirements l Widening spreads l Swap charges l Dividend adjustments
+Note: Margin level = (Equity / Used 
+Margin) x 100.
+Daily Cumulative Amount Used The absolute value in the account 
+currency of tickets opened since the 
+last Daily Cumulative Trading Limit 
+Reset Time.
+Daily Cumulative Amount Remaining The absolute value in the account 
+currency remaining before the account 
+hits the Daily Cumulative Trading 
+Limit.
+Daily Limit Percentage Utilized The percentage of the Daily 
+Cumulative Trading Limit used by the 
+account.
+Free Margin The remaining available margin.
+ 
+Note: Free Margin = Equity - Used 
+Margin
+Credit Allows you to extend credit to or 
+withdraw it from the MarginPlus 
+Account.
+Cash Allows you to deposit cash into or 
+withdraw it from the MarginPlus 
+Account.
+Archive Archives the account. For more 
+information, see Archiving MarginPlus 
+Accounts.
+-79-
+
+MarginPlusTradeServerFeatureBooklet
+MarginPlus Ticket Log
+The MarginPlus Ticket Log shows you the tickets that are processed by MarginPlus  with date 
+and time, instrument, rates, quantities and more.
+To access the MarginPlus Ticket Log:
+ 1. Open the Hub web-based application.
+ 2. Select a Margin dashboard from the sidebar.
+ 3. Click Add Tile > MarginPlus Ticket Log.
+Notes:
+ l You can add and remove columns in the log by clicking Columns on the right side of the 
+tile.  l You can filter the log by clicking Filters.  l You can reset the filters by clicking Clear Filters at the top of the tile. l You can hover over the Ticket ID to see a pop-up with all ticket information. l You can search the tile by Account ID and email using the dropdown on the upper right. 
+Modifying Tickets in the Ticket Log
+A MarginPlus administrator can modify certain parameters on tickets. These changes can be 
+made over REST or in the MarginPlus Ticket Log. Permissions: The MarginPlus Ticket 
+Operation permission must be enabled for the administrator account in the User Permission 
+Settings.
+Close/Delete
+An administrator with the MarginPlus Ticket Operation permission enabled can close or delete 
+tickets directly in the Ticket Log.
+ l Click Close to close an Open ticket. MarginPlus follows the same process as if the ticket 
+was closed by a client. l Click Delete to delete a Pending ticket.
+ 
+-80-
+
+MarginPlusTradeServerFeatureBooklet
+Edit
+Click Edit on a ticket to open the Edit MarginPlus Ticket window. The following fields can be 
+modified:
+Open Ticket:
+• Take Profit Price
+• Take Profit Volume
+• Take Profit GTT
+• Stop Loss Price
+• Stop Loss Volume
+• Stop Loss GTT
+ 
+Pending Ticket:
+• Volume
+• Limit Price
+• Stop Price
+• Take Profit Price
+• Take Profit Volume
+• Take Profit GTT
+• Stop Loss Price
+• Stop Loss Volume
+• Stop Loss GTT
+ 
+To learn more about performing these edits via REST, see the REST API section of the oneZero 
+client portal.
+ 
+-81-
+
+MarginPlusTradeServerFeatureBooklet
+Add Adjustments
+As a MarginPlus Administrator, you can make adjustments to an account. Adjustments usually 
+serve to rectify actions that have already been completed in MarginPlus, in order to align the 
+client’s account with the MarginPlus system. 
+For example, if a client reports an issue with opening or closing a ticket, you can  use an 
+adjustment to correct the error. 
+MarginPlus supports two types of adjustments: 
+ l An open adjustment creates a new Open ticket.  l A close adjustment closes an existing Open ticket. 
+MarginPlus Ticket Log Permissions: The MarginPlus Ticket Operation permission must be 
+enabled for the administrator account in the User Permission Settings. 
+Important: These adjustments are reflected in the database within the MarginPlus system. They 
+do not initiate any executions to a Broker Hub. 
+For more information on MarginPlus Adjustments, see the MarginPlus User Guide on the client 
+portal.
+-82-
+
+MarginPlusTradeServerFeatureBooklet
+Column Description
+Ticket ID The ticket ID provided by MarginPlus.
+Time Received The time at which the Hub received the 
+ticket. 
+Time Opened The time at which the ticket was 
+opened.
+Time Closed The time at which the ticket was 
+closed.
+Login The Account ID of the client placing the 
+order. 
+Symbol The symbol that the client is trading.
+Side The side of the ticket, either buy or sell.
+Note: This side refers to the Open 
+ticket. If the open is a buy and the 
+close is a sell, this field remains Buy 
+through the life of the ticket.
+Order Type The type of the order, either market or 
+limit.
+Status The current status of the ticket in the 
+Hub.
+Annotation Flags The annotation flags on the ticket. 
+Open Executed Rate The rate used to fill an Open ticket.
+Volume The volume of the ticket.
+Close Executed Rate The rate used to close the ticket.
+Take Profit Rate The Take Profit rate provided on the 
+ticket. 
+Take Profit Slippage Tolerance The Taker Profit Slippage Tolerance 
+provided on the ticket.
+-83-
+
+MarginPlusTradeServerFeatureBooklet
+Column Description
+Stop Loss Rate The Stop Loss rate provided on the 
+ticket.
+Trailing Stop Loss Distance The Trailing Stop Loss Distance 
+provided on the ticket.
+Limit Price For limit orders, the limit price provided 
+on the ticket.
+Stop Price For stop limit orders, the Stop Price 
+provided on the ticket.
+GTT Open The Good Till Time provided by the 
+client. If the ticket reaches this time 
+without being filled, it is canceled.
+Take Profit Volume The Take Profit Volume provided on 
+the ticket.
+Take Profit GTT The Take Profit Good Till Time 
+provided on the ticket.
+Stop Loss Volume The Stop Loss Volume provided on the 
+ticket.
+Stop Loss GTT The Stop Loss Good Till Time provided 
+on the ticket.
+Symbol Price The current price of the symbol.
+Ticket Trade P&L The unrealized profit and loss for the 
+ticket.
+Swap Charge The swap charges for the ticket.
+Commission The commission charges for the ticket.
+Comment Additional details about the ticket.
+Edit Edit the ticket.
+Close Close the ticket. 
+-84-
+
+MarginPlusTradeServerFeatureBooklet
+Performing Ticket Actions on Behalf of a Client
+A MarginPlus administrator can perform the same actions as a client, using REST API instead of 
+the Client Gateway. Some of these actions are available in the Hub MarginPlus Ticket Log. 
+MarginPlus notes all broker activity in the Hub logs, and adds annotation flags to any tickets 
+opened or closed by the broker.
+Permissions: In order to allow an administrator account to act on behalf of a client, enable the 
+MarginPlus Ticket Operation permission in the User Permission Settings. This permission also 
+makes the Close/ Delete and Edit options in the Ticket Log available to the administrator 
+account. 
+Note: REST Specification 
+To learn about performing these actions and more via REST, see the REST API section of the 
+oneZero client portal.
+ 
+Close/Delete
+An administrator with the MarginPlus Ticket Operation permission enabled can close or delete 
+tickets directly in the Ticket Log.
+ l Click Close to close an Open ticket. MarginPlus follows the same process as if the ticket 
+was closed by a client. l To close multiple tickets at once, click the checkbox next to each ticket, then click 
+Close Selected Tickets. l Click Delete to delete a Pending ticket. 
+ 
+-85-
+
+MarginPlusTradeServerFeatureBooklet
+Edit
+Click Edit on a ticket to open the Edit MarginPlus Ticket window. The following fields can be 
+modified:
+Open Ticket:
+ l Take Profit Rate l Take Profit Volume l Take Profit GTT l Stop Loss Rate l Stop Loss Volume l Stop Loss GTT l Take Profit Slippage Tolerance l Trailing Stop Loss Distance
+Pending Ticket:
+ l Volume l Limit Price l Stop Price l Take Profit Rate l Stop Loss Rate l Take Profit Slippage Tolerance l Trailing Stop Loss Distance
+-86-
+
+MarginPlusTradeServerFeatureBooklet
+Adjustments
+As a MarginPlus Administrator, you can create adjustment entries in the Ticket Log that open 
+new tickets or close Open tickets. Adjustments ensure that you can align a client’s Margin 
+account with the MarginPlus system.
+For example, if a client reports an issue with opening or closing a ticket, you can use an 
+adjustment to correct the error. 
+MarginPlus supports two types of adjustments:
+ l An Open Adjustment creates a new Open ticket. l A Close Adjustment closes an existing Open ticket. 
+Important: Adjustments are database entries within the MarginPlus system. They do not initiate 
+any executions to a Broker Hub.
+ 
+Permissions: In order to allow an administrator account to use adjustments, enable the 
+MarginPlus Ticket Operation permission in the User Permission Settings.
+ 
+To open the Adjustments window:
+ 1. Navigate to the MarginPlus Ticket Log.
+ 2. Click Add Adjustments on the top right.
+Note: REST Specification
+To learn more about performing adjustments via REST, see the REST API section of the 
+oneZero client portal.
+ 
+Performing an Open Adjustment
+ 1. Navigate to the MarginPlus Ticket Log.
+ 2. Click Add Adjustment to open the MarginPlus Adjustment window.
+ 3. Set Adjustment Type to Open.
+ 4. Enter the following information and click Submit:
+Field Description
+Account ID The Account ID of the MarginPlus account that the new ticket is applied to.
+-87-
+
+MarginPlusTradeServerFeatureBooklet
+Field Description
+Symbol The symbol to be used for the new ticket.
+Side
+The side of the new ticket, either Buy or Sell.
+Note: This side refers to the open ticket. If the Open is a buy and the Close is a 
+sell, this field remains Buy through the life of the ticket. 
+Open Price The price at which the new ticket opens.
+Volume The volume of the new ticket.
+Take Profit 
+Rate
+The Take Profit Rate on the new ticket. This field is optional.
+Note: The validation rules still apply to a Take Profit Rate added to an open 
+adjustment.
+Stop Loss 
+Rate
+The Stop Loss Rate on the new ticket. This field is optional.
+Note: The validation rules still apply to a Stop Loss Rate added to an open 
+adjustment. 
+Commission 
+Charge The commission charge applied to the new ticket. This field is optional.
+Swap ChargeThe swap charge applied to the new ticket. This field is optional.
+Comment Any additional information about the ticket. This field is optional. 
+Notes:
+ l MarginPlus performs a margin check before a new ticket is opened by an open adjustment. l All tickets created by open adjustments have an order type of Market. 
+ 
+Performing a Close Adjustment
+ 1. Navigate to the MarginPlus Ticket Log.
+ 2. Click Add Adjustment to open the MarginPlus Adjustment window.
+ 3. Set Adjustment Type to Close.
+ 4. Enter the following information and click Submit:
+Field Description
+Account ID The ID of the account that the adjustment is applied to.
+Ticket ID The ID of the ticket that you are closing.
+-88-
+
+MarginPlusTradeServerFeatureBooklet
+Field Description
+Close Price The price at which the ticket is closed.
+Comment Any additional information about the ticket. This field is optional.
+Result: The ticket is closed at the Close Price. The Audit Log includes a note that the ticket was 
+closed by the broker using a close adjustment. 
+-89-
+
+MarginPlusTradeServerFeatureBooklet
+Ledger
+The MarginPlus Ledger tile shows you the account activity for one MarginPlus client account at a 
+time, for review or audit. 
+To access the MarginPlus Ledger tile:
+ 1. Open the Hub web-based application.
+ 2. Select a Margin dashboard from the sidebar.
+ 3. Click Add Tile > MarginPlus Ledger.
+Notes: 
+ l You can filter the ledger by the Linked Record ID, Timestamp, Type, Amount, and 
+Currency Code columns. l You can reset all filters by clicking Clear Filters at the top of the tile.
+-90-
+
+MarginPlusTradeServerFeatureBooklet
+Element Description
+ID A unique identifier for each ledger entry.
+Linked Record ID A reference to a related trade or other account-related activity tied to 
+the ledger entry.
+Timestamp The exact date and time in UTC when the ledger entry was created 
+or updated.
+Type The type of transaction.
+Options:
+ l Cash l Credit l CFD Dividend l CFD Split Fractional Share Liquidation
+Amount The monetary value associated with the transaction. This field can 
+display the amount deposited, the amount withdrawn, or any other 
+value that changes the account balance.
+Currency Code The currency in which the transaction is processed.
+Conversion Rate The conversion rate applied to the transaction, if it involves currency 
+conversion. 
+Comment Additional details about the transaction.
+Broker Comment Internal details about the transaction that are not exposed to the end 
+client.
+-91-
+
+MarginPlusTradeServerFeatureBooklet
+-92-
+
+MarginPlusTradeServerFeatureBooklet
+Filters
+You can use filters to filter and sort the MarginPlus Ticket Log and MarginPlus Ledger. 
+To filter, click the Filters tab on the Ticket Log or Ledger tile. 
+To sort a column, click the arrow on each column.
+As the Hub administrator, you can filter and sort the Ticket Log by the following columns:
+ l Login l Time Opened l Time Closed l Symbol l Status l Side l Volume l Price l Order Type
+-93-
+
+MarginPlusTradeServerFeatureBooklet
+Archiving MarginPlus Accounts
+You can archive a MarginPlus account using the MarginPlus Accounts tile. Click Archive at the 
+right side of an account row then confirm that you want to archive the account. Once you confirm, 
+the MarginPlus Trade Server archives the account.
+When you archive a MarginPlus account, it is no longer active in the MarginPlus Trade Server. 
+The account can’t be used to open or modify orders and positions. However, historical order and 
+position data is retained. It remains on the server in an archived state.
+Open Positions and Pending Orders
+MarginPlus accounts can only be archived if there are no current Open positions on the account. 
+Any Pending orders are canceled when an account is archived. No activity takes place in the 
+account, including logins, ledger entries, or any swaps or stop outs, since all positions are 
+closed.
+ 
+Restoring an Archived Account 
+Archived MarginPlus accounts can be restored via REST API. If the MarginPlus Hub has any 
+issues loading the restored account, the API returns an error.
+One of the errors can occur if the account belonged to an Account Group that no longer exists. If 
+this happens,  re-create the Account Group to restore the account. You can then change the 
+group if required.
+When an account is restored, it is re-linked to the User that was linked to the account when it was 
+archived. If the User no longer exists, the API returns an error.
+ l User permissions are restored when the account is restored. l Statements from the period when the account was archived do not exist. Once the account 
+is restored, statements can then be created from the time when the account is restored. l A Hub restart is not required to restore an account.
+-94-
+
+MarginPlusTradeServerFeatureBooklet
+Front-End MarginPlus Account Group Changes
+The account-group-info REST API endpoint supports etags. If the etag passed via REST 
+matches the last known etag generated by the endpoint, then the response body is empty.
+Front-end applications can poll the end point. They only receive a new body when settings have 
+changed. Please refer to REST API documentation for more information.
+-95-
+
+MarginPlusTradeServerFeatureBooklet
+MarginPlus Statements
+MarginPlus automatically generates end-user statements. Administrators can also generate 
+statements on demand in ARMS.
+Note: Any statements that are generated only pull data from the configured time period, 
+observing a 17:00 New York time end-of-day point.
+Examples:
+ l A statement generated for August 21st pulls data from August 20th at 17:00 New York time 
+to August 21st at 17:00 New York time. l A statement generated for August 21st through August 24th pulls data from August 20th at 
+17:00 New York time to August 24th at 17:00 New York time. 
+ 
+Which statements are generated automatically?
+Daily Statements are only produced if one of the following occurs during the daily statement 
+period:
+ l Ledger activity on the account l Any open or pending tickets exist in the account l Any tickets were closed
+Monthly Statements are produced every month, regardless of activity within the MarginPlus 
+account.
+For more information on on-demand MarginPlus statement generation and historical statement 
+access, see the ARMS User Guide on the Client Portal.
+-96-
+
+MarginPlusTradeServerFeatureBooklet
+Withdrawal Protection
+Withdrawal Protection is a safeguard designed to ensure that clients maintain the required 
+margin levels that are needed to support their open positions. It protects clients from 
+unintentionally breaching margin requirements, and ensures any credit facilities provided by the 
+broker remain unavailable for direct withdrawal.
+When calculating the available funds for withdrawal, any credit provided by the broker is 
+excluded from the user’s equity.
+Cash withdrawals are not allowed if:
+ l The withdrawal would cause the account’s margin level to dip below the margin call level. l The withdrawal would cause the account’s margin level to dip below 100% margin level. l The account is already below the margin call level. l Margin cannot be calculated.
+-97-

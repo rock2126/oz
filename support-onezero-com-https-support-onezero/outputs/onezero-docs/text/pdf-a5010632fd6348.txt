@@ -1,0 +1,1818 @@
+Quote Filters
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+QuoteFiltersFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Quote Filters 1
+Legal Information 2
+Table of Contents 3
+Quote Filters 5
+Benchmark Filters Overview 7
+Setting Up a Benchmark Filter 8
+Snapshot | How does the Benchmark Filter work? 13
+Use Case | Off-Market Maker 17
+Inverted Quotes Overview 18
+Setting Up an Inverted Filter 19
+Snapshot | How does the Inverted Quote Filter work? 22
+Use Case | Closest Quote 24
+Use Case | Duration 26
+Use Case | Last Quote 30
+Use Case | Strip Quote 32
+Latent Quotes Overview 34
+Setting Up a Latent Filter 35
+Snapshot | How does the Latent Filter work? 37
+Quote Filters | Logging and Recording 38
+Setting Up Recording for Filtered Quotes 39
+Daily Logging 41
+Single Maker Stream Filter Overview 42
+Setting Up a Single Maker Stream Filter 43
+Snapshot | How does a Single Maker Stream Filter work? 47
+Use Case | High Liquidity Symbol for a Single Maker Stream 48
+
+Use Case | Low Liquidity Symbol for a Single Maker Stream 50
+
+QuoteFiltersFeatureBooklet
+Quote Filters
+Quote Filtering gives you several powerful methods for protecting your Hub quote feed from off-
+market Maker quote pricing. The Quote Filtering settings allows you to fine-tune your feeds to 
+prevent bad quotes from entering Risk Management and the Taker quote books.
+Your quote filter settings are configured based on your assessment of an instrument’s price 
+behavior and a good understanding of the active markets pricing into the Hub.
+There are two four quote filter settings:
+Option Description
+Single Maker 
+Stream Filter
+ l Quotes from a single Maker can be checked against a defined moving 
+average of previously received quotes from the same Maker. l No other Makers or quotes in the system are used to check against the 
+Bid and Ask prices. l Filter settings determine the rules for calculating the moving average. l Additional filtering options can be applied to quotes that pass the primary 
+filter settings. l Bid and Ask quotes that are deactivated (or filtered out), based on the set-
+tings, are calculated into the moving average, but are rejected from Risk 
+Management pricing and Taker price feeds.
+Benchmark 
+Filter
+ l Uses a benchmark of one or more Makers for comparing the active top-
+of-book (TOB) quote to either an average or per quote within a defined 
+sample size. l A quote is deactivated when it falls outside of the benchmark parameters. l Best practice uses the benchmark filters in combination with the Single 
+Maker Stream filters, as this ensures that any off-market quotes have 
+already been deactivated prior to being included in the benchmark cal-
+culations. l Filter settings determine the sample size and method for checking 
+quotes, among others.
+Inverted Fil-
+ter
+ l Filter settings runs the inverted quotes filter first or after single maker fil-
+ters and latent filter. l Quotes removed from the inverted quote filter, push the the next best 
+quote  to the top-of-book until the spread is no longer inverted. l Filter settings determine the quote behavior, strip quote, use last quote, 
+use closest quote, or none, when an inversion is detected.
+-5-
+
+QuoteFiltersFeatureBooklet
+Option Description
+Latent Filter
+ l Compares the sent time from the Maker to the received time of the Hub. l The maker book is disabled if the difference between the two values is 
+greater than the maximum latency value of the filter.
+Definition: The moving price average, in this case, is calculated using the quotes in the Quote 
+Window; that is, the average of a specified number of historical quotes.
+Important: Quote Filtering on the Hub only checks TOB quotes. When a quote is deactivated 
+(filtered), the full book is filtered out for those Makers providing depth.
+-6-
+
+QuoteFiltersFeatureBooklet
+Benchmark Filters Overview
+You can configure multiple benchmark profiles on which to compare current quotes against one 
+or more Makers’ quotes. There are two primary quote check methods for filtering quotes: 
+ l Average, and
+ l Compare
+If you select Average, TOB quotes from the selected Makers are averaged and then compared 
+against the current quote for the mapped symbol or symbols. If the current quote is outside of the 
+specified delta, it is deactivated (or filtered). 
+If you select Compare, each incoming quote is compared to the TOB quotes of the Makers within 
+the profile, using the delta and the sample subset size. If a quote falls outside the range, it is 
+deactivated.
+-7-
+
+QuoteFiltersFeatureBooklet
+Setting Up a Benchmark Filter
+Use the Benchmark Filter settings to configure multiple profiles on which to compare current 
+incoming quotes against one or more Makers’ quotes.
+Note: Settings are arranged in a hierarchy, which means that they are executed from the top (or 
+first row) down.
+ 1. Open the Hub web-based application.
+ 2. Click Settings > Symbol Settings from the dropdown menu.
+ 3. Scroll to Benchmark Filter Configuration and expand the section.
+ 4. Configure the settings as follows:
+Settings Description
+Benchmark Profiles
+Name
+Type a unique name for the filter profile.
+Guidelines:
+ l Alphanumeric characters are supported. l Spaces are not supported.
+Maker Stream ID
+ 1. Click on the field to open the window to add the Makers that will 
+be used to create the benchmark profile for the filter.
+ 2. Select a Maker from the dropdown.
+ 3. Continue to add rows and Makers until the list is complete.
+ 4. Close the window.
+Mappings
+Maker Stream ID Select the Maker on which to create this mapping from the dropdown.
+Guideline: Regex, wildcard (*), and value are supported.
+Core Symbol
+Select a symbol from the dropdown.
+Guidelines:
+ l Used to test if the symbol matches this rule. l Regex, wildcard (*), and value are supported.
+-8-
+
+QuoteFiltersFeatureBooklet
+Settings Description
+Benchmark Profiles
+Symbol Group Path
+Select the symbol group from the dropdown.
+Guidelines:
+ l Used to further restrict symbols by their symbol group path. l Wildcard (*) is supported by itself, or within the path, e.g. 
+BAML/MAJORS/*.
+Filter Name
+Type a unique name to identify this mapping.
+Guidelines:
+ l Alphanumeric characters are supported. l Spaces are not supported.
+Enabled Select to enable benchmark quote filtering for this mapping.
+Quote Check Method
+Select the method to determine how the top-of-book (TOB) quotes 
+from the Makers in the Benchmark Profile are used:
+ l Average: Compares the current quote to the average of all 
+Makers configured in the benchmark profile. If the current quote, 
+in points or percentage, is different from the average of the 
+benchmark Makers by filter value, the quote is deactivated. l Compare:Compares the current quote against the Makers con-
+figured in the benchmark profile. The current quote is compared 
+to each benchmark Maker individually. If the current quote delta, 
+in points or percentage, is away from more than the number of 
+benchmark Makers configured in the Benchmark Maker Com-
+parison Check, the quote is deactivated.
+Filter Style
+Select the option for determining how the delta is measured:
+ l Points l Percentage
+-9-
+
+QuoteFiltersFeatureBooklet
+Settings Description
+Benchmark Profiles
+Filter Value
+Indicate the value for measuring the delta for deactivating a quote.
+ 
+Guideline: When the Filter Style is points, each point reflects a 
+change in the value of the last digit as defined per symbol in Price Pre-
+cision Decimal Places in the settings. For example 10 points applied 
+to a symbol configured with 3 precision decimal places is interpreted 
+as 0.010.
+Benchmark Profile 
+Name Select the Benchmark Profile to use for this mapping.
+-10-
+
+QuoteFiltersFeatureBooklet
+Settings Description
+Benchmark Profiles
+Benchmark Maker 
+Comparison Check
+ l Indicate the number of Makers that the current quote must be 
+within to be accepted (not deactivated. l Use when the Quote Check Method is set to Compare. l Set to 0 to have the current quote delta checked against every 
+benchmark marker currently quoting. The delta must be within 
+all of the currently quoting benchmark makers for the quote to 
+be promoted to the quotebooks. l This field is inactive if the Quote Check Method is set to Aver-
+age.
+Guidelines:
+ l The compare filter requires this many Maker’s TOB quotes to be 
+within the delta of the current quote, or else it is deactivated (or 
+filtered). l When set to 0, the current quote delta must be within all of the 
+currently quoting benchmark Makers. l The number of quoting benchmark Makers must be greater than 
+or equal to this value.
+Explanation:
+ l Benchmark Profile: Gold = 5 Maker Stream IDs l Mapping: Quote Check Method = Compare. l Benchmark Profile Name = Gold. l Value for Benchmark Maker Comparison Check must be <=5. l If value for Benchmark Maker Comparison Check > 5, the filter 
+will not work.
+Example: If the Benchmark Maker Comparison Check is set to 3 and 
+there are 5 benchmark Makers, the current quote delta much be 
+within 3 out of the 5 benchmark Makers in order to be accepted. If, 
+however, the current quote delta is within only 2 out of the 5 bench-
+mark Makers, it is deactivated.
+ 
+Reference: See the explanation and example for the Compare Quote 
+Check Method.
+-11-
+
+QuoteFiltersFeatureBooklet
+Settings Description
+Benchmark Profiles
+Deactivation 
+Alert Threshold
+Enter a value. When this number of filtered quotes exceeds this value, 
+an alert message is logged  Disable if set to "0". 
+ 
+Note:The number of filtered quote events is cumulative and only 
+resets to 0 upon restart, or if some parameter of the corresponding fil-
+ters change and the settings are applied at runtime.
+ 
+-12-
+
+QuoteFiltersFeatureBooklet
+Snapshot | How does the Benchmark Filter 
+work?
+There are two distinct settings types for Benchmark Filters. In the first, a Benchmark profile con-
+taining one or more Makers is set up. In the second, rules for Makers and symbols are con-
+figured to be used in conjunction with the profiles. Using the settings rules for a Maker, symbol or 
+group of symbols, the benchmark quote filter compares incoming quotes to the TOB quotes from 
+the sample Makers in the profile. Based on the Quote Check Method, the incoming quote is com-
+pared with either the average TOB quote or on a quote-by-quote basis.
+Average Quote Check Method
+The average of all the TOB quotes from the Makers identified in the profile is compared with the 
+incoming quote for the configured Maker, symbol, or group of symbols. When the delta for the 
+incoming quote is greater than the Filter Value, the quote is deactivated (or filtered).
+Settings Values Settings Values
+Maker Stream IDs
+ l BAML l CITI l JPMORGAN
+Quote Check Method Average
+Core Symbol GBPUSD Filter Style / Value 5 points
+Filter Name BRITS Precision Points 3
+ 
+-13-
+
+QuoteFiltersFeatureBooklet
+Result:
+ l The moving average of the three Makers for TOB quotes on GBPUSD = 1.253166. l Incoming quotes on GBPUSD from any Maker (*) are compared to the average. l When the quote is within the delta, it is accepted and passed through to Risk Management 
+and Taker quote books. l When the quote is greater than the delta (5 points), it is deactivated (filtered).
+Compare Quote Check Method
+Incoming quotes for the configured Maker, symbol, or group of symbols is compared to the TOB 
+quotes from the Makers identified in the profile. If the incoming quote is greater than the delta on 
+the number of quotes configured in the Benchmark Maker Comparison Check, it is deactivated.
+Settings Values
+Maker Stream IDs
+BAML
+CITI
+JPMORGAN
+Core Symbol USDCAD
+Filter Name FXCAD
+Quote Check Method Compare
+Filter Style / Value 5 points
+Benchmark Maker Comparison Check2
+Precision Points 3
+ 
+-14-
+
+QuoteFiltersFeatureBooklet
+Result: 
+ l Each incoming quote for USDCAD for any Maker (*) is compared to the three Makers on a 
+quote-by-quote basis. l The active quote must be within the delta (5 points) for 2 out of the 3 Makers based on the 
+Benchmark Maker Comparison Check value. l In the first example, the quote is deactivated because it was outside of the delta on 2 of the 
+3 Makers.
+-15-
+
+QuoteFiltersFeatureBooklet
+ l In the second example, the quote is accepted because it was within the delta for 3 out of 3 
+Makers.
+What happens to a deactivated quote?
+The quote is prevented from entering the quote books. The quote is still used in filter cal-
+culations; however, it cannot be traded on and is not factored into exposure or margin cal-
+culations. A quote that is deactivated due to a Single Maker Stream Filter is not factored into a 
+related Benchmark Filter.
+A deactivated quote is:
+ l used in filter calculations l not used in Risk Management calculations l not sent to Taker Streams / Takers l not able to be warehoused
+Best Practice: Include Makers in your Benchmark Profiles that have existing Single Maker 
+Stream Filters already created. This ensures that quotes on a corresponding symbol or group of 
+symbols has had off-market quotes deactivated and excluded from calculations before being 
+passed through the benchmark quote filter.
+-16-
+
+QuoteFiltersFeatureBooklet
+Use Case | Off-Market Maker
+In day-to-day trading, certain Makers can send quotes that are so far from the average that they 
+manage to greatly disrupt your multi-bank aggregate feed. This can cause you to experience 
+losses even on the most carefully managed positions. Setting up Benchmark Filters can help you 
+to mitigate large market disruptions by comparing incoming quotes with your most trusted 
+Makers.
+Example: You want to compare active quotes from Maker: M4 for the symbol AUD/USD with 
+three of your most trusted Makers. Using the Benchmark Filtering settings in the Hub, you create 
+a profile for the three Makers and map it to M4 / AUDUSD. Configure the following settings:
+Off-Market Maker Scenario
+ T1 T2 T3 T4 T5 T6 T7 T8 T9 T10
+M1 1106 1113 1112 1112 1111 1112 1105 1106 1060 1062
+M2 1107 1108 1108 1117 1110 1101 1070 1060 1062 1067
+M3 1108 1112 1112 1111 1109 1080 1060 1065 1066 1067
+M4 1109 1110 1106 1080 1060 1061 1060 1059 1062 1069
+Avg M1-
+M3 1107 1111 1111 1113 1110 1098 1078 1077 1063 1065
+Delta 3 1 5 33 50 37 18 18 1 -4
+RESUL-
+T AcceptAcceptAcceptDrop Drop Drop AcceptAcceptAcceptAccept
+Explanation: 
+Active quotes from Maker: M4 are compared to the average TOB quotes from Makers: M1 - M3. 
+During the time-slot T4, the quote from M4 differs greatly from the average with a delta of 33. 
+This causes the quote of 1080 to be deactivated. This also happens in T5 with the quote 1060 
+deactivated. However, in T7 through T8, the market begins moving in the direction of the quotes 
+shown pricing in from M4. This causes the moving average to change in response to the drop in 
+market prices for this symbol. By T9 and T10, all pricing has dropped and moved in the same dir-
+ection.
+Here we can see how the filter is able to both adapt quickly to a large price swing and to prevent 
+a larger disruption to your aggregate feed with the abrupt drop in the price.
+-17-
+
+QuoteFiltersFeatureBooklet
+Inverted Quotes Overview
+Inverted quotes occurs when the Bid price is greater than the Ask price at the top-of-book for a 
+symbol. This results in a negative spread. You can configure Inverted  filters settings to determ-
+ine when a quote should be enabled or not. This may result in the new top-of-book becoming de-
+inverted so a negative spread does not occur. When a quote is removed from the inverted quote 
+filter, the next best quote is then pushed to the top-of-book until the spread is no longer inverted. 
+Additionally, new quotes coming into the combined book may also correct a top-of-book inver-
+sion.
+-18-
+
+QuoteFiltersFeatureBooklet
+Setting Up an Inverted Filter
+You can configure multiple quote filter settings for each Maker. Use the Inverted Filter settings to 
+scan quotes and identify when the spread of the best bid/best offer is inverted.
+Settings can be applied to one core symbol or to a symbol group path to cover multiple symbols.
+Note: Settings are arranged in a hierarchy, which means that they are executed from the top (or 
+first row) down.
+To configure Inverted Book Filter Mappings:
+ 1. Open the Hub web-based application.
+ 2. Click Settings > Symbol Settings from the dropdown menu.
+ 3. Scroll to Inverted Book Filter Configuration and expand the section.
+ 4. Configure the settings as follows:
+Settings Description
+Maker Stream ID Select the Maker, on which to apply Inverted quote filtering, from 
+the dropdown.
+Core Symbol
+Select the core symbol on which to apply Inverted quote filtering, 
+from the dropdown.
+Guideline: regex and wildcard (*) are supported.
+Symbol Group Path
+Select the Symbol Group Path on which to filter.
+Guideline: Wildcard (*) is supported by itself, or within the path, 
+e.g. BAML/MAJORS/
+Filter Name
+Type a unique and descriptive name for the Inverted filter.
+Guidelines:
+ l Alphanumeric characters are supported. l Spaces are not supported.
+Enabled Select to enable Inverted quote filtering.
+-19-
+
+QuoteFiltersFeatureBooklet
+Settings Description
+Behavior
+Sets how the Hub handles quotes when an inversion is detected.
+Warning: Configuring both inverted filters and benchmark filters 
+simultaneously may impact the available liquidity in the Hub. For 
+further advice on optimal configuration of your filters, please reach 
+out to your oneZero support team.
+Options include:
+ l None: If an inversion is detected, quotes are prevented from 
+being propagated any further in the quote pipeline. . l Strip Quote:  If an inversion is detected, then both bid and 
+ask quotes are disabled. Requires at least two liquidity pro-
+viders streaming quotes for the selected core symbol. l Use Last Quote:  If an inversion is detected, the quote with 
+the oldest received time is disabled. If both sides have an 
+equal received time, both quotes are disabled. Requires at 
+least two liquidity providers streaming quotes for the selec-
+ted core symbol. l Use Closest Quote: If an inversion is detected, top-of-book 
+quotes are compared to the next available layer. The top-of-
+book quote with the greatest delta from the quote of the next 
+layer is disabled. If both sides have an equal delta, both 
+quotes are disabled. Requires at least three liquidity pro-
+viders streaming quotes for the selected core symbol; if only 
+two are active then the Strip Quote behavior is used.
+Minimum Spread Check 
+Value
+Enter a value specified in points. This is the inversion tolerance 
+that the Broker is willing to accept. An inverted spread is always 
+negative, so this is a "less than" check against the value.
+Guidelines:
+ l If the Top-of-Book spread for a quote is less than the value, 
+the quote deactivates. l Value must be '0' or less. l Only inverted quotes with a spread less than '0' are 
+checked.
+-20-
+
+QuoteFiltersFeatureBooklet
+Settings Description
+Duration
+Enter a value that sets the time period for when the Hub tracks a 
+Maker's quotes after the inversion is detected. If the Maker is 
+inverted on one side of the book, against multiple Makers on the 
+other side of the book, and is inverted for the configured time 
+period, then quotes from the Maker Stream for the core symbol 
+are disabled.
+Note: Requires a minimum of 3 liquidity providers for streaming 
+quotes for the selected symbol.
+Deactivation 
+Alert Threshold
+Enter a value to indicate the number of filtered quotes, which, 
+when exceeded, triggers an alert message.
+Guideline: Disabled if set to 0.
+-21-
+
+QuoteFiltersFeatureBooklet
+Snapshot | How does the Inverted Quote Filter 
+work?
+There are two distinct settings types for Inverted Quote Filters. In the first, an Inverted profile con-
+taining one or more Makers is set up. In the second, rules for Makers and symbols are con-
+figured to be used in conjunction with the profile.
+Using the settings rules for a Maker, symbol or group of symbols, the inverted quote filter creates 
+a combined book of all selected makers and looks at the top-of-book spread of that book and 
+determines whether or not to remove quotes based on the filter parameters.
+If the Hub detects the top-of-book quote of the combined book is inverted by more than the min-
+imum spread check value, then the book is determined to be inverted. When this occurs, there 
+are three ways the Hub can discard inverted quotes and attempt to bring the combined book 
+back into a clean state.
+Strip Quote
+Strip Quote behavior requires at least two maker streams providing quotes for the symbol being 
+analyzed. If there are not two active maker streams, the filter does not run. If the Hub detects that 
+the top-of-book quotes of the combined book are inverted, both the Bid and Ask are deactivated 
+and removed from the combined book. If the new top-of-book is also inverted, it is deactivated 
+and removed from the combined book. This process continues until the top-of-book is no longer 
+inverted or all levels have been deactivated and removed.
+Use Last Quote
+The Use Last Quote requires at least two maker streams are providing quotes for the combined 
+book. If there are not two active maker streams, the filter does not run.
+When the Hub detects an inversion at the top-of-book, it looks at the time received timestamp of 
+both the Bid and Ask and removes the quote on the side with the oldest time stamp. The filter is 
+re-run to see if the new top-of-book is still inverted and the process continues until no inversions 
+remain.
+Use Closest Quote
+Use Closest Quote requires at least three Maker streams are connected and providing quotes 
+for the deactivated book. If only two are available, the filter reverts back to the Strip Quote.
+Closest Quote compares the top-of-book quotes to the next layer in the combined book and finds 
+the price delta between the two layers. The quote on the side with the greatest delta from the 
+next layer is removed. If only two Maker streams are available, the filter then uses the Strip 
+Quote method. If the Hub detects that the top-of-book is inverted, it compares the top-of-book 
+-22-
+
+QuoteFiltersFeatureBooklet
+quotes to the next layer in the combined book and finds the price delta between those two layers. 
+The quote with the greatest delta from the next layer is removed.
+A disabled quote removed by an inversion filter  is: 
+ l not used in Risk Management calculations
+ l not sent to Taker Streams / Takers
+ l not able to be warehoused
+-23-
+
+QuoteFiltersFeatureBooklet
+Use Case | Closest Quote
+When an Inverted quote is determined, the Hub can bring the quote back into a state where the 
+top-of-book is no longer inverted. One option is to use Closest Quote. Setting up an Inverted 
+quote using Closest Quote behavior can help you to remove quotes that become inverted.
+Example: To filter inverted quotes with a minimum spread check value of 0 using Closest Quote 
+behavior, configure the following settings:
+Combined Book
+Bid 
+Mak-
+er ID
+Bid 
+Time
+Bid 
+Volum-
+e
+Bid SymbolSprea-
+d
+Laye-
+r Ask
+Ask 
+Volum-
+e
+Ask  
+Time
+Ask 
+Mak-
+er ID
+BAM-
+L
+14:45:-
+51
+750,00-
+0
+0.7512-
+7
+AUD/U-
+SD 1.0 0 0.7512-
+8
+250,00-
+0
+14:45:-
+54 CITI
+MS 14:45:-
+53
+225,00-
+0
+0.7512-
+6
+AUD/U-
+SD 3.0 1 0.7512-
+9
+450,00-
+0
+12:45:-
+51
+BAM-
+L
+CITI 14:45:-
+54
+250,00-
+0
+0.7512-
+5
+AUD/U-
+SD 5.0 2 0.7513-
+0
+300,00-
+0
+12:45:-
+52 MS
+ 
+Combined Book
+Bid 
+Mak-
+er ID
+Bid 
+Time
+Bid 
+Volum-
+e
+Bid SymbolSprea-
+d
+Laye-
+r Ask
+Ask 
+Volum-
+e
+Ask  
+Time
+Ask 
+Mak-
+er ID
+BAM-
+L
+14:45:-
+55
+750,00-
+0
+0.7513-
+1
+AUD/U-
+SD -2.0 0 0.7512-
+9
+250,00-
+0
+14:45:-
+56 CITI
+MS 14:45:-
+55
+225,00-
+0
+0.7512-
+7
+AUD/U-
+SD 9.0 1 0.7513-
+6
+450,00-
+0
+12:45:5-
+5
+BAM-
+L
+CITI 14:45:-
+56
+250,00-
+0
+0.7512-
+4
+AUD/U-
+SD 14.0 2 0.7513-
+8
+300,00-
+0
+12:45:5-
+6 MS
+ 
+-24-
+
+QuoteFiltersFeatureBooklet
+Combined Book
+Bid 
+Mak-
+er ID
+Bid 
+Time
+Bid 
+Volum-
+e
+Bid SymbolSprea-
+d
+Laye-
+r Ask
+Ask 
+Volum-
+e
+Ask  
+Time
+Ask 
+Mak-
+er ID
+BAM-
+L
+14:45:-
+55
+750,00-
+0
+0.7513-
+1
+AUD/U-
+SD 5.0 1 0.7513-
+6
+250,00-
+0
+14:45:-
+56 CITI
+MS 14:45:-
+55
+225,00-
+0
+0.7512-
+7
+AUD/U-
+SD 11.0 2 0.7513-
+8
+450,00-
+0
+12:45:-
+55
+BAM-
+L
+CITI 14:45:-
+56
+250,00-
+0
+0.7512-
+4
+AUD/U-
+SD ---      
+Explanation:
+BAML sends in a new quote: 0.75131 / 0.75136. This causes the top-of-book of the combined 
+book quotes to become inverted to -2.0 and trigger the inversion filter. The Hub compares the 
+top-of-book bid and ask quotes to the next available layer. The bid distance, which is the delta 
+between the top-of-book and next layer, is 4. The ask distance is 7. As a result, the ask quote is 
+removed because its delta is greater than the bid quote.
+-25-
+
+QuoteFiltersFeatureBooklet
+Use Case | Duration
+When an inversion filter is triggered, it blindly analyzes the quotes and disables them based on 
+the behavior settings. Duration identifies which maker is the one passing in the off-market quote. 
+The Bid and Ask price are analyzed when the Inversion filter is triggered and identifies the maker 
+supplying the quote. If the same maker is the offender multiple times over the duration, their 
+quotes are disabled until the timer expires.
+Configuring an Inverted Quote using Duration allows you to set a time period for how long the 
+Hub tracks a Makers quote after an inversion is detected. If the window expires and the Maker is 
+still providing inverted quotes, quotes for that core symbol from that maker stream will be dis-
+abled for 10 seconds.
+Note: Requires at least 3 liquidity providers streaming quotes for the selected symbol.
+Example: To filter inverted quotes with a minimum spread check value of, 0 using Strip Quote 
+behavior, and the Duration timer set to five seconds, configure the following settings:
+Combined Book
+Bid 
+Make-
+r ID
+Bid 
+Time
+Bid 
+Volum-
+e
+Bid Symbol Spre-
+ad
+Lay-
+er Ask
+Ask 
+Volum-
+e
+Ask  
+Time
+Ask 
+Mak-
+er ID
+BAM-
+L
+14:45:-
+55
+750,0-
+00
+0.751-
+33
+AUD/U-
+SD -4.0 0 0.751-
+29
+250,0-
+00
+14:45:-
+56
+CIT-
+I
+MS 14:45:5-
+5
+225,00-
+0
+0.7512-
+7
+AUD/US-
+D 3.0 1 0.751-
+30
+450,0-
+00
+12:45:-
+55 DB
+CITI 14:45:5-
+6
+250,00-
+0
+0.7512-
+4
+AUD/US-
+D 7.0 2 0.751-
+31
+300,0-
+00
+12:45:-
+56 MS
+The filter checks all inverted quotes and determines which to remove.
+The Duration Timer starts at 5 seconds.
+-26-
+
+QuoteFiltersFeatureBooklet
+Layer Check for Offending Maker
+Bid 
+Mak-
+er ID
+Bid Sym-
+bol
+Spre-
+ad Ask
+Ask 
+Mak-
+er 
+ID
+ 
+Bid 
+Mak-
+er ID
+Bid Sym-
+bol
+Spre-
+ad Ask
+Ask 
+Mak-
+er ID
+BA-
+ML
+0.751-
+33
+AUD/U-
+SD -3.0 0.751-
+30 DB  MS 0.751-
+27
+AUD/U-
+SD 2.0 0.751-
+29 CITI
+ 
+Layer Check for Offending Maker
+Bid 
+Mak-
+er 
+ID
+Bid Sym-
+bol
+Spre-
+ad
+Ask Ask
+Mak-
+er 
+ID
+ Bid 
+Mak-
+er 
+ID
+Bid Sym-
+bol
+Spre-
+ad
+Ask Ask 
+Mak-
+er 
+ID
+BAM-
+L
+0.75-
+133
+AUD/-
+USD -2.0 0.75-
+131 MS  CITI 0.75-
+124
+AUD/-
+USD 5.0 0.75-
+129 CITI
+BAML is inverted against multiple 
+Makers.  CITI pricing normally.
+Quote updates occur and the Duration Timer has 2 seconds remaining.
+Filter is triggered due to inversion at top-of-book.
+Combined Book
+Bid 
+Make-
+r ID
+Bid 
+Time
+Bid 
+Volum-
+e
+Bid Symbol Spre-
+ad
+Lay-
+er Ask
+Ask 
+Volum-
+e
+Ask  
+Time
+Ask 
+Mak-
+er ID
+BAM-
+L
+14:45:-
+58
+750,0-
+00
+0.751-
+37
+AUD/U-
+SD -6.0 0 0.751-
+31
+250,0-
+00
+14:45:-
+59 MS
+MS 14:45:5-
+9
+225,00-
+0
+0.7512-
+8
+AUD/US-
+D 7.0 1 0.751-
+35
+450,0-
+00
+14:45:-
+58
+CIT-
+I
+CITI 14:45:5-
+8
+250,00-
+0
+0.7512-
+5
+AUD/US-
+D 21.0 2 0.751-
+46
+300,0-
+00
+14:45:-
+59 DB
+ 
+-27-
+
+QuoteFiltersFeatureBooklet
+Layer Check for Offending Maker
+Bid 
+Mak-
+er 
+ID
+Bid Sym-
+bol
+Spre-
+ad Ask Ask M-
+aker ID  
+Bid 
+Mak-
+er 
+ID
+Bid Sym-
+bol
+Spre-
+ad Ask
+Ask 
+Mak-
+er 
+ID
+BA-
+ML
+0.751-
+37
+AUD/U-
+SD -2.0 0.751-
+35 CITI  MS 0.751-
+28
+AUD/U-
+SD 3.0 0.751-
+31 MS
+ 
+Layer Check for Offending Maker
+Bid 
+Mak-
+er 
+ID
+Bid Sym-
+bol
+Spre-
+ad Ask Ask M-
+aker ID  
+Bid 
+Mak-
+er 
+ID
+Bid Sym-
+bol
+Spre-
+ad Ask
+Ask 
+Mak-
+er 
+ID
+BA-
+ML
+0.751-
+37
+AUD/U-
+SD 9.0 0.751-
+46 DB  CITI 0.751-
+25
+AUD/U-
+SD 6.0 0.751-
+31 MS
+BAML remains inverted against > 1 
+Maker.  MS Pricing normally.
+The Duration Timer expires and BAML is disabled for at least 10 seconds (none, if the quotes 
+continued to cause inversions).
+Combined Book
+Bid 
+Mak-
+er ID
+Bid 
+Time
+Bid 
+Volum-
+e
+Bid SymbolSprea-
+d
+Laye-
+r Ask
+Ask 
+Volum-
+e
+Ask  
+Time
+Ask 
+Mak-
+er ID
+CITI 14:46:-
+01
+225,00-
+0
+0.7512-
+7
+AUD/U-
+SD 12.0 0 0.7514-
+0
+300,00-
+0
+14:46:-
+01 CITI
+MS 14:46:-
+00
+250,00-
+0
+0.7512-
+4
+AUD/U-
+SD 19.0 1 0.7514-
+3
+250,00-
+0
+14:46:-
+00 MS
+    AUD/U-
+SD --- 2 0.7514-
+4
+450,00-
+0
+14:46:-
+00 DB
+-28-
+
+QuoteFiltersFeatureBooklet
+Explanation:
+The top-of-book is inverted with BAML or CITI being the offending Makers. Both the Bid and Ask 
+quotes are removed and the timer is started. The Hubcompares the offending quotes to the other 
+layers and determines BAML in violation. The Hub remembers BAML as the offending Maker. A 
+quote update occurs and the top-of-book is still in violation of the filter. Both the bid / ask quotes 
+are removed. The Hub again compares the offending quotes to the other layers and determines 
+BAML is still the offending Maker. The Duration timer expires because there are no quotes from 
+BAML that show the behavior has been corrected. As a result, the quotes for AUD/USD are dis-
+abled for 10 seconds.
+-29-
+
+QuoteFiltersFeatureBooklet
+Use Case | Last Quote
+When an Inverted quote is determined, the Hub can bring the quote back into a state where the 
+top-of-book is no longer inverted. One option is to use Last Quote. Last Quote disables the quote 
+with the oldest time stamp, helping remove quotes that become inverted.
+Example:To filter inverted quotes with a minimum spread check value of 0 using Last Quote 
+behavior, configure the following settings:
+Combined Book
+Bid 
+Mak-
+er ID
+Bid 
+Time
+Bid 
+Volum-
+e
+Bid SymbolSprea-
+d
+Laye-
+r Ask
+Ask 
+Volum-
+e
+Ask  
+Time
+Ask 
+Mak-
+er ID
+BAM-
+L
+14:45:-
+51
+750,00-
+0
+0.7512-
+7
+AUD/U-
+SD 1.0 0 0.7512-
+8
+250,00-
+0
+14:45:-
+54 CITI
+MS 14:45:-
+53
+225,00-
+0
+0.7512-
+6
+AUD/U-
+SD 3.0 1 0.7512-
+9
+450,00-
+0
+12:45:-
+51
+BAM-
+L
+CITI 14:45:-
+54
+250,00-
+0
+0.7512-
+5
+AUD/U-
+SD 5.0 2 0.7513-
+0
+300,00-
+0
+12:45:-
+52 MS
+Combined Book
+Bid 
+Mak-
+er ID
+Bid 
+Time
+Bid 
+Volum-
+e
+Bid SymbolSprea-
+d
+Laye-
+r Ask
+Ask 
+Volum-
+e
+Ask  
+Time
+Ask 
+Mak-
+er ID
+BAM-
+L
+14:45:-
+55
+750,00-
+0
+0.7513-
+1
+AUD/U-
+SD -2.0 0 0.7512-
+9
+250,00-
+0
+14:45:-
+56 CITI
+MS 14:45:5-
+5
+225,00-
+0
+0.7512-
+7
+AUD/U-
+SD 9.0 1 0.7513-
+6
+450,00-
+0
+12:45:-
+55
+BAM-
+L
+CITI 14:45:5-
+6
+250,00-
+0
+0.7512-
+4
+AUD/U-
+SD 14.0 2 0.7513-
+8
+300,00-
+0
+12:45:-
+56 MS
+-30-
+
+QuoteFiltersFeatureBooklet
+Combined Book
+Bid 
+Mak-
+er ID
+Bid 
+Time
+Bid 
+Volum-
+e
+Bid SymbolSprea-
+d
+Laye-
+r Ask
+Ask 
+Volum-
+e
+Ask  
+Time
+Ask 
+Mak-
+er ID
+MS 14:45:-
+55
+225,00-
+0
+0.7512-
+7
+AUD/U-
+SD 2.0 0 0.7512-
+9
+250,00-
+0
+14:45:-
+56 CITI
+CITI 14:45:-
+56
+250,00-
+0
+0.7512-
+4
+AUD/U-
+SD 12.0 1 0.7513-
+6
+450,00-
+0
+12:45:-
+55
+BAM-
+L
+    AUD/U-
+SD --- 2 0.7513-
+3
+300,00-
+0
+14:45:-
+56 MS
+Explanation:
+BAML sends in a new quote: 0.75131 / 0.75136. This causes the top-of-book of the combined 
+book quotes to become inverted to -2.0 and trigger the inversion filter. CITI has a Received Time 
+of 14:55:56 and BAML has 14:45:55. BAML is the oldest Received Time so it is removed from 
+the combined book. This results in a new top-of-book spread of 2.0 and is no longer inverted.
+-31-
+
+QuoteFiltersFeatureBooklet
+Use Case | Strip Quote
+A Strip Quote removes both the Bid and Ask. When an Inverted quote is determined, the Hub 
+can bring the quote back into a state where the top-of-book is no longer inverted. One option is to 
+use a Strip quote which requires at least two Maker streams providing quotes for the symbol 
+that's analyzed. Setting up an Inverted Quote using Strip Quote behavior can help you to remove 
+quotes that become inverted.
+Example: You want to filter inverted quotes with a minimum spread check value of 0 using Strip 
+Quote behavior. Configure the following settings:
+Combined Book
+Bid 
+Mak-
+er ID
+Bid 
+Time
+Bid 
+Volum-
+e
+Bid SymbolSprea-
+d
+Laye-
+r Ask
+Ask 
+Volum-
+e
+Ask  
+Time
+Ask 
+Mak-
+er ID
+BAM-
+L
+14:45:-
+51
+750,00-
+0
+0.7512-
+7
+AUD/U-
+SD 1.0 0 0.7512-
+8
+250,00-
+0
+14:45:-
+54 CITI
+MS 14:45:-
+53
+225,00-
+0
+0.7512-
+6
+AUD/U-
+SD 3.0 1 0.7512-
+9
+450,00-
+0
+12:45:-
+51
+BAM-
+L
+CITI 14:45:-
+54
+250,00-
+0
+0.7512-
+5
+AUD/U-
+SD 5.0 2 0.7513-
+0
+300,00-
+0
+12:45:-
+52 MS
+Combined Book
+Bid 
+Mak-
+er ID
+Bid 
+Time
+Bid 
+Volum-
+e
+Bid SymbolSprea-
+d
+Laye-
+r Ask
+Ask 
+Volum-
+e
+Ask  
+Time
+Ask 
+Mak-
+er ID
+BAM-
+L
+14:45:-
+55
+750,00-
+0
+0.7513-
+1
+AUD/U-
+SD -2.0 0 0.7512-
+9
+250,00-
+0
+14:45:-
+56 CITI
+MS 14:45:5-
+5
+225,00-
+0
+0.7512-
+7
+AUD/U-
+SD 9.0 1 0.7513-
+6
+450,00-
+0
+12:45:5-
+5
+BAM-
+L
+CITI 14:45:5-
+6
+250,00-
+0
+0.7512-
+4
+AUD/U-
+SD 14.0 2 0.7513-
+8
+300,00-
+0
+12:45:5-
+6 MS
+-32-
+
+QuoteFiltersFeatureBooklet
+Combined Book
+Bid 
+Mak-
+er ID
+Bid 
+Time
+Bid 
+Volum-
+e
+Bid SymbolSprea-
+d
+Laye-
+r Ask
+Ask 
+Volum-
+e
+Ask  
+Time
+Ask 
+Mak-
+er ID
+MS 14:45:-
+55
+750,00-
+0
+0.7512-
+7
+AUD/U-
+SD 9.0 1 0.7513-
+6
+450,00-
+0
+14:45:-
+55
+BAM-
+L
+CITI 14:45:-
+56
+225,00-
+0
+0.7512-
+4
+AUD/U-
+SD 14.0 2 0.7513-
+8
+250,00-
+0
+12:45:-
+56 MS
+Explanation:
+BAML sends in a new quote: 0.75131 / 0.75136. This causes the top-of-book of the combined 
+book quotes to become inverted to -2.0 and trigger the inversion filter. Both the top-of-book bid 
+and ask are removed resulting in a new top-of-book quote with a spread of 9.0.
+-33-
+
+QuoteFiltersFeatureBooklet
+Latent Quotes Overview
+You can configure Latent Quote filters to remove quotes that are latent and should not be used in 
+the Hub. The Latent Quote filter compares the sent time from the Maker to the received time of 
+the Hub on a quote. If the time difference is greater than the maximum latency value of the filter, 
+then all quotes on the symbol in question are disabled from the Maker.
+-34-
+
+QuoteFiltersFeatureBooklet
+Setting Up a Latent Filter
+For each Maker, you can configure multiple quote filter settings. Settings can be applied to one 
+core symbol or to a symbol group path to cover multiple symbols. The remaining settings identify 
+the filter configuration.
+Note: Settings are arranged in a hierarchy, which means that they are executed from the top (or 
+first row) down.
+To configure Inverted Profiles:
+ 1. Open the Hub web-based application.
+ 2. Click Settings > Symbol Settings from the dropdown menu.
+ 3. Scroll to Latent Quote Filter Configuration and expand the section.
+ 4. Configure the settings as follows:
+Settings Description
+Mappings
+Maker Stream ID Select the Maker, on which to apply Latent quote filtering, from the 
+dropdown.
+Core Symbol
+Select the core symbol on which to apply Latent quote filtering, 
+from the dropdown.
+Guideline: regex and wildcard (*) are supported.
+Symbol Group Path
+Select the Symbol Group Path on which to filter.
+Guideline: Wildcard (*) is supported by itself, or within the path, 
+e.g. BAML/MAJORS/
+Filter Name
+Type a unique and descriptive name for the Latent filter.
+Guidelines:
+ l Alphanumeric characters are supported. l Spaces are not supported.
+Enabled Select to enable Latent quote filtering.
+Maximum Latency
+Determines the maximum delta value between the Sent and 
+Received time of a quote. If the delta is greater than this value, it is 
+determined to be latent and the book is disabled.
+Note: The book is only enabled once a new quote is received 
+where the delta is within the threshold.
+-35-
+
+QuoteFiltersFeatureBooklet
+Settings Description
+Deactivation Alert 
+Threshold
+Indicate the number of filtered quotes, which, when exceeded, trig-
+gers an alert message.
+Guideline: Disabled if set to 0.
+-36-
+
+QuoteFiltersFeatureBooklet
+Snapshot | How does the Latent Filter work?
+The Latent filter removes off-market quotes and limits the processing of other filters. Run first in 
+the sequence of filters, the Latent filter compares the sent time from the Maker to the received 
+time of the Hub on a quote. If this time difference is greater than the maximum latency value of 
+the filter, all quotes for that symbol are disabled from the Maker. In cases where each update in 
+the transaction has a different timestamp, the Hub computes the latency of each update and 
+uses the maximum delta as the comparison point.  
+Note: Latent filters are configured per Maker Stream ID. If a wildcard is used in the Maker Stream 
+ID, the Hub compares the latency on a per stream basis.
+A latent quote is: 
+ l not used in Risk Management calculations
+ l not sent to Taker Streams / Takers
+ l not able to be warehoused
+-37-
+
+QuoteFiltersFeatureBooklet
+Quote Filters | Logging and Recording
+There are two primary sections for logging and recording in the Quote Filtering Settings. When 
+you turn on the Daily Logging At section, your quote filtering statistics are logged based at the 
+time (UTC) you configure. Quote Filtered Recording Settings, on the other hand, enable record-
+ing of the quotes that have been deactivated (filtered) by either, or both of the Single Maker 
+Stream or Benchmark Filters.
+The ability to review the quotes that have been deactivated gives you great insight into the way in 
+which your filters are operating during your trading sessions. Armed with this information, you 
+can make adjustments to your filters as needed.
+-38-
+
+QuoteFiltersFeatureBooklet
+Setting Up Recording for Filtered Quotes
+When you turn this option on, quotes that have been deactivated by either, or both the Single 
+Maker Stream and Benchmark Filters are recorded. Use these settings to determine how, when, 
+and what to record.
+Note: Quote filtering functionality is not affected during the recording process.
+To configure Filtered Quote Recording Settings:
+ 1. Click Settings > Symbol Settings.
+ 2. Scroll to Quote Filtering Settings and expand the section.
+ 3. Scroll down to Filtered Quote Recording Settings.
+ 4. Configure the following: 
+Setting Description
+Enable Filtered Quote Recording Select to turn recording on for the indicated filters.
+File Split Size MB Indicate the maximum size of the file in megabytes 
+before it splits and starts a new file.
+File Split Interval Indicate the maximum amount of time the file can 
+continue recording before it splits into a new file.
+End of Day Split Time
+Time of Day Indicate the end of day time that guarantees all files 
+split.
+Time Zone Select the time zone for the end of day split time.
+Recording Rules
+Filter Name
+Type the name of the filter on which to record 
+filtered quotes.
+Guidelines: 
+ l Value
+ l Regex
+ l Wildcard (*)
+-39-
+
+QuoteFiltersFeatureBooklet
+Setting Description
+Enable Recording Select the checkbox to enable recording of the 
+filtered quotes for the indicated filter.
+Result: Recording rules are configured for your quote filters.
+-40-
+
+QuoteFiltersFeatureBooklet
+Daily Logging
+When you turn this option on, quote filtering statistics are logged to the database at the con-
+figured (UTC) time. Once logged, the statistics are reset.
+Note: Quote filtering functionality is not affected during the logging process.
+To configure Daily Logging settings:
+ 1. Click Settings > Symbol Settings.
+ 2. Scroll to Quote Filtering Settings and expand the section.
+ 3. Scroll down to Daily Logging At. 
+ 4. Enter the Time of Day (UTC) to begin logging.
+ 5. Select the Time Zone from the dropdown list. 
+ 6. Select the Disabling Filter Resets Quote Window History to have the quote window cleared 
+for a Single Maker Filter when it's dynamically disabled. 
+Note: The Disabling Filter Resets Quote Window History setting is in its own group.
+-41-
+
+QuoteFiltersFeatureBooklet
+Single Maker Stream Filter Overview
+The Single Maker Stream Filter is one of two powerful methods available for filtering quotes from 
+both the Risk Management and Taker quote books. Before you can take advantage of the filter, 
+you must configure the filter settings in the Hub.
+-42-
+
+QuoteFiltersFeatureBooklet
+Setting Up a Single Maker Stream Filter
+For each Maker, you can configure multiple quote filter settings. Settings can be applied to one 
+core symbol or to a symbol group path to cover multiple symbols. The remaining settings identify 
+the filter configuration.
+Note: Settings are arranged in a hierarchy, which means that they are executed from the top (or 
+first row) down.
+Symbol Group Path Hierarchy
+The symbol USD/MXN is included in the symbol group: BAMLMinors.
+To apply a filter to USD/MXN independent of the filter applied to the BAMLMinors group, a filter 
+was configured for BAMLPESO and arranged before the filter for BAMLMinors in the settings
+Configure Single Maker Quote Filter Settings
+ 1. Open the Hub web-based application.
+ 2. Click Settings > Symbol Settings from the dropdown menu.
+ 3. Scroll to Quote Filtering Settings and expand the section.
+ 4. Configure the settings as follows: 
+Setting Description
+Maker 
+Stream ID Select the Maker, on which to apply quote filtering, from the dropdown.
+Core Symbol
+Select the core symbol on which to apply quote filtering, from the drop-
+down.
+Guideline: regex and wildcard (*) are supported.
+Symbol 
+Group Path
+Select the Symbol Group Path on which to filter.
+Guideline: Wildcard (*) is supported by itself, or within the path, e.g. 
+BAML/MAJORS/*.
+Filter Name
+Type a unique and descriptive name for the filter.
+Guidelines:
+ l Alphanumeric characters are supported.
+ l Spaces are not supported.
+-43-
+
+QuoteFiltersFeatureBooklet
+Setting Description
+Enabled Select to enable quote filtering.
+Filter Style
+Select the option for determining how the delta is measured:
+ l Points: Current quotes are compared to the moving average based 
+on points.
+ l Percentage: Current quotes are compared to the moving average 
+based on a percentage.
+Filter Value
+Indicate the numeric value for measuring the delta for deactivating a 
+quote.
+Guideline: When the Filter Style is points, each point reflects a change in 
+the value of the last digit as defined per symbol in Price Precision Decimal 
+Places in the settings. For example 10 points applied to a symbol con-
+figured with 3 precision decimal places is interpreted as 0.010.
+Example: The Filter Style is points and the value = 10. When the moving 
+average is calculated, based on the quotes currently residing in the quote 
+window, any quote with a delta > 10 points is deactivated.
+Example: The Filter Style is set to percentage and the value = 5. Based on 
+the moving average, any quote with a delta > 5% is deactivated.
+Quote Win-
+dow
+ l Indicate the maximum number of quotes on which to calculate the 
+moving average.
+ l Quotes are not compared to the moving average until the window is 
+full.
+ l As quotes come into full window, the oldest quote is removed.
+Guideline: A minimum value of 2 is required with a maximum of 200 
+quotes.
+-44-
+
+QuoteFiltersFeatureBooklet
+Setting Description
+Max Age of 
+Quote
+Indicate the time in milliseconds to specify how long a quote can remain 
+active in the quote window.
+A quote is removed from the quote window when it reaches the max age; 
+however, it is not removed from the Taker Stream.
+Note: High liquidity instruments may not require a value as quotes come 
+into the Hub with great frequency; however, lower liquidity instruments can 
+benefit from placing a value to avoid retaining stale quotes in the moving 
+average.
+Deactivation 
+Alert 
+Threshold
+Indicate the number of filtered quotes, which, when exceeded, triggers an 
+alert message.
+Guideline: Disabled if set to 0.
+One-Sided 
+Quote Fil-
+tering
+ l Select to deactivate TOB one-sided quotes (bid or ask).
+ l One-sided quotes are deactivated whether they received that way, 
+or if only one side was accepted after having gone through the 
+primary filter.
+ l Impacts TOB quotes.
+-45-
+
+QuoteFiltersFeatureBooklet
+Setting Description
+Minimum / 
+Maximum 
+Spread 
+Range
+ l Indicate a minimum and/or maximum spread range in points.
+ l If the TOB spread for a quote is less than the minimum value, the 
+quote is deactivated.
+ l If the TOB spread for a quote is greater than the maximum value, the 
+quote is deactivated.
+ l Leave field or fields blank to disable.
+Guideline:
+ l You can enable or disable one or both fields.
+ l Once quotes have passed through the primary filter, accepted 
+quotes can have additional filtering options applied, including the test 
+for both minimum and maximum spread ranges.
+ l Quotes that are deactivated after passing through the primary filter 
+are not subjected to the spread ranges.
+ 
+Maximum 
+Spread 
+Range Should 
+Test All Lay-
+ers
+Select the checkbox to enable test.
+Explanation: When enabled, all the layers of the quote book are tested to 
+see if the Maximum Spread Range has been exceeded. When quotes 
+within a layer have exceeded the range, they are deactivated.
+Note: The Maximum Spread Range field must have a value for this filter to 
+work.
+-46-
+
+QuoteFiltersFeatureBooklet
+Snapshot | How does a Single Maker Stream Fil-
+ter work?
+The primary Quote Filtering settings for a Single Maker Stream identify the symbol or symbols on 
+which to filter incoming quotes to the Hub. The filter is based on the moving average of the 
+quotes contained in the quote window. When a quote enters the Hub and is greater than the 
+points or percentage delta, it is deactivated.
+Quotes that pass through the primary filter settings can have additional filtering options applied 
+including one-sided quote deactivation, which deactivates the TOB quote if only the bid or ask 
+side of the quote is accepted. Further, the accepted quote can be tested against the specified 
+minimum and maximum spread ranges. If the TOB spread for a quote is less than the minimum 
+value or greater than the maximum value, the quote is deactivated.
+A deactivated quote is still averaged in with the other quotes. This ensures that the filter will 
+adapt to market movement—as an outlier quote can be indicative of either gradual or abrupt 
+movement in pricing.
+What happens to a deactivated quote?
+The quote is prevented from entering the quote books. The quote is still used in filter cal-
+culations; however, it cannot be traded on and is not factored into exposure or margin cal-
+culations. A quote that is deactivated due to a Single Maker Filter is not factored into a related 
+Benchmark Filter.
+A deactivated quote is: 
+ l used in filter calculations
+ l not used in Risk Management calculations
+ l not sent to Taker Streams / Takers
+ l not able to be warehoused
+-47-
+
+QuoteFiltersFeatureBooklet
+Use Case | High Liquidity Symbol for a Single 
+Maker Stream
+When looking at historical pricing in your quote books, you see a troubling trend with a Maker 
+occasionally sending off-market quotes on some high-liquidity symbols. You want to be able to fil-
+ter the bad quotes out of the Taker pricing feed. This is the perfect opportunity to use quote fil-
+tering on the Hub.
+Example: You want to filter out off-market quotes from BAML on the symbol CFD.1. Using the 
+Quote Filtering settings in the Hub, you can specify the tolerance for quotes coming into the 
+quote window before deactivating them. You configure the following settings:
+Settings Values Settings Values
+Maker Stream ID BAML Filter Name BAML-CFD.1
+Core Symbol CFD.1 Filter Style / Value Points / 10
+Symbol Group Path * Quote Window 50
+Explanation:
+ 1. Maker quotes from BAML on symbol CFD.1 are priced into the Hub.
+ 2. The moving average is calculated based on the quotes currently residing in the quote win-
+dow, which is set to 50. The moving average for this batch of quotes going through the quote 
+window is 11.52 with an assigned Filter Value of 10 points. For this example, the Price Pre-
+cision Decimal Place is set to 0.
+ 3. The quote for 40 in the window exceeds the delta (max 21.52 / min 1.52), and is deactivated.
+ 4. Quotes that have passed through the filter are accepted and go into Taker feeds. The fol-
+lowing moving average will then incorporate the quote for 40 and remove the oldest quote of 
+9.
+-48-
+
+QuoteFiltersFeatureBooklet
+Notes:
+ l For the purposes of the example, the quotes are rounded up to whole numbers. l As this is a high-liquidity symbol, the moving average changes frequently, usually within 
+milliseconds. Because the quotes enter the quote window so frequently, it isn’t necessary 
+to assign a Max Age of Quote timeout older quotes.
+Important: The deactivated quote remains in the moving average calculation. The quote may be 
+an outlier, or quotes may start streaming into the Hub at or near that price. By allowing the quote 
+to remain in the average, the quote filtering system will adapt as prices change with either abrupt 
+or gradual market movement.
+-49-
+
+QuoteFiltersFeatureBooklet
+Use Case | Low Liquidity Symbol for a Single 
+Maker Stream
+At the other end of the spectrum are low-liquidity symbols, which may only quote every few 
+seconds or even minutes into the Hub. In order to capture and filter out off-market quotes from 
+both the Risk Management and Taker quote books, a different strategy is required using the num-
+ber of quotes in the quote window and quote timeout to your advantage.
+Example: You want to filter out quotes from CITI on USD/MXN. Using the Quote Filtering set-
+tings, you can specify a smaller filter window along with a Max Age of Quote for timing stale 
+quotes out of the window. This helps to keep your feed tuned into real-time market prices. You 
+configure the following settings:
+Settings Values Settings Values
+Maker Stream ID CITI Filter Style / 
+Value Points / 5
+Core Symbol USDMXN Filter Window 4
+Filter Name CITI-PESO Max Age of 
+Quote 10 seconds
+Explanation:
+ 1. Maker quotes from CITI on symbol USDMXN are priced into the Hub.
+ 2. As this is a low-liquidity symbol, the moving average changes infrequently. The Max Age of 
+Quote is set to 10 seconds, meaning that the oldest quote will be removed from the quote win-
+dow once it has timed out. In this example, the oldest quote ( ) in the quote window has timed 
+out and is removed from the quote window and the moving average calculation. 
+The moving average is calculated based on the active quotes currently in the quote window, 
+-50-
+
+QuoteFiltersFeatureBooklet
+which is set to 4. The moving average for the batch of active quotes in the quote window is 
+7.75 with an assigned delta of >5 points.
+ 3. The quote for 15 (max 12.75 / min 2.75) exceeds the delta and is therefore deactivated.
+ 4. Quotes that have passed through the filter are accepted and go into Taker feeds.
+Notes: For the purposes of the example, the quotes are rounded up to whole numbers.
+Important: The deactivated quote remains in the moving average calculation. The quote may be 
+an outlier, or quotes may start streaming into the Hub at or near that price. By allowing the quote 
+to remain in the average, the quote filtering system will adapt as pricing changes with market 
+movement.
+-51-

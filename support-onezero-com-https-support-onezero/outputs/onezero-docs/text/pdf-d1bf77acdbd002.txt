@@ -1,0 +1,1186 @@
+ 
+oneZero Institutional Post Trade 
+Reporting 
+FIX 4.4 Drop Copy RoE  
+Version 1.36, June 2026 
+Confidential and Proprietary  
+All information contained in this document is proprietary information of oneZero Financial Systems LLC and 
+should only be distributed, shared, or otherwise made available to customers and partners of oneZero 
+Financial Systems under an existing NDA agreement. 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+1 
+Contents 
+Contents ..................................................................................................................................................................... 1 
+Version History ........................................................................................................................................................... 3 
+Introduction ................................................................................................................................................................ 5 
+Connectivity ................................................................................................................................................................ 5 
+System Overview Diagram ..................................................................................................................................... 5 
+Initial Connection Sequence................................................................................................................................... 5 
+Credentials.............................................................................................................................................................. 5 
+Verification ............................................................................................................................................................. 6 
+Usage Notes ............................................................................................................................................................... 7 
+FIX Version .............................................................................................................................................................. 7 
+Non-standard fields ................................................................................................................................................ 7 
+“Required” Column in Message Definitions ........................................................................................................... 7 
+FIX field order ......................................................................................................................................................... 7 
+Connection Keep-alive Requirements .................................................................................................................... 7 
+UTCTimestamp ....................................................................................................................................................... 7 
+FIX Messaging ............................................................................................................................................................. 8 
+Standard Header .................................................................................................................................................... 8 
+Logon ...................................................................................................................................................................... 8 
+Heartbeat ............................................................................................................................................................... 8 
+Test Request ........................................................................................................................................................... 9 
+Resend Request ...................................................................................................................................................... 9 
+Reject ...................................................................................................................................................................... 9 
+Logout ................................................................................................................................................................... 10 
+Trade Capture Report ........................................................................................................................................... 10 
+Trade Capture Report Ack .................................................................................................................................... 21 
+Appendices ............................................................................................................................................................... 22 
+Appendix 1: Party Identification Examples .......................................................................................................... 22 
+Appendix 2: Determining Venue Type from Party Information ........................................................................... 27 
+ 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+2 
+ 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+3 
+Version History 
+This document has been altered as detailed below: 
+Date Revision Synopsis of Change 
+2023-10-13 1.0 Initial Version 
+2023-10-26 1.01 Trade Capture Report: 
+• Corrected names of fields OZLegCostsAndChargesInRefCurrency <33104> and 
+OZLegCostsAndChargesAsPctOfPrice <33105> to make it clear that these are leg-specific 
+fields. 
+2023-11-22 1.10 Trade Capture Report: 
+• RegulatoryTradeIDType <1906>: added value of 6 (Report Tracking Number) 
+• Added Party Identification example with representation of Multi Dealer Platforms trading on 
+SEF with both LEI and MIC available 
+2024-02-08 1.11 Trade Capture Report: 
+• Clarified that Side <54> and LegSide <624> are from the perspective of the Liquidity Taker 
+• Fixed erroneous tag in example message in the description of LegSide <624>   
+2024-02-13 1.20 Trade Capture Report: 
+• Removed restriction on value of NoRegulatoryTradeIDs <1907> being 1 or 2. The number of 
+entries in this repeating group may depends upon the number of legs, the instrument type, 
+and the regulatory information associated with the order and each leg. 
+2024-04-08 1.21 Trade Capture Report: 
+• Added value of ‘R’ (Riskless Principal / Matched Principal) to OrderCapacity <528>. 
+2024-06-17 1.22 Trade Capture Report: 
+• Added OZMakerPortfolioName <33014> and OZTakerPortfolioName <33015> 
+2024-07-04 1.30 Trade Capture Report: 
+• The Liquidity Taker Investment Decision Maker can now be identified via PartyRole <452> = 
+122 (Investment Decision Maker) 
+• The Liquidity Maker Investment Decision Maker is now identified via PartyRole <452> = 127 
+(Contra Investment Decision Maker). Please note that it was previously identified by value 
+122 and therefore previous integrations will need to be adjusted to accommodate the new 
+semantics. 
+These changes were made to allow identification of Taker IDM and Maker IDM separately. They also 
+result in consistent semantics for “contra” roles, where “contra” versions of roles represent the 
+Liquidity Maker. For example: a PartyRole of 24 (Customer Account) represents the Liquidity Taker 
+whereas a PartyRole of 126 (Contra Customer Account) represents the Liquidity Maker. 
+2025-08-27 1.31 Trade Capture Report: 
+• Added AggressorIndicator <1057> 
+2025-11-05 1.32 Trade Capture Report: 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+4 
+• Added PartyRole <452> = 16 (Executing System).  
+• Added PartyRole <452> = 36 (Entering Trader).  
+2025-11-12 1.33 Trade Capture Report: 
+• Added as PartySubIDType <803> = 4001 (OZ Client-Defined Alias) 
+2026-03-06 1.34 Trade Capture Report: 
+• Added TrdType <828> = 4002 (OZAdjustmentTrade) 
+• Changed ExecID <17> from required to conditionally required; it is not required for 
+adjustment trades 
+2026-04-14 1.35 Trade Capture Report: 
+• Add LastSpotRawRate <33120> 
+• Add LastSymbolPriceDecompositionPair1SpotRate <33121> 
+• Add LastSymbolPriceDecompositionPair2SpotRate <33122> 
+• Add LegLastRawPx <33123> 
+• Add LegLastRawForwardPoints <33124> 
+• Add LegLastSymbolPriceDecompositionPair1Px <33125> 
+• Add LegLastSymbolPriceDecompositionPair1ForwardPoints <33126> 
+• Add LegLastSymbolPriceDecompositionPair2Px <33127> 
+• Add LegLastSymbolPriceDecompositionPair2ForwardPoints <33128> 
+• Add SymbolPriceDecompositionPair1 <33129> 
+• Add SymbolPriceDecompositionPair2 <33230> 
+• OrderAttributeType <2594>: 
+o Add value 1003 (Is CLS Eligible Order) 
+o Add value 1004 (OZ Is DVP Order) 
+• Add NoOZOrderMetadata <33020> 
+• Add OZOrderMetadataType <33021> 
+• Add OZOrderMetadataName <33022> 
+• Add OZOrderMetadataValue <33023> 
+ 
+2026-06-15 1.36 • Added TradeCaptureReportAck (35=AR) message 
+• Added section clarifying how to determine execution Venue Type based on Party 
+information 
+ 
+ 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+5 
+Introduction 
+This document outlines the rules of engagement for interfacing with oneZero Financial Systems via the Financial 
+Information eXchange (FIX) protocol.  
+More information on oneZero Financial Systems, LLC and the oneZero Financial Systems Gateway can be found 
+at our website: www.onezero.com 
+Documentation and standards for the FIX Protocol are available from the FIX Protocol Limited organization via 
+their website: www.fixprotocol.org 
+Connectivity 
+System Overview Diagram 
+ 
+Initial Connection Sequence 
+Prior to connecting to oneZero, permission must be made to adjust the oneZero Firewall to permit the IP from 
+which the client will be connecting. 
+Connecting to the oneZero FIX 4.4 API: 
+1. Client opens socket connection to oneZero FIX Server on pre-defined port. 
+2. Client sends FIX Logon message (35=A) 
+3. oneZero sends FIX Logon response (35=A) 
+4. oneZero / Client exchange Heartbeat message (35=0) 
+Credentials 
+Customers connecting to the oneZero FIX API will receive the following information from oneZero which should 
+remain configurable within their FIX Engine: 
+FIX Drop Copy Session 
+IP Address  
+Port  
+SenderCompID  
+TargetCompID  
+
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+6 
+ 
+Verification 
+Prior to testing FIX API conformance all clients connecting to oneZero via FIX should run a network connectivity 
+test using TELNET, as shown: 
+ 
+telnet <IP Address> <Port> 
+A blank screen indicates success, for any error contact oneZero IT. 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+7 
+Usage Notes 
+FIX Version 
+This specification is based primarily on the FIX 4.4 standard. However, to accommodate newer regulatory 
+requirements in a standards-conforming manner, many additional fields have been taken from FIX 5.0 SP2 
+including extension packs up to FIX 5.0 SP2 EP284.  
+Unless otherwise indicated, field numbers, names, and data types are as published by the FIX Trading 
+Community. Customers should refer to the FIX Trading Community for a full understanding of the protocol prior 
+to and while reading this specification.  
+Non-standard fields 
+Additionally, some custom fields and field values have been added by oneZero to accommodate additional 
+reporting needs. These will be indicated by a field or value name that begins with the characters “OZ”. 
+“Required” Column in Message Definitions 
+Message specifications contain a column titled “Req”, which indicates if the associated field is required to be 
+present (“Y” for required, “N” for non-required). If the presence of the field is conditional, this will be denoted as 
+“C” and the Notes column will detail the conditions under which the tag is expected to be present.  
+FIX field order 
+Fields will always be in the specified message section (header, body, or trailer). 
+Unless otherwise specified, fields in messages sent by oneZero may appear in an order that differs from the 
+order shown in the specification. The exception to this is the first field specified in the definition of a repeating 
+group, which will always appear first in each group entry within a transmitted message.  
+Connection Keep-alive Requirements 
+Clients connected to oneZero are required to send a Heartbeat (35=0) message to oneZero, on each 
+connected FIX session, at least once every 30 seconds. Sessions that do not fulfill this requirement may 
+be disconnected for lack of communication. 
+UTCTimestamp 
+UTCTimestamp may be in UTCTimestamp milliseconds format (YYYYMMDD-HH:MM:SS.sss) or microseconds 
+format (YYYYMMDD-HH:MM:SS.ssssss). 
+ 
+ 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+8 
+FIX Messaging 
+Standard Header 
+The standard header is included on all FIX Messages sent/received by oneZero. 
+Tag Name Req Type Notes 
+8 BeginString Y String Always first field in message.  
+Value is always “FIX.4.4”. 
+9 BodyLength Y int Always second field in message. 
+35 MessageType Y String Defines message type. Always third field in message. See 
+individual messages for the value used. 
+34 MsgSeqNum Y int The sequence number of the message. 
+49 SenderCompID Y String The SenderCompID supplied to the client by oneZero. 
+50 SenderSubID N String The SenderSubID supplied to the client by oneZero. 
+56 TargetCompID Y String The TargetCompID supplied to the client by oneZero. 
+ 
+Logon 
+A logon message is sent by the client to initiate a FIX session.  
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType (35) = A 
+98 EncryptMethod Y int Value is always 0. 
+108 HeartBeatInt Y int The requested heartbeat interval in seconds. 
+141 ResetSeqNumFlag N Boolean Indicates whether both sides of the FIX session should reset 
+sequence numbers. 
+ 
+Valid values: 
+• Y = Yes, reset sequence numbers 
+• N = No (default) 
+ 
+Heartbeat 
+A Heartbeat message is sent by oneZero to the client, or the client to oneZero as a keep-alive and means of 
+verifying FIX connectivity. A Heartbeat is sent in response to a Test Request. 
+NOTE: see Connection Keep-alive Requirements section above for additional heartbeat requirements oneZero 
+places on client sessions. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType (35) = 0 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+9 
+112 TestReqID C String If responding to a Test Request, this field will contain the 
+value of TestReqID <112> from the associated Test 
+Request. 
+ 
+Test Request 
+A Test Request message is sent by oneZero to the client, or the client to oneZero as a means of verifying two-
+way FIX connectivity. A Heartbeat is sent in response to a Test Request. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType (35) = 1 
+112 TestReqID Y String Identifier included in TestRequest <1> message to be 
+returned in resulting Heartbeat <0> 
+ 
+Resend Request 
+A resend request is sent by the client to oneZero to initiate the retransmission of messages. This 
+function may be utilized if a sequence number gap is detected, if the receiving application lost a message, or 
+as a function of the initialization process. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType (35) = 2 
+7 BeginSeqNo Y int The first sequence number from this session to resend. 
+16 EndSeqNo Y int The last sequence number from this session to resend. Set 
+to 0 to resend all messages following the BeginSeqNo. 
+ 
+Reject 
+A Reject message is sent in response to an unsupported or badly formed FIX message from the client to oneZero. 
+When possible, a reason and explanation for the rejection is supplied. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType (35) = 3 
+371 RefTagID N int The FIX tag of the field which caused the rejection. 
+372 RefMsgType N int The MsgType of the message that caused the rejection. 
+373 SessionRejectReason N int An enumerated reason for the rejection. 
+45 RefSeqNum Y int The MsgSeqNum of the message that caused the rejection. 
+58 Text N String Text explaining the rejection, if available 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+10 
+ 
+Logout 
+A logout message is sent by oneZero to the client, or the client to oneZero, to terminate a FIX session. Most FIX 
+engines will automatically generate the Logout message and response. When applicable, oneZero will provide a 
+reason for the Logout in the Text (58) field. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType (35) = 5 
+58 Text N Text Reason for the logout, if available 
+ 
+Trade Capture Report 
+A trade capture report is sent by oneZero to the client to report a trade between counterparties. 
+Tag Name Req Type Comments 
+ <Standard Header>  Y  MsgType (35) = AE 
+17 ExecID C String Trade identifier assigned by the executing venue. 
+ 
+Required if TrdType <828> = 0 (Regular Trade) 
+55 Symbol Y String Canonical symbol for the traded product.  
+ 
+For FX outright or NDF trade, this will be in the form 
+CCY1/CCY2 (e.g. “AUD/CAD”), and RelatedSymbol <1649> 
+will contain the core symbol under which the product was 
+traded in the oneZero Hub. 
+1649 RelatedSymbol Y String Core symbol for traded product, as defined in the symbol 
+table of the oneZero Hub, from which this report originated, 
+at the time of the associated trade. 
+ 
+This may differ from Symbol <55> in the case of some 
+products. For example, for an AUD/CAD FX outright trade 
+where the symbol in the transaction was “AUDCAD-RFQ”, 
+the corresponding trade capture report would contain: 
+• Symbol <55> = AUD/CAD 
+• RelatedSymbol <1649> = AUDCAD-RFQ 
+ 
+In contrast, for CFD trade where the symbol in the 
+transaction was “UKOIL”, the associated trade capture 
+report would contain: 
+• Symbol <55> = UKOIL 
+• RelatedSymbol <1649> = UKOIL 
+60 TransactTime Y UTCTimestamp The time of transaction. 
+167 SecurityType Y String Indicates type of security. 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+11 
+ 
+Valid values: 
+• FXSPOT = FX Spot 
+• FXFWD = FX Forward 
+• FXNDF = FX Non-deliverable Forward 
+• FXSWAP = FX Swap 
+• FXNDS = FX Non-deliverable Swap 
+• CFD = Contract for Difference 
+• CS = Common Stock 
+• FUT = Future 
+• Other = Other security type 
+75 TradeDate Y LocalMktDate Indicates UTC date of the trade referenced in this message.  
+570 PreviouslyReported Y Boolean Indicates if the trade capture report was previously 
+reported. 
+ 
+Value is always ‘N’ 
+571 TradeReportID Y String Unique identifier for the trade capture report. 
+820 TradeLinkID N String If provided, can be used to link multiple related trades 
+together across trade capture reports (e.g. for regulatory 
+Complex Trade Component Identifier). 
+828 TrdType Y Int Type of Trade. 
+• 0 = Regular Trade 
+• 4002 = OZAdjustmentTrade 
+552 NoSides Y NumInGroup Value is always 1. 
+>54 Side Y char Side of the trade, from the perspective of the Liquidity 
+Taker. 
+ 
+Valid values:  
+• 1 = Buy 
+• 2 = Sell 
+>37 OrderID Y String Unique identifier for the order assigned by the liquidity 
+maker. 
+>11 ClOrdID Y String Unique identifier for the order, as assigned by the Liquidity 
+Taker. 
+>528 OrderCapacity N char Designates the capacity of the Liquidity Taker. 
+ 
+Valid values: 
+• A = Agency 
+• P = Principal 
+• R = Riskless Principal / Matched Principal 
+>453 NoPartyIDs Y NumInGroup  
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+12 
+>>448 PartyID Y String Party identifier or code.  
+See Party Identification Examples for more information.  
+ 
+May contain any value representable as a string (e.g. 
+arbitrary character string, LEI, MIC Code, “XOFF”, etc). 
+>>447 PartyIDSource Y String Identifies class or source of the PartyID value.  
+See Party Identification Examples for more information. 
+ 
+Valid values: 
+• D = Custom Code 
+• G = MIC 
+• N = LEI 
+>>452 PartyRole Y int Identifies the type or role of the PartyID <448> specified. 
+See Party Identification Examples for more information. 
+ 
+Valid values: 
+• 1 = Executing Firm 
+• 11 = Order Origination Trader 
+• 12 = Executing Trader 
+• 13 = Order Origination Firm 
+• 16 = Executing System 
+• 24 = Customer Account 
+• 29 = Intermediary 
+• 36 = Entering trader 
+• 63 = Systematic internaliser 
+• 64 = Multilateral Trading Facility 
+• 73 = Execution Venue 
+• 102 = Data Repository 
+• 122 = Investment Decision Maker 
+• 126 = Contra Customer Account 
+• 127 = Contra Investment Decision Maker 
+>>2376 PartyRoleQualifier N  Used to further qualify the value of PartyRole <452>. 
+See Party Identification Examples for more information. 
+ 
+Valid values: 
+• 22 = Algorithm 
+• 24 = Natural Person 
+>>802 NoPartySubIDs N NumInGroup  
+>>>523 PartySubID C String Party Sub-identifier or code. 
+See Party Identification Examples for more information. 
+ 
+Required if NoPartySubIDs <802> is greater than 0. 
+>>>803 PartySubIDType N Int Type of PartySubID <523> value. 
+See Party Identification Examples for more information. 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+13 
+ 
+Required if NoPartySubIDs <802> is greater than 0. 
+ 
+Valid values: 
+• 45 = Swap Dealer 
+• 46 = Major Participant 
+• 47 = Financial Entity 
+• 48 = U.S. Person 
+• 49 = Reporting Entity Indicator 
+• 84 = LEI 
+• 4001 = OZ Client-Defined Alias 
+194 LastSpotRate N Price F/X spot rate. 
+33120 LastSpotRawRate N Price FX Spot Rate excluding sales markup 
+33129 SymbolPriceDecompositionPair1 C String Reference FX pair used in decomposition of rates for Symbol 
+<55> into underlying rates.  
+ 
+For example, if Symbol <55> is a synthetic cross, this field 
+can be used to identify one of the underlying rates used in 
+generating the synthetic’s prices (e.g. LegLastPx <637>).   
+ 
+Required if SymbolPriceDecompositionPair2 <33130> or 
+LastSymbolPriceDecompositionPair1SpotRate <33121> is 
+present.   
+33130 SymbolPriceDecompositionPair2 C String Reference FX pair used in decomposition of rates for Symbol 
+<55> into underlying rates.  
+ 
+For example, if Symbol <55> is a synthetic cross, this field 
+can be used to identify one of the underlying rates used in 
+generating the synthetic’s prices (e.g. LegLastPx <637>).   
+ 
+Required if SymbolPriceDecompositionPair1 <33129> or 
+LastSymbolPriceDecompositionPair2SpotRate <33122> is 
+present.   
+33121 LastSymbolPriceDecompositionPa
+ir1SpotRate 
+C Price Rate for SymbolPriceDecompositionPair1 that was used in 
+the construction of LastSpotRate <194>. 
+ 
+Required if LastSymbolPriceDecompositionPair2SpotRate 
+<33122> is present. 
+33122 LastSymbolPriceDecompositionPa
+ir2SpotRate 
+C Price Rate for SymbolPriceDecompositionPair2 that was used in 
+the construction of LastSpotRate <194>. 
+ 
+Required if LastSymbolPriceDecompositionPair1SpotRate 
+<33121> is present. 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+14 
+48 SecurityID N String Security identifier value of SecurityIDSource <22> type, if 
+available.  
+ 
+Valid values: 
+• Product-level ISIN if SecurityIDSource = 4 (ISIN) 
+22 SecurityIDSource C String Identifies class or source of the SecurityID <48> value.  
+ 
+Required if SecurityID <48> is specified. 
+ 
+Valid values: 
+• 4 = ISIN 
+461 CFICode N String CFI (Classification of Financial Instruments) code for the 
+trade, if available.  
+ 
+Note: individual trade legs may supply per-leg CFI codes in 
+LegCFICode <608>. 
+2891 UPICode N String UPI (Unique Product Identifier) code for the trade, if 
+available. 
+ 
+Note: individual trade legs may supply per-leg UPI codes in 
+LegUPICode <2893>. 
+1907 NoRegulatoryTradeIDs N NumInGroup  
+>1903 RegulatoryTradeID C String Trade identifier required by government regulators or other 
+regulatory organizations for regulatory reporting purposes.  
+ 
+Required if NoRegulatoryTradeIDs <1907> is greater than 0. 
+>1905 RegulatoryTradeIDSource C String Identifies the reporting entity that originated the value in 
+RegulatoryTradeID <1903>.  
+ 
+Required if RegulatoryTradeID <1903> is present. 
+ 
+Valid values: 
+• 1 = UTI 
+• If USI, will be namespace of the entity creating the 
+USI, in accordance with the USI Data Standard 
+>1906 RegulatoryTradeIDType C int Specifies the type of trade identifier provided in 
+RegulatoryTradeID <1903>.  
+ 
+Required if RegulatoryTradeID <1903> is present. 
+ 
+Valid values: 
+• 0 = Current (UTI) 
+• 5 = TVTIC 
+• 6 = Report Tracking Number 
+>2411 RegulatoryLegRefID N String May be used for multi-leg trades sent as a single message to 
+indicate that this entry applies only to a specific leg instead 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+15 
+of the trade as a whole. If present, identifies the leg of the 
+trade that the entry applies to by referencing the leg's LegID 
+<1788>. 
+2347 RegulatoryTransactionType N int Specifies the regulatory mandate or rule with which the 
+transaction complies, if provided by the Liquidity Taker. 
+ 
+Valid values: 
+• 0 = Not Required (default) 
+• 1 = Required (e.g. SEF required transaction) 
+• 2 = Permitted (e.g. SEF permitted transaction) 
+555 NoLegs Y NumInGroup Valid values: 
+• 2 = for swaps 
+• 1 = all other transactions 
+>1788 LegID Y String Within the scope of this message, value may be used to 
+uniquely identify this leg of the trade in RegulatoryLegRefID 
+<2411>. 
+>654 LegRefID N String Unique identifier for this specific leg, if specified by the 
+Liquidity Taker. 
+>602 LegSecurityID N String Specific leg’s security identifier value of LegSecurityIDSource 
+<603> type, if available. May or may not differ from that of 
+SecurityID <48>. 
+ 
+Valid values: 
+• Product-level ISIN if LegSecurityIDSource = 4 (ISIN) 
+>603 LegSecurityIDSource C String Identifies class or source of the LegSecurityID <602> value.  
+ 
+Required if LegSecurityID <602> is specified. 
+ 
+Valid values: 
+• 4 = ISIN 
+>608 LegCFICode N String The leg’s CFI code, if available. May or may not differ from 
+that of CFICode <461>. 
+>2893 LegUPICode N String The leg’s UPI code, if available. May or may not differ from 
+that of UPICode <2891>. 
+>624 LegSide Y char Side of the leg, from the perspective of the Liquidity Taker. 
+ 
+Valid values:  
+• 1 = Buy 
+• 2 = Sell 
+ 
+NOTE: the side of the leg is relative to the currency defined 
+in LegCurrency <556>; i.e., it is the currency in which the leg 
+quantity (LegLastQty <1418>) is expressed. 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+16 
+ 
+For example: 
+ 
+Symbol<55>=USD/JPY, LegSide<624>=1(buy), 
+LegLastQty<1418>=1000000, 
+LegCurrency<556>=JPY  
+ 
+should be interpreted as an order for the client to buy 1M 
+JPY for USD. In contrast: 
+ 
+Symbol‹55>=USD/JPY, LegSide<624>=1 (buy), 
+LegLastQty <1418>=1000000, 
+LegCurrency<556>=USD  
+ 
+should be interpreted as orders for the client to buy 1M USD 
+for JPY. 
+>556 LegCurrency Y Currency The currency unit in which LegLastQty <1418> is expressed. 
+>1418 LegLastQty Y Qty Executed quantity for this leg. 
+>33100 OZLegCalculatedLastQtyCcy Y Currency The currency unit in which LegCalculatedCcyLastQty <1074> 
+is expressed.  
+>1074 LegCalculatedCcyLastQty Y Qty Calculated quantity of the other side of the currency for this 
+leg, as derived from LegLastQty <1418> and LegLastPx 
+<637>. 
+>675 LegSettlCurrency C Currency Identifies settlement currency for the Leg.  
+ 
+Required for cash-settled trades (e.g. NDFs, CFDs, Cash-
+settled Futures). 
+ 
+For NDFs will typically be the deliverable currency, though 
+may be an alternate currency for NDF crosses of two non-
+deliverable currencies. 
+>33101 OZLegRefCurrency N Currency The currency in which OZCostsAndChargesInRefCurrency 
+<33104> will be expressed. 
+>33102 OZLegCurrencyToRefCurrencyCon
+versionRate 
+N float A rate which, when multiplied by a value expressed in 
+LegCurrency <556>, results in that value expressed in 
+OZLegRefCurrency <33101>. 
+>33103 OZLegCalculatedLastQtyCcyToRef
+CurrencyConversionRate 
+N float A rate which, when multiplied by a value expressed in 
+OZLegCalculatedLastQtyCcy <33100>, results in that value 
+expressed in OZLegRefCurrency <33101>. 
+>33104 OZLegCostsAndChargesInRefCurr
+ency 
+N Amt Costs and charges associated with the leg, expressed in the 
+currency specified in OZLegRefCurrency <33101>  
+>33105 OZLegCostsAndChargesAsPctOfPr
+ice 
+N Percentage Costs and charges associated with the leg, expressed as a 
+decimal percentage (e.g. 0.05 = 5%) of LegLastPx <637>. 
+>637 LegLastPx Y Price Executed price for the leg, inclusive of all markup 
+>2346 LegMidPx N Price Midpoint price for the leg. 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+17 
+>1073 LegLastForwardPoints N Price Forward Points for the leg (component of LegLastPX, diff 
+between leglastpx and spotpx). Expressed as a decimal price 
+(not points or pips).  
+>33123 LegLastRawPx N Price Executed price for the leg,excluding sales markup 
+>33124 LegLastRawForwardPoints N Price Forward Points component of LegLastRawPx.  Expressed as a 
+decimal price (not points or pips). 
+>33125 LegLastSymbolPriceDecompositio
+nPair1Px 
+C Price Rate for SymbolPriceDecompositionPair1 that was used in 
+the construction of LegLastPx <637>. 
+ 
+Required if 
+LegLastSymbolPriceDecompositionPair2Px<33127> is 
+present. 
+>33126 LegLastSymbolPriceDecompositio
+nPair1ForwardPoints 
+N Price Forward points component of 
+LegLastSymbolPriceDecompositionPair1Px <33125>. 
+>33127 LegLastSymbolPriceDecompositio
+nPair2Px 
+C Price Rate for SymbolPriceDecompositionPair2 that was used in 
+the construction of LegLastPx <637>. 
+ 
+Required if 
+LegLastSymbolPriceDecompositionPair1Px<33125> is 
+present. 
+>33128 LegLastSymbolPriceDecompositio
+nPair2ForwardPoints 
+N Price Forward points component of 
+LegLastSymbolPriceDecompositionPair2Px <33127>. 
+>611 LegMaturityDate N LocalMktDate Date of maturity for the leg.  
+For NDFs, this will be the fixing date. 
+>588 LegSettlDate N LocalMktDate Specific date of settlement for this leg. 
+>6215 OZLegTenor N String Requested tenor for the leg, if available. 
+ 
+Valid values: 
+• Today 
+• Tomorrow 
+• Spot 
+• SpotNext 
+• xW (e.g. “1W”) 
+• xM (e.g. “3M”) 
+• xY (e.g. “1Y”) 
+• xIMM (e.g. “1IMM”) 
+where  
+• ‘x’ is a whole number greater than zero 
+• xW/xM/xY indicates number of 
+weeks/months/years from spot 
+• xIMM indicates the next x-quarterly IMM date 
+(e.g. 1MM is the IMM date for the current quarter 
+of the year) 
+ 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+18 
+Note: this field is provided for additional information only. 
+The LegSettlDate <588> field should always be used to 
+determine the actual settlement date. 
+2593 NoOrderAttributes N NumInGroup  
+>2594 OrderAttributeType C int Indicates the type of the order attribute, if specified by the 
+Liquidity Taker or executing platform. 
+ 
+Required if NoOrderAttributes <2593> is greater than 0. 
+ 
+Valid values: 
+• 8 = Large In Scale Order (signifies that the trade 
+size is large in scale compared to normal market 
+size, per regulations) 
+• 1000 = OZ Is FX Security Conversion (Identifies the 
+leg as a FX transaction that is entered into for the 
+purchase or sale of an amount of foreign currency 
+equal to the price of a foreign security) 
+• 1001 = OZ Is RFQ Order (identifies this trade has 
+having been initiated over an active RFQ/RFS 
+session) 
+• 1003: OZ Is CLS (Continuously Linked Settlement) 
+Eligible Order 
+• 1004: OZ Is DVP (Delivery Versus Payment) Order 
+ 
+>2595 OrderAttributeValue C String The value associated with the order attribute type specified 
+in OrderAttributeType <2594>. 
+ 
+Required if NoOrderAttributes <2593> is greater than 0. 
+ 
+Valid values: 
+1. N = attribute in OrderAttributeType <2594> does 
+not apply to this trade 
+2. Y = attribute in OrderAttributeType <2594> applies 
+to this trade 
+1838 NoTradePriceConditions N NumInGroup  
+>1839 TradePriceCondition C int Price conditions in effect at the time of the trade, if specified 
+by the Liquidity Taker. 
+ 
+Required if NoTradePriceConditions <1838> is greater than 
+0. 
+ 
+Valid values: 
+• 15 = Non-price forming trade, as defined per 
+regulations 
+2668 NoTrdRegPublications N NumInGroup  
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+19 
+>2669 TrdRegPublicationType C int The type of regulatory trade publication, if specified by the 
+Liquidity Taker. 
+ 
+Required if NoTrdRegPublications is greater than 0. 
+ 
+Valid values: 
+• 2 = Exempt from publication 
+33020 NoOZOrderMetadata N NumInGroup  
+>33021 OZOrderMetadataType C int Indicates the type/source of the metadata entry. 
+ 
+Valid values: 
+• 0 = TakerDefined 
+• 1 = MakerDefined 
+ 
+Required if NoOZOrderMetadata <33020> is >= 1 
+>33022 OZOrderMetadataName C String The name of the metadata entry referenced in tag 
+OZOrderMetadataType<33021>. 
+ 
+Required if OZOrderMetadataType <33021> is present 
+>33023 OZOrderMetadataValue C String The value of the metadata entry referenced in tag 
+OZOrderMetadataType<33021>. 
+ 
+Required if OZOrderMetadataType <33021> is present 
+>2670 TrdRegPublicationReason N int Additional reason for trade publication type specified in 
+TrdRegPublicationType <2669>. 
+ 
+Valid values: 
+• 11 = Exempted due to securities financing 
+transaction 
+1932 ClearingRequirementException N int Specifies if the trade is using an exemption from a clearing 
+requirement, per regulations, if specified by the Liquidity 
+Taker. 
+ 
+Valid values: 
+• 0 = no exception (default if omitted) 
+• 1 = exception 
+1445 NoRateSources N NumInGroup  
+>2796 FXBenchmarkRateFix C String Specifies the fixing source on a non-deliverable FX trade.  
+ 
+Required if NoRateSources <1445> is > 0. 
+33009 OZMakerPortfolioID N int If applicable, will contain the destination Portfolio ID of the 
+trade (i.e. the portfolio in which the executed trade was 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+20 
+stored) as configured in the oneZero Hub from which this 
+report originated. 
+33010 OZTakerPortfolioID N int If applicable, will contain the source Portfolio ID of the trade 
+(i.e. the portfolio from which the executed trade was 
+sourced) as configured in the oneZero Hub from which this 
+report originated. 
+33014 OZMakerPortfolioName N String If present, will contain the human-readable name of the 
+portfolio identified in OZMakerPortfolioID <33009>, as 
+configured in the oneZero Hub from which this report 
+originated. 
+33015 OZTakerPortfolioName N String If present, will contain the human-readable name of the 
+portfolio identified in OZTakerPortfolioID <33010>, as 
+configured in the oneZero Hub from which this report 
+originated. 
+1057 AggressorIndicator N Boolean If present, indicates whether the Liquidity Taker is the 
+aggressor in the trade. 
+ 
+ 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+21 
+Trade Capture Report Ack 
+A Trade Capture Report Ack message is sent by the client to oneZero to acknowledge receipt and processing of a 
+Trade Capture Report message. 
+This is an optional workflow. If this workflow is enabled, oneZero will expect the client to send a Trade Capture 
+Report Ack message for every Trade Capture Report it receives. 
+Tag Name Req Type Comments 
+ <Standard Header>  Y  MsgType (35) = AR 
+571 TradeReportID Y String Unique identifier for the report being acknowledged.  
+ 
+This must contain the value of TradeReportID <571> from 
+the associated Trade Capture Report (35=AE). 
+939 TrdRptStatus Y int Status of the Trade Capture Report (35=AE) being 
+acknowledged. 
+ 
+Valid values: 
+• 0 = Accepted 
+• 1 = Rejected 
+1041 FirmTradeID C String The ID of the trade that was created by the receiving 
+system in response to the referenced Trade Capture Report 
+(35=AE).   
+ 
+Required if TrdRptStatus <939> = 0 (Accepted).  
+ 
+Should be omitted if TrdRptStatus <939> = 1 (Rejected). 
+751 TradeReportRejectReason N int If TrdRptStatus <939> = 1 (Rejected), identifies the reason 
+for the rejection.  
+ 
+Should be omitted if TrdRptStatus <939> = 0 (Accepted). 
+ 
+Valid values: 
+• 99 = Other 
+• 100 = Duplicate 
+58 Text N String Free-form field for detailed reject reasons or additional 
+information 
+ 
+ 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+22 
+Appendices 
+Appendix 1: Party Identification Examples 
+The following examples demonstrate how various parties involved in the transaction will be represented in 
+Trade Capture Reports.  
+Level 1 Level 2 Level 2 example  Level 3 Level 3 example Comments 
+453 
+(NoPartyIDs) 
+452 (PartyRole) 29 => Intermediary   Represents the 
+Platform through 
+which the Liquidity 
+Taker made the 
+request 
+ 447 (PartyIDSource) D => Custom Code    
+ 448 (PartyID) <Platform 
+identifier> 
+   
+ 452 (PartyRole) 64 => Multi-lateral 
+Trading Facility 
+  Represents Multi 
+Dealer Platforms 
+trading off-venue 
+ 447 (PartyIDSource) G => MIC Code    
+ 448 (PartyID) “XOFF”    
+ 452 (PartyRole) 64 => Multi-lateral 
+Trading Facility 
+  Represents Multi 
+Dealer Platforms 
+trading on MTF 
+ 447 (PartyIDSource) G => MIC Code    
+ 448 (PartyID) <MIC Code of MTF>    
+ 452 (PartyRole) 73 => Execution 
+Venue 
+  Represents Multi 
+Dealer Platforms 
+trading on SEF 
+without available 
+MIC 
+ 447 (PartyIDSource) N => LEI    
+ 448 (PartyID) <LEI of SEF>    
+ 452 (PartyRole) 73 => Execution 
+Venue 
+  Represents Multi 
+Dealer Platforms 
+trading on SEF with 
+available MIC 
+ 447 (PartyIDSource) G => MIC Code    
+ 448 (PartyID) <MIC Code of SEF>    
+ 802 (NoPartySubIDs)     
+   803 (PartySubIDType) 84 => LEI  
+   523 (PartySubID) <LEI of SEF>  
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+23 
+ 452 (PartyRole) 102 => Data 
+Repository 
+  Represents Swaps 
+Data Repository 
+(SDR) 
+ 447 (PartyIDSource) D => Custom Code    
+ 448 (PartyID) <Repository 
+identifier> 
+   
+ 452 (PartyRole) 13 => Order 
+Origination Firm 
+  Represents 
+Liquidity Taker 
+Organization / Firm 
+ 447 (PartyIDSource) D => Custom Code    
+ 448 (PartyID) <Firm identifier>    
+ 802 (NoPartySubIDs)     
+   803 (PartySubIDType) 49 => Reporting 
+Entity Indicator 
+ 
+   523 (PartySubID) ‘Y’ if is obligated or 
+delegated to report, 
+per regulations 
+ 
+   803 (PartySubIDType) 45 => Swap Dealer 
+46 => Major 
+Participant 
+47 => other 
+“Financial Entity” 
+ 
+   523 (PartySubID) “Y” if 
+PartySubIDType is 
+one of 45/46/47 as 
+defined by 
+regulations 
+ 
+ 452 (PartyRole) 1 => Executing Firm   Represents 
+Liquidity Maker 
+Organization / Firm 
+ 447 (PartyIDSource) D => Custom Code    
+ 448 (PartyID) <Firm identifier>    
+ 802 (NoPartySubIDs)     
+   803 (PartySubIDType) 49 => Reporting 
+Entity Indicator 
+ 
+   523 (PartySubID) ‘Y’ if is obligated or 
+delegated to report, 
+per regulations 
+ 
+   803 (PartySubIDType) 45 => Swap Dealer 
+46 => Major 
+Participant 
+47 => other 
+“Financial Entity” 
+ 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+24 
+   523 (PartySubID) “Y” if 
+PartySubIDType is 
+one of 45/46/47 as 
+defined by 
+regulations 
+ 
+ 452 (PartyRole) 24 => Customer 
+Account 
+  Represents 
+Liquidity Taker 
+Account 
+ 447 (PartyIDSource) D => Custom Code    
+ 448 (PartyID) <Account identifier>    
+ 802 (NoPartySubIDs)     
+   803 (PartySubIDType) 84 => LEI  
+   523 (PartySubID) <LEI of Liquidity 
+Taker Account> 
+ 
+   803 (PartySubIDType) 48 => U.S. Person  
+   523 (PartySubID) ‘Y’ if is U.S. person or 
+legal entity 
+anywhere in the 
+world that should be 
+taxed under U.S. law 
+ 
+   803 (PartySubIDType) 4001 => 
+OZClientDefinedAlias 
+ 
+   523 (PartySubID) <Client Defined Alais 
+of Taker> 
+ 
+ 452 (PartyRole) 126 => Contra 
+Customer Account 
+  Represents 
+Liquidity Maker 
+Account 
+ 447 (PartyIDSource) D => Custom Code    
+ 448 (PartyID) <Account identifier>    
+ 802 (NoPartySubIDs)     
+   803 (PartySubIDType) 84 => LEI  
+   523 (PartySubID) <LEI of Liquidity 
+Maker Account> 
+ 
+   803 (PartySubIDType) 48 => U.S. Person  
+   523 (PartySubID) ‘Y’ if is U.S. person or 
+legal entity 
+anywhere in the 
+world that should be 
+taxed under U.S. law 
+ 
+   803 (PartySubIDType) 4001 => 
+OZClientDefinedAlias 
+ 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+25 
+   523 (PartySubID) <Client Defined Alais 
+of Maker or 
+Provider> 
+ 
+ 452 (PartyRole) 63 => Systematic 
+Internalizer 
+  Represents if 
+Liquidity Maker is a 
+Systematic 
+Internalizer per 
+regulations 
+ 447 (PartyIDSource) G => MIC Code    
+ 448 (PartyID) <MIC code of 
+Liquidity Maker 
+Account > 
+   
+ 802 (NoPartySubIDs)     
+   803 (PartySubIDType) 84 => LEI  
+   523 (PartySubID) <LEI of Liquidity 
+Maker Account> 
+ 
+      
+ 452 (PartyRole) 11 => Order 
+Origination Trader 
+  Represents 
+Liquidity Taker 
+Execution Decision 
+Maker (EDM) 
+ 2376 
+(PartyRoleQualifier) 
+22 => Algorithm, 
+24 => Natural 
+Person 
+   
+ 447 (PartyIDSource) D => Custom Code    
+ 448 (PartyID) <Taker EDM>    
+ 452 (PartyRole) 12 => Executing 
+Trader 
+  Represents 
+Liquidity Maker 
+Execution Decision 
+Maker (EDM) 
+ 2376 
+(PartyRoleQualifier) 
+22 => Algorithm, 
+24 => Natural 
+Person 
+   
+ 447 (PartyIDSource) D => Custom Code    
+ 448 (PartyID) <Maker EDM>    
+ 452 (PartyRole) 122 => Investment 
+Decision Maker 
+  Represents 
+Liquidity Taker 
+Investment 
+Decision Maker 
+(IDM) 
+ 2376 
+(PartyRoleQualifier) 
+22 => Algorithm, 
+24 => Natural 
+Person 
+   
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+26 
+ 447 (PartyIDSource) D => Custom Code    
+ 448 (PartyID) <Taker IDM>    
+ 452 (PartyRole) 127 => Contra 
+Investment 
+Decision Maker 
+  Represents 
+Liquidity Maker 
+Investment 
+Decision Maker 
+(IDM) 
+ 2376 
+(PartyRoleQualifier) 
+22 => Algorithm, 
+24 => Natural 
+Person 
+   
+ 447 (PartyIDSource) D => Custom Code    
+ 448 (PartyID) <Maker IDM>    
+ 452 (PartyRole) 16 => Executing 
+System 
+  Represents 
+Liquidity Maker 
+Internal ID  or 
+Name 
+ 447 (PartyIDSource) D => Custom Code    
+ 448 (PartyID) <Maker Entity 
+Name or Alais> 
+   
+   803 (PartySubIDType) 4001 => 
+OZClientDefinedAlias 
+ 
+   523 (PartySubID) <Client Defined Alais 
+of Maker> 
+ 
+ 452 (PartyRole) 36 => Entering 
+Tradier System 
+  Represents the 
+Login of the Trader  
+ 447 (PartyIDSource) D => Custom Code    
+ 448 (PartyID) <Taker Login or ID>    
+   803 (PartySubIDType) 4001 => 
+OZClientDefinedAlias 
+ 
+   523 (PartySubID) <Client Defined Alais 
+of Login> 
+ 
+ 
+ 
+
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+27 
+Appendix 2: Determining Venue Type from Party Information 
+The type of venue upon which a trade was executed can be deduced from the presence of specific party roles in 
+the Parties block: 
+• Trade Executed on a SEF:  There will be a party present with Party Role = 73 
+• Trade Executed on an MTF:  There will be a party present with Party Role = 64 and Party ID not equal to 
+“XOFF” 
+• Trade Executed OFF venue on an MTF:  There will be a party present with Party Role = 64 and Party ID 
+equal to “XOFF” 
+ 

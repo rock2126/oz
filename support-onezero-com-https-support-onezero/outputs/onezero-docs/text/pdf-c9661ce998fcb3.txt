@@ -1,0 +1,222 @@
+Maker Pools 9.1+
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+MakerPools9.1+FeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2026 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+3
+4
+5
+Table of Contents
+Maker Pools 9.1+
+Upgrade Process
+Use Case | Aggregation Priority
+7
+
+Maker Pools 9.1+ Feature Booklet
+Maker Pools 9.1+
+Quote aggregation type and aggregation priority are migrating from the Settings Rules to the 
+Maker Pools. oneZero's robust upgrade process seamlessly creates new Maker Pools that cap-
+ture the unique type and aggregation priority you have determined for your liquidity streams, 
+without impacting your liquidity flow.
+Maker Pools allow you to group one or more Makers together to give you better control in hand-
+ling your liquidity—specifically in the Settings Rules. This feature saves time when you configure 
+your Settings Rules; each Maker can be added to multiple pools, and when you need to add or 
+remove a Maker, you can do so in the Maker Pools settings rather than scanning every Settings 
+Rule.
+This Maker Pools upgrade provides a more organized system for managing liquidity sourcing in 
+the Hub. With quote aggregation type and priority in the Maker Pools, you’ll have a better under-
+standing of the complexity of your Maker Pools, which can lead to better liquidity management 
+and improved decision-making as you build up these liquidity channels.
+The following settings are moving into Maker Pools:
+l Type — Determine how the Maker Pool orders quotes from “best” to “worst”  using Failover,
+Simple Aggregation, Advanced Aggregation, Exchange, Matching, or Ticket types.
+l Aggregation Priority — Determine how to prioritize quotes in an aggregation setup when
+multiple Makers quote the same price.
+Note: The Settings Rules are now used primarily to assign symbol-level spreads and other set-
+tings to a core symbol or symbol group path.
+- 4 -
+
+Maker Pools 9.1+ Feature Booklet
+Upgrade Process
+Your Maker Pools are upgraded automatically. The following rules are used to upgrade them.
+l For each existing Maker Pool, a new Maker Pool is created for every Aggregation Type
+applied to that Maker Pool in the Settings Rules.
+l Maker Pool renaming consists of adding a suffix to the original Maker Pool name.
+l The Maker Pool combination with the highest count of Settings Rules keeps its original
+name.
+l The Maker Pool setting in the Settings Rules updates automatically to the names of the
+new Maker Pools.
+- 5 -
+
+Maker Pools 9.1+ Feature Booklet
+- 6 -
+
+MakerPools9.1+FeatureBooklet
+Use Case | Aggregation Priority  
+Aggregation Priority is a Maker Pools setting that determines how the  Hub prioritizes quotes in 
+the quote book. It is only relevant for Aggregation setups where multiple Makers offer the same 
+quoted price. For instance, when Aggregation Priority is set to Quote Age, the most recent quote  
+is offered at top-of-book in the Hub's outgoing quote book. 
+Options include:
+ l Maker Priority: Quote priority is based on the order of Maker Stream IDs in the Maker Entit-
+ies section of the Maker Pools settings.
+ l Quote Age: Quote priority is based on the most recent quote.
+ l Quote Volume: Quote priority is based on the quote with the most or least volume, depend-
+ing on whether Quote Volume (High to Low) or Quote Volume (Low to High) is selected.
+Note: Aggregation Priority must be set to Maker Priority when the Feed Type is Exchange, Fail-
+over, or Ticket.
+Aggregation Priority Examples
+Your Hub receives the following series of quotes for the symbol EUR/USD:
+Bid TimeBid 
+MakerBid VolumeBid SpreadAsk Ask 
+Volume
+Ask 
+Maker
+Ask  
+Time
+15:18:50Maker 
+A 1,000,0001.16540 0.5 1.16545 1,000,00-
+0
+Maker 
+A 15:18:50
+15:18:52Maker 
+C 1,500,0001.16540 0.5 1.16545 1,500,00-
+0
+Maker 
+C 15:18:52
+15:18:53Maker 
+B 500,0001.16540 0.5 1.16545 500,000Maker 
+B 15:18:53
+All three quotes have the same price, so the Aggregation Priority setting is used to determine 
+how they are ordered in the outgoing quote book to takers. The following sections describe how 
+each setting option impacts the quote book order. 
+Aggregation Priority: Maker Priority
+The Hub prioritizes the quotes based on the Maker Stream ID order in the Maker Pools settings. 
+Your makers were added to the Maker Pool in alphabetical order, so the Hub orders the quotes 
+as follows:
+-7-
+
+MakerPools9.1+FeatureBooklet
+Bid TimeBid 
+MakerBid VolumeBid SpreadAsk Ask 
+Volume
+Ask 
+Maker
+Ask  
+Time
+15:18:50Maker 
+A 1,000,0001.16540 0.5 1.16545 1,000,00-
+0
+Maker 
+A 15:18:50
+15:18:53Maker 
+B 500,0001.16540 0.5 1.16545 500,000Maker 
+B 15:18:53
+15:18:52Maker 
+C 1,500,0001.16540 0.5 1.16545 1,500,00-
+0
+Maker 
+C 15:18:52
+Aggregation Priority: Quote Age
+The Hub prioritizes the quote book based on how recently the Hub received the makers' quotes. 
+Maker B's quote was received most recently, then Maker C's, with Maker's A's quote being the 
+oldest, as follows:
+Bid TimeBid 
+MakerBid VolumeBid SpreadAsk Ask 
+Volume
+Ask 
+Maker
+Ask  
+Time
+15:18:53Maker 
+B 500,0001.16540 0.5 1.16545 500,000Maker 
+B 15:18:53
+15:18:52Maker 
+C 1,500,0001.16540 0.5 1.16545 1,500,00-
+0
+Maker 
+C 15:18:52
+15:18:50Maker 
+A 1,000,0001.16540 0.5 1.16545 1,000,00-
+0
+Maker 
+A 15:18:50
+Aggregation Priority: Quote Volume (High to Low)
+The Hub prioritizes quotes based on the volume from the highest to the lowest. Maker C's quote 
+is for the highest volume at 1.5 million, then Maker A's quote for 1 million, and finally Maker B's 
+quote for 500,000, as follows: 
+Bid TimeBid 
+MakerBid VolumeBid SpreadAsk Ask 
+Volume
+Ask 
+Maker
+Ask  
+Time
+15:18:52Maker 
+C 1,500,0001.16540 0.5 1.16545 1,500,00-
+0
+Maker 
+C 15:18:52
+15:18:50Maker 
+A 1,000,0001.16540 0.5 1.16545 1,000,00-
+0
+Maker 
+A 15:18:50
+15:18:53Maker 
+B 500,0001.16540 0.5 1.16545 500,000Maker 
+B 15:18:53
+-8-
+
+MakerPools9.1+FeatureBooklet
+Aggregation Priority: Quote Volume (Low to High)
+The Hub prioritizes quotes based on the volume from the lowest to the highest. Maker B's quote 
+is for the lowest volume at 500,000, then Maker A's quote for 1 million, and finally Maker C's 
+quote for 1.5 million, as follows: 
+Bid TimeBid 
+MakerBid VolumeBid SpreadAsk Ask 
+Volume
+Ask 
+Maker
+Ask  
+Time
+15:18:53Maker 
+B 500,0001.16540 0.5 1.16545 500,000Maker 
+B 15:18:53
+15:18:50Maker 
+A 1,000,0001.16540 0.5 1.16545 1,000,00-
+0
+Maker 
+A 15:18:50
+15:18:52Maker 
+C 1,500,0001.16540 0.5 1.16545 1,500,00-
+0
+Maker 
+C 15:18:52
+-9-

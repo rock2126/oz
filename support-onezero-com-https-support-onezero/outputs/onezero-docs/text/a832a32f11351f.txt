@@ -1,0 +1,158 @@
+# MarginPlus Splits Examples
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusTickets/MarginPlusSplitsExamples.htm
+
+MarginPlus Splits Examples
+
+Example 1: MarginPlus Stock Split
+
+Pre-Split: A client has two Open tickets on symbol AAPL:
+
+Ticket ID Status Side Volume Symbol Open Executed Rate Symbol Price Ticket Trade P&L
+
+123 Open Buy 1,000 AAPL 100 120 +20,000
+
+456 Open Buy 2,000 AAPL 100 120 +40,000
+
+Split: Apple issues a stock split with a split ratio of 2:1, meaning the holder receives two shares for every one pre-split share held. The MarginPlus Administrator sets the following values in the Hub Corporate Actions CFD Split system to process the split:
+
+Inital Shares: 1
+
+Inital Shares: 1
+
+Resulting Shares: 2
+
+Resulting Shares: 2
+
+Pre Split Price: $120
+
+Pre Split Price: $120
+
+Post Split Price: $60
+
+Post Split Price: $60
+
+The Ticket Log shows the results of the split:
+
+Ticket ID Status Side Volume Symbol Open Executed Rate Close Executed Rate Symbol Price Ticket Trade P&L
+
+123 Closed Buy 1,000 AAPL 100 120 120 +20,000
+
+456 Closed Buy 2,000 AAPL 100 120 120 +40,000
+
+789 Open Buy 2,000 AAPL 60 60 0
+
+495 Open Buy 4,000 AAPL 60 60 0
+
+Result: MarginPlus closes the two Open tickets and opens two new tickets with the split applied. Ticket 789 is the result of the split on Ticket 123, and Ticket 495 is the result of the split on Ticket 456.
+
+Profit and Loss & Margin Level: Profit and Loss and Margin Level do not inherently change after a split, but there may be small changes due to rounding or market movement.
+
+Example 2: MarginPlus Reverse Stock Split without Liquidation of Fractional Shares
+
+Pre-Split: A client has two Open tickets on symbol AAPL:
+
+Ticket ID Status Side Volume Symbol Open Executed Rate Symbol Price Ticket Trade P&L
+
+123 Open Buy 1,000 AAPL 100 120 +20,000
+
+456 Open Buy 2,500 AAPL 100 120 +50,000
+
+Reverse Split: Apple issues a reverse stock split with a split ratio of 1:3, meaning the holder receives one share for every three pre-split shares held. The MarginPlus Administrator sets the following values in the Hub Corporate Actions CFD Split system to process the split:
+
+Inital Shares: 3
+
+Inital Shares: 3
+
+Resulting Shares: 1
+
+Resulting Shares: 1
+
+Pre Split Price: $120
+
+Pre Split Price: $120
+
+Post Split Price: $360
+
+Post Split Price: $360
+
+The Ticket Log shows the results of the split:
+
+Ticket ID Status Side Volume Symbol Open Executed Rate Close Executed Rate Symbol Price Ticket Trade P&L
+
+123 Closed Buy 1,000 AAPL 100 120 120 +20,000
+
+456 Closed Buy 2,500 AAPL 100 120 120 +50,000
+
+789 Open Buy 333 AAPL 360 360 0
+
+495 Open Buy 833 AAPL 360 360 0
+
+Result: MarginPlus closes the two Open tickets and creates two new Open tickets with the reverse split applied. Ticket 789 is the result of the reverse split on Ticket 123, and Ticket 495 is the result of the reverse split on Ticket 456. The post-split volume of Ticket 123 is 333.33, but because the reverse split did not include Liquidation of Fractional Shares, the 0.33 is rounded down. The same logic applies to Ticket 789.
+
+Profit and Loss & Margin Level: Profit and Loss and Margin Level do not inherently change after a reverse split, but there may be small changes due to rounding or market movement.
+
+Example 3: MarginPlus Reverse Stock Split with Liquidation of Fractional Shares
+
+Pre-Split: A client has two Open tickets on symbol AAPL:
+
+Ticket ID Status Side Volume Symbol Open Executed Rate Symbol Price Ticket Trade P&L
+
+123 Open Buy 1,000 AAPL 100 120 +20,000
+
+456 Open Buy 2,500 AAPL 100 120 +50,000
+
+Reverse Split: Apple issues a reverse stock split with a split ratio of 1:3, meaning the holder receives one share for every three pre-split shares held. The MarginPlus Administrator sets the following values in the Hub Corporate Actions CFD Split system to process the split:
+
+Inital Shares: 3
+
+Inital Shares: 3
+
+Resulting Shares: 1
+
+Resulting Shares: 1
+
+Pre Split Price: $120
+
+Pre Split Price: $120
+
+Post Split Price: $360
+
+Post Split Price: $360
+
+Liquidate Fractional Shares: Enabled
+
+Liquidate Fractional Shares: Enabled
+
+The Ticket Log shows the results of the split:
+
+Ticket ID Status Side Volume Symbol Open Executed Rate Close Executed Rate Symbol Price Ticket Trade P&L
+
+123 Closed Buy 1,000 AAPL 100 120 120 +20,000
+
+456 Closed Buy 2,500 AAPL 100 120 120 +50,000
+
+789 Open Buy 333 AAPL 360 360 0
+
+495 Open Buy 833 AAPL 360 360 0
+
+Liquidation of Fractional Shares: Using the liquidation of fractional shares formula, MarginPlus calculates the post-split volume as follows:
+
+Ticket 123: 1000 x (1/3) = 333.33
+
+Ticket 123: 1000 x (1/3) = 333.33
+
+Ticket 456: 2500 x (1/3) = 833.33
+
+Ticket 456: 2500 x (1/3) = 833.33
+
+MarginPlus converts the fractional amounts of each volume to cash in the account currency, using the post-split price:
+
+0.33 x 360 = $118.80 for each ticket
+
+0.33 x 360 = $118.80 for each ticket
+
+MarginPlus posts two cash ledger entries for $118.80, one for each ticket, with a note that they resulted from fractional liquidation on a reverse split.
+
+Result: MarginPlus closes the two Open tickets and creates two new Open tickets with the reverse split applied. Ticket 789 is the result of the reverse split on Ticket 123, and Ticket 495 is the result of Ticket 456.
+
+Profit and Loss & Margin Level: Profit and Loss and Margin Level do not inherently change after a split, but there may be small changes due to rounding or market movement.

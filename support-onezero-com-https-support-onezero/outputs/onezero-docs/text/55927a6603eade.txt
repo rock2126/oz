@@ -1,0 +1,54 @@
+# MarginPlus Take Profit Slippage Tolerance
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusTickets/MarginPlusTakeProfitSlippageTolerance.htm
+
+MarginPlus Take Profit Slippage Tolerance
+
+Clients can set a Take Profit Slippage Tolerance (TPST) value on MarginPlus tickets with a Take Profit Rate set. The tolerance value is a decimal number that represents the distance from the Take Profit Rate that, when the Take Profit is activated, the subsequent limit order is adjusted by when it is submitted to the market for execution.
+
+Including a tolerance value on a ticket can increase the likelihood of the close being executed successfully.
+
+Important: The Take Profit still activates at the Take Profit Rate. The tolerance value only affects the limit order attempt, not the activation point.
+
+Validation
+
+A TPST value can only be set if a Take Profit Rate is also set on the ticket.
+
+A TPST value can only be set if a Take Profit Rate is also set on the ticket.
+
+The TPST value cannot be negative.
+
+The TPST value cannot be negative.
+
+The price of the limit order created after the tolerance is applied cannot be negative.
+
+The price of the limit order created after the tolerance is applied cannot be negative.
+
+The TPST value must be greater than or equal to the price precision of the instrument.
+
+The TPST value must be greater than or equal to the price precision of the instrument.
+
+How is the slippage tolerance threshold applied?
+
+For a buy ticket, the tolerance value is subtracted from the Take Profit Rate when MarginPlus submits the sell limit order.
+
+For a sell ticket, the tolerance value is added to the Take Profit Rate when MarginPlus submits the buy limit order.
+
+Take Profit Slippage Tolerance Examples
+
+TPST on FX Symbols
+
+Existing Ticket: A client has an Open Buy ticket for 1,000,000 EUR/USD that was opened at 1.12000 with a Take Profit Rate of 1.12050.
+
+Take Profit Slippage Tolerance: The Client submits a Take Profit Slippage Tolerance of 0.00010 on the ticket. EUR/USD has a Price Precision of 5 decimals.
+
+Result: The Take Profit is activated when the EUR/USD price is at or above 1.12050, so a Sell limit order is sent for execution. With a Take Profit Slippage Tolerance of 0.00010, the Sell Limit Order is sent at 1.12040.
+
+TPST on Commodities
+
+Existing Ticket: A client has an Open Sell ticket for 10oz XAU/USD that was opened at 4001.00 with a Take Profit Rate of 3989.80.
+
+Take Profit Slippage Tolerance: The client submits a Take Profit Slippage Tolerance of 0.50 on the ticket.
+
+XAU/USD has a Price Precision of 2 decimals.
+
+Result: The Take Profit is activated when the XAU/USD price is at or below 3989.80, so a Buy limit order is sent for execution. With a Take Profit Slippage Tolerance of 0.50, the Buy limit order is sent at 3990.30.

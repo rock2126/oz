@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Advanced TCP Settings</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Advanced TCP Settings</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/TakerAdapterSettings/Taker_AdapterSettings_AdvTCP.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/TakerAdapterSettings/Taker_AdapterSettings_AdvTCP.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Advanced TCP Settings</h1>
+                                        <p>Advanced settings relating to <a href="#" class="MCTextPopup popup popupHead">TCP<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>Transmission Control Protocol</span></a>.</p>
+                                        <p><b>Notes:</b><a name="kanchor640"></a> In the OZFIX Taker Adapter, Advanced TCP Settings are located in the Default Connections setting. In the Native Taker Adapter Adapter, these settings have their own section.</p>
+                                        <p><span class="Note">Warning:</span> Many of these settings should not be changed before consulting oneZero support, as doing so may negatively affect the performance of your entire network.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Receive Buffer Size</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p><span class="Warning">Warning:</span> Do not change this setting without consulting <a href="#" class="MCTextPopup popup popupHead">oneZero Support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>support@onezero.com</span></a>, as doing so can have adverse impacts on performance. </p>
+                                                        <p>Sets the Network Stack's SO_SNDBUF value in bytes. When a value of -1 is used, the option is left at its default value.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Internal Receive Buffer Size</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p><span class="Warning">Warning:</span> Do not change this setting without consulting <a href="#" class="MCTextPopup popup popupHead">oneZero Support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>support@onezero.com</span></a>, as doing so can have adverse impacts on performance. </p>
+                                                        <p>Sets the size (in bytes) of the internal buffer that the Hub copies data into from the TCP stack. </p>
+                                                        <p>During periods of heavy network congestion, decreasing this value can potentially help reduce latency periods. However, this comes at the cost of increased CPU usage during normal operation. </p>
+                                                        <p><b>Guideline:</b> Valid input range of 128 to 2,147,483,647 specified in bytes.</p>
+                                                        <p><b>Note:</b> This setting currently only applies to FIX connections.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Send Buffer Size</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p><span class="Warning">Warning:</span> Do not change this setting without consulting <a href="#" class="MCTextPopup popup popupHead">oneZero Support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>support@onezero.com</span></a>, as doing so can have adverse impacts on performance. </p>
+                                                        <p>This sets the Network Stack's SO_SNDBUF value in bytes. When a value of -1 is used, the option is left at its default value.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Internal Send Buffer Size</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p><span class="Warning">Warning:</span> Do not change this setting without consulting <a href="#" class="MCTextPopup popup popupHead">oneZero Support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>support@onezero.com</span></a>, as doing so can have adverse impacts on performance. </p>
+                                                        <p>Sets the size (in bytes) of the internal buffer that the Hub copies data into before the data is passed to the TCP Stack. </p>
+                                                        <p>Tuning this value can be useful in a few circumstances:</p>
+                                                        <ul>
+                                                            <li>Reduces CPU overhead during normal operation by batching messages together and reducing the number of asynchronous TCP Send calls dispatched.</li>
+                                                            <li>Enables some level of buffering even when TCPNoDelay is enabled.</li>
+                                                            <li>Sizes the data fed into the TCP Stack to match frame sizes for optimal throughput.</li>
+                                                        </ul>
+                                                        <h5>Guidelines: </h5>
+                                                        <ul>
+                                                            <li>During periods of heavy network congestion, decreasing this value can potentially help reduce latency periods. However, this comes at the cost of increased CPU usage during normal operation. </li>
+                                                            <li>A value of -1 enables real time mode. Messages are sent to the TCP stack immediately, without any attempt to buffer them internally. These messages may still be buffered in the TCP Stack, depending on the TCPNoDelay setting.</li>
+                                                            <li>This setting currently only applies to FIX connections.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Inactivity Timeout</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Period of inactivity over TCP before  Hub forces a disconnect from the Taker. </p>
+                                                        <p><b>Guideline:</b> Measured in seconds.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Max Queue Size Before Forced Disconnect</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Number of FIX messages allowed to build up in the queue before Hub forces a disconnect from the Taker.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Max Individual Message Size</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines an incoming message size above which the connection is forced to disconnect.</p>
+                                                        <h5>Guidelines: </h5>
+                                                        <ul>
+                                                            <li>This setting is specified in bytes.</li>
+                                                            <li>Valid input range is 0 to 2,147,483,647.</li>
+                                                        </ul>
+                                                        <p><b>Note:</b> This setting is used to protect the application from running out of memory in the event that erroneous data is sent.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Max Receive Message Queue Size</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines a maximum total message size allowed in the message queue.
+Incoming messages are pre-fetched into this message queue before being processed.</p>
+                                                        <h5>Guidelines: </h5>
+                                                        <ul>
+                                                            <li>This setting is specified in bytes.</li>
+                                                            <li>Valid input range is 128 to 2,147,483,647.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">TCP No Delay</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p class="li_margin"><span class="Warning">Warning:</span> Do not change this setting without consulting <a href="#" class="MCTextPopup popup popupHead">oneZero Support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>support@onezero.com</span></a>, as doing so may negatively affect the performance of your network.</p>
+                                                        <p>If enabled, TCP messages are sent as quickly as possible, instead of packing multiple messages together to minimize network traffic. This can reduce latency but may increase network congestion.</p>
+                                                        <p>If disabled, network congestion may be reduced in extremely high-traffic situations, but at the cost of added latency on some messages (in some cases, 100 or more milliseconds of extra latency).</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Use Socket Push Immediate</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p class="li_margin"><span class="Warning">Warning:</span> Do not change this setting without consulting <a href="#" class="MCTextPopup popup popupHead">oneZero Support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>support@onezero.com</span></a>, as doing so may negatively affect the performance of your network.</p>
+                                                        <p>If enabled, TCP does not  hold the receive/read request on partially filled pending messages, and instead completes the messages immediately. This setting can be useful in cases where receiving and processing partial data immediately helps decrease processing latency.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

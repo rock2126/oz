@@ -1,0 +1,202 @@
+# Use Case | Decay
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/UseCase3_DepDecay.htm
+
+Use Case | Decay
+
+To understand how depletion works, let's take a look at a business case.
+
+This example shows: what happens when the depletion decay amount is set to a smaller value than the step size. As the decay period ticks on, and aggregate depletion moves toward zero by decay amount. The observed depletion may or may not change at each decay tick.
+
+Depletion Decay Amount 25,000
+
+Depletion Decay Period (seconds) 1
+
+Depletion Step Size 100,000
+
+Note: The Hub has quotes but no orders have been placed.
+
+Aggregate Depletion 0.00
+
+Observed Depletion 0.00
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 225,000
+
+250,000 1.08522 8 1.08530 175,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 200,000 200,000 1.08528 217,056
+
+Aggregate Depletion Value
+
+-200,000
+
+Observed Depletion Value
+
+-200,000 200,000 1.08528 217,056
+
+Aggregate Depletion -200,000
+
+Observed Depletion -200,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+Bid Volume
+
+100,000 1.08525 3 1.08528 25,000
+
+250,000 1.08522 8 1.08530 175,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Result:
+
+After the first order, 25,000 remains at 1.08528. Applying the observed depletion removes the remaining 25,000 at 1.08528 and 175,000 at 1.08530. The next executable Ask quote is therefore 1.08535.
+
+Incoming Order from Taker Executions
+
+Market Buy 150,000 150,000 1.08535 162,802.50
+
+Aggregate Depletion Value
+
+-350,000 150,000 1.08535 162,802.50
+
+Observed Depletion Value
+
+-300,000
+
+Aggregate Depletion -350,000
+
+Observed Depletion -300,000
+
+Maker Quote Refresh
+
+After the 150,000 Buy is completed, the maker refreshes the quote stack. The Ask volume at 1.08528 is restored to 225,000. The current observed depletion of 300,000 is then reapplied to the refreshed quotes.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 225,000
+
+250,000 1.08522 8 1.08530 175,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Maker Quote Updates
+
+Aggregate Depletion -350,000
+
+Observed Depletion -300,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08527 1 1.08528 225,000
+
+250,000 1.08524 7 1.08531 175,000
+
+300,000 1.08519 13 1.08532 300,000
+
+425,000 1.08517 18 1.08535 375,000
+
+500,000 1.08515 25 1.08540 500,000
+
+Depletion Decay Period Ticks (1)
+
+Aggregate Depletion after Decay -325,000
+
+Aggregate Depletion -325,000
+
+Observed Depletion -300,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08527 1 1.08528 225,000
+
+250,000 1.08524 7 1.08531 175,000
+
+300,000 1.08519 13 1.08532 300,000
+
+425,000 1.08517 18 1.08535 375,000
+
+500,000 1.08515 25 1.08540 500,000
+
+Depletion Decay Period Ticks (2)
+
+Aggregate Depletion after Decay -300,000
+
+Aggregate Depletion -300,000
+
+Observed Depletion -300,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08527 1 1.08528 225,000
+
+250,000 1.08524 7 1.08531 175,000
+
+300,000 1.08519 13 1.08532 300,000
+
+425,000 1.08517 18 1.08535 375,000
+
+500,000 1.08515 25 1.08540 500,000
+
+Depletion Decay Period Ticks (3)
+
+Aggregate Depletion after Decay -275,000
+
+Aggregate Depletion -275,000
+
+Observed Depletion -200,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08527 1 1.08528 225,000
+
+250,000 1.08524 7 1.08531 175,000
+
+300,000 1.08519 13 1.08532 300,000
+
+425,000 1.08517 18 1.08535 375,000
+
+500,000 1.08515 25 1.08540 500,000
+
+Use Cases
+
+Use Case | Simple
+
+Use Case | Simple
+
+Use Case | Switching Signs
+
+Use Case | Switching Signs
+
+Use Case | Independent
+
+Use Case | Independent
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Last Layer Behavior with Offset
+
+Use Case | Last Layer Behavior with Offset
+
+Use Case | Add or Remove Last Layers with Offset
+
+Use Case | Add or Remove Last Layers with Offset

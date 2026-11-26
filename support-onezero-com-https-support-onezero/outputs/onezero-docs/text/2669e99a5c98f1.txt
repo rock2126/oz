@@ -1,0 +1,84 @@
+# Use Case | Duration
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/QuoteFilters/InvertedFilters/UseCase_Duration_Timer.htm
+
+Use Case | Duration
+
+When an inversion filter is triggered, it blindly analyzes the quotes and disables them based on the behavior settings. Duration identifies which maker is the one passing in the off-market quote. The Bid and Ask price are analyzed when the Inversion filter is triggered and identifies the maker supplying the quote. If the same maker is the offender multiple times over the duration, their quotes are disabled until the timer expires.
+
+Configuring an Inverted Quote using Duration allows you to set a time period for how long the Hub tracks a Makers quote after an inversion is detected. If the window expires and the Maker is still providing inverted quotes, quotes for that core symbol from that maker stream will be disabled for 10 seconds.
+
+Note: Requires at least 3 liquidity providers streaming quotes for the selected symbol.
+
+Example: To filter inverted quotes with a minimum spread check value of, 0 using Strip Quote behavior, and the Duration timer set to five seconds, configure the following settings:
+
+Combined Book
+
+Bid Maker ID Bid Time Bid Volume Bid Symbol Spread Layer Ask Ask Volume Ask Time Ask Maker ID
+
+BAML 14:45:55 750,000 0.75133 AUD/USD -4.0 0 0.75129 250,000 14:45:56 CITI
+
+MS 14:45:55 225,000 0.75127 AUD/USD 3.0 1 0.75130 450,000 12:45:55 DB
+
+CITI 14:45:56 250,000 0.75124 AUD/USD 7.0 2 0.75131 300,000 12:45:56 MS
+
+The filter checks all inverted quotes and determines which to remove.
+
+The Duration Timer starts at 5 seconds.
+
+Layer Check for Offending Maker
+
+Bid Maker ID Bid Symbol Spread Ask Ask Maker ID Bid Maker ID Bid Symbol Spread Ask Ask Maker ID
+
+BAML 0.75133 AUD/USD -3.0 0.75130 DB MS 0.75127 AUD/USD 2.0 0.75129 CITI
+
+Layer Check for Offending Maker
+
+Bid Maker ID Bid Symbol Spread Ask Ask Maker ID Bid Maker ID Bid Symbol Spread Ask Ask Maker ID
+
+BAML 0.75133 AUD/USD -2.0 0.75131 MS CITI 0.75124 AUD/USD 5.0 0.75129 CITI
+
+BAML is inverted against multiple Makers. CITI pricing normally.
+
+Quote updates occur and the Duration Timer has 2 seconds remaining.
+
+Filter is triggered due to inversion at top-of-book.
+
+Combined Book
+
+Bid Maker ID Bid Time Bid Volume Bid Symbol Spread Layer Ask Ask Volume Ask Time Ask Maker ID
+
+BAML 14:45:58 750,000 0.75137 AUD/USD -6.0 0 0.75131 250,000 14:45:59 MS
+
+MS 14:45:59 225,000 0.75128 AUD/USD 7.0 1 0.75135 450,000 14:45:58 CITI
+
+CITI 14:45:58 250,000 0.75125 AUD/USD 21.0 2 0.75146 300,000 14:45:59 DB
+
+Layer Check for Offending Maker
+
+Bid Maker ID Bid Symbol Spread Ask Ask Maker ID Bid Maker ID Bid Symbol Spread Ask Ask Maker ID
+
+BAML 0.75137 AUD/USD -2.0 0.75135 CITI MS 0.75128 AUD/USD 3.0 0.75131 MS
+
+Layer Check for Offending Maker
+
+Bid Maker ID Bid Symbol Spread Ask Ask Maker ID Bid Maker ID Bid Symbol Spread Ask Ask Maker ID
+
+BAML 0.75137 AUD/USD 9.0 0.75146 DB CITI 0.75125 AUD/USD 6.0 0.75131 MS
+
+BAML remains inverted against > 1 Maker. MS Pricing normally.
+
+The Duration Timer expires and BAML is disabled for at least 10 seconds (none, if the quotes continued to cause inversions).
+
+Combined Book
+
+Bid Maker ID Bid Time Bid Volume Bid Symbol Spread Layer Ask Ask Volume Ask Time Ask Maker ID
+
+CITI 14:46:01 225,000 0.75127 AUD/USD 12.0 0 0.75140 300,000 14:46:01 CITI
+
+MS 14:46:00 250,000 0.75124 AUD/USD 19.0 1 0.75143 250,000 14:46:00 MS
+
+AUD/USD --- 2 0.75144 450,000 14:46:00 DB
+
+Explanation:
+
+The top-of-book is inverted with BAML or CITI being the offending Makers. Both the Bid and Ask quotes are removed and the timer is started. The Hubcompares the offending quotes to the other layers and determines BAML in violation. The Hub remembers BAML as the offending Maker. A quote update occurs and the top-of-book is still in violation of the filter. Both the bid / ask quotes are removed. The Hub again compares the offending quotes to the other layers and determines BAML is still the offending Maker. The Duration timer expires because there are no quotes from BAML that show the behavior has been corrected. As a result, the quotes for AUD/USD are disabled for 10 seconds.

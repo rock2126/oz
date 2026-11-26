@@ -1,0 +1,88 @@
+# Quote Throttling
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/TakerAdapterSettings/Taker_AdapterSettings_QuoteThrott.htm
+
+Quote Throttling
+
+Determines rules for the rate at which quotes are sent to the Taker.
+
+Note: In version 9.7+, Quote Throttling is handled in Taker Quote Filtering Behavior Settings.
+
+Throttling Rules
+
+Use these rules to control which symbols are throttled to specific Takers, and to specify the update period for throttling.
+
+Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.
+
+Setting Description
+
+Setting
+
+Description
+
+Taker Symbol Filter Symbol or regular expression used to identify which symbols to throttle. Examples: regex[<expr>] * <value>
+
+Taker Symbol Filter
+
+Symbol or regular expression used to identify which symbols to throttle.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Connection ID Filter Taker Connection ID or regular expression used to identify to which Takers quotes should be throttled. Examples: regex[<expr>] * <value>
+
+Taker Connection ID Filter
+
+Taker Connection ID or regular expression used to identify to which Takers quotes should be throttled.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Update Period Time, in seconds, between quote updates sent to the Taker.
+
+Update Period
+
+Time, in seconds, between quote updates sent to the Taker.
+
+Last Price Quote Dropping Mode Determines which quote dropping mode to use for processing last price quotes. Options include: No Dropping: Always passes all the last prices. Current Last Price, Accumulating Volume: Keep the three prices (min/max/last). Add and accumulate the volume. Drop All: Drops all last price quotes from the outgoing quote data. Note: This setting only applies when Enable Quote Throttling is enabled.
+
+Determines which quote dropping mode to use for processing last price quotes.
+
+Options include:
+
+No Dropping: Always passes all the last prices.
+
+No Dropping: Always passes all the last prices.
+
+Current Last Price, Accumulating Volume: Keep the three prices (min/max/last). Add and accumulate the volume.
+
+Current Last Price, Accumulating Volume: Keep the three prices (min/max/last). Add and accumulate the volume.
+
+Drop All: Drops all last price quotes from the outgoing quote data.
+
+Drop All: Drops all last price quotes from the outgoing quote data.
+
+Note: This setting only applies when Enable Quote Throttling is enabled.
+
+Setting Description
+
+Setting
+
+Description
+
+Enable Quote Throttling and Latent Quote Dropping If selected, quotes are throttled to Takers using the rules above. Note: If Rate Limiting is enabled in Per Symbol Rate Limit Rules, Quote Throttling must be disabled.
+
+Enable Quote Throttling and Latent Quote Dropping
+
+If selected, quotes are throttled to Takers using the rules above.
+
+Note: If Rate Limiting is enabled in Per Symbol Rate Limit Rules, Quote Throttling must be disabled.

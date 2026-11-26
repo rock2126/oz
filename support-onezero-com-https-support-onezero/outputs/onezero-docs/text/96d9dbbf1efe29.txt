@@ -1,0 +1,156 @@
+# FX Example | Calculating DSL Exposure
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/HubExposureCalculations/FXExample_CalcDSL_Exposure.htm
+
+FX Example | Calculating DSL Exposure
+
+When calculating DSL exposure in the Hub, the settlement date for the currency pair becomes very important. Recall that DSL stands for Daily Settlement Limit. Only trades settling on the same settlement date are included in that specific day's DSL exposure calculation. Trades with different settlement dates are ignored.
+
+Settlement Dates Defined
+
+On the day a trade is placed, a T+1 settlement date means the trade will settle tomorrow. A T+2 settlement date means the trade will settle the day after tomorrow.
+
+In the DSL explanation below:
+
+T+0 — Today is September 15
+
+T+0 — Today is September 15
+
+T+1 — Tomorrow is September 16
+
+T+1 — Tomorrow is September 16
+
+T+2 — The day after tomorrow is September 17
+
+T+2 — The day after tomorrow is September 17
+
+Note: This example uses the same trade data as the NOP example.
+
+Trade Taker Entity Currency Position
+
+BUY 100,000 EUR/USD at 1.14 T+2 EUR = +100,000 USD = -114,000
+
+BUY
+
+100,000 EUR/USD at 1.14
+
+T+2
+
+EUR = +100,000
+
+USD = -114,000
+
+SELL 50,000 USD/CAD at 1.04 T+1 USD = -50,000 CAD = +52,000
+
+SELL
+
+50,000 USD/CAD at 1.04
+
+T+1
+
+USD = -50,000
+
+CAD = +52,000
+
+Explanation for September 16 DSL exposure:
+
+For a given entity, the positions in each currency for all T+1 trades are added up to create a total net per currency position. The buy placed for 100,000 EUR/USD is ignored until tomorrow. The sell placed for 50,000 USD/CAD at 1.04 creates a currency position of -50,000 USD, and a currency position of +52,000 CAD. (shown below) Currency Positions EUR = -50,000 CAD = +52,000
+
+For a given entity, the positions in each currency for all T+1 trades are added up to create a total net per currency position.
+
+The buy placed for 100,000 EUR/USD is ignored until tomorrow.
+
+The buy placed for 100,000 EUR/USD is ignored until tomorrow.
+
+The sell placed for 50,000 USD/CAD at 1.04 creates a currency position of -50,000 USD, and a currency position of +52,000 CAD. (shown below) Currency Positions EUR = -50,000 CAD = +52,000
+
+The sell placed for 50,000 USD/CAD at 1.04 creates a currency position of -50,000 USD, and a currency position of +52,000 CAD. (shown below)
+
+Currency Positions
+
+EUR = -50,000 CAD = +52,000
+
+EUR = -50,000
+
+CAD = +52,000
+
+Negative currency positions are ignored. USD = -50,000 (ignored) CAD = +52,000 Note: The remaining positive currency position is highlighted above in yellow.
+
+Negative currency positions are ignored.
+
+USD = -50,000 (ignored)
+
+USD = -50,000 (ignored)
+
+CAD = +52,000 Note: The remaining positive currency position is highlighted above in yellow.
+
+CAD = +52,000
+
+Note: The remaining positive currency position is highlighted above in yellow.
+
+The remaining position is converted to USD using the current risk management rate for the currency against the US dollar. The risk management exchange rate for this currency on September 16 is as follows: USD/CAD ask...........1.29 Currency Positions Conversion to USD Final Net DSL Exposure CAD = +52,000 a USD = +40,310.07 a USD = +40,310.07 Result: The total DSL exposure in the Hub for September 16 is +40,310.07 USD.
+
+The remaining position is converted to USD using the current risk management rate for the currency against the US dollar.
+
+The risk management exchange rate for this currency on September 16 is as follows: USD/CAD ask...........1.29
+
+Currency Positions Conversion to USD Final Net DSL Exposure
+
+CAD = +52,000 a USD = +40,310.07 a USD = +40,310.07
+
+CAD = +52,000
+
+a
+
+a
+
+Result: The total DSL exposure in the Hub for September 16 is +40,310.07 USD.
+
+Explanation for September 17 DSL exposure:
+
+For a given entity, the positions in each currency for all T+2 trades are added up to create a total net per currency position.
+
+For a given entity, the positions in each currency for all T+2 trades are added up to create a total net per currency position.
+
+The buy placed for 100,000 EUR/USD at 1.14 creates a currency position of +100,000 EUR and a currency position of -114,000 USD. Note: In a real world scenario, any T+1 trades made on September 16 are included in DSL calculations for September 17 along with the T+2 trade placed on September 15. (shown below)Currency Positions EUR = +100,000CAD = -114,000
+
+Note: In a real world scenario, any T+1 trades made on September 16 are included in DSL calculations for September 17 along with the T+2 trade placed on September 15. (shown below)
+
+Currency Positions
+
+EUR = +100,000CAD = -114,000
+
+EUR = +100,000
+
+CAD = -114,000
+
+Negative currency positions are ignored. EUR = +100,000 USD = -114,000 (ignored) Note: The remaining positive currency position is highlighted above in yellow.
+
+Negative currency positions are ignored.
+
+EUR = +100,000
+
+EUR = +100,000
+
+USD = -114,000 (ignored) Note: The remaining positive currency position is highlighted above in yellow.
+
+USD = -114,000 (ignored)
+
+Note: The remaining positive currency position is highlighted above in yellow.
+
+The remaining position is converted to USD using the current risk management rate for the currency against the US dollar. The risk management exchange rate for this currency on September 17 is as follows: EUR/USD bid...........1.16 Currency Positions Conversion to USD Final Net DSL Exposure EUR = +100,000 a USD = +116,000 a USD = +116,000 Result: The total DSL exposure in the Hub for September 17 is 116,000 USD.
+
+The remaining position is converted to USD using the current risk management rate for the currency against the US dollar.
+
+The risk management exchange rate for this currency on September 17 is as follows: EUR/USD bid...........1.16
+
+Currency Positions Conversion to USD Final Net DSL Exposure
+
+EUR = +100,000 a USD = +116,000 a USD = +116,000
+
+EUR = +100,000
+
+a
+
+a
+
+Result: The total DSL exposure in the Hub for September 17 is 116,000 USD.

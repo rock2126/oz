@@ -1,0 +1,538 @@
+# Use Case | Simple
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/UseCase1_DepSimple.htm
+
+Use Case | Simple
+
+To understand how depletion works, let's take a look at a business case.
+
+This example shows: how depletion is aggregated, which value to use when applying depletion to quotes, what happens after a decay period, and step-size impact.
+
+Depletion Decay Amount 100,000
+
+Depletion Decay Period (seconds) 1
+
+Depletion Step Size 100,000
+
+Note: The Hub has quotes but no orders have been placed.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 200,000 100,000 1.08528 108,528.00
+
+Aggregate Depletion Value 75,000 1.08530 81,397.50
+
+-200,000 25,000 1.08535 27,133.75
+
+Observed Depletion Value
+
+-200,000 200,000 1.08530 217,059.25
+
+Result:
+
+The order is added to the aggregate depletion value and is rounded toward zero to the configured step size to calculate the observed depletion. These values are the same. The first two quotes are depleted as the sum of the quote volume is less than the observed depletion.
+
+Aggregate Depletion -200,000
+
+Observed Depletion -200,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 150,000 150,000 1.08535 162,802.50
+
+Aggregate Depletion Value
+
+-350,000 150,000 1.08535 162,802.50
+
+Observed Depletion Value
+
+-300,000
+
+Result:
+
+A new order comes in and increases the aggregate depletion. This is rounded toward zero by the step size, resulting in an observed depletion. The first two quotes are still depleted, but the third quote is ignored because the sum of all three is greater than the observed depletion.
+
+Aggregate Depletion -350,000
+
+Observed Depletion -300,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Maker Quote Updates
+
+A quote update comes in and updates the quotes. The observed depletion is still applied to these quotes. The quote refresh does not impact how depletion is applied.
+
+Aggregate Depletion -350,000
+
+Observed Depletion -300,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08527 1 1.08528 100,000
+
+250,000 1.08524 7 1.08531 75,000
+
+300,000 1.08519 13 1.08532 300,000
+
+425,000 1.08517 18 1.08535 375,000
+
+500,000 1.08515 25 1.08540 500,000
+
+Depletion Decay Period Ticks (1) Amount New Total
+
+Decrease Aggregate by Depletion Decay 100,000 -250,000
+
+Result:
+
+When the depletion decay timer is triggered, the decay amount reduces the aggregate depletion. The observed value is then rounded toward zero based on the step size, quotes are refreshed and depletion is re-applied. The top two quotes are still depleted as the sum of their volume is less than the observed depletion.
+
+Aggregate Depletion -250,000
+
+Observed Depletion -200,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08527 1 1.08528 100,000
+
+250,000 1.08524 7 1.08531 75,000
+
+300,000 1.08519 13 1.08532 300,000
+
+425,000 1.08517 18 1.08535 375,000
+
+500,000 1.08515 25 1.08540 500,000
+
+Maker Quote Updates
+
+A new quote is received from a maker that impacts the quote volume. The observed depletion is applied to these new quotes and only the top-of-book is depleted this time.
+
+Aggregate Depletion -250,000
+
+Observed Depletion -200,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 3 1.08532 150,000
+
+100,000 1.08526 7 1.08533 100,000
+
+175,000 1.08525 13 1.08538 175,000
+
+200,000 1.08520 21 1.08541 200,000
+
+300,000 1.08519 24 1.08543 300,000
+
+Incoming Order from Taker Executions
+
+Market Buy 600,000 100,000 1.08533 108,533
+
+Aggregate Depletion Value 175,000 1.08538 189,941.50
+
+-850,000 200,000 1.08541 217,082
+
+Observed Depletion Value 125,000 1.08543 135,678.75
+
+-800,000
+
+600,000 1.08539 651,235.25
+
+Result:
+
+A new order comes in and increases the aggregate depletion. This is rounded toward zero by the step size, resulting in an observed depletion. The sum of the available volume (925,000) is greater than the observed depletion (800,000). As a result, this leaves the last quote active since it’s the one that pushes the sum of available volume above the observed depletion.
+
+Aggregate Depletion -850,000
+
+Observed Depletion -800,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 3 1.08532 150,000
+
+100,000 1.08526 7 1.08533 100,000
+
+175,000 1.08525 13 1.08538 175,000
+
+200,000 1.08520 21 1.08541 200,000
+
+300,000 1.08519 24 1.08543 300,000
+
+Warehouse Book for Execution
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 14 1.08543 300,000
+
+100,000 1.08526 --
+
+175,000 1.08525 --
+
+200,000 1.08520 --
+
+300,000 1.08519 --
+
+Depletion Decay Period Ticks (2) Amount New Total
+
+Decrease Aggregate by Depletion Decay 100,000 -750,000
+
+Result:
+
+The depletion decay timer triggers again and the aggregate depletion amount is again reduced by the decay amount, which is then rounded to a step size to calculate the observed depletion.
+
+Aggregate Depletion -750,000
+
+Observed Depletion -700,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 3 1.08532 150,000
+
+100,000 1.08526 7 1.08533 100,000
+
+175,000 1.08525 13 1.08538 175,000
+
+200,000 1.08520 21 1.08541 200,000
+
+300,000 1.08519 24 1.08543 300,000
+
+Warehouse Book for Execution
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 14 1.08543 300,000
+
+100,000 1.08526 --
+
+175,000 1.08525 --
+
+200,000 1.08520 --
+
+300,000 1.08519 --
+
+Depletion Decay Period Ticks (3) Amount New Total
+
+Decrease Aggregate by Depletion Decay 100,000 -650,000
+
+Result:
+
+The depletion decay timer is triggered again, further adjusting the aggregate depletion amount, then rounded to a step size to calculate the observed depletion.
+
+Aggregate Depletion -650,000
+
+Observed Depletion -600,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 3 1.08532 150,000
+
+100,000 1.08526 7 1.08533 100,000
+
+175,000 1.08525 13 1.08538 175,000
+
+200,000 1.08520 21 1.08541 200,000
+
+300,000 1.08519 24 1.08543 300,000
+
+Warehouse Book for Execution
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 12 1.08541 200,000
+
+100,000 1.08526 17 1.08543 300,000
+
+175,000 1.08525 --
+
+200,000 1.08520 --
+
+300,000 1.08519 --
+
+Depletion Decay Period Ticks (4) Amount New Total
+
+Decrease Aggregate by Depletion Decay 100,000 -550,000
+
+Result:
+
+The depletion decay timer triggers and the aggregate depletion amount is reduced by the decay amount, which is then rounded to a step size to calculate the observed depletion.
+
+Aggregate Depletion -550,000
+
+Observed Depletion -500,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 3 1.08532 150,000
+
+100,000 1.08526 7 1.08533 100,000
+
+175,000 1.08525 13 1.08538 175,000
+
+200,000 1.08520 21 1.08541 200,000
+
+300,000 1.08519 24 1.08543 300,000
+
+Warehouse Book for Execution
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 12 1.08541 200,000
+
+100,000 1.08526 17 1.08543 300,000
+
+175,000 1.08525 --
+
+200,000 1.08520 --
+
+300,000 1.08519 --
+
+Depletion Decay Period Ticks (5) Amount New Total
+
+Decrease Aggregate by Depletion Decay 100,000 -450,000
+
+Result:
+
+The depletion decay timer triggers and the decay amount reduces the aggregate depletion, which is then rounded toward zero to calculate the observed depletion.
+
+Aggregate Depletion -450,000
+
+Observed Depletion -400,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 3 1.08532 150,000
+
+100,000 1.08526 7 1.08533 100,000
+
+175,000 1.08525 13 1.08538 175,000
+
+200,000 1.08520 21 1.08541 200,000
+
+300,000 1.08519 24 1.08543 300,000
+
+Warehouse Book for Execution
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 9 1.08538 175,000
+
+100,000 1.08526 15 1.08541 200,000
+
+175,000 1.08525 18 1.08543 300,000
+
+200,000 1.08520 --
+
+300,000 1.08519 --
+
+Depletion Decay Period Ticks (6) Amount New Total
+
+Decrease Aggregate by Depletion Decay 100,000 -350,000
+
+Result:
+
+The depletion decay timer triggers and the decay amount reduces the aggregate depletion, which is then rounded toward zero to calculate the observed depletion.
+
+Aggregate Depletion -350,000
+
+Observed Depletion -300,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 3 1.08532 150,000
+
+100,000 1.08526 7 1.08533 100,000
+
+175,000 1.08525 13 1.08538 175,000
+
+200,000 1.08520 21 1.08541 200,000
+
+300,000 1.08519 24 1.08543 300,000
+
+Warehouse Book for Execution
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 9 1.08538 175,000
+
+100,000 1.08526 15 1.08541 200,000
+
+175,000 1.08525 18 1.08543 300,000
+
+200,000 1.08520 --
+
+300,000 1.08519 --
+
+Depletion Decay Period Ticks (7) Amount New Total
+
+Decrease Aggregate by Depletion Decay 100,000 -250,000
+
+Result:
+
+The depletion decay timer triggers and the decay amount reduces the aggregate depletion, which is then rounded toward zero to calculate the observed depletion.
+
+Even though the aggregate depletion of 250,000 would cover the first two quotes, the observed depletion is 200,000 so only top-of-book is filtered.
+
+Aggregate Depletion -250,000
+
+Observed Depletion -200,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 3 1.08532 150,000
+
+100,000 1.08526 7 1.08533 100,000
+
+175,000 1.08525 13 1.08538 175,000
+
+200,000 1.08520 21 1.08541 200,000
+
+300,000 1.08519 24 1.08543 300,000
+
+Warehouse Book for Execution
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 7 1.08533 100,000
+
+100,000 1.08526 13 1.08538 175,000
+
+175,000 1.08525 21 1.08541 200,000
+
+200,000 1.08520 24 1.08543 300,000
+
+300,000 1.08519 --
+
+Depletion Decay Period Ticks (8) Amount New Total
+
+Decrease Aggregate by Depletion Decay 100,000 -150,000
+
+Result:
+
+The depletion decay timer triggers and the decay amount reduces the aggregate depletion, which is then rounded toward zero to calculate the observed depletion.
+
+Aggregate Depletion -150,000
+
+Observed Depletion -100,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 3 1.08532 150,000
+
+100,000 1.08526 7 1.08533 100,000
+
+175,000 1.08525 13 1.08538 175,000
+
+200,000 1.08520 21 1.08541 200,000
+
+300,000 1.08519 24 1.08543 300,000
+
+Warehouse Book for Execution
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 3 1.08532 150,000
+
+100,000 1.08526 7 1.08533 100,000
+
+175,000 1.08525 13 1.08538 175,000
+
+200,000 1.08520 21 1.08541 200,000
+
+300,000 1.08519 24 1.08543 300,000
+
+Depletion Decay Period Ticks (9) Amount New Total
+
+Decrease Aggregate by Depletion Decay 100,000 -50,000
+
+Result:
+
+The depletion decay timer triggers and the decay amount reduces the aggregate depletion, which is then rounded toward zero to calculate the observed depletion.
+
+As the observed depletion is 0, the book no longer has filtering applied.
+
+Aggregate Depletion -50,000
+
+Observed Depletion 0
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 3 1.08532 150,000
+
+100,000 1.08526 7 1.08533 100,000
+
+175,000 1.08525 13 1.08538 175,000
+
+200,000 1.08520 21 1.08541 200,000
+
+300,000 1.08519 24 1.08543 300,000
+
+Warehouse Book for Execution
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+50,000 1.08529 3 1.08532 150,000
+
+100,000 1.08526 7 1.08533 100,000
+
+175,000 1.08525 13 1.08538 175,000
+
+200,000 1.08520 21 1.08541 200,000
+
+300,000 1.08519 24 1.08543 300,000
+
+Use Cases
+
+Use Case | Switching Signs
+
+Use Case | Switching Signs
+
+Use Case | Decay
+
+Use Case | Decay
+
+Use Case | Independent
+
+Use Case | Independent
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Last Layer Behavior with Offset
+
+Use Case | Last Layer Behavior with Offset
+
+Use Case | Add or Remove Last Layers with Offset
+
+Use Case | Add or Remove Last Layers with Offset

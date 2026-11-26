@@ -1,0 +1,18 @@
+# Use Case | Control Behavior of Various FX Symbols
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/SymbolGroups/UseCase_ControlBehavior.htm
+
+Use Case | Control Behavior of Various FX Symbols
+
+To better understand how Symbol Groups work in the Hub, let’s take a look at a common business case where a broker manages a broad portfolio of FX symbols. He would like to have different behavior between them, specifically the Min and Max spreads. This would normally require the creation of complex expressions (regex), but Symbol Group Paths enable the broker to group symbols intelligently and manage their behavior more flexibly.
+
+Example: A broker wants to assign Min / Max spreads of 2 points on certain FX symbols from Bank of America, while assigning spreads of 3 points on another range of symbols. Using the wildcard (*) character, along with smart set-up of Symbol Group Paths, he can use filters to differentiate the symbols in the Settings Rules on the Hub to behave with the designated Min / Max spreads in the output to the Maker.
+
+Example A Result:
+
+When a trade request on any of the indicated symbols comes into the Hub, the Core Symbol is checked for a match in the Settings Rules. In this example the wildcard (*) character passes all symbols onto the next filter, which is the Symbol Group Path. Here the wildcard (*) character in the path (i.e. FOREX/BAML/*) is used to capture all of the symbols within the Symbol Group Paths prefixed by FOREX/BAML and apply the Min/Max Spreads of 2 points rules.
+
+On the other hand, the symbol JPY/DKK corresponding to Symbol Group Path FOREX/EXOTICS is not captured and is therefore subject to different Settings Rules as designated by the broker; in this case, Min/Max Spread: 3 points.
+
+Example B Result:
+
+As explained above, when a trade request on any of the indicated symbols comes into the Hub, the Core Symbol is checked for a match in the Settings Rules. In this example the value, AUD/JPY in the Core Symbol field creates the condition for applying the designated rules of Min/Max Spread of 3 points, thereby bypassing the rules for the Symbol Group Path, FOREX/BAML/MAJOR, which has different rules. In this example, the trade request was captured at the Core Symbol level with the corresponding rules applied.

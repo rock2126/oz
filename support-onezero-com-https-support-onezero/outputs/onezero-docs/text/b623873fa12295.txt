@@ -1,0 +1,572 @@
+# Market Data Price Channel Rules
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Taker%20Related%20Settings/Market_Data_Price_Channel_Rules.htm
+
+Market Data Price Channel Rules
+
+Market Data Price Channel Rules are series of spread and feed rules that can be applied to a symbol or symbol group. Each Settings Rule configuration must be routed to a Taker Stream so that intended spreads and other settings are sent to the specified Takers. You may set up multiple Settings Rules for the same symbol (e.g. EUR/USD) so that each rule set can be sent to a different Taker Stream and have different rules applied to it.
+
+Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.
+
+Note: Settings Rules must have at least one profile. Profiles can be scheduled in Scheduled Settings.
+
+To add a profile:
+
+Click  to add a new profile.
+
+Click  to name the profile.
+
+Rename the profile and click OK.
+
+To duplicate a profile:
+
+Click  on the profile you want to duplicate.
+
+A duplicate profile titled "New Profile" is created at the end of the profile tabs.
+
+To delete a profile:
+
+Click  on the profile you want to delete.
+
+In the Confirm window, click Yes.
+
+Notes:
+
+In version 10.0+, Settings Rules have been renamed to Market Data Price Channel Rules, but the functionality remains the same.
+
+In version 10.0+, Settings Rules have been renamed to Market Data Price Channel Rules, but the functionality remains the same.
+
+In version 9.0+, the Settings Rules have been reorganized, but the functionality remains the same.
+
+In version 9.0+, the Settings Rules have been reorganized, but the functionality remains the same.
+
+As of version 9.1+, Aggregation Type and Priority have moved to the Maker Pool level. For more information, see the Maker Pools.
+
+As of version 9.1+, Aggregation Type and Priority have moved to the Maker Pool level. For more information, see the Maker Pools.
+
+Setting Description
+
+Setting
+
+Description
+
+Instrument The Instrument that the rule applies to. Options: any
+
+The Instrument that the rule applies to.
+
+Options:
+
+any
+
+Instrument Type The Instrument type that the rule applies to. Examples: Outright The asset actually changes hands in the trade. NDF Non-Deliverable Forwards: Contracts for assets that cannot be exchanged on the market. NDFs use the prices for those restricted currencies to settle, but never actually trade them. Futures Contracts to buy or sell assets at a price determined at the beginning of the contract, but executed at a point in the futures. They are standardized contracts that are traded and settled on an exchange. CFD Contract for Difference: The opening and closing prices of the asset are used to settle in cash. No assets change hands. Perpetual Futures Similar to Futures, except Perpetual Futures auto-roll their settlement date to the next business day, or the next calendar date for crypto. They do not have a settlement date or tenor. Perpetual CFD Similar to Contract for Difference, except Perpetual CFD have no tenor and no settlement date. Swap Spread Bet CFD Instruments used to speculate on the minimum price change of a financial asset using a different currency. Fwd Points Fws Points corresponds to a forard points stream for a currency pair and tenor.
+
+The Instrument type that the rule applies to.
+
+Examples:
+
+Outright The asset actually changes hands in the trade.
+
+Outright The asset actually changes hands in the trade.
+
+NDF Non-Deliverable Forwards: Contracts for assets that cannot be exchanged on the market. NDFs use the prices for those restricted currencies to settle, but never actually trade them.
+
+NDF Non-Deliverable Forwards: Contracts for assets that cannot be exchanged on the market. NDFs use the prices for those restricted currencies to settle, but never actually trade them.
+
+Futures Contracts to buy or sell assets at a price determined at the beginning of the contract, but executed at a point in the futures. They are standardized contracts that are traded and settled on an exchange.
+
+Futures Contracts to buy or sell assets at a price determined at the beginning of the contract, but executed at a point in the futures. They are standardized contracts that are traded and settled on an exchange.
+
+CFD Contract for Difference: The opening and closing prices of the asset are used to settle in cash. No assets change hands.
+
+CFD Contract for Difference: The opening and closing prices of the asset are used to settle in cash. No assets change hands.
+
+Perpetual Futures Similar to Futures, except Perpetual Futures auto-roll their settlement date to the next business day, or the next calendar date for crypto. They do not have a settlement date or tenor.
+
+Perpetual Futures Similar to Futures, except Perpetual Futures auto-roll their settlement date to the next business day, or the next calendar date for crypto. They do not have a settlement date or tenor.
+
+Perpetual CFD Similar to Contract for Difference, except Perpetual CFD have no tenor and no settlement date.
+
+Perpetual CFD Similar to Contract for Difference, except Perpetual CFD have no tenor and no settlement date.
+
+Swap
+
+Swap
+
+Spread Bet CFD Instruments used to speculate on the minimum price change of a financial asset using a different currency.
+
+Spread Bet CFD Instruments used to speculate on the minimum price change of a financial asset using a different currency.
+
+Fwd Points Fws Points corresponds to a forard points stream for a currency pair and tenor.
+
+Fwd Points Fws Points corresponds to a forard points stream for a currency pair and tenor.
+
+Asset The Asset to which the rule applies to. Options: any
+
+The Asset to which the rule applies to.
+
+Options:
+
+any
+
+Asset Class The Asset Class that the rule applies to. Examples: regex[<expr>] * <value>
+
+The Asset Class that the rule applies to.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Core Symbol The core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table.
+
+Core Symbol
+
+The core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table.
+
+Symbol Group Path The Symbol Group Path that the rule applies to. Symbol Group Paths are configured in the Core Symbol settings. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path that the rule applies to. Symbol Group Paths are configured in the Core Symbol settings.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Taker Stream ID The Taker Stream that the Core Symbol, Symbol Group Path, and their configured rules, sent. Examples: * = all Channels Name of a specific Taker Stream
+
+Taker Stream ID
+
+The Taker Stream that the Core Symbol, Symbol Group Path, and their configured rules, sent.
+
+Examples:
+
+* = all Channels
+
+Name of a specific Taker Stream
+
+Feed To Taker Streams If enabled, quotes that match this rule are sent to the Takers specified in the rule's Taker Stream. If disabled, it turns off the feed to the Taker, but pricing will still be used in the Hub for risk management purposes.
+
+Feed To Taker Streams
+
+If enabled, quotes that match this rule are sent to the Takers specified in the rule's Taker Stream. If disabled, it turns off the feed to the Taker, but pricing will still be used in the Hub for risk management purposes.
+
+Type Determines how quotes from multiple Makers are fed to Takers. Note: In version 9.1+, this setting has moved to the Maker Pools level. Options: Exchange Failover Simple Aggregation Advanced Aggregation Matching Aggregation Ticket See Feed Types for an in-depth explanation of each option.
+
+Determines how quotes from multiple Makers are fed to Takers.
+
+Note: In version 9.1+, this setting has moved to the Maker Pools level.
+
+Options:
+
+Exchange
+
+Failover
+
+Simple Aggregation
+
+Advanced Aggregation
+
+Matching Aggregation
+
+Ticket
+
+See Feed Types for an in-depth explanation of each option.
+
+Aggregation Priority Determines how to prioritize quotes in an Aggregation setup when multiple Makers have the same quoted price. Notes: This field must be set to Maker Priority when the Settings Rule Type is Exchange, Failover, or Ticket. In version 9.1+, this setting has moved to the Maker Pools level. Options: Maker Priority: Quote priority is based on the order of Maker Stream IDs in the Settings Rules. Quote Age: Quote priority is given to the most recent quote. Quote Volume: Quote priority is given to the quote with the most volume.
+
+Aggregation Priority
+
+Determines how to prioritize quotes in an Aggregation setup when multiple Makers have the same quoted price.
+
+Notes:
+
+This field must be set to Maker Priority when the Settings Rule Type is Exchange, Failover, or Ticket.
+
+This field must be set to Maker Priority when the Settings Rule Type is Exchange, Failover, or Ticket.
+
+In version 9.1+, this setting has moved to the Maker Pools level.
+
+In version 9.1+, this setting has moved to the Maker Pools level.
+
+Options:
+
+Maker Priority: Quote priority is based on the order of Maker Stream IDs in the Settings Rules.
+
+Quote Age: Quote priority is given to the most recent quote.
+
+Quote Volume: Quote priority is given to the quote with the most volume.
+
+Maker Pool Assign a Maker Pool to feed this rule's symbol or symbols into the configured Taker Stream. Note: Versions 8.4 and earlier use a Maker Stream ID field to identify Makers instead of Maker Pools.
+
+Maker Pool
+
+Assign a Maker Pool to feed this rule's symbol or symbols into the configured Taker Stream.
+
+Note:
+
+Versions 8.4 and earlier use a Maker Stream ID field to identify Makers instead of Maker Pools.
+
+Viewing and Editing Row-Level Settings
+
+To view row-level settings, click the arrow on the left.
+
+To move a row, click  and drag and drop the row.
+
+To delete a row, double click .
+
+To duplicate a row, click .
+
+Setting Description
+
+Setting
+
+Description
+
+Bid Spread Points The Bid Spread applied to quotes that pass through this rule. The value entered here changes the value of the last digit defined for the symbol in the Price Precision Decimal Places column of the Symbols list. Example: A value of -10 Bid Spread The Entity Access Type controls which entities can be associated with the permission group. entered for a Core Symbol with a Price Precision Decimal Place value of 5 would change the value of the bid by -0.00010. A core bid price for EUR/USD at 1.08254 would become 1.08244.
+
+Bid Spread Points
+
+The Bid Spread applied to quotes that pass through this rule. The value entered here changes the value of the last digit defined for the symbol in the Price Precision Decimal Places column of the Symbols list.
+
+Example:
+
+A value of -10 Bid Spread The Entity Access Type controls which entities can be associated with the permission group. entered for a Core Symbol with a Price Precision Decimal Place value of 5 would change the value of the bid by -0.00010. A core bid price for EUR/USD at 1.08254 would become 1.08244.
+
+Ask Spread Points The Ask Spread applied to quotes passed through this Taker Stream / Symbol. The value entered reflects a change in value of the last digit as defined per symbol in Price Precision Decimal Places. Example: A value of 10 Ask Spread entered for a Core Symbol with a Price Precision Decimal Place value of 3 would change the value of the bid by 0.010. A core ask price EUR/JPY at 108.541 would become 108.551.
+
+Ask Spread Points
+
+The Ask Spread applied to quotes passed through this Taker Stream / Symbol. The value entered reflects a change in value of the last digit as defined per symbol in Price Precision Decimal Places.
+
+Example:
+
+A value of 10 Ask Spread entered for a Core Symbol with a Price Precision Decimal Place value of 3 would change the value of the bid by 0.010. A core ask price EUR/JPY at 108.541 would become 108.551.
+
+For each Settings Rule, you may edit settings related to min and max spread gap levels.
+
+Min Spread Gap Level Points Protection can be used to reject or postpone orders if the current top-of-book spread is less than a particular value, preventing orders from going through if an inverted spread occurs.
+
+Max Spread Gap Level Points for Hedge allows or does not allow hedging based on the difference between the market spread and the Max Spread-affected price.
+
+Setting Description
+
+Setting
+
+Description
+
+Min Spread The minimum spread allowed for quotes this rule applies to. The value entered reflects a change in value of the last digit as defined per symbol in Price Precision Decimal Places. If a quote's bid and ask violate the Min Spread rule, then the spread is widened by averaging the bid and ask, calculating a midpoint, and adding the min spread to either side. This creates new bid and ask prices which are sent to Takers. Note: To disable Min Spread, leave field empty. Example: A value of 10 entered for a Core Symbol with a Price Precision Decimal Place value of 3 would set the minimum spread to 0.010.
+
+Min Spread
+
+The minimum spread allowed for quotes this rule applies to. The value entered reflects a change in value of the last digit as defined per symbol in Price Precision Decimal Places.
+
+If a quote's bid and ask violate the Min Spread rule, then the spread is widened by averaging the bid and ask, calculating a midpoint, and adding the min spread to either side. This creates new bid and ask prices which are sent to Takers.
+
+Note:
+
+To disable Min Spread, leave field empty.
+
+Example:
+
+A value of 10 entered for a Core Symbol with a Price Precision Decimal Place value of 3 would set the minimum spread to 0.010.
+
+Max Spread Maximum spread allowed for quotes this rule applies to. The value entered reflects a change in value of the last digit as defined per symbol in Price Precision Decimal Places. Notes: To disable Max Spread, leave field empty. Trading on quotes with Max Spread applied is only allowed when the trade is sent to the warehouse or is within the Max Spread Gap Level. Any orders for max spread-affected quotes sent to hedge are enqueued until the market corrects in its favor, or the order times out. Example: A value of 50 entered for a Core Symbol with a Price Precision Decimal Place value of 3 would set the maximum spread to 0.050.
+
+Max Spread
+
+Maximum spread allowed for quotes this rule applies to. The value entered reflects a change in value of the last digit as defined per symbol in Price Precision Decimal Places.
+
+Notes:
+
+To disable Max Spread, leave field empty.
+
+Trading on quotes with Max Spread applied is only allowed when the trade is sent to the warehouse or is within the Max Spread Gap Level.
+
+Any orders for max spread-affected quotes sent to hedge are enqueued until the market corrects in its favor, or the order times out.
+
+Example:
+
+A value of 50 entered for a Core Symbol with a Price Precision Decimal Place value of 3 would set the maximum spread to 0.050.
+
+Min Spread Gap Level Protection If the current top-of-book spread is less than or equal to this value, orders are either: Rejected Postponed until the market corrects Postponed until the order times out Treatment of the order depends on its time-in-force and execution method. To disable, leave field blank. Notes: This field is ignored unless the top-of-book spread is inverted prior to applying Min / Max Spread Points Available for use even if Min / Max Spread Points is not set. Example: 0 or negative integer
+
+Min Spread Gap Level Protection
+
+If the current top-of-book spread is less than or equal to this value, orders are either:
+
+Rejected
+
+Postponed until the market corrects
+
+Postponed until the order times out
+
+Treatment of the order depends on its time-in-force and execution method.
+
+To disable, leave field blank.
+
+Notes:
+
+This field is ignored unless the top-of-book spread is inverted prior to applying Min / Max Spread Points
+
+Available for use even if Min / Max Spread Points is not set.
+
+Example:
+
+0 or negative integer
+
+Max Spread Gap Level for Hedge To enable, enter a value greater than zero. To disable, do not enter a value. When enabled, hedging is allowed if the difference between the Market Price and the Max Spread-affected price is less than or equal to this value. The Taker is executed at the quoted price (i.e. the max spread-affected price for the quote they are executing on) and the broker absorbs all slippage that occurs when the order is executed at the Maker. When disabled, any quotes with Max Spread applied to be not tradable for hedging. Example: Numerical value greater than 0
+
+To enable, enter a value greater than zero. To disable, do not enter a value.
+
+When enabled, hedging is allowed if the difference between the Market Price and the Max Spread-affected price is less than or equal to this value. The Taker is executed at the quoted price (i.e. the max spread-affected price for the quote they are executing on) and the broker absorbs all slippage that occurs when the order is executed at the Maker.
+
+When disabled, any quotes with Max Spread applied to be not tradable for hedging.
+
+Example:
+
+Numerical value greater than 0
+
+Max Spread Gap Level for Warehouse To enable, enter a value greater than zero. To disable, set to zero or do not enter a value. If enabled, Warehouse trades are allowed if the difference between the Market Price and the Max Spread-affected price is less than or equal to this value. The Taker is executed at the quoted price (i.e. the max spread-affected price for the quote they are executing on) and the broker absorbs all slippage that occurs when the order is executed at the Maker. If disabled, and WarehouseMaxSpreadReject is selected, Warehouse trades that exceed the max spread are not allowed.
+
+To enable, enter a value greater than zero. To disable, set to zero or do not enter a value.
+
+If enabled, Warehouse trades are allowed if the difference between the Market Price and the Max Spread-affected price is less than or equal to this value. The Taker is executed at the quoted price (i.e. the max spread-affected price for the quote they are executing on) and the broker absorbs all slippage that occurs when the order is executed at the Maker.
+
+If enabled, Warehouse trades are allowed if the difference between the Market Price and the Max Spread-affected price is less than or equal to this value. The Taker is executed at the quoted price (i.e. the max spread-affected price for the quote they are executing on) and the broker absorbs all slippage that occurs when the order is executed at the Maker.
+
+If disabled, and WarehouseMaxSpreadReject is selected, Warehouse trades that exceed the max spread are not allowed.
+
+If disabled, and WarehouseMaxSpreadReject is selected, Warehouse trades that exceed the max spread are not allowed.
+
+Setting Description
+
+Setting
+
+Description
+
+Target Spread Points The spread applied to outgoing quotes that match this rule, when the outgoing quote's market spread is less than the Target Spread Threshold setting. For more information, see the Target Spread Quick Reference Card. Example: Numerical value greater than or equal to 0
+
+Target Spread Points
+
+The spread applied to outgoing quotes that match this rule, when the outgoing quote's market spread is less than the Target Spread Threshold setting. For more information, see the Target Spread Quick Reference Card.
+
+Example:
+
+Numerical value greater than or equal to 0
+
+Target Spread Scaling Factor Scaling Factor is used in the calculation for adjusted spread when market spread is greater than the Initial Threshold and less than or equal to the Max Threshold. Note: This setting is part of the Advanced Target Spread feature and is available for license in 8.7+. Example: Numerical value greater than or equal to 1
+
+Scaling Factor is used in the calculation for adjusted spread when market spread is greater than the Initial Threshold and less than or equal to the Max Threshold.
+
+Note:
+
+This setting is part of the Advanced Target Spread feature and is available for license in 8.7+.
+
+Example:
+
+Numerical value greater than or equal to 1
+
+Initial Target Spread Threshold Points Determines the market spread threshold at which Target Spread Points are applied. If market spread is less than or equal to the value specified here, then Target Spread Points is applied to the outgoing quote. If market spread is greater than the value specified here and the Max Target Spread Threshold is not applied, then the normal core spread Core spread refers to the Bid Spread Points and Ask Spread Points. is applied to the outgoing quote. See Max Target Spread Threshold points for behavior when Advanced Target Spread is enabled. Example: Numerical value greater than or equal to 0
+
+Determines the market spread threshold at which Target Spread Points are applied.
+
+If market spread is less than or equal to the value specified here, then Target Spread Points is applied to the outgoing quote.
+
+If market spread is greater than the value specified here and the Max Target Spread Threshold is not applied, then the normal core spread Core spread refers to the Bid Spread Points and Ask Spread Points. is applied to the outgoing quote.
+
+See Max Target Spread Threshold points for behavior when Advanced Target Spread is enabled.
+
+Example:
+
+Numerical value greater than or equal to 0
+
+Max Target Spread Threshold Point If this setting is enabled, and market spread is between Initial Target Spread Threshold Points and the value entered here, then a scaled target spread is applied to the outgoing quote. The calculation for target spread in this scenario is: Target Spread = ((Market Spread - "Initial Target Spread Threshold") * "Target Spread Scaling Factor") + "Target Spread Points" Notes: If the result of this calculation exceeds the Max Target spread Threshold value, then core spread is applied to the outgoing quote. If market spread is greater than the value entered here, then core spread (Bid Spread Points and Ask Spread Points) is applied to the outgoing quote. This setting is part of the Advanced Target Spread feature and is available for license in 8.7+. Reference: For more detailed information about Target Spread, see Target Spread. Example: Numerical value greater than or equal to 0
+
+If this setting is enabled, and market spread is between Initial Target Spread Threshold Points and the value entered here, then a scaled target spread is applied to the outgoing quote.
+
+The calculation for target spread in this scenario is:
+
+Target Spread = ((Market Spread - "Initial Target Spread Threshold") * "Target Spread Scaling Factor") + "Target Spread Points"
+
+Notes:
+
+If the result of this calculation exceeds the Max Target spread Threshold value, then core spread is applied to the outgoing quote. If market spread is greater than the value entered here, then core spread (Bid Spread Points and Ask Spread Points) is applied to the outgoing quote.
+
+If the result of this calculation exceeds the Max Target spread Threshold value, then core spread is applied to the outgoing quote. If market spread is greater than the value entered here, then core spread (Bid Spread Points and Ask Spread Points) is applied to the outgoing quote.
+
+This setting is part of the Advanced Target Spread feature and is available for license in 8.7+.
+
+This setting is part of the Advanced Target Spread feature and is available for license in 8.7+.
+
+Reference:
+
+For more detailed information about Target Spread, see Target Spread.
+
+Example:
+
+Numerical value greater than or equal to 0
+
+Setting Description
+
+Setting
+
+Description
+
+Create Unique Pricing View for Price Channels If enabled, the Hub ignores book and view sharing and unique views are constructed for the price channel.
+
+Setting Description
+
+Setting
+
+Description
+
+Volume and Price Consolidation Profiles If a profile from the Volume and Price Consolidation section is applied, then for this rule, all volume is consolidated as configured in that section. Notes: This setting cannot be enabled if Type is set to Simple Aggregation. Volume Bands and Volume Consolidated at Price cannot be enabled together.
+
+Volume and Price Consolidation Profiles
+
+If a profile from the Volume and Price Consolidation section is applied, then for this rule, all volume is consolidated as configured in that section.
+
+Notes:
+
+This setting cannot be enabled if Type is set to Simple Aggregation.
+
+Volume Bands and Volume Consolidated at Price cannot be enabled together.
+
+Volume Band Profile The volume band profile used for this rule. If a profile is not specified, then no profile is used. When quotes are received in the Hub for the symbol or symbols indicated by this rule, they are configured to custom layers of depth using the Volume Band Profile specified. Quotes are then sent to Takers in the Taker Stream for the rule. Notes: If Type is set to Simple Aggregation, the Volume Band Profile setting cannot be enabled. Volume Band Profile and Volume Consolidated at Price cannot be enabled together.
+
+Volume Band Profile
+
+The volume band profile used for this rule. If a profile is not specified, then no profile is used.
+
+When quotes are received in the Hub for the symbol or symbols indicated by this rule, they are configured to custom layers of depth using the Volume Band Profile specified. Quotes are then sent to Takers in the Taker Stream for the rule.
+
+Notes:
+
+If Type is set to Simple Aggregation, the Volume Band Profile setting cannot be enabled.
+
+Volume Band Profile and Volume Consolidated at Price cannot be enabled together.
+
+Setting Description Value / Example
+
+Setting
+
+Description
+
+Value / Example
+
+Enable Warehouse Liquidity Depletion If enabled, trades placed through this Taker Stream deplete Warehouse Quote Liquidity if they match this rule. Reference: For more detailed information about Warehouse Liquidity Depletion, see the Warehouse Liquidity Depletion . Boolean
+
+Enable Warehouse Liquidity Depletion
+
+If enabled, trades placed through this Taker Stream deplete Warehouse Quote Liquidity if they match this rule.
+
+Reference: For more detailed information about Warehouse Liquidity Depletion, see the Warehouse Liquidity Depletion .
+
+Boolean
+
+Warehouse Liquidity Replenishment Interval Controls the frequency at which the Warehouse Enqueued Liquidity on a quote is resynchronized to the Hedge Enqueued Liquidity. The default is 1 second, and the minimum allowed is 100 milliseconds. HHHH:MM:SS.UUUUUU Example: 0000:00:01.000000
+
+Warehouse Liquidity Replenishment Interval
+
+Controls the frequency at which the Warehouse Enqueued Liquidity on a quote is resynchronized to the Hedge Enqueued Liquidity.
+
+The default is 1 second, and the minimum allowed is 100 milliseconds.
+
+HHHH:MM:SS.UUUUUU
+
+Example: 0000:00:01.000000
+
+For each Setting's Rule, you may use order price reporting settings to define how the price is reported to the Taker.
+
+Note: Applied Max Spread is always included in the reported price when Max Spread is applied on an executed quote.
+
+Setting Description Value/Example
+
+Setting
+
+Description
+
+Value/Example
+
+Market Order Price Reporting How to handle price reporting to Takers for Market Orders. Options: Execute with All Spreads Execute with Applied Min, Volume Band Core, and Maker Spreads Executed with Volume Band, Core, and Maker Spreads Executed with Core and Maker Spreads Executed with Maker Spread Executed with No Spread Requested with All Spreads Requested with Applied Min, Volume Band, Core, and Maker Spreads Requested with Core and Maker Spreads Requested with Maker Spread Requested with No Spread Matched with All Spreads Matched with Applied Min, Volume Band, Core, and Maker Spreads Matched with Volume Band, Core, and Maker Spreads Matched with Core and Maker Spreads Matched with Maker Spread Matched with No Spread VB Matched with All Spreads
+
+Market Order Price Reporting
+
+How to handle price reporting to Takers for Market Orders.
+
+Options:
+
+Execute with All Spreads
+
+Execute with Applied Min, Volume Band Core, and Maker Spreads
+
+Executed with Volume Band, Core, and Maker Spreads
+
+Executed with Core and Maker Spreads
+
+Executed with Maker Spread
+
+Executed with No Spread
+
+Requested with All Spreads
+
+Requested with Applied Min, Volume Band, Core, and Maker Spreads
+
+Requested with Core and Maker Spreads
+
+Requested with Maker Spread
+
+Requested with No Spread
+
+Matched with All Spreads
+
+Matched with Applied Min, Volume Band, Core, and Maker Spreads
+
+Matched with Volume Band, Core, and Maker Spreads
+
+Matched with Core and Maker Spreads
+
+Matched with Maker Spread
+
+Matched with No Spread
+
+VB Matched with All Spreads
+
+VB Matched with All Spreads
+
+Instant Order Price Reporting How to handle price reporting to Takers for Instant Orders.
+
+Instant Order Price Reporting
+
+How to handle price reporting to Takers for Instant Orders.
+
+Limit Order Price Reporting How to handle price reporting to Takers for Limit Orders.
+
+Limit Order Price Reporting
+
+How to handle price reporting to Takers for Limit Orders.
+
+Stop Order Price Reporting How to handle price reporting to Takers for Stop Orders.
+
+Stop Order Price Reporting
+
+How to handle price reporting to Takers for Stop Orders.
+
+Previously Quoted Price Reporting How to handle price reporting to Takers for Previously Quoted Orders.
+
+Previously Quoted Price Reporting
+
+How to handle price reporting to Takers for Previously Quoted Orders.
+
+Exchange Order Price Reporting How to handle price reporting to Takers for Exchange Orders.
+
+Exchange Order Price Reporting
+
+How to handle price reporting to Takers for Exchange Orders.

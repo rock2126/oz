@@ -1,0 +1,34 @@
+# Use Case: Hub Skew Calculations
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/RiskBasedSkewPricing/RiskBaskedSkew_UseCase_1.htm
+
+Use Case: Hub Skew Calculations
+
+To understand how Hub skew calculations work, let's take a look at the following business case.
+
+Example:
+
+For our purposes, you configure a profile to add skew to AUD/USD quotes as follows:
+
+Profile Name Core Symbol Symbol Group Path Type Minimum Risk Position Range Maximum Risk Position Range Maximum Applied Spread Maximum Quantity to Apply Spread Spread Percentage Check
+
+AUD/USD Skew AUD/USD * One-Sided 250,000 750,000 15 600,000 50
+
+Configuring Order Routing Settings
+
+Skew Profiles must be associated with a Risk Portfolio in the Order Routings Settings to start applying spread to quotes. In our example, the AUD/USD Skew profile is associated with Default-Majors Portfolio.
+
+ID Portfolio Name Systematic Hedge Profile Skew Profile Default
+
+1 Default-Majors AUD/USD Skew
+
+Portfolio and Quotes Tiles:
+
+Explanation | Skew Configuration
+
+Which quotes are skewed?
+
+Skew is applied to quotes that are less than or equal to either the risk position that triggers skewing or the value of the Max Quantity to Apply Spread. The absolute value of the -500,000 AUD/USD risk position is less than the 600,000 Max Quantity to Apply Spread, so quotes less than or equal to 500,000 are selected to be skewed. If the risk position were 650,000, quotes less than the 600,000 Max Quantity to Apply Spread would be selected to be skewed.
+
+How are quotes skewed?
+
+Minimum Risk Position Range, Maximum Risk Position Range, and Maximum Applied Spread determine how quotes are skewed. The amount of spread applied increases linearly from 0 when the position is less than the Minimum Risk Position Range to the value set by Maximum Applied Spread when the position is equal to Maximum Risk Position Range. An optional Spread Percentage Check also prevents any unintentional skewing through mid.

@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>RFQ Price Channel Rules</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>RFQ Price Channel Rules</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Taker%20Related%20Settings/RFQ_Price_Channel_Rules.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Taker%20Related%20Settings/RFQ_Price_Channel_Rules.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>RFQ Price Channel Rules</h1>
+                                        <p>RFQ Price Channel Rules allow you to configure which <a href="dc1ecec299dc18.html" name="kanchor263">Maker Pools</a> feed which <a href="ec815eb0e35970.html" name="kanchor264">Taker Streams</a> by setting Core Symbols or Symbol Group Paths specifically to handle RFQs. </p>
+                                        <p><b>Example:</b><a name="kanchor265"></a><a name="kanchor266"></a>  If a EUR/USD RFQ has a Tenor less than six months and has a different markup profile than a EUR/USD RFQ with a Tenor greater than six months, both RFQs would require separate configuration set ups.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0" data-mc-conditions="General.8-0">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Core Symbol</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The core symbol  that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table.</p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>regex[&lt;expr&gt;]</li>
+                                                            <li>*</li>
+                                                            <li>&lt;value&gt;</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Symbol Group Path</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Symbol Group Path  that the rule applies to. </p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li><b>*</b> = matches all groups and sub-groups</li>
+                                                            <li><b>FOREX</b> = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups</li>
+                                                            <li><b>FOREX/*</b> = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Taker Stream ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p><a name="kanchor267"></a>The Taker Stream used for quoting and trading for the chosen Taker Entity.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Minimum Tenor Range</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>A list of available tenors, excluding fix date tenors such as IMM, that sets the minimum boundary for the Tenor on a RFQ for a rule match.</p>
+                                                        <h5>Options:</h5>
+                                                        <p>Today, Tomorrow, Spot, SpotNext, 1W, 2W, 3W, 1M, 2M, 3M, 4M, 5M, 6M, 7M, 8M, 9M, 10M, 11M, 1Y, 2Y, 3Y, 4Y, 5Y, 6Y, 7Y, 8Y, 9Y, 10Y</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Minimum Range Inclusive</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines whether the minimum tenor range should be a greater than or greater than and equal to check.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p><a name="Maximum"></a>Maximum Tenor Range</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>A list of available tenors, excluding fix date tenors such as IMM, that sets the maximum boundary for the Tenor on a RFQ for a rule match.</p>
+                                                        <h5>Options:</h5>
+                                                        <p>Today, Tomorrow, Spot, SpotNext, 1W, 2W, 3W, 1M, 2M, 3M, 4M, 5M, 6M, 7M, 8M, 9M, 10M, 11M, 1Y, 2Y, 3Y, 4Y, 5Y, 6Y, 7Y, 8Y, 9Y, 10Y</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Maximum Range Inclusive</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines whether the maximum tenor range should be less than or less than and equal to check.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Maker Pool</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">Determines the Maker Pool of the RFQs included in this rule.</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-3.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Reference Currency</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p><a name="kanchor268"></a><a name="kanchor269"></a>The reference currency used when calculating conversion ratios.
+This field is used only in single currencies / CFDs / non-traditional exotic pairs. It is not used for currency pairs.</p>
+                                                        <p>Note: <span>This column can be left blank. If left blank, the volume limit is considered to be in the base currency.</span></p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-3.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Min Volume</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p><a name="kanchor270"></a>The minimum volume used to determine the underlying quotes to build this notional band layer.</p><b>Note</b>: This column can be left blank.  If both min and max volume are blank, no volume check is done.</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-3.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Max Volume</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The maximum volume used to determine the underlying quotes to build this notional band layer.</p><b>Note</b>: This column can be left blank.  If both min and max volume are blank, no volume check is done.</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Notional Range Profile</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Notional Range Profile that is applied to the rule.</p>
+                                                        <p data-mc-conditions="General.10-1-0"><b>Note:</b> RFQ orders with a spot value apply markup in the Spot profile to the spot price. RFQ orders with Spot and Forward profile apply to the all-in price.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-3.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Forward Notional Range Profile</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Forward Notional Range Profile that is applied to the rule.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-3.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1"><a name="Spot"></a>Spot Notional Range Profile</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>The Spot Notional Range Profile that is applied to the rule.</p>
+                                                        <p><b>Note:</b> RFQ orders with a spot value apply markup in the Spot profile to the spot price. RFQ orders with Spot and Forward profile apply to the all-in price.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false" name="kanchor271"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Spread</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <table class="TableStyle-DynamicSimpleSquare" cellspacing="0" data-mc-conditions="General.8-0">
+                                                    <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                                <p>Setting</p>
+                                                            </th>
+                                                            <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                                <p>Description</p>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                                <p><a name="kanchor272"></a><a name="kanchor273"></a><a name="kanchor274"></a>Bid/Ask Spread </p>
+                                                            </td>
+                                                            <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The bid/ask spread applied to quotes that pass through the Taker Stream. If left blank, no spread is applied.</p>
+                                                                <p>
+                                                                    <madcap:conditionaltext data-mc-conditions="10-8.I'"><b>Note:</b> The bid/ask spread is applied in addition to Tenor and Volume markups defined in the Forward and Spot Notional Range Profile. Trades against this stream do not have a core spread value equal to this sum.</madcap:conditionaltext>
+                                                                </p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">Markup Type</td>
+                                                            <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                                <p>Determines how markup is applied.</p>
+                                                                <ul>
+                                                                    <li>
+                                                                        <p>Points</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>Pips</p>
+                                                                    </li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </article></html>

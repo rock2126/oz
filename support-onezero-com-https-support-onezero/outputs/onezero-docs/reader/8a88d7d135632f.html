@@ -1,0 +1,325 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Use Case | Depletion with Volume Bands on Order Receipt</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Use Case | Depletion with Volume Bands on Order Receipt</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/Depletion/VolumeBands_DepletionWithOrderIngestion_UseCase3.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/Depletion/VolumeBands_DepletionWithOrderIngestion_UseCase3.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Use Case | Depletion with Volume Bands on Order Receipt</h1>
+                                        <p>To understand how depletion with Volume Bands on Order Receipt works, let's take a look at the following business case and configuration.</p>
+                                        <p><b><a name="kanchor442"></a><a name="kanchor443"></a>Maker Quotes</b><a name="kanchor444"></a> XAU/USD.CFD</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor445"></a>Bid Maker</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor446"></a>Spread</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor447"></a>Ask Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ask Maker</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Maker A</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">200</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.27</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.16</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.43</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">250</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Maker A</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Maker A</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">250</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.22</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.23</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.45</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">500</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Maker A</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Maker A</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">500</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">2657.20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.32</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">2657.52</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">200</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Maker A</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Volume Band Configuration</b>
+                                        </p>
+                                        <p><b>Type:</b> VWAP </p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spread</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ask </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.06</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">-0.06</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">200</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">-0.01</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.01</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">500</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">-0.04</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.04</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">-0.07</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.07</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">5000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">-0.20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.20</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">10000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">-0.40</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">0.40</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b><a name="kanchor448"></a>Taker Stream</b>
+                                        </p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spread</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ask Volume</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.33</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.04</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.37</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">100</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">200</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.26</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.44</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">200</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">500</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.28</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.48</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">500</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">950</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">2657.15</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.38</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">2657.53</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">950</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>Depletion Settings</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Depletion Decay Amount</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Depletion Decay Period</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0:00:10</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Depletion Step Size</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">10</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Tracking Mode</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Combined</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Final Layer Offset</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">--</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Note:</b>  Depletion is used to select a quote in the taker stream that has been volume banded. It is <b>not</b> used when selecting quotes to execute the order. Standard maker side depletion is used.</p>
+                                        <p>Order Routing Mapping</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Order Routing Mode</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Synch Hedge</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Portfolio</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1"><a name="kanchor449"></a>FX-Metals</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Example</b>
+                                        </p>
+                                        <p>The following example is set up with four Buy orders with increasing quantities.</p>
+                                        <p><b>Note:</b> For each order, quote selection uses the depletion value immediately before that order’s contribution. “Depletion after increment” shows the updated total after the current order is received.</p>
+                                        <p> <b>Order A: Market Buy 100</b></p>
+                                        <p>Depletion after increment: <b>100</b></p>
+                                        <p><b>Result</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>The Hub attempts to find a taker quote whose volume is greater than or equal to the requested quantity plus the current depletion.</p>
+                                            </li>
+                                            <li>
+                                                <p>The top-of-book quote can be used because its volume of 100 equals the requested quantity of 100 plus the current depletion of 0.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Hub snapshots the VB markup of -0.06.</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Order B: Market Buy 200 </b>
+                                        </p>
+                                        <p>Depletion after increment: <b>300</b></p>
+                                        <p><b>Result</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>The Hub attempts to find a taker quote whose volume is greater than or equal to the requested quantity plus the current depletion.</p>
+                                            </li>
+                                            <li>
+                                                <p>Layer 3 can be used because its quote volume of 500 is greater than or equal to the requested quantity of 200 plus the current depletion of 100.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Hub snapshots the VB markup of 0.04.</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Order C: Market Buy 300 </b>
+                                        </p>
+                                        <p>Depletion after increment: <b>600</b></p>
+                                        <p><b>Result</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>The Hub attempts to find a taker quote whose volume is greater than or equal to the requested quantity plus the current depletion.</p>
+                                            </li>
+                                            <li>
+                                                <p>Layer 4 can be used because its quote volume of 950 is greater than or equal to the requested quantity of 300 plus the current depletion of 300.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Hub selects the Layer 4 quote and snapshots the VB markup of 0.07.</p>
+                                            </li>
+                                        </ul>
+                                        <h4>Execution Results for Orders A, B, and C</h4>
+                                        <p>The Hub processes Orders A, B, and C. The resulting maker-side execution attempts are:</p>
+                                        <p><b>Order A</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>The Hub attempts to execute 100 at 2657.43.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Maker fills Order A: 100 at 2657.43.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Hub applies the VB markup of -0.06.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Taker fills Order A: 100 at 2657.37.</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Order B</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>The Hub attempts to execute 150 at 2657.43 and the remaining 50 at 2657.45.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Maker fills Order B across two price levels: 150 at 2657.43 and 50 at 2657.45.</p>
+                                            </li>
+                                            <li>
+                                                <p>The volume-weighted maker fill rate is 2657.435, displayed as 2657.44.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Hub applies the VB markup of 0.04.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Taker fills Order B: 200 at 2657.48.</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Order C</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>The Hub attempts to execute 300 at 2657.45.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Maker rejects Order C: 300 at 2657.45.</p>
+                                            </li>
+                                            <li>
+                                                <p>No VB markup is applied to the rejected order.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Taker order is rejected, and Order C's contribution of 300 is removed from the depletion value.</p>
+                                            </li>
+                                            <li>
+                                                <p>Depletion therefore decreases from 600 to 300.</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Order D: Market Buy 400</b>
+                                        </p>
+                                        <p>The Hub attempts to find a taker quote whose volume is greater than or equal to the requested quantity plus the current depletion.</p>
+                                        <p><b>Result</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>Layer 4 is used because its quote volume of 950 is greater than or equal to the requested quantity of 400 plus the current depletion of 300.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Hub snapshots the VB markup of 0.07 and attempts execution.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Maker fills 400 at 2657.45.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Hub applies the VB markup of 0.07.</p>
+                                            </li>
+                                            <li>
+                                                <p>The Taker fills 400 at 2657.52.</p>
+                                            </li>
+                                            <li>
+                                                <p>Depletion increases from 300 to 700.</p>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    </article></html>

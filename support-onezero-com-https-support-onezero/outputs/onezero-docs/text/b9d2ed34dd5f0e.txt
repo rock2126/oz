@@ -1,0 +1,674 @@
+# OZ Pricing Algorithm Maker Adapter
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/OZ_Pricing_Algorithm_Maker_Adapter.htm
+
+OZ Pricing Algorithm Maker Adapter
+
+The oneZero Pricing Algorithm Module is a plugin framework that allows you to write and compile your own price generation plugin DLL. You can use these plugins to build your own CFDs and more. This settings page allows you to create a Maker adapter to be used with the Pricing Algorithm Module. To learn more about setting up the Pricing Algorithm Module, contact support at support@onezero.com.
+
+Some settings are not contained in a dropdown section of the OZ Pricing Algorithm Maker Adapter page. Those settings are covered in the following table.
+
+Primary Settings
+
+Use the primary settings for high-level configuration of your Maker adapter.
+
+Setting Description
+
+Setting
+
+Description
+
+Enable If selected, the adapter is used. If not, it is ignored.
+
+Enable
+
+If selected, the adapter is used. If not, it is ignored.
+
+Maker Entity The Maker Entity associated with the adapter. This field must be configured before you input the Maker Stream ID.
+
+Maker Stream ID A unique identifier for the Maker.
+
+Maker Stream ID
+
+A unique identifier for the Maker.
+
+Module Name The Pricing Algorithm plugin DLL loaded by this adapter. Note: The Hub only needs the name of the DLL, not the file path or ".dll" suffix.
+
+The Pricing Algorithm plugin DLL loaded by this adapter.
+
+Note: The Hub only needs the name of the DLL, not the file path or ".dll" suffix.
+
+Taker Connection Port The port that the Hub uses to connect to a Pricing Algorithm Taker Adapter.
+
+Trading Enabled If enabled and the plugin publishes basis conversion information, then trading support is enabled for this adapter. This setting must be enabled on Maker and Taker adapters with matching connection information. Note: Pricing Algorithm Adapter trading is a licensed feature. To obtain a license, contact support at support@onezero.com.
+
+If enabled and the plugin publishes basis conversion information, then trading support is enabled for this adapter. This setting must be enabled on Maker and Taker adapters with matching connection information.
+
+Note: Pricing Algorithm Adapter trading is a licensed feature. To obtain a license, contact support at support@onezero.com.
+
+Apply Instrument Contract Size to Convert to Asset Size If enabled, the Hub uses asset sizes instead of instrument sizes. The volume of instrument-backed symbols with contract sizes gets converted to a volume of the underlying asset before it's sent to the plugin.
+
+Trade Volume Rounding Defines how any volume remainder should be applied to the resulting trade after Contract Adjustments. Options: Round Away from Zero: Ex. 0.2 >> 1.0, 0.9 >> 1.0, -1.8 >> -2.0. Round Towards Zero: Ex. 0.2 >> 0, 0.9 >> 0, -1.8 >> -1.0. Round Half Away from Zero: Ex. -1.5 >> -2.0, -1.1 >> -1.0, -0.5 >> -1.0, -0.49 >> 0, 0.49 >> 0, 0.5 >> 1.0. Round Half Towards Zero: Ex. -1.51 >> -2.0, -1.5 >> -1.0, 0.5 >> 0, 0.51 >> 1.0.
+
+Defines how any volume remainder should be applied to the resulting trade after Contract Adjustments.
+
+Options:
+
+Round Away from Zero: Ex. 0.2 >> 1.0, 0.9 >> 1.0, -1.8 >> -2.0.
+
+Round Towards Zero: Ex. 0.2 >> 0, 0.9 >> 0, -1.8 >> -1.0.
+
+Round Half Away from Zero: Ex. -1.5 >> -2.0, -1.1 >> -1.0, -0.5 >> -1.0, -0.49 >> 0, 0.49 >> 0, 0.5 >> 1.0.
+
+Round Half Towards Zero: Ex. -1.51 >> -2.0, -1.5 >> -1.0, 0.5 >> 0, 0.51 >> 1.0.
+
+Use the Stream and Symbol Attributes settings to determine how liquidity and volume are handled on a per-instrument basis.
+
+Handle liquidity on a per instrument basis. Select Add Row to add a new Mapping.
+
+Setting Description
+
+Setting
+
+Description
+
+Stream Attributes Determines how the Hub handles quotes on a stream-by-stream basis. Note: Full Amount, Demo, and Axe stream attributes are licensed features available in version 9.0+. To obtain a license, contact oneZero Support. Options: Sweepable — Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order. Sweepable, single use — Orders can sweep through liquidity and the entire volume can be depleted regardless of the execution's size. If the order quantity is smaller than the matched quote, the remaining quantity of the quote cannot be used for subsequent orders. This setting may potentially generate multiple executions at the Maker for a single order. Non-sweepable — Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most, which may not fill the entire requested quantity. Full-Volume Order Routing — The Hub receives an order and looks for a match at the requested price. Once the Hub encounters a quote with a volume above zero, the full amount of the order is sent in a single execution to the Maker. Once at the Maker, they sweep through the volume internally and execute on the trade in part or in full for the full volume. Full Amount — Orders can only be filled by one quote that satisfies the entire trade. An order matched to a full amount stream cannot be broken apart and filled using multiple quotes. Demo — Quotes that serve to provide a representation of markets to a prospective client without allowing them to trade. Demo quotes are actual quotes fed by a specified Maker but do not feed into risk management, credit, or margin calculations. Axe — Quotes that stream exclusively for broker use. Axe quotes allow the broker to place risk management trades to the Liquidity Provider, but do not allow the broker to advertise the stream to Takers. The quotes are included in risk management, credit, and margin calculations, but are not used as part of the profit and loss process for Taker margin accounts because they're not streamed to Takers.
+
+Determines how the Hub handles quotes on a stream-by-stream basis.
+
+Note: Full Amount, Demo, and Axe stream attributes are licensed features available in version 9.0+. To obtain a license, contact oneZero Support.
+
+Options:
+
+Sweepable — Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order.
+
+Sweepable, single use — Orders can sweep through liquidity and the entire volume can be depleted regardless of the execution's size. If the order quantity is smaller than the matched quote, the remaining quantity of the quote cannot be used for subsequent orders. This setting may potentially generate multiple executions at the Maker for a single order.
+
+Non-sweepable — Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most, which may not fill the entire requested quantity.
+
+Full-Volume Order Routing — The Hub receives an order and looks for a match at the requested price. Once the Hub encounters a quote with a volume above zero, the full amount of the order is sent in a single execution to the Maker. Once at the Maker, they sweep through the volume internally and execute on the trade in part or in full for the full volume.
+
+Full Amount — Orders can only be filled by one quote that satisfies the entire trade. An order matched to a full amount stream cannot be broken apart and filled using multiple quotes.
+
+Demo — Quotes that serve to provide a representation of markets to a prospective client without allowing them to trade. Demo quotes are actual quotes fed by a specified Maker but do not feed into risk management, credit, or margin calculations.
+
+Axe — Quotes that stream exclusively for broker use. Axe quotes allow the broker to place risk management trades to the Liquidity Provider, but do not allow the broker to advertise the stream to Takers. The quotes are included in risk management, credit, and margin calculations, but are not used as part of the profit and loss process for Taker margin accounts because they're not streamed to Takers.
+
+Volume Mode How volume is determined for quotes on this symbol. Options: As Quoted: Uses the volume quoted by the Maker. Infinite: Replaces the volume quoted by the Maker with a value that is so large it is effectively infinite. User-Defined: Replaces volume quoted by the Maker with a specific value defined by the user. Note: These options take effect after the quote volume has been adjusted according to the Zero Volume Quote Behavior setting.
+
+Volume Mode
+
+How volume is determined for quotes on this symbol.
+
+Options:
+
+As Quoted: Uses the volume quoted by the Maker.
+
+Infinite: Replaces the volume quoted by the Maker with a value that is so large it is effectively infinite.
+
+User-Defined: Replaces volume quoted by the Maker with a specific value defined by the user.
+
+Note: These options take effect after the quote volume has been adjusted according to the Zero Volume Quote Behavior setting.
+
+User-Defined Volume The value entered here overrides quote volumes. Note: This setting is only used when Volume Mode is set to User-Defined.
+
+User-Defined Volume
+
+The value entered here overrides quote volumes.
+
+Note: This setting is only used when Volume Mode is set to User-Defined.
+
+Hedge Liquidity Type For hedge orders, determines how to handle quotes when scanning the book provided by this Maker. Options: Sweepable — Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order. Sweepable, single use — Orders can sweep through liquidity and entire volume can be depleted regardless of the execution's size. This setting may potentially generate multiple executions at the Maker for a single order. Non-sweepable — Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most. Full-Volume Order Routing — The Maker internally generates multiple executions for the order when required to fill the requested volume. (Ordinarily, the Hub sweeps through liquidity to generate multiple executions.) When the Hub looks for a match at the requested price, as soon as a quote with a non-zero volume is encountered, the full amount of remaining order volume is sent in a single execution to the Maker. This means that quotes using this setting participate in Hub-side book sweeping only as the final execution.
+
+Hedge Liquidity Type
+
+For hedge orders, determines how to handle quotes when scanning the book provided by this Maker.
+
+Options:
+
+Sweepable — Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order.
+
+Sweepable, single use — Orders can sweep through liquidity and entire volume can be depleted regardless of the execution's size. This setting may potentially generate multiple executions at the Maker for a single order.
+
+Non-sweepable — Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most.
+
+Full-Volume Order Routing — The Maker internally generates multiple executions for the order when required to fill the requested volume. (Ordinarily, the Hub sweeps through liquidity to generate multiple executions.) When the Hub looks for a match at the requested price, as soon as a quote with a non-zero volume is encountered, the full amount of remaining order volume is sent in a single execution to the Maker. This means that quotes using this setting participate in Hub-side book sweeping only as the final execution.
+
+Warehouse Liquidity Type For warehouse orders, determines how to handle quotes when scanning the book provided by this Maker. Options: Sweepable — Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order. Sweepable, single use — Orders can sweep through liquidity and entire volume can be depleted regardless of the execution's size. This setting may potentially generate multiple executions at the Maker for a single order. Non-sweepable — Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most. Full-Volume Order Routing — The Maker internally generates multiple executions for the order when required to fill the requested volume. (Ordinarily, the Hub sweeps through liquidity to generate multiple executions.) When the Hub looks for a match at the requested price, as soon as a quote with a non-zero volume is encountered, the full amount of remaining order volume is sent in a single execution to the Maker. This means that quotes using this setting participate in Hub-side book sweeping only as the final execution.
+
+Warehouse Liquidity Type
+
+For warehouse orders, determines how to handle quotes when scanning the book provided by this Maker.
+
+Options:
+
+Sweepable — Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order.
+
+Sweepable, single use — Orders can sweep through liquidity and entire volume can be depleted regardless of the execution's size. This setting may potentially generate multiple executions at the Maker for a single order.
+
+Non-sweepable — Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most.
+
+Full-Volume Order Routing — The Maker internally generates multiple executions for the order when required to fill the requested volume. (Ordinarily, the Hub sweeps through liquidity to generate multiple executions.) When the Hub looks for a match at the requested price, as soon as a quote with a non-zero volume is encountered, the full amount of remaining order volume is sent in a single execution to the Maker. This means that quotes using this setting participate in Hub-side book sweeping only as the final execution.
+
+Zero Volume Quote Behavior Controls how the Hub deals with quotes with zero volume. Options: PassThrough — The volume is passed along as 0. TreatAsIndicative — The volume is passed along as 0, and the quote is tagged as indicative. TreatAsDelete — The volume is treated as a quote deletion. Note: When used with a full refresh transaction, the quote has no effect. TreatAsInfiniteVolume — The volume is set to infinite, even if forcing infinite volume is not enabled.
+
+Zero Volume Quote Behavior
+
+Controls how the Hub deals with quotes with zero volume.
+
+Options:
+
+PassThrough — The volume is passed along as 0.
+
+TreatAsIndicative — The volume is passed along as 0, and the quote is tagged as indicative.
+
+TreatAsDelete — The volume is treated as a quote deletion. Note: When used with a full refresh transaction, the quote has no effect.
+
+TreatAsInfiniteVolume — The volume is set to infinite, even if forcing infinite volume is not enabled.
+
+For all instruments not covered in the Symbol Attributes Mappings, the Default settings determine how liquidity types are handled.
+
+Setting Description
+
+Setting
+
+Description
+
+Volume Mode How volume is determined for quotes on this symbol. Options: As Quoted: Uses the volume quoted by the Maker. Infinite: Replaces the volume quoted by the Maker with a value that is so large it is effectively infinite. User-Defined: Replaces volume quoted by the Maker with a specific value defined by the user. Note: These options take effect after quote volume has been adjusted according to the Zero Volume Quote Behavior setting.
+
+Volume Mode
+
+How volume is determined for quotes on this symbol.
+
+Options:
+
+As Quoted: Uses the volume quoted by the Maker.
+
+Infinite: Replaces the volume quoted by the Maker with a value that is so large it is effectively infinite.
+
+User-Defined: Replaces volume quoted by the Maker with a specific value defined by the user.
+
+Note: These options take effect after quote volume has been adjusted according to the Zero Volume Quote Behavior setting.
+
+User-Defined Volume The value entered here overrides quote volumes. Note: This setting is only used when Volume Mode is set to User-Defined.
+
+User-Defined Volume
+
+The value entered here overrides quote volumes.
+
+Note: This setting is only used when Volume Mode is set to User-Defined.
+
+Hedge Liquidity Type For hedge orders, determines how to handle quotes when scanning the book provided by this Maker. Options: Sweepable — Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order. Sweepable, single use — Orders can sweep through liquidity and entire volume can be depleted regardless of the execution's size. This setting may potentially generate multiple executions at the Maker for a single order. Non-sweepable — Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most. Full-Volume Order Routing — The Maker internally generates multiple executions for the order when required to fill the requested volume. (Ordinarily, the Hub sweeps through liquidity to generate multiple executions.) When the Hub looks for a match at the requested price, as soon as a quote with a non-zero volume is encountered, the full amount of remaining order volume is sent in a single execution to the Maker. This means that quotes using this setting participate in Hub-side book sweeping only as the final execution.
+
+Hedge Liquidity Type
+
+For hedge orders, determines how to handle quotes when scanning the book provided by this Maker.
+
+Options:
+
+Sweepable — Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order.
+
+Sweepable, single use — Orders can sweep through liquidity and entire volume can be depleted regardless of the execution's size. This setting may potentially generate multiple executions at the Maker for a single order.
+
+Non-sweepable — Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most.
+
+Full-Volume Order Routing — The Maker internally generates multiple executions for the order when required to fill the requested volume. (Ordinarily, the Hub sweeps through liquidity to generate multiple executions.) When the Hub looks for a match at the requested price, as soon as a quote with a non-zero volume is encountered, the full amount of remaining order volume is sent in a single execution to the Maker. This means that quotes using this setting participate in Hub-side book sweeping only as the final execution.
+
+Warehouse Liquidity Type For warehouse orders, determines how to handle quotes when scanning the book provided by this Maker. Options: Sweepable — Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order. Sweepable, single use — Orders can sweep through liquidity and entire volume can be depleted regardless of the execution's size. This setting may potentially generate multiple executions at the Maker for a single order. Non-sweepable — Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most. Full-Volume Order Routing — The Maker internally generates multiple executions for the order when required to fill the requested volume. (Ordinarily, the Hub sweeps through liquidity to generate multiple executions.) When the Hub looks for a match at the requested price, as soon as a quote with a non-zero volume is encountered, the full amount of remaining order volume is sent in a single execution to the Maker. This means that quotes using this setting participate in Hub-side book sweeping only as the final execution.
+
+Warehouse Liquidity Type
+
+For warehouse orders, determines how to handle quotes when scanning the book provided by this Maker.
+
+Options:
+
+Sweepable — Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order.
+
+Sweepable, single use — Orders can sweep through liquidity and entire volume can be depleted regardless of the execution's size. This setting may potentially generate multiple executions at the Maker for a single order.
+
+Non-sweepable — Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most.
+
+Full-Volume Order Routing — The Maker internally generates multiple executions for the order when required to fill the requested volume. (Ordinarily, the Hub sweeps through liquidity to generate multiple executions.) When the Hub looks for a match at the requested price, as soon as a quote with a non-zero volume is encountered, the full amount of remaining order volume is sent in a single execution to the Maker. This means that quotes using this setting participate in Hub-side book sweeping only as the final execution.
+
+Zero Volume Quote Behavior Controls how the Hub deals with quotes with zero volume. Options: PassThrough — The volume is passed along as 0. TreatAsIndicative — The volume is passed along as 0, and the quote is tagged as indicative. TreatAsDelete — The volume is treated as a quote deletion. Note: When used with a full refresh transaction, the quote has no effect. TreatAsInfiniteVolume — The volume is set to infinite, even if forcing infinite volume is not enabled.
+
+Zero Volume Quote Behavior
+
+Controls how the Hub deals with quotes with zero volume.
+
+Options:
+
+PassThrough — The volume is passed along as 0.
+
+TreatAsIndicative — The volume is passed along as 0, and the quote is tagged as indicative.
+
+TreatAsDelete — The volume is treated as a quote deletion. Note: When used with a full refresh transaction, the quote has no effect.
+
+TreatAsInfiniteVolume — The volume is set to infinite, even if forcing infinite volume is not enabled.
+
+For quotes from this Maker, these settings allow you to make adjustments to an instrument's contract size, and alter the incoming price by a multiple.
+
+Guidelines:
+
+A value of 1.0 in either the Contract Size or Price Multiplier fields means that no change is made to the instrument's contract size or price.
+
+To override the default value, add a row with Maker Symbol Filter set to wildcard (*).
+
+Notes:
+
+Any instrument that does not match a specific rule will use a default Contract Size of 1.0 and Price Multiplier of 1.0.
+
+If no specific value is entered for Contract Size or Price Multiplier, a value of 1.0 is assumed for the symbol.
+
+Setting Description Example / Value
+
+Setting
+
+Description
+
+Example / Value
+
+Maker Symbol Filter The Maker Symbol to which this rule applies. regex[<expr>] * <value>
+
+Maker Symbol Filter
+
+The Maker Symbol to which this rule applies.
+
+regex[<expr>]
+
+*
+
+<value>
+
+Contract Size Defines the size of the contract for this symbol, in raw units of the underlying instrument. Guidelines: The entered value must be greater than 0. A value of 1.0 should be used if no volume conversion is required. Background Your Maker quotes .BRENT in a contract size of 100 barrels of oil. A quote with a volume of 1 means that 100 units of .BRENT are available. In this case, the Contract Size for .BRENT should be set to 100. Example 1 A quote for .BRENT with a volume of 4 comes from the Maker. The Hub multiplies the quote by 100 because the Contract Size is set to 100. The Taker sees a quote with a volume of 400 .BRENT, meaning that 400 barrels of oil are available. Example 2 A Taker places an order for 400 barrels of oil (.BRENT). The Hub divides this order by the Contract Size of 100 so that the trade request sent to the Maker is for 4 units of .BRENT. The Maker confirms that is has filled 3 out of the requested 4 contracts of .BRENT. The Hub multiplies this by 100. The Taker is notified that 300 out of the requested 400 .BRENT was filled.
+
+Contract Size
+
+Defines the size of the contract for this symbol, in raw units of the underlying instrument.
+
+Guidelines:
+
+The entered value must be greater than 0.
+
+A value of 1.0 should be used if no volume conversion is required.
+
+Background
+
+Your Maker quotes .BRENT in a contract size of 100 barrels of oil. A quote with a volume of 1 means that 100 units of .BRENT are available.
+
+In this case, the Contract Size for .BRENT should be set to 100.
+
+Example 1
+
+A quote for .BRENT with a volume of 4 comes from the Maker.
+
+The Hub multiplies the quote by 100 because the Contract Size is set to 100.
+
+The Taker sees a quote with a volume of 400 .BRENT, meaning that 400 barrels of oil are available.
+
+Example 2
+
+A Taker places an order for 400 barrels of oil (.BRENT).
+
+The Hub divides this order by the Contract Size of 100 so that the trade request sent to the Maker is for 4 units of .BRENT.
+
+The Maker confirms that is has filled 3 out of the requested 4 contracts of .BRENT.
+
+The Hub multiplies this by 100.
+
+The Taker is notified that 300 out of the requested 400 .BRENT was filled.
+
+Price Multiplier Adjusts the incoming Maker price by a multiple before sending to the Hub. Notes: Value must be > 0. Value of 1.0 should be used if no price conversion is required. Background The London equity VMUK is priced in pence (GBX). Your clients expect to see the price of VMUK in pounds (GBP). In this case, the price multiplier for VMUK should be set to 0.01 in order to price it in GBP. Example A Maker provides a quote for VMUK at 110 GBX. The Hub multiplies this price by 0.01 to convert it to GBP. Takers logging in through MT4 or MT5 see a price of 1.1 GBP for VMUK.
+
+Price Multiplier
+
+Adjusts the incoming Maker price by a multiple before sending to the Hub.
+
+Notes:
+
+Value must be > 0.
+
+Value of 1.0 should be used if no price conversion is required.
+
+Background
+
+The London equity VMUK is priced in pence (GBX). Your clients expect to see the price of VMUK in pounds (GBP).
+
+In this case, the price multiplier for VMUK should be set to 0.01 in order to price it in GBP.
+
+Example
+
+A Maker provides a quote for VMUK at 110 GBX.
+
+The Hub multiplies this price by 0.01 to convert it to GBP.
+
+Takers logging in through MT4 or MT5 see a price of 1.1 GBP for VMUK.
+
+These settings contain an ordered list of rules which define a set of order characteristics (Taker Entity, Taker Login, Taker Group, etc). A Classification ID for each rule set is applied to every order that matches the rule set. The Classification IDs can be used later on this page to apply Execution Method Settings Overrides. These settings are applied prior to further sorting and trade routing determined by the Symbol Settings.
+
+Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.
+
+Setting Description
+
+Setting
+
+Description
+
+Taker Entity Taker identifier selected from the dropdown. Examples: regex[<expr>] * <value>
+
+Taker Entity
+
+Taker identifier selected from the dropdown.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Login The Login of the end user to which the rule applies. Examples: regex[<expr>] * <value>
+
+Taker Login
+
+The Login of the end user to which the rule applies.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Group The Taker group to which the rule applies. Examples: regex[<expr>] * <value>
+
+Taker Group
+
+The Taker group to which the rule applies.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Maker Symbol The symbol sent by the Maker, to which the rule applies. Examples: regex[<expr>] * <value>
+
+Maker Symbol
+
+The symbol sent by the Maker, to which the rule applies.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Symbol Group Path The Symbol Group Path this rule applies to when Symbol is set to all (*). Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path this rule applies to when Symbol is set to all (*).
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Credit Entity The Credit Entity to which the rule applies. Credit Entities must be configured in Entity Relationship Mappings to appear in this dropdown.
+
+Classification ID Identifier used to apply Execution Method Settings setting to the trades that match this rule.
+
+Classification ID
+
+Identifier used to apply Execution Method Settings setting to the trades that match this rule.
+
+Default
+
+Default
+
+Classification ID All orders that do not match any Order Classification rule sets are assigned this identifier.
+
+Classification ID
+
+All orders that do not match any Order Classification rule sets are assigned this identifier.
+
+Determine order type and time in force for orders sent to the Maker. Use Order Classification identifiers, as well as the Taker's requested execution method, requested Time-in-Force, and quote provider for a greater degree of control.
+
+Setting Description
+
+Setting
+
+Description
+
+Classification ID The classification identifier assigned in the Order Classification settings. Examples: regex[<expr>] * <value>
+
+Classification ID
+
+The classification identifier assigned in the Order Classification settings.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Requested Execution Method The Taker's requested execution method. Options: Any Instant Market Limit Stop Previously Quoted Exchange
+
+Requested Execution Method
+
+The Taker's requested execution method.
+
+Options:
+
+Any
+
+Instant
+
+Market
+
+Limit
+
+Stop
+
+Previously Quoted
+
+Exchange
+
+Requested Time in Force The Taker's time-in-force method. Options: Any GTC IOC FOK
+
+Requested Time in Force
+
+The Taker's time-in-force method.
+
+Options:
+
+Any
+
+GTC
+
+IOC
+
+FOK
+
+Quote Provider For quotes coming from an aggregated feed, orders must be on quotes issued by the quote provider entered here. Examples: regex[<expr>] * <value>
+
+Quote Provider
+
+For quotes coming from an aggregated feed, orders must be on quotes issued by the quote provider entered here.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Price Type Determines which price is sent to the Maker when placing orders of this type. This setting is useful when Hub has a different price precision from the Maker. Options: MatchedPrice: Price from the Maker quote is rounded to the Core Symbol's price precision decimal places. MatchedRawPrice: Price from the Maker quote as received. Useful for previously quoted orders that require exact price match. RequestedPrice: Price Taker requested with all spreads removed. Notes: The Price Type setting is only used if this order type sends a price. Certain Makers and order type combinations may not respect the sent price.
+
+Price Type
+
+Determines which price is sent to the Maker when placing orders of this type. This setting is useful when Hub has a different price precision from the Maker.
+
+Options:
+
+MatchedPrice: Price from the Maker quote is rounded to the Core Symbol's price precision decimal places.
+
+MatchedRawPrice: Price from the Maker quote as received. Useful for previously quoted orders that require exact price match.
+
+RequestedPrice: Price Taker requested with all spreads removed.
+
+Notes:
+
+The Price Type setting is only used if this order type sends a price.
+
+Certain Makers and order type combinations may not respect the sent price.
+
+Limit Slippage Delta Specifies the amount to adjust the limit price sent to the Maker. Positive values adjust the limit price into the market, negative values adjust away from the market. Notes: The default value is 0. This setting can be specified in Points or Percentage. This setting is only active if Output Execution Method and Time in Force are set to use a Limit execution method.
+
+Limit Slippage Delta
+
+Specifies the amount to adjust the limit price sent to the Maker. Positive values adjust the limit price into the market, negative values adjust away from the market.
+
+Notes:
+
+The default value is 0.
+
+This setting can be specified in Points or Percentage.
+
+This setting is only active if Output Execution Method and Time in Force are set to use a Limit execution method.
+
+Slippage Style Determines how the Limit Slippage Delta value is applied. Points (default) Percentage Note: This setting is only active if Output Execution Method and Time in Force are set to a Limit execution method.
+
+Slippage Style
+
+Determines how the Limit Slippage Delta value is applied.
+
+Points (default)
+
+Percentage
+
+Note: This setting is only active if Output Execution Method and Time in Force are set to a Limit execution method.
+
+Output Execution Method And Time in Force Determines one of various output methods and time in force settings. Options Market_GTC Market_IOC Market_FOK Limit_GTC Limit_IOC Limit_FOK Previously_Quoted_IOC Previously_Quoted_FOK
+
+Output Execution Method And Time in Force
+
+Determines one of various output methods and time in force settings.
+
+Options
+
+Market_GTC
+
+Market_IOC
+
+Market_FOK
+
+Limit_GTC
+
+Limit_IOC
+
+Limit_FOK
+
+Previously_Quoted_IOC
+
+Previously_Quoted_FOK
+
+Anything that doesn't match a specific rule uses this configuration.
+
+Setting Description
+
+Setting
+
+Description
+
+Price Type Determines which price is sent to the Maker when placing orders of this type. This setting is useful when Hub has a different price precision from the Maker. Options: MatchedPrice: Price from the Maker quote is rounded to the Core Symbol's price precision decimal places. MatchedRawPrice: Price from the Maker quote as received. Useful for previously quoted orders that require exact price match. RequestedPrice: Price Taker requested with all spreads removed. Notes: The Price Type setting is only used if this order type sends a price. Certain Makers and order type combinations may not respect the sent price.
+
+Price Type
+
+Determines which price is sent to the Maker when placing orders of this type. This setting is useful when Hub has a different price precision from the Maker.
+
+Options:
+
+MatchedPrice: Price from the Maker quote is rounded to the Core Symbol's price precision decimal places.
+
+MatchedRawPrice: Price from the Maker quote as received. Useful for previously quoted orders that require exact price match.
+
+RequestedPrice: Price Taker requested with all spreads removed.
+
+Notes:
+
+The Price Type setting is only used if this order type sends a price.
+
+Certain Makers and order type combinations may not respect the sent price.
+
+Limit Slippage Delta Specifies the amount to adjust the limit price sent to the Maker. Positive values adjust the limit price into the market; negative values adjust away from the market. Notes: The default value is 0. This setting can be specified in Points or Percentage. This setting is only active if Output Execution Method and Time in Force are set to use a Limit execution method.
+
+Limit Slippage Delta
+
+Specifies the amount to adjust the limit price sent to the Maker. Positive values adjust the limit price into the market; negative values adjust away from the market.
+
+Notes:
+
+The default value is 0.
+
+This setting can be specified in Points or Percentage.
+
+This setting is only active if Output Execution Method and Time in Force are set to use a Limit execution method.
+
+Slippage Style Determines how the Limit Slippage Delta value will be applied. Points (default) Percentage Note: This setting is only active if Output Execution Method and Time in Force are set to a Limit Execution method.
+
+Slippage Style
+
+Determines how the Limit Slippage Delta value will be applied.
+
+Points (default)
+
+Percentage
+
+Note: This setting is only active if Output Execution Method and Time in Force are set to a Limit Execution method.
+
+Output Execution Method And Time in Force Determines one of various output methods and time in force settings. Options Market_GTC Market_IOC Market_FOK Limit_GTC Limit_IOC Limit_FOK Previously_Quoted_IOC Previously_Quoted_FOK
+
+Output Execution Method And Time in Force
+
+Determines one of various output methods and time in force settings.
+
+Options
+
+Market_GTC
+
+Market_IOC
+
+Market_FOK
+
+Limit_GTC
+
+Limit_IOC
+
+Limit_FOK
+
+Previously_Quoted_IOC
+
+Previously_Quoted_FOK
+
+These settings are customized within the Pricing Algorithm Module. Note that the Taker settings surface on the Maker Adapter page, and the Maker settings surface on the Taker Adapter page.
+
+User Key Value Settings
+
+Setting Description
+
+Key A customizable key used to alter incoming data to the plugin.
+
+Value The custom value for each key.

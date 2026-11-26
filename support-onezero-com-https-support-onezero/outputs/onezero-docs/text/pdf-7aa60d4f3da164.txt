@@ -1,0 +1,618 @@
+  
+FIX 4.4       
+Drop Copy 
+Specification 
+Confidential and Proprietar y 
+All information contained in this document is proprietary information of oneZero 
+Financial Systems LLC and should only be distributed, shared or otherwise made 
+available to customers and partners of oneZero Financial Systems under an existing NDA 
+agreement. 
+Version 1. 15 – September 11 , 20 26 
+
+
+1 | P a g e  
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+Contents 
+Versions ................................ ................................ ................................ ................................ .................. 2 
+Introduction ................................ ................................ ................................ ................................ ............ 4 
+Purpose ................................ ................................ ................................ ................................ ............... 4 
+Functionality................................ ................................ ................................ ................................ ........ 4 
+System Overview ................................ ................................ ................................ ................................ . 4 
+References ................................ ................................ ................................ ................................ .......... 4 
+Connectivity ................................ ................................ ................................ ................................ ............ 5 
+Introduction ................................ ................................ ................................ ................................ ........ 5 
+Credentials ................................ ................................ ................................ ................................ .......... 5 
+Verification ................................ ................................ ................................ ................................ .......... 5 
+FIX Messaging................................ ................................ ................................ ................................ .......... 5 
+Standard Header ................................ ................................ ................................ ................................ . 5 
+Logon ................................ ................................ ................................ ................................ .................. 6 
+Heartbeat ................................ ................................ ................................ ................................ ............ 6 
+Test Request ................................ ................................ ................................ ................................ ........ 7 
+Resend Request ................................ ................................ ................................ ................................ ... 7 
+Reject ................................ ................................ ................................ ................................ .................. 7 
+Logout ................................ ................................ ................................ ................................ ................. 8 
+Drop Copy Reporting ................................ ................................ ................................ ...............................  8 
+Summary ................................ ................................ ................................ ................................ ............. 8 
+TradeCaptureReport ................................ ................................ ................................ ............................  8 
+TradeCaptureReportAck ................................ ................................ ................................ ....................  12 
+ 
+  
+
+2 | P a g e  
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+Versions 
+ 
+Version 
+Number 
+Date Changes Introduced 
+In Hub 
+Version 
+1.0 31 Dec 
+2013 
+Initial Version  
+1.1 113 Jan 
+2014 
+Adjusted how trades are linked together using TradeLinkID. 
+Adjusted usage of TrdTyp to identify Warehouse trades. 
+ 
+1.2 17 Jan 
+2014 
+Added TradeSubType, Adjusted use of OZ Execution/Order ID 
+Slightly adjusted FIX tag definitions with “>” and “>>” for nesting. 
+ 
+1.3 29 Jan 
+2014 
+Clarified TransactTime (60) format: YYYY-MM-DD-
+HH:MM:SS.fffffffff 
+Clarified Symbol (55) mapping options for Taker/Maker side. 
+Fixed SettlCurrency (120) tag definition. 
+Fixed mapping of Maker side price to MakerExecutedRawPrice 
+Fixed mapping of TakerSide to RequestNew table in DB mappings. 
+ 
+1.4 29 Sep 
+2014 
+Added Account (1) tag which is mapped to takerlogin  
+1.5 15 Oct 
+2014 
+Added SenderSubID which is mapped to takergroup  
+1.6 14 Dec 
+2018 
+TradeCaptureReport (35=AE): 
+• Added support for counterparty reporting via tags 
+NoContraBrokers (Tag 382), ContraBroker (Tag 375) and 
+ContraTradeQty (437). 
+ 
+1.7 7 Nov 
+2019 
+TradeCaptureReport (35=AE): 
+• Extended counterparty reporting support via tags 
+ContraLegRefID (Tag 655) and OZContraTradePrice (Tag 
+8890). 
+8.2.0 
+1.8 23 Apr 
+2021 
+TradeCaptureReport (35=AE): 
+• Added OZMakerEntityName(33006) and 
+OZTakerEntityName(33007) 
+9.0.0 
+1.9 29 Oct 
+2021 
+TradeCaptureReport (35=AE): 
+• Added OZTradeReportingMode(33008), 
+OZMakerPortfolioID(33009), and 
+OZTakerPortfolioID(33010) 
+9.2.0 
+1.10 3 Dec 
+2021 
+TradeCaptureReport (35=AE): 
+• Added SymbolSfx(65), LastForwardPoints(195), and 
+MaturityDate(541) 
+9.3.0 
+1.11 5 Oct 
+2022 
+TradeCaptureReport(35=AE): 
+• Added OZSymbolGroupPath (33011) 
+8.8.53 
+9.1.44 
+9.5.20 
+9.6.6 
+9.7.0 
+
+3 | P a g e  
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+1.11 19 Jan 
+2023 
+TradeCaptureReport(35=AE): 
+• Fixed errors in documentation 
+o OZTradeReportingMode is tag 30008 (not 33008) 
+o Fixed off-by-one errors in values for 
+OZTradeReportingMode, correct values are in 
+range 0-2 (not 1-3) 
+o Added missing oneZero internally reserved tags 
+33001, 33002, 33003 
+8.8.53 
+9.1.44 
+9.5.20 
+9.6.6 
+9.7.0 
+1.12 23 Jun 
+2023 
+TradeCaptureReport(35=AE): 
+• Added OZMTTakerTradeOpenCloseCategorization (33012) 
+and OZMTResultingMTTakerOrderId (33013) 
+9.6.37 
+9.8.12 
+9.9.0 
+1.13 14 Sep 
+2023 
+TradeCaptureReport(35=AE): 
+• Fixed error in spec where the NoContraBrokers repeating 
+group was incorrectly shown as being nested within the 
+NoSides repeating group, instead of as a top-level group. 
+9.6.37 
+9.8.12 
+9.9.0 
+1.14 16 Oct 
+2023 
+General:  
+• Miscellaneous grammatical errors. 
+• Fixed version table for versions 1.7-1.10 which incorrectly 
+referred to ExecutionReport instead of 
+TradeCaptureReport. 
+Heartbeat (35=0): 
+• Fixed TestReqID (112) that was incorrectly marked as non-
+required. This field is, and always has been, required. 
+Logon (35=A): 
+• Removed incorrect information regarding echoing of 
+Username/Password in the logon response. oneZero does 
+not do this. 
+Resend Request (35=2): 
+• Fixed incorrect description of message. 
+Reject (35=3): 
+• Removed unnecessary language that discussed Execution 
+Reports (35=8), because Execution Reports are not part of 
+this specification.   
+• Removed reference to non-existent appendix in 
+description of SessionRejectReason (373) 
+9.6.37 
+9.8.12 
+9.9.0 
+1.15 11 Sep 
+2026 
+TradeCaptureReport(35=AE): 
+• Added OZIsWarehouseTaker (33016) 
+ 
+10.12.12 
+10.13.6 
+10.14.0 
+1.15 11 Sep 
+2026 
+General: 
+• Added TradeCaptureReportAck (35=AR) message 
+ 
+TradeCaptureReport (35=AE): 
+• TradeReportID (571) only guarantees it is unique. 
+10.16.0 
+ 
+  
+
+4 | P a g e  
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+Introduction 
+Purpose 
+The purpose of this document is to outline the rules of engagement for interfacing with oneZero 
+Financial Systems via the Financial Information eXchange (FIX) protocol.  
+ 
+Functionality 
+The oneZero FIX 4.4 API is designed specifically for spot markets, specifically foreign exchange 
+(FX) and contracts for difference (CFDs). The FIX API into oneZero’s quote/trading routing engine 
+are designed for the following functionalities: 
+• Connectivity 
+• Drop Copy Reporting (TradeCapture Report) 
+ 
+System Overview 
+References 
+More information on oneZero Financial Systems, LLC and the oneZero Financial Systems 
+Gateway can be found at our website: www.onezero.com 
+Documentation and standards for the FIX Protocol are available from the FIX Protocol Limited 
+organization via their website: www.fixprotocol.org 
+
+
+5 | P a g e  
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+Connectivity 
+Introduction 
+Connecting to the oneZero FIX 4.4 API: 
+1) Client Opens Socket Connection to oneZero FIX Server on pre-defined port. 
+2) Client sends FIX Logon Message (35=A) 
+3) oneZero Gateway sends FIX Logon Response (35=A) 
+4) oneZero / Client Exchange Heartbeat Message (35=0) 
+Credentials 
+Customers connecting to the oneZero FIX API will receive the following information from 
+oneZero which should remain configurable within their FIX Engine: 
+Drop Copy Session 
+IP Address  
+Port  
+SenderCompID  
+TargetCompID  
+ 
+Prior to connecting to oneZero permission must be made to adjust the oneZero Firewall to 
+permit the IP from which the client will be connecting. 
+ 
+Verification 
+Prior to testing FIX API conformance all clients connecting to oneZero via FIX should run a 
+network connectivity test using TELNET, as shown: 
+ 
+telnet <IP Address> <Port> 
+ 
+A blank screen indicates success, for any error contact oneZero IT. 
+ 
+ 
+ 
+FIX Messaging 
+Standard Header 
+ The standard header included on all FIX Messages sent/received by oneZero. 
+
+6 | P a g e  
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+Standard Header 
+Tag Field Name Required Value Type Comments 
+8 BeginString Y FIX.4.4 String Always first field in message. 
+9 BodyLength Y - Int Always second field in message. 
+35 MessageType Y - String Always third field in message. 
+34 MsgSeqNum Y -  Int The sequence number of the 
+message, can be embedded 
+outside of header. 
+49 SenderCompID Y - String The SenderCompID supplied to 
+the client by oneZero. 
+50 SenderSubID N - String The SenderSubID supplied to 
+the client by oneZero [Taker 
+Group] 
+56 TargetCompID Y - String The TargetCompID supplied to 
+the client by oneZero. 
+Logon 
+A logon message is sent by the client to initiate a FIX session.  
+Logon (MsgType, 35=A) 
+Tag Field Name Required Value Type Comments 
+<Standard Header> 
+98 EncryptMethod Y 0 Int Must be type 0 (None)  
+108 HeartBeatInt Y - Int The requested heartbeat 
+interval in seconds. Default is 
+60 seconds. 
+141 ResetSeqNumFlag N - Boolean Forces automatic reset of 
+sequence # for both sides. 
+Heartbeat 
+A Heartbeat message is sent by oneZero to the client, or the client to oneZero as a keep-alive 
+and means of verifying FIX connectivity. A Heartbeat is sent in response to a Test Request. 
+Heartbeat (MsgType, 35=0) 
+Tag Field Name Required Value Type Comments 
+<Standard Header> 
+112 TestReqID Y - String If responding to a Test Request, 
+the Test Request ID. 
+  
+
+7 | P a g e  
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+Test Request 
+A Test Request message is sent by oneZero to the client, or the client to oneZero as a means of 
+verifying two-way FIX connectivity. A Heartbeat is sent in response to a Test Request. 
+Test Request (MsgType, 35=1) 
+Tag Field Name Required Value Type Comments 
+<Standard Header> 
+112 TestReqID Y - String If responding to a Test Request, 
+the Test Request ID. 
+Resend Request 
+A resend request is sent by the client to oneZero to initiate the retransmission of messages. This 
+function may be utilized if a sequence number gap is detected, if the receiving application lost a 
+message, or as a function of the initialization process. 
+Resend Request (MsgType, 35=2) 
+Tag Field Name Required Value Type Comments 
+<Standard Header> 
+7 BeginSeqNo Y - Int The first sequence number from 
+this session to resend. 
+16 EndSeqNo Y - Int The last sequence number from 
+this session to resend. Set to 0 
+to resend all messages following 
+the BeginSeqNo. 
+Reject 
+A Reject message is sent in response to an unsupported or badly formed FIX message from the 
+client to oneZero. When possible, a reason and explanation for the rejection is supplied. 
+Reject (MsgType, 35=3) 
+Tag Field Name Required Value Type Comments 
+<Standard Header> 
+371 RefTagID N - Int The FIX tag of the field which 
+caused the FIX reject. 
+372 RefMsgType N - Int The MsgType of the message 
+that caused the FIX Reject. 
+373 SessionRejectReason N - Int An enumerated reason for 
+the FIX Reject. 
+45 RefSeqNum Y - Int The MsgSeqNum of the 
+message causing the FIX 
+Reject. 
+58 Text N - String Text explaining the FIX 
+Reject. 
+
+8 | P a g e  
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+Logout 
+A logout message is sent by oneZero to the client, or the client to oneZero, to terminate a FIX 
+session. Most FIX engines will automatically generate the Logout message and response. When 
+applicable, the oneZero FIX engine will provide a reason for the Logout in the Text (58) field. 
+Logout (MsgType, 35=5) 
+Tag Field Name Required Value Type Comments 
+<Standard Header> 
+35 MsgType Y 5 String Tag 35=5 Indicates Logout 
+58 Text N - Text Reason for the logout, if 
+available 
+Drop Copy Reporting 
+Summary 
+Once connected to the oneZero FIX API Drop Copy session, oneZero will send 
+TradeCaptureReports for trades executed via the oneZero Hub.  
+ 
+For trades that are warehoused via the oneZero Hub, a single TradeCaptureReport (Taker Msg 
+ticket) will be issued. For trades sent via STP using the oneZero OMS, two trades will be issued 
+(Taker Msg, Maker Msg). The client (taker) will be referenced in the Party ID of the Taker 
+message, with the volume and price reflecting the values provided to the taker. The LP (maker) 
+will be referenced in the Party ID of the Maker message, with the volume and price reflecting 
+the values provided by the LP for the execution. 
+TradeCaptureReport 
+TradeCaptureReport 35=AE 
+Tag Field Name Req Value Type Comments 
+<Standard Header> 
+17 ExecID Y - String A unique ID per execution 
+defined by oneZero. A 
+prefix per reporting 
+instance can be defined. 
+31 LastPx Y - Price The ticket executed price. 
+32 LastQty Y - Int The ticket executed 
+quantity. 
+55 Symbol Y - String The executed instrument. 
+60 TransactTime Y - Datetime The time the execution was 
+transacted. 
+YYYY-MM-DD-
+HH:MM:SS.fffffffff 
+64 SettlDate Y - Date 
+YYYY-MM-DD 
+The value date for the 
+execution. 
+
+9 | P a g e  
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+65 SymbolSfx N - String Additional information 
+about the security 
+“SP” = FX Spot 
+“NDF” = FX NDF 
+75 TradeDate Y - Date 
+YYYY-MM-DD 
+ The date the trade was 
+executed on (GMT). 
+195 LastForwardPoints N - Price Offset For FX trades, the forward 
+points added to the spot 
+rate. 
+541 MaturityDate N - Date 
+YYYYMMDD 
+For FX NDF trades, the 
+fixing date. 
+570 PreviouslyReported Y N String N (Always No) 
+571 TradeReportID Y - String Unique identifier for the 
+trade capture report. 
+552 NoSides Y 1 Int 1 (always 1 sided, BUY or 
+SELL) 
+>54 Side Y - Char Side of execution 
+Valid values: 
+1 = Buy 
+2 = Sell 
+>1 Account N - String An ID identifying a client 
+>37 OrderID Y -  String The oneZero Execution ID 
+(unique per trade). 
+>11 ClOrdID Y - String The client or LP order ID 
+(MT4 ID, FIX ClOrdID, 
+LP/Execution ID) 
+>453 NoPartyIDs Y 2 Int 2 
+>>448 PartyID Y - String A setting in the oneZero 
+Report framework to 
+represent the broker 
+(executing party) or the 
+Taker/Maker ID for the 
+associated Party block. 
+>>447 PartyIDSource Y D String D = Proprietary/Custom  
+>>452 PartyRole Y - Int When Party block 
+represents executing firm: 
+1 = Executing Firm 
+When Party block 
+represents a Taker / Maker: 
+3= Client ID 
+4= Clearing Firm 
+>15 Currency Y - String Always CCY1 of Symbol 
+>120 SettlCurrency Y - String Always CCY2 of Symbol 
+382 NoContraBrokers N > 0 Int Number of ContraBroker 
+repeating instances to 
+follow. 
+
+10 | P a g e  
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+If specified, must be > 0. 
+> 375 ContraBroker C - String Name of the underlying 
+trade counterparty.  
+ 
+Required if 
+NoContraBrokers > 0, in 
+which case it must be first 
+field in the repeating group. 
+> 437 ContraTradeQty N - Qty Quantity of the trade 
+attributable to the 
+ContraBroker specified in 
+tag 375. 
+> 655 ContraLegRefID N - String The trade ID of the trade 
+attributable to the 
+ContraBroker specified in 
+tag 375. 
+> 8890 OZContraTradePrice N - Price Price of the trade 
+attributable to the 
+ContraBroker specified in 
+tag 375. 
+820 TradeLinkID Y - String The oneZero Order ID (used 
+to link executions for an 
+individual client order). 
+828 TrdType Y - Int 3 = Transfer (A-Book) 
+0 = Regular Trade (B-Book) 
+829 TrdSubType Y - Int 1 = Taker Side 
+2 = Maker Side 
+30008 OZTradeReportingMo
+de 
+N - Int For oneZero Internal Use 
+only:  
+Reporting mode to be used 
+in conjunction with the 
+MT4 Trade Capture Plugin 
+0 = Position 
+1 = Ticket 
+2 = Ticket Simple 
+33001 OZIsReplicatedTradeR
+equest 
+N - Boolean For oneZero Internal Use 
+only:  
+‘Y’ if this is a request to 
+replicate a trade, ‘N’ 
+otherwise. To be used in 
+conjunction with oneZero 
+Trade Capture adapters and 
+plugins  
+33002 OZNoTradeMetadata N > 0 Int Will be >0 if present 
+
+11 | P a g e  
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+>33003 OZTradeMetadata C - Int For oneZero Internal Use 
+Only: 
+0 = Taker Requested Order 
+1 = Broker Requested Order 
+2 = Executed at Warehouse 
+3 = Executed at Market 
+4 = Broker Hedge 
+5= Asynch. Hedge 
+6 = Auto Hedge 
+7 = Auto Liquidation 
+8 = Broker Adjustment 
+33006 OZMakerEntityName N - String UUID or Name of Maker 
+Entity 
+33007 OZTakerEntityName N - String UUID or Name of Taker 
+Entity 
+33009 OZMakerPortfolioID N - Int Maker ID or Portfolio ID of 
+the Maker, respective of 
+the side of the report: 
+ - If TrdSubType = Taker 
+Side, then this is the 
+Portfolio ID of the Broker. 
+ - If TrdSubType = Maker 
+Side, then the Maker ID. 
+33010 OZTakerPortfolioID N - Int Taker ID or Portfolio ID of 
+the Taker, respective of the 
+side of the report: 
+ - If TrdSubType = Taker 
+Side, then this is the Taker 
+ID. 
+ - If TrdSubType = Maker 
+Side, then this is the 
+Portfolio ID of the Broker. 
+33011 OZSymbolGroupPath N - 
+ 
+String For oneZero Internal Use 
+Only: 
+The symbol group path 
+associated with the core 
+symbol corresponding to 
+the trade 
+33012 OZMTTakerTradeOpe
+nCloseCategorization 
+N - 
+ 
+Int For oneZero Internal Use 
+Only: 
+Denotes if the trade is 
+opening/closing a position 
+from MT4’s perspective. 
+0 = Open 
+1 = Close 
+2 = Other 
+
+12 | P a g e  
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+33013 OZMTResultingMTTak
+erOrderId 
+N - String For oneZero Internal Use 
+Only: 
+Contains the TicketId that 
+MT4 creates as a result of a 
+partial close or cancel with 
+remainder. 
+33016 OZIsWarehouseTaker N - Boolean For oneZero Internal Use 
+only:  
+‘Y’ if the taker of this 
+request was the 
+Warehouse, ‘N’ otherwise. 
+To be used in conjunction 
+with oneZero Trade 
+Capture adapters and 
+plugins 
+ 
+TradeCaptureReportAck 
+A Trade Capture Report Ack message is sent by the client to oneZero to acknowledge receipt 
+and processing of a Trade Capture Report message. 
+This is an optional workflow. If this workflow is enabled, oneZero will expect the client to send a 
+Trade Capture Report Ack message for every Trade Capture Report it receives. 
+TradeCaptureReportAck 35=AR 
+Tag Field Name Req Value Type Comments 
+<Standard Header> 
+571 TradeReportID Y - String Unique identifier for the 
+report being acknowledged. 
+ 
+This must contain the value 
+of TradeReportID <571> 
+from 
+the associated Trade 
+Capture Report (35=AE). 
+939 TrdRptStatus Y -  Int Status of the Trade Capture 
+Report (35=AE) being 
+acknowledged. 
+ 
+ 0 = Accepted 
+ 1 = Rejected 
+1041 FirmTradeId N - String The ID of the trade that was 
+created by the receiving 
+system in response to the 
+referenced Trade Capture 
+Report (35=AE). 
+
+13 | P a g e  
+Copyright © 2026 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+751 TradeReportRejectRea
+son 
+N - Int If TrdRptStatus <939> = 1 
+(Rejected), identifies the 
+reason 
+for the rejection. 
+ 
+Should be omitted if 
+TrdRptStatus <939> = 0 
+(Accepted). 
+ 
+99 = Other 
+100 = Duplicate 
+58 Text N - String Free-form field for detailed 
+reject reasons or additional 
+information 
+ 

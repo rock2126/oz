@@ -1,0 +1,36 @@
+# Use Case | Hedging by Asset - Multiple CFDs and Multiple Futures Contracts
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/InstoSystematicHedge/Use%20Cases/Asset_Hedging_UseCase_2.htm
+
+Use Case | Hedging by Asset - Multiple CFDs and Multiple Futures Contracts
+
+You want to use systematic hedging by asset to automatically hedge multiple CFDs with multiple Futures contracts, all sharing the same asset. You configure your limits in the Asset section of the Systematic Hedge Settings page as follows:
+
+ID Asset Hedge Symbol Asset Position Limit Alert Pct
+
+0 AUS200 AUS200_Dec Future 1,000,000 85%
+
+On your Risk Management dashboard >> Portfolios >> Asset, you click the AUS200 asset and see the following instruments listed under the asset:
+
+AUS200_Nov CFD
+
+AUS200_Nov CFD
+
+AUS200_Nov Future
+
+AUS200_Nov Future
+
+AUS200_Dec CFD
+
+AUS200_Dec CFD
+
+AUS200_Dec Future
+
+AUS200_Dec Future
+
+It's important to note that only one of these instruments may be used as the Hedge Symbol for this asset's systematic hedge rules, which encompass all four of the listed instruments.
+
+When your position in all four instruments using the AUS200 asset reaches 1,000,000, the Hub initiates a hedge trade using AUS200_Dec Future as the hedge symbol.
+
+Result: Your position in AUS200 is offset.
+
+Tip: In most cases, you select the most liquid Futures contract to act as the Hedge Symbol.

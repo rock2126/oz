@@ -1,0 +1,106 @@
+# How it Works
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/MatchMaker/How_it_works.htm
+
+How it Works
+
+Once you have your Match Maker infrastructure configured and plugged into the Hub settings, incoming trade requests are handled based on those settings. This includes any pre-trade assessments that you configure in the Hub.
+
+Create the Match Maker exchange in the Hub (see Setting Up the Match Maker). Recommendation: Add one or more Maker Streams to seed your market and provide additional liquidity.
+
+Create the Match Maker exchange in the Hub (see Setting Up the Match Maker). Recommendation: Add one or more Maker Streams to seed your market and provide additional liquidity.
+
+Takers place Limit Good-Til-Canceled (GTC) orders for the financial instrument, which serve to provide liquidity to the market.
+
+Takers place Limit Good-Til-Canceled (GTC) orders for the financial instrument, which serve to provide liquidity to the market.
+
+The Limit GTC orders are stored in the Limit Order Book Maker, which is set to the Match Maker you have configured. A Limit GTC sell is converted to an ask in the market, and a Limit GTC buy is converted to a bid.
+
+The Limit GTC orders are stored in the Limit Order Book Maker, which is set to the Match Maker you have configured. A Limit GTC sell is converted to an ask in the market, and a Limit GTC buy is converted to a bid.
+
+Taker orders rest at the Match Maker until they can be matched, based on price and volume, or until the order is canceled.
+
+Taker orders rest at the Match Maker until they can be matched, based on price and volume, or until the order is canceled.
+
+Matched orders are either filled or partially filled and executed depending on whether they are matched against another Match Maker order, or sent to a Maker providing additional liquidity.
+
+Matched orders are either filled or partially filled and executed depending on whether they are matched against another Match Maker order, or sent to a Maker providing additional liquidity.
+
+Order Type Examples
+
+Order Types Explanation
+
+Order Types
+
+Explanation
+
+Limit vs. Market A Taker places a Limit GTC buy for 10 lots of BTC/GBP at 7000. The order is routed to the Match Maker, which creates a new Bid quote for it. Another Taker places a Market sell for 10 lots of BTC/GBP at 7000. The sell is routed to the Match Maker, which creates a new Ask that is paired off with the resting Limit GTC order and the aggressor market order.
+
+Limit vs. Market
+
+A Taker places a Limit GTC buy for 10 lots of BTC/GBP at 7000. The order is routed to the Match Maker, which creates a new Bid quote for it.
+
+A Taker places a Limit GTC buy for 10 lots of BTC/GBP at 7000. The order is routed to the Match Maker, which creates a new Bid quote for it.
+
+Another Taker places a Market sell for 10 lots of BTC/GBP at 7000. The sell is routed to the Match Maker, which creates a new Ask that is paired off with the resting Limit GTC order and the aggressor market order.
+
+Another Taker places a Market sell for 10 lots of BTC/GBP at 7000. The sell is routed to the Match Maker, which creates a new Ask that is paired off with the resting Limit GTC order and the aggressor market order.
+
+Limit vs. Limit The Hub receives a Limit GTC sell for 100 lots of BTC/GBP at 6099. The order is routed to the Match Maker, which creates an Ask quote for it. Another Taker submits a Limit buy for 100 lots of BTC/GBP at 7001. The buy is routed to the Match Maker, which creates a new Bid that is paired off with the resting Limit_GTC sell. The sell order fills at the requested 6099. The buy order fills at 7001, and the broker captures the spread.
+
+Limit vs. Limit
+
+The Hub receives a Limit GTC sell for 100 lots of BTC/GBP at 6099. The order is routed to the Match Maker, which creates an Ask quote for it.
+
+The Hub receives a Limit GTC sell for 100 lots of BTC/GBP at 6099. The order is routed to the Match Maker, which creates an Ask quote for it.
+
+Another Taker submits a Limit buy for 100 lots of BTC/GBP at 7001. The buy is routed to the Match Maker, which creates a new Bid that is paired off with the resting Limit_GTC sell.
+
+Another Taker submits a Limit buy for 100 lots of BTC/GBP at 7001. The buy is routed to the Match Maker, which creates a new Bid that is paired off with the resting Limit_GTC sell.
+
+The sell order fills at the requested 6099. The buy order fills at 7001, and the broker captures the spread.
+
+The sell order fills at the requested 6099. The buy order fills at 7001, and the broker captures the spread.
+
+Partial Fills A Taker places a Limit GTC buy for 10 lots of BTC/GBP at 7000. The order is routed to the Match Maker, which creates a new Bid quote for it. Another Taker submits a Market sell for 7 lots of BTC/GBP at 7000. The sell is routed to the Match Maker, which creates a new Ask quote. The 10 lot Bid from the first Taker is filled for 7 lots at 7000. Match Maker reduces the volume of the resting order to 3. The resting Limit GTC order for 3 lots of BTC/GBP at 7000 eventually times out. The Hub reports a partial for a buy of 7 lots of BTC/GBP at 7000 to the first Taker.
+
+Partial Fills
+
+A Taker places a Limit GTC buy for 10 lots of BTC/GBP at 7000. The order is routed to the Match Maker, which creates a new Bid quote for it.
+
+A Taker places a Limit GTC buy for 10 lots of BTC/GBP at 7000. The order is routed to the Match Maker, which creates a new Bid quote for it.
+
+Another Taker submits a Market sell for 7 lots of BTC/GBP at 7000. The sell is routed to the Match Maker, which creates a new Ask quote.
+
+Another Taker submits a Market sell for 7 lots of BTC/GBP at 7000. The sell is routed to the Match Maker, which creates a new Ask quote.
+
+The 10 lot Bid from the first Taker is filled for 7 lots at 7000.
+
+The 10 lot Bid from the first Taker is filled for 7 lots at 7000.
+
+Match Maker reduces the volume of the resting order to 3.
+
+Match Maker reduces the volume of the resting order to 3.
+
+The resting Limit GTC order for 3 lots of BTC/GBP at 7000 eventually times out. The Hub reports a partial for a buy of 7 lots of BTC/GBP at 7000 to the first Taker.
+
+The resting Limit GTC order for 3 lots of BTC/GBP at 7000 eventually times out. The Hub reports a partial for a buy of 7 lots of BTC/GBP at 7000 to the first Taker.
+
+Partial Fill and Switching Quotes A Taker places a Limit GTC buy for 10 lots of BTC/GBP at 7000. The order is routed to the Match Maker, which creates a new Bid quote. Another Taker places a Limit GTC sell for 14 lots of BTC/GBP at 6998. The sell is routed to the Match Maker, which creates a new Ask quote. The Ask quote for 14 lots is matched to the Buy quote for 10, and 10 lots are filled for the first Taker at 7000. The Match Maker creates a new Ask quote for the remaining 4 lots of BTC/GBP at 6998.
+
+Partial Fill and Switching Quotes
+
+A Taker places a Limit GTC buy for 10 lots of BTC/GBP at 7000. The order is routed to the Match Maker, which creates a new Bid quote.
+
+A Taker places a Limit GTC buy for 10 lots of BTC/GBP at 7000. The order is routed to the Match Maker, which creates a new Bid quote.
+
+Another Taker places a Limit GTC sell for 14 lots of BTC/GBP at 6998. The sell is routed to the Match Maker, which creates a new Ask quote.
+
+Another Taker places a Limit GTC sell for 14 lots of BTC/GBP at 6998. The sell is routed to the Match Maker, which creates a new Ask quote.
+
+The Ask quote for 14 lots is matched to the Buy quote for 10, and 10 lots are filled for the first Taker at 7000.
+
+The Ask quote for 14 lots is matched to the Buy quote for 10, and 10 lots are filled for the first Taker at 7000.
+
+The Match Maker creates a new Ask quote for the remaining 4 lots of BTC/GBP at 6998.
+
+The Match Maker creates a new Ask quote for the remaining 4 lots of BTC/GBP at 6998.

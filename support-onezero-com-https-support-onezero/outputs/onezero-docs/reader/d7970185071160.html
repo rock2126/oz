@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Use Case 1 - Tracking P&amp;L of Traders Managed by Internal Brokers</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Use Case 1 - Tracking P&amp;L of Traders Managed by Internal Brokers</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/TradeCapturePlugin/TradeCapture_UseCase1.htm">https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/TradeCapturePlugin/TradeCapture_UseCase1.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor434"></a>Use Case 1 - Tracking P&amp;L of Traders Managed by Internal Brokers</h1>
+                                        <p>You have several internal brokers who are responsible for managing a number of traders on your MetaTrader server. You pay internal brokers based on the profit and loss of the traders they manage.</p>
+                                        <p><a name="kanchor435"></a>Internal Broker 1 controls Taker Group ABC and Internal Broker 2 controls Taker Group XYZ. You want to replicate the orders from these Taker Groups to the correct manager's Taker login in MetaTrader. You configure the following settings on the <b><a name="kanchor436"></a>FIX Post Trade Reporter Adapter Page</b> in the <span class="mc-variable Variables.ProductName variable">Hub</span> web application:</p>
+                                        <p>1. Identify orders for which the internal brokers are responsible</p>
+                                        <p>Go to the <b>Order Classification Settings</b> section and configure the following settings:</p>
+                                        <table class="TableStyle-NoShadeSimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Taker ID</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Taker Login</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Taker Group</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1"><a name="kanchor437"></a>Taker Symbol</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Symbol Group Path</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadD-Column2-Header1">Classification ID</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">MT4_1</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">ABC</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyD-Column2-Body1">Meta-ABC</td>
+                                                </tr>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">MT4_1</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">XYZ</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyA-Column2-Body1">Meta-XYZ</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Note:</b> This configuration maps orders from Taker Group ABC to a Classification ID "Meta-ABC" and orders from Taker Group XYZ to "Meta-XYZ."</p>
+                                        <p>2. Route Orders to MetaTrader Accounts</p>
+                                        <p>Go to the <b>Trade Capture Settings</b>, and route the Classification IDs to the target Taker Logins.</p>
+                                        <table class="TableStyle-NoShadeSimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column4">
+                                            <thead>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Classification ID</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1"><a name="kanchor438"></a>Maker ID</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Target Taker Login</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Price Reporting Type</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Trade Direction</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadE-Column2-Header1">Quantity Adjustment</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadD-Column4-Header1">Price Markup Points</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">Meta-ABC</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">124</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">Executed w/ All Spreads</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">Broker Side</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyE-Column2-Body1">100%</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyD-Column4-Body1">0</td>
+                                                </tr>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">Meta-XYZ</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">456</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">Executed w/ All Spread</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">Broker Side</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyB-Column2-Body1">100%</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyA-Column4-Body1">0</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Note:</b> All orders in Classification ID Meta-ABC are routed to Taker Login 124. All orders in Classification ID Meta-XYZ are routed to Taker Login 456.</p>
+                                        <h5>Explanation</h5>
+                                        <p><a name="kanchor439"></a><a name="kanchor440"></a>Let's say that Taker Login 577, which is part of Taker Group XYZ, places an order to buy 100,000 EUR/USD at 1.16428. The following process occurs:</p>
+                                        <p>
+                                            </p><ol>
+                                                <li value="1">The <span class="mc-variable Variables.ProductName variable">Hub</span> fills the order and records the order in the database.</li>
+                                                <li value="2">The <b>FIX PTR</b> identifies that the order matches the Meta-XYZ Taker Group, and routes the order through the appropriate Trade Capture Settings.</li>
+                                                <li value="3">This generates a new Trade Capture Report to buy 100,000 EUR/USD at 1.16428, which is sent to the Trade Capture Plugin.</li>
+                                                <li value="4">The Trade Capture Plugin receives the Trade Capture Report and books a new order record in MetaTrader Account 456 for a buy of 1.0 EUR/USD at 1.16428.</li>
+                                            </ol>
+                                            <h5>Result</h5>
+                                            <p>You have replicated the orders each broker is responsible for into separate MetaTrader accounts, and can now track the broker's net P&amp;L in MetaTrader.</p>
+                                        
+                                    </div>
+                                </article></html>

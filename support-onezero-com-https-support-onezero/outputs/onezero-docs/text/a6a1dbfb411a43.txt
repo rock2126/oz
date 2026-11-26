@@ -1,0 +1,30 @@
+# Volume Bands Overview
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/Volume%20Bands/VolumeBands_Overview.htm
+
+Volume Bands Overview
+
+Volume Bands give you two consolidation types for displaying quotes to Takers with minimal impact to trading on the underlying quotes: Price-Per-Size (PPS) and Volume Weighted Average Price (VWAP) as a volume price per setting. Each type has distinct advantages based on the quote book and types of trades.
+
+Price-Per-Size Volume Bands
+
+Price-Per-Size (PPS) Volume Bands are created by identifying layers in the quote book where the configured volume can be filled entirely. The Hub continues to display the layers, as they match up with configured volume bands, until it can no longer find a layer that can be filled entirely. Incoming trade requests on the banded quote book removes the volume and causes the quote book to be reconstructed based on the configured volume bands. For added flexibility, quotes can be used multiple times.
+
+Unlike VWAP Volume Bands, PPS can support Limit orders because prices are not averaged together to map to one underlying quote. Further, Limit order prices are more likely to execute at the requested price or better.
+
+Volume Weighted Average Price Volume Bands
+
+Volume Weighted Average Price (VWAP) Volume Bands are an alternate method for displaying quotes to Takers with minimal impact to trading on the underlying quotes. For example, there are a number of securities that trade at small volumes, which can cause the depth of the book to be hundreds-to-thousands of quotes deep. With volume bands, you can configure custom layers of depth and spreads to create quotes at the volume weighted average price (VWAP), as a volume per price setting. This effectively changes the way quotes are presented to Takers by consolidating them into a manageable number.
+
+Important: Only Market IOC orders are supported for VWAP Volume Bands.
+
+Volume Bands Graphic Overview
+
+Definitions:
+
+Banded quotes: Quotes based on the defined layer using volume weighted average prices (VWAP) or price-per-size (PPS).
+
+PPS: Price-per-Size.
+
+Underlying quotes: Quotes that are used to build the volume bands.
+
+VWAP: Volume weighted average price.

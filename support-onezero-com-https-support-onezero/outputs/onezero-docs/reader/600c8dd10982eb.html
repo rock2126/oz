@@ -1,0 +1,397 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Use Case | Independent</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Use Case | Independent</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/UseCase4_Independent.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/UseCase4_Independent.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Use Case | Independent</h1>
+                                        <p>Let's take a look at the following use case to understand how depletion works in Independent mode, where the Buys and Sells contribute to different depletion values that are tracked separately.</p>
+                                        <p><b>This example shows:</b><a name="kanchor57"></a><a name="kanchor58"></a><a name="kanchor59"></a> how a Buy vs Sell impacts the depletion value and determines whether bid or ask quotes are depleted. The <span class="mc-variable Variables.ProductName variable">Hub</span> has quotes, but no orders have been placed.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Depletion Decay Amount</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">200,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Depletion Decay Period (seconds)</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.1</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Depletion Step Size</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">100,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Mode</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Independent</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Note</b>: The <span class="mc-variable Variables.ProductName variable">Hub</span> has quotes but no orders have been placed.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor60"></a>Spread</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ask Volume</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08525</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08528</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">100,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">150,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08522</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">8</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08530</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">175,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">300,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08518</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08535</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">300,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">425,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08517</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08537</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">375,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">500,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.08510</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">32</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.08542</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">500,000</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1" colspan="2"><a name="kanchor61"></a>Incoming Order from Taker</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1" colspan="3">Executions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1" colspan="2" rowspan="3">  Market Buy 200,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1.08528</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">108,528</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1.08530</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">108,530</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> 200,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">1.08529</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"> 217,058</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Bid Depletion Value
+
+</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.00</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Ask Depletion Value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">200,000</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Result:</b>
+                                        </p>
+                                        <p>The Buy order adds to the <b>Aggregate Ask</b> depletion value and is rounded toward zero to the configured step-size to calculate observed depletion. These are the same. Ask quotes are depleted. The first Ask quote is depleted as the sum of the quote volume is less than the observed depletion. The Bid quotes remain unchanged.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spread</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ask Volume</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08525</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08528</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">100,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">150,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08522</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">8</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08530</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">175,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">300,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08518</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08535</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">300,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">425,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08517</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08537</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">375,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">500,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.08510</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">32</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.08542</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">500,000</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1" colspan="2">Incoming Order from Taker</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1" colspan="3">Executions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1" colspan="2" rowspan="4">Market Sell 400,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08525</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">108,525</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">150,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08522</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">162,783</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">150,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08518</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">162,777</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">400,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.08521</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">434,085</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Bid Depletion Value
+
+</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">400,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Ask Depletion Value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">200,000</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spread</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ask Volume</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08525</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08528</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">100,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">150,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08522</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">8</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08530</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">175,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">300,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08518</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08535</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">300,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">425,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08517</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08537</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">375,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">500,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.08510</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">32</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.08542</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">500,000</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Result:</b>
+                                        </p>
+                                        <p>The Sell order adds to the <b>Aggregate Bid</b> depletion value and is rounded toward zero to the configured step size to calculate observed depletion. These are the same. Bid quotes are depleted. The first two Bid quotes are   depleted as the sum of the quote volume is less than the observed depletion. The Ask quotes remain depleted.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1" colspan="2">Depletion Decay Period Ticks (1)
+
+</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Bid Depletion Value
+</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">200,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Ask Depletion Value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">0</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spread</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ask Volume</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08525</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08528</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">100,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">150,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08522</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">8</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08530</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">175,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">300,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08518</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08535</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">300,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">425,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08517</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.08537</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">375,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">500,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.08510</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">32</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.08542</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">500,000</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Result: Decay Period Ticks</b>
+                                        </p>
+                                        <p>Decay moves both the Bid and Ask depletion toward zero by the configured decay amount (200,000). The values are independent of each other. As a result, the Bid quote is depleted but all Ask quotes become available.</p>
+                                        <h4 data-mc-conditions="Default.ScreenOnly">Use Cases</h4>
+                                        <ul data-mc-conditions="Default.ScreenOnly">
+                                            <li>
+                                                <p><a href="5dc53f51d77608.html" class="MCXref xref">Use Case | Simple </a>
+                                                </p>
+                                            </li>
+                                            <li>
+                                                <p><a href="d05edfc8fc584d.html">Use Case | Switching Signs</a>
+                                                </p>
+                                            </li>
+                                            <li>
+                                                <p><a href="2d78882d181ddc.html" class="MCXref xref">Use Case | Decay</a>
+                                                </p>
+                                            </li>
+                                            <li>
+                                                <p><a href="d57231fe9d404f.html" class="MCXref xref">Use Case | Last Layer Behavior without Offset</a>
+                                                </p>
+                                            </li>
+                                            <li>
+                                                <p><a href="35d35dcbd1181b.html" class="MCXref xref">Use Case | Last Layer Behavior with Offset</a>
+                                                </p>
+                                            </li>
+                                            <li>
+                                                <p><a href="d37f0b8c12df84.html" class="MCXref xref">Use Case | Add or Remove Last Layers with Offset</a>
+                                                </p>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                    </article></html>

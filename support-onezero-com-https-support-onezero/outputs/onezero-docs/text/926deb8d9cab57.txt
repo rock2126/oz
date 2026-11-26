@@ -1,0 +1,152 @@
+# Quote Circuit Breaker Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Maker%20Related%20Settings/Quote_Circuit_Breaker_Settings.htm
+
+Quote Circuit Breaker Settings
+
+The Quote Circuit Breaker is used to turn off a Maker feed if it begins to price quotes that are too high or low in relation to a configured reference point. For the Makers you designate, incoming quotes are compared to a reference quote based on prices from a selected Maker or Makers. If a quote falls outside of the configured percentage or point-based range, the Maker's feed is shut down until it is enabled manually via Maker Controls. You can configure notification emails to be sent when the Quote Circuit Breaker is engaged.
+
+Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.
+
+Warning: If all Makers are included in a rule, and one Maker violates the limit, then all Maker feeds relevant to the rule (indicated by Core Symbol and/or Symbol Group Path) are disabled.
+
+Example: A rule is configured for all Makers (Maker Stream ID is *)on the core symbol EUR/GBP with a limit of 10% from yesterday's daily close 0.85000. FXCM begins returning prices above 0.93500. The Quote Circuit Breaker shuts down the EUR/GBP feed for FXCM as well as the EUR/GBP feed for all other Makers.
+
+The Quote Circuit Breaker is a licensed feature. Contact oneZero Support support@onezero.com for more information.
+
+Setting Description
+
+Setting
+
+Description
+
+Maker Stream ID Determines which Maker's quotes should be checked against the rule and disabled if they violate it. Warning: If all (*) Makers are entered here, then every Maker quote feed are disabled as per the following settings even if only one Maker violates the rule.
+
+Maker Stream ID
+
+Determines which Maker's quotes should be checked against the rule and disabled if they violate it.
+
+Warning: If all (*) Makers are entered here, then every Maker quote feed are disabled as per the following settings even if only one Maker violates the rule.
+
+Core Symbol The symbol that this rule applies to. Examples: regex[<expr>] * <value>
+
+Core Symbol
+
+The symbol that this rule applies to.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Symbol Group Path The Symbol Group Path that this rule applies to. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path that this rule applies to.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Circuit Breaker Name A unique name to identify this circuit breaker.
+
+Circuit Breaker Name
+
+A unique name to identify this circuit breaker.
+
+Operating Mode Controls how the mapping is used: Enabled: The mapping rule evaluates quotes and disables Maker quote streams if the rules are violated. Disabled: The mapping rule does not evaluate quotes or disable Maker quote streams.
+
+Operating Mode
+
+Controls how the mapping is used:
+
+Enabled: The mapping rule evaluates quotes and disables Maker quote streams if the rules are violated.
+
+Disabled: The mapping rule does not evaluate quotes or disable Maker quote streams.
+
+Reference Price Source The source for the reference price associated with this rule. Options: Daily Close (Bid): The reference price is the last recorded end-of-day Bid price from the Hub database. Daily Close (Mid): The reference price is the last recorded end-of-day Mid-point price between the Bid and the Ask from the Hub database. Daily Close (Ask): The reference price is the last recorded end-of-day Ask price from the Hub database. Manual: Reference Price is the value entered in the Reference Price column.
+
+Reference Price Source
+
+The source for the reference price associated with this rule.
+
+Options:
+
+Daily Close (Bid): The reference price is the last recorded end-of-day Bid price from the Hub database.
+
+Daily Close (Mid): The reference price is the last recorded end-of-day Mid-point price between the Bid and the Ask from the Hub database.
+
+Daily Close (Ask): The reference price is the last recorded end-of-day Ask price from the Hub database.
+
+Manual: Reference Price is the value entered in the Reference Price column.
+
+Reference Maker Stream ID Specifies the Maker to use for the Reference Price Source. Note: When * is entered for this value, then the best available end-of-day reference price is used, rather than the reference price from any particular Maker Stream.
+
+Reference Maker Stream ID
+
+Specifies the Maker to use for the Reference Price Source.
+
+Note: When * is entered for this value, then the best available end-of-day reference price is used, rather than the reference price from any particular Maker Stream.
+
+Reference Price When Reference Price Source is set to Manual, the value entered here is the reference price for the rule.
+
+Reference Price
+
+When Reference Price Source is set to Manual, the value entered here is the reference price for the rule.
+
+Limit Style Determines the metric for how incoming quotes are compared to the Reference Price. Options: Percentage Points
+
+Limit Style
+
+Determines the metric for how incoming quotes are compared to the Reference Price.
+
+Options:
+
+Percentage
+
+Points
+
+Limit Value Determines how far away a symbol's price is allowed to deviate from the Reference Price before pricing is disabled for the Maker quote stream.
+
+Limit Value
+
+Determines how far away a symbol's price is allowed to deviate from the Reference Price before pricing is disabled for the Maker quote stream.
+
+When a circuit breaker is triggered and a Maker quote stream is disabled, an email is generated and sent to the configured recipients.
+
+Setting Description
+
+Setting
+
+Description
+
+Enabled Check the box to enable alert emails for the circuit breakers.
+
+Enabled
+
+Check the box to enable alert emails for the circuit breakers.
+
+Notify Recipients Individually If enabled, each recipient receives an independent email and does not see other recipients. If disabled, all recipients on the list receive a group email.
+
+Notify Recipients Individually
+
+If enabled, each recipient receives an independent email and does not see other recipients. If disabled, all recipients on the list receive a group email.
+
+Recipients Click Add Row and enter email addresses for intended recipients.
+
+Recipients
+
+Click Add Row and enter email addresses for intended recipients.
+
+Include Diagnostic Footer If enabled, emails include information such as the machine name, process name, username, and application version. If disabled, emails do not include this information.
+
+Include Diagnostic Footer
+
+If enabled, emails include information such as the machine name, process name, username, and application version. If disabled, emails do not include this information.

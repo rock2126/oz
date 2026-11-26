@@ -1,0 +1,146 @@
+# Snapshot | How does the Benchmark Filter work?
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/QuoteFilters/BenchmarkFilters/Snapshot_How_does_BenchmarkFilter_work.htm
+
+Snapshot | How does the Benchmark Filter work?
+
+There are two distinct settings types for Benchmark Filters. In the first, a Benchmark profile containing one or more Makers is set up. In the second, rules for Makers and symbols are configured to be used in conjunction with the profiles. Using the settings rules for a Maker, symbol or group of symbols, the benchmark quote filter compares incoming quotes to the TOB quotes from the sample Makers in the profile. Based on the Quote Check Method, the incoming quote is compared with either the average TOB quote or on a quote-by-quote basis.
+
+The average of all the TOB quotes from the Makers identified in the profile is compared with the incoming quote for the configured Maker, symbol, or group of symbols. When the delta for the incoming quote is greater than the Filter Value, the quote is deactivated (or filtered).
+
+Settings Values Settings Values
+
+Settings
+
+Values
+
+Settings
+
+Values
+
+Maker Stream IDs BAML CITI JPMORGAN Quote Check Method Average
+
+Maker Stream IDs
+
+BAML
+
+BAML
+
+CITI
+
+CITI
+
+JPMORGAN
+
+JPMORGAN
+
+Quote Check Method
+
+Average
+
+Core Symbol GBPUSD Filter Style / Value 5 points
+
+Core Symbol
+
+GBPUSD
+
+Filter Style / Value
+
+5 points
+
+Filter Name BRITS Precision Points 3
+
+Filter Name
+
+BRITS
+
+Precision Points
+
+3
+
+Result:
+
+The moving average of the three Makers for TOB quotes on GBPUSD = 1.253166.
+
+Incoming quotes on GBPUSD from any Maker (*) are compared to the average.
+
+When the quote is within the delta, it is accepted and passed through to Risk Management and Taker quote books.
+
+When the quote is greater than the delta (5 points), it is deactivated (filtered).
+
+Incoming quotes for the configured Maker, symbol, or group of symbols is compared to the TOB quotes from the Makers identified in the profile. If the incoming quote is greater than the delta on the number of quotes configured in the Benchmark Maker Comparison Check, it is deactivated.
+
+Settings Values
+
+Settings
+
+Values
+
+Maker Stream IDs BAML CITI JPMORGAN
+
+Maker Stream IDs
+
+BAML
+
+CITI
+
+JPMORGAN
+
+Core Symbol USDCAD
+
+Core Symbol
+
+USDCAD
+
+Filter Name FXCAD
+
+Filter Name
+
+FXCAD
+
+Quote Check Method Compare
+
+Quote Check Method
+
+Compare
+
+Filter Style / Value 5 points
+
+Filter Style / Value
+
+5 points
+
+Benchmark Maker Comparison Check 2
+
+Benchmark Maker Comparison Check
+
+2
+
+Precision Points 3
+
+Precision Points
+
+3
+
+Result:
+
+Each incoming quote for USDCAD for any Maker (*) is compared to the three Makers on a quote-by-quote basis.
+
+The active quote must be within the delta (5 points) for 2 out of the 3 Makers based on the Benchmark Maker Comparison Check value.
+
+In the first example, the quote is deactivated because it was outside of the delta on 2 of the 3 Makers.
+
+In the second example, the quote is accepted because it was within the delta for 3 out of 3 Makers.
+
+The quote is prevented from entering the quote books. The quote is still used in filter calculations; however, it cannot be traded on and is not factored into exposure or margin calculations. A quote that is deactivated due to a Single Maker Stream Filter is not factored into a related Benchmark Filter.
+
+A deactivated quote is:
+
+used in filter calculations
+
+not used in Risk Management calculations
+
+not sent to Taker Streams / Takers
+
+not able to be warehoused
+
+Best Practice: Include Makers in your Benchmark Profiles that have existing Single Maker Stream Filters already created. This ensures that quotes on a corresponding symbol or group of symbols has had off-market quotes deactivated and excluded from calculations before being passed through the benchmark quote filter.

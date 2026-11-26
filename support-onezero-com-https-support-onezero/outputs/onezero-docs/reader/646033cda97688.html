@@ -1,0 +1,232 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Swaps Profiles</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Swaps Profiles</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/MarginAccountsSettings/MarginAccts_SwapProfiles.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/MarginAccountsSettings/MarginAccts_SwapProfiles.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h2>Swaps Profiles<a name="Swaps"></a></h2>
+                                        <p><a name="kanchor1816"></a>Create Swaps Profiles to control settings related to swap values, which are applied to open positions at EOD when positions are rolled forward to the next spot value date. Apply these profiles to individual margin accounts created in <a href="a9fdce7dfea29a.html">Entity Accounts</a> and <a href="43e7ed7f151eb8.html" name="kanchor1817">Taker Login Accounts</a>.</p>
+                                        <p><b>Example:</b><a name="kanchor1818"></a><a name="kanchor1819"></a> An account holds a long position on EUR/USD for value T+2. At the end of the day, the position remains open and rolls to the new spot value date. The <span class="mc-variable Variables.ProductName variable">Hub</span> executes a swap transaction to close the position on what was the T+2 value date, and opens on the new T+2 value date.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Name</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>A unique name for the profile.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Use Multiple Day Markup</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>If selected, long and short points for both Swap and Ledger Mode are automatically multiplied by the number of days the value date shifts during a roll.</p>
+                                                        <p><b>Example:</b><a name="kanchor1820"></a> For FX symbols with a post-value date of T+2, a three-day swap takes place on Wednesdays because the value date shifts from Friday to Monday (not including holidays). When this option is selected, the long and short points applied on Wednesdays are automatically multiplied three times their normal value( to reflect the value date moving 3 days).</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Swap Charges </a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>For each Swaps Profile, configure the following settings in the <b>Items</b> table. </p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <colgroup>
+                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    </colgroup>
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                <p>Setting</p>
+                                                            </th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                <p>Description</p>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Mode<a name="SwapsMode"></a></p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Select the mode from the dropdown.</p>
+                                                                <h5>Options:</h5>
+                                                                <ul class="OZlist">
+                                                                    <li><b>Swap:</b><a name="kanchor1821"></a><a name="kanchor1822"></a><a name="kanchor1823"></a> Points are added or subtracted from the far leg price when a position is rolled. As such, the swap points adjust the P&amp;L of the position and aren't realized until settlement. It is converted to the account currency after settlement by the account cash sweep.<br><b>Example:</b><ul class="OZlist2"><li class="OZlist">Long 100,000 EUR/USD (Precision 5)</li><li class="OZlist">Long Points = 3</li><li class="OZlist">Base Swap Price = 1.10145</li><li class="OZlist">Near Leg is rolled @ 1.10145</li><li class="OZlist">Far Leg is rolled @ 1.10145 + 0.00003</li></ul></li>
+                                                                    <li><b>Ledger:</b> The credit or debit is calculated during roll and immediately converted from the term currency into the account currency, and then charged to the account ledger.<br><b>Example:</b><ul class="OZlist2"><li class="OZlist">Short 100,000 USD/JPY (Precision 3)</li><li class="OZlist">Short Points = -7</li><li class="OZlist">Account Currency = EUR</li><li class="OZlist">Amount = -0.007 x 100,000 = -700 JPY</li><li class="OZlist">700 JPY is immediately converted to EUR and subtracted from the account ledger</li></ul></li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Core Symbol</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The core symbol to which this rule applies. <br>Examples:regex[&lt;expr&gt;]*&lt;value&gt;</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Symbol Group Path</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The Symbol Group Path  that the rule applies to. </p>
+                                                                <h5>Examples:</h5>
+                                                                <ul>
+                                                                    <li><b>*</b> = matches all groups and sub-groups</li>
+                                                                    <li><b>FOREX</b> = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups</li>
+                                                                    <li><b>FOREX/*</b> = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)</li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Long Points</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The points applied to long positions when they are swapped.</p>
+                                                                <p><b>Note:</b> Whether this value is positive or negative is interpreted differently based on the profile's Mode.</p>
+                                                                <ul class="OZlist">
+                                                                    <li><b>Swap:</b> +/- determines if the points are added (+) or subtracted (-) to the far leg swap price.</li>
+                                                                    <li><b>Ledger:</b> +/- determines if the points are credited (+) or charged (-) the ledger.</li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                <p>Short Points</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                <p>The points applied to short positions when they are swapped.</p>
+                                                                <p><b>Note:</b> Whether this value is positive or negative is interpreted differently based on the profile's Mode.</p>
+                                                                <ul class="OZlist">
+                                                                    <li><b>Swap:</b> +/- determines if the points are added (+) or subtracted (-) to the far leg swap price.</li>
+                                                                    <li><b>Ledger:</b> +/- determines if the points are credited (+) or charged (-) the ledger.</li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">CFD Financing Settings</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>For each Swap Charge, configure the following settings in the <b>CFD Financing Markup Rates</b> table.</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <colgroup>
+                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    </colgroup>
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                <p>Setting</p>
+                                                            </th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                <p>Description</p>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Core Symbol</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The core symbol to which this rule applies. <br>Examples:regex[&lt;expr&gt;]*&lt;value&gt;</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Symbol Group Path</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The Symbol Group Path  that the rule applies to. </p>
+                                                                <h5>Examples:</h5>
+                                                                <ul>
+                                                                    <li><b>*</b> = matches all groups and sub-groups</li>
+                                                                    <li><b>FOREX</b> = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups</li>
+                                                                    <li><b>FOREX/*</b> = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)</li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Long Markup</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">The markup applied to the benchmark rate for a long position. This value is a percentage.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                <p>Short Markup</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">The markup applied to the benchmark rate for a short position. This value is a percentage.
+</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Benchm</a><a name="BenchmarkRates"></a><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_" aria-expanded="false">ark Rates</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The broker defined benchmark rates used for each currency.</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <colgroup>
+                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    </colgroup>
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                <p>Setting</p>
+                                                            </th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                <p>Description</p>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Currency</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The value <span class="mc-variable Variables.ProductName variable">Hub</span> used to match the CFD denomination (or Term Currency of Asset). This determines the day count and benchmark rate to use for the CFDs financing charge.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Day Count Convention</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The number of days in the CFD financing charge calculation (360 or 365).</p>
+                                                                <p><b>Note:</b><a name="kanchor1824"></a> For most currencies, this is 360 with the exception of GBP, SGD and ZAR denominated markets.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                <p>Benchmark Rate</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                <p>The rate used in the CFD financing charge calculation. </p>
+                                                                <p><b>Note:</b> The value is a percentage and is divided by 100 during the calculation.</p>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </article></html>

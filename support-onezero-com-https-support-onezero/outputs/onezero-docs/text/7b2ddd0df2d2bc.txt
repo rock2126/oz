@@ -1,0 +1,444 @@
+# MT4 OmniPlugin Parameters
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/OmniHelp/MT4_Plugin/OmniPlugin_Parameters.htm
+
+MT4 OmniPlugin Parameters
+
+This page contains all available settings in the Parameters section of the OmniPlugin. For altered settings to be implemented, you must restart the MT4 server.
+
+Note: Fields with an arrow next to them, (►), indicate settings that must be enabled, or are dependent upon, a another setting to function.
+
+Note: Columns highlighted in gold indicate a dynamic setting that do not require a restart to function.
+
+Setting Description Value Ranges
+
+AgentID The ID in the Hub used to identify a specific incoming instance of the MT4OmniPlugin. Guidelines: AgentID should be unique per plugin and per MT4 Server. The value entered here must match the Taker ID field on the Native Taker Adapter Settings page. Alphanumeric
+
+The ID in the Hub used to identify a specific incoming instance of the MT4OmniPlugin.
+
+Guidelines:
+
+AgentID should be unique per plugin and per MT4 Server.
+
+The value entered here must match the Taker ID field on the Native Taker Adapter Settings page.
+
+ManagerPort The MT4 Server listens on this port. Integer (port #)
+
+VirtualManagerID Identifier for a manager account set up in MT4 that is linked to the OmniPlugin. This account allows OmniPlugin all access privileges. Integer (account ID)
+
+VirtualManagerPassword The password for the Manager account specified by the VirtualManagerID. Alphanumeric
+
+Bridge IP The IP address used by the plugin to connect to the Hub. Valid IP
+
+Trades Port The port used by the plugin to send trade requests and associated data to the Hub. Guideline: Must match the entry in the Trades Port field of the Native Taker Adapter Settings page. Integer (port #)
+
+The port used by the plugin to send trade requests and associated data to the Hub.
+
+Guideline: Must match the entry in the Trades Port field of the Native Taker Adapter Settings page.
+
+Quotes Port The port used by the plugin to send quote requests and associated data to the Hub. Guideline: Must match the entry in the Quotes Port field of the Native Taker Adapter Settings page. Integer (port #)
+
+The port used by the plugin to send quote requests and associated data to the Hub.
+
+Guideline: Must match the entry in the Quotes Port field of the Native Taker Adapter Settings page.
+
+BridgeIPBackup Failover IP address for the backup Hub. IP Address (secondary)
+
+TradesPortBackup Failover Trades Port in the Native Taker Adapter Settings of the backup Hub. Port # (secondary)
+
+Failover Trades Port in the Native Taker Adapter Settings of the backup Hub.
+
+QuotesPortBackup Failover Quotes Port in the Native Taker Adapter Settings of the backup Hub. Port # (secondary)
+
+UseMarginCheck If enabled, checks that the account has enough available margin before a trade is executed. If disabled, all trades are accepted. Note: When enabled, this setting adds some performance delay when activating limit orders, but prevents out trades from traders who stack limit orders at the same price. td.TableStyle-SimpleSquare-BodyE-Column1-Body1 0 = Disable 1 = Enable
+
+If enabled, checks that the account has enough available margin before a trade is executed. If disabled, all trades are accepted.
+
+Note: When enabled, this setting adds some performance delay when activating limit orders, but prevents out trades from traders who stack limit orders at the same price.
+
+td.TableStyle-SimpleSquare-BodyE-Column1-Body1
+
+0 = Disable
+
+1 = Enable
+
+►MarginCheckFailLog- SuppressionS If enabled, determines how often in seconds margin check failures are logged. Note: This setting is only applicable if UseMarginCheck is enabled. Integer (in seconds)
+
+If enabled, determines how often in seconds margin check failures are logged.
+
+Note: This setting is only applicable if UseMarginCheck is enabled.
+
+PostOffsetBrokerTrades If enabled, allows plugin to control whether or not trades placed in the MT4 Manager application are sent out to a liquidity provider for execution. If disabled, trades originating in the MT4 Manager application remain in the MT4 server. Warning: All manager actions on trader accounts route to the bank or liquidity provider via the Hub. Potential issues can occur when trades originating in the MT4 Manager application determine a price prior to sending the trade to the Hub. 0 = Disabled 1 = Enabled
+
+If enabled, allows plugin to control whether or not trades placed in the MT4 Manager application are sent out to a liquidity provider for execution.
+
+If disabled, trades originating in the MT4 Manager application remain in the MT4 server.
+
+Warning: All manager actions on trader accounts route to the bank or liquidity provider via the Hub. Potential issues can occur when trades originating in the MT4 Manager application determine a price prior to sending the trade to the Hub.
+
+PostOffsetBrokerTradesMgrExclA comma- or whitespace-separated list of MT4 Manager login IDs whose broker trades are not posted to the Hub.Notes:PostOffsetBrokerTrades must be enabled for this setting to take effect.Broker trades initiated by the listed Managers continue to execute in MT4 but are not posted to the Hub. Trades initiated by other Managers continue to be posted.When this setting is empty, all Manager-initiated broker trades are posted to the Hub when PostOffsetBrokerTrades is enabled.This setting is optional, empty by default, and available only for the MT4 OmniPlugin.Comma- or whitespace-separated list
+
+A comma- or whitespace-separated list of MT4 Manager login IDs whose broker trades are not posted to the Hub.
+
+Notes:
+
+PostOffsetBrokerTrades must be enabled for this setting to take effect.
+
+PostOffsetBrokerTrades must be enabled for this setting to take effect.
+
+Broker trades initiated by the listed Managers continue to execute in MT4 but are not posted to the Hub. Trades initiated by other Managers continue to be posted.
+
+Broker trades initiated by the listed Managers continue to execute in MT4 but are not posted to the Hub. Trades initiated by other Managers continue to be posted.
+
+When this setting is empty, all Manager-initiated broker trades are posted to the Hub when PostOffsetBrokerTrades is enabled.
+
+When this setting is empty, all Manager-initiated broker trades are posted to the Hub when PostOffsetBrokerTrades is enabled.
+
+This setting is optional, empty by default, and available only for the MT4 OmniPlugin.
+
+This setting is optional, empty by default, and available only for the MT4 OmniPlugin.
+
+►CorrectBrokerTradePricesIf enabled, corrects trades from the MT4 Manager application made on the trader's behalf if the executed price, returned by the liquidity provider, differs from the reported price.If disabled, does not correct trades when the liquidity provider's price differs from the reported price. Note: This setting is only applicable if PostOffsetBrokerTrades is enabled.0 = Disabled 1 = Enabled
+
+If enabled, corrects trades from the MT4 Manager application made on the trader's behalf if the executed price, returned by the liquidity provider, differs from the reported price.
+
+If disabled, does not correct trades when the liquidity provider's price differs from the reported price.
+
+Note: This setting is only applicable if PostOffsetBrokerTrades is enabled.
+
+CorrectBrokerTradeVolumesAdjusts the volume of a broker's Open/Close to match the volume from the liquidity provider that filled the trade. 0 = Disabled 1 = Enabled
+
+►DeleteRejected- BrokerOpensIf enabled, causes an open trade executed by an MT4 Manager made on the trader's behalf to be deleted if the bank or liquidity provider rejects the resulting execution.Note: This setting is only applicable if PostOffsetBrokerTrades is enabled.0 = Disabled 1 = Enabled
+
+If enabled, causes an open trade executed by an MT4 Manager made on the trader's behalf to be deleted if the bank or liquidity provider rejects the resulting execution.
+
+Note: This setting is only applicable if PostOffsetBrokerTrades is enabled.
+
+►ReopenRejected- BrokerClosesIf enabled, causes a closing trade executed by an MT4 Manager made on the trader's behalf to reopen if the liquidity provider rejects the resulting execution.Note: This setting is only applicable if PostOffsetBrokerTrades is enabled.0 = Disabled 1 = Enabled
+
+If enabled, causes a closing trade executed by an MT4 Manager made on the trader's behalf to reopen if the liquidity provider rejects the resulting execution.
+
+Note: This setting is only applicable if PostOffsetBrokerTrades is enabled.
+
+0 = Disabled
+
+1 = Enabled
+
+DisablePostTradeCheckIf enabled, the Hub does not check that trade actions reach client accounts after approval.If disabled, the Hub checks that trade actions reach client accounts after approval. The Hub sends a warning if trade actions do not reach client accounts. Warning: Enabling this setting removes a safe hold in the system and is not recommended.0 = Disabled 1 = Enabled
+
+If enabled, the Hub does not check that trade actions reach client accounts after approval.
+
+If disabled, the Hub checks that trade actions reach client accounts after approval. The Hub sends a warning if trade actions do not reach client accounts.
+
+Warning: Enabling this setting removes a safe hold in the system and is not recommended.
+
+DisablePostTrade- CheckErrorMsgIf enabled, turns off errors generated by the post-trade check. If disabled, errors continue to generate.0 = Disabled 1 = Enabled
+
+If enabled, turns off errors generated by the post-trade check.
+
+If disabled, errors continue to generate.
+
+►AllowClosesOnMarginFailureIf enabled, allows trade to process if a supplemental Margin check for a closed-activation returns a failure.If disabled, trade does not process.Note: This setting is only applicable if UseMarginCheck is enabled.0 = Disabled 1 = Enabled
+
+If enabled, allows trade to process if a supplemental Margin check for a closed-activation returns a failure.
+
+If disabled, trade does not process.
+
+Note: This setting is only applicable if UseMarginCheck is enabled.
+
+ForceOpenActivationFailureIf enabled, forces trades back to the trader's account in the event that a trader's limit or stop entry order was sent to a liquidity provider and approved, but deleted in MT4 during processing.If disabled, trades are not forced back to the trader's account under these circumstances. 0 = Disabled 1 = Enabled
+
+If enabled, forces trades back to the trader's account in the event that a trader's limit or stop entry order was sent to a liquidity provider and approved, but deleted in MT4 during processing.
+
+If disabled, trades are not forced back to the trader's account under these circumstances.
+
+QuoteWindowMSThe length of time, in milliseconds, used for quote throttling.0 = Disabled Integer (in milliseconds) = Enabled
+
+►QuotesPerWindowMaximum amount of quotes sent through the Hub per QuoteWindowMS0 = Disabled Integer (in number of quotes) = Enabled
+
+RequestTimeoutCancelControls the amount of time before the plugin issues a cancel request for an outstanding instant or market order request.Note: This setting applies to market and instant orders only.Integer (time in seconds) Default = 170
+
+Controls the amount of time before the plugin issues a cancel request for an outstanding instant or market order request.
+
+Note: This setting applies to market and instant orders only.
+
+RequestTimeoutRejectControls the amount of time before the plugin auto-rejects an instant or market order back to the trader when there is no response from the Hub. Note: This setting applies to market and instant orders only.Integer (time in seconds) Default = 179
+
+Controls the amount of time before the plugin auto-rejects an instant or market order back to the trader when there is no response from the Hub.
+
+Note: This setting applies to market and instant orders only.
+
+RequestTimeoutFlushControls the amount of time MT4 waits for the result of an instant or market order approval to appear in MT4's quotebook, before reporting an error back to the Hub.Note: This setting applies to market and instant orders only.Integer (time in seconds) Default = 60
+
+Controls the amount of time MT4 waits for the result of an instant or market order approval to appear in MT4's quotebook, before reporting an error back to the Hub.
+
+Note: This setting applies to market and instant orders only.
+
+ActivationTimeoutCancelControls the amount of time before the plugin issues a cancel request for an activated order.Guideline: This setting applies to stop, stop loss, take profit, stop out, and activated limit orders.Integer (time in seconds) Default = 170
+
+Controls the amount of time before the plugin issues a cancel request for an activated order.
+
+Guideline: This setting applies to stop, stop loss, take profit, stop out, and activated limit orders.
+
+ActivationTimeoutRejectControls the amount of time before the plugin auto-rejects an activation order back to the client, when there is no response from the Hub.Guideline: This setting applies to stop, stop loss, take profit, stop out, and activated limit orders.Integer (time in seconds) Default = 179
+
+Controls the amount of time before the plugin auto-rejects an activation order back to the client, when there is no response from the Hub.
+
+Guideline: This setting applies to stop, stop loss, take profit, stop out, and activated limit orders.
+
+ActivationTimeoutFlushControls the amount of time MT4 waits for the result of a pending approval to appear in MT4's book, before reporting an error back to the Hub.Guideline: This setting applies to stop, stop loss, take profit, stop out, and activated limit orders.Integer (time in seconds) Default = 60
+
+Controls the amount of time MT4 waits for the result of a pending approval to appear in MT4's book, before reporting an error back to the Hub.
+
+Guideline: This setting applies to stop, stop loss, take profit, stop out, and activated limit orders.
+
+BrokerOrderTimeoutFlushControls the amount of time MT4 waits for the result of an order from the MT4 Manager to be returned as executed or rejected from the Hub.Integer (time in seconds) Default = 60
+
+BrokerOrderTimeoutRejectControls the amount of time MT4 waits for the result of an order to appear in MT4's book before reporting a timeout error back to the Hub.Integer (time in seconds) Default = 179
+
+CommentTypeDetermines what value from MT4 is written in the PlatformComment field for each trade in the Hub database. Guideline: This setting can be configured so the PlatformComment originates from different sources (e.g. the MT4 User or MT4 UserRecord), or it may be omitted entirely.0 = No comment is written in the record. 1 = The comment field from the MT4 trade is written to the database. 2 = The comment field from the MT4 user account is written to the database. 3 = The ID Number from the MT4 user account is written to the database.
+
+Determines what value from MT4 is written in the PlatformComment field for each trade in the Hub database.
+
+Guideline: This setting can be configured so the PlatformComment originates from different sources (e.g. the MT4 User or MT4 UserRecord), or it may be omitted entirely.
+
+AlertPartialFillPrecisionLossIf enabled, an alert is sent if a Maker partially fills an order with an unexpectedly high decimal precision. 0 = Disabled 1 = Enabled
+
+TruncatePartialFill- ToLotStepIf enabled, for partial fills where the volume does not divide evenly by the symbol's step size as defined in MT4, the fractional amount is truncated.0 = Disabled 1 = Enabled
+
+TakeRiskOnCancel- WithRemainderIf enabled, and a cancel with remainder order is received by MT4, the requested amount will fill back to the client. The remainder (broker risk) books to the ►CancelWithRemainderRiskAccount.0 = Disabled 1 = Enabled
+
+►CancelWithRemainder- RiskAccountThe risk account that receives the remainder of a cancel with remainder order.MT4 account number
+
+►EntryOrderCancel- WithRemainderIf enabled, and an entry order is canceled with a remainder, a new entry opens for the portion of the original cancel order that was not filled. Note: If TakeRiskOnCancelWithRemainder is enabled, this setting is ignored.0 = Disabled 1 = Enabled
+
+If enabled, and an entry order is canceled with a remainder, a new entry opens for the portion of the original cancel order that was not filled.
+
+Note: If TakeRiskOnCancelWithRemainder is enabled, this setting is ignored.
+
+RoundExecPriceToDigits If enabled, on approval of an order, the filled price given to the client is rounded to the amount of digits specified in the Symbol Settings for the specific instrument. If disabled, the filled price is not rounded to the number of digits specified in the Symbol Settings.Warning: Group spreading on MetaTrader can widen spreads if settings are not applied properly.Note: Rounding is done via a "true round" with no truncation or shifts.0 = Disabled 1 = Enabled
+
+If enabled, on approval of an order, the filled price given to the client is rounded to the amount of digits specified in the Symbol Settings for the specific instrument.
+
+If disabled, the filled price is not rounded to the number of digits specified in the Symbol Settings.
+
+Warning: Group spreading on MetaTrader can widen spreads if settings are not applied properly.
+
+Note: Rounding is done via a "true round" with no truncation or shifts.
+
+CancelTPOnOpen- BreakThroughIf enabled, an SL stop loss or TP take profit order is removed if gap between market price and the SL or TP is greater than this value. 0 = Disabled 1 = Enabled
+
+If enabled, an SL stop loss or TP take profit order is removed if gap between market price and the SL or TP is greater than this value.
+
+AllowAnyIEDeviationIf enabled, instant executions can be configured with a max deviation. If the Maker's quotes fall outside the maximum deviation due to market volatility, trades are adjusted to execute inside the range. If disabled, instant executions are executed at the price the Maker is quoting, regardless of the configured maximum deviation. Guidelines: The allowed range for an instant execution is determined by the base price plus and minus the maximum deviation.The maximum deviation is set in MT4 Admin >> Symbols>>> Desired Symbol >> Symbol >> Execution >> Instant. Fill "Enable maximum deviation from quoted price" and set the maximum deviation in pips. 0 = Disabled 1 = Enabled
+
+If enabled, instant executions can be configured with a max deviation. If the Maker's quotes fall outside the maximum deviation due to market volatility, trades are adjusted to execute inside the range.
+
+If disabled, instant executions are executed at the price the Maker is quoting, regardless of the configured maximum deviation.
+
+Guidelines:
+
+The allowed range for an instant execution is determined by the base price plus and minus the maximum deviation.
+
+The maximum deviation is set in MT4 Admin >> Symbols>>> Desired Symbol >> Symbol >> Execution >> Instant.
+
+Fill "Enable maximum deviation from quoted price" and set the maximum deviation in pips.
+
+StopOutAllPositionsIf enabled, when the margin limit is reached for an account, all positions are liquidated.If disabled, when an account reaches its margin limit, positions are closed based off of profit and loss evaluation until the account is back under its margin. 0 = Disabled 1 = Enabled
+
+If enabled, when the margin limit is reached for an account, all positions are liquidated.
+
+If disabled, when an account reaches its margin limit, positions are closed based off of profit and loss evaluation until the account is back under its margin.
+
+►StopOutAllObeys- SessionTimesIf enabled, when a StopOutAll action triggers from MT4, the plugin only stops out trades on a given symbol, and only if that symbol is enabled for trading based on the MT4's symbol session time.If disabled, no action is taken after a StopOutAll action.0 = Disabled 1 = Enabled
+
+If enabled, when a StopOutAll action triggers from MT4, the plugin only stops out trades on a given symbol, and only if that symbol is enabled for trading based on the MT4's symbol session time.
+
+If disabled, no action is taken after a StopOutAll action.
+
+StopOutSupressionAlertIntervalSets the frequency of how often email alerts are created when a new case of stop out suppression has been triggered by either SuppressStopOutOnGroups or SuppressStopOutOnLogins.Default = every 30 minutes
+
+SuppressStopOutOnGroupsA comma or whitespace separated values of groups that will have their stop out orders prevented from being handled by the Omni Plugin.
+
+SuppressStopOutOnLoginsA comma or whitespace separated values of logins that will have their stop out orders prevented from being handled by the Omni Plugin.
+
+RobustActivationLoggingIf enabled, sets the usage of extended MT4 log message in the server log itself.If disabled, messages are logged in the MT4 Omni .log.0 = Disabled 1 = Enabled
+
+If enabled, sets the usage of extended MT4 log message in the server log itself.
+
+If disabled, messages are logged in the MT4 Omni .log.
+
+VolumeRulesFileThe location of the file used for Volume Rules overrides. Note: This feature is specific only to Hubs offering CBD symbols.Path string, relative to the plugin directory
+
+Path string, relative to the plugin directory
+
+Warning: The following settings should not be changed without contacting oneZero support [[[Undefined variable Variables.oneZero Suppot]]]. These settings are for advanced configuration only.
+
+UseNetNagleBufferingIf enabled, uses Nagle Buffer settings on outgoing ports for communication to the Hub. Note: This setting is used to optimize performance, and must match the setting in the Hub for incoming platform communication.0 = Disabled Integer = Enabled
+
+If enabled, uses Nagle Buffer settings on outgoing ports for communication to the Hub.
+
+Note: This setting is used to optimize performance, and must match the setting in the Hub for incoming platform communication.
+
+0 = Disabled
+
+Integer = Enabled
+
+ReceiveBufferSizeWarning: This setting is experimental and should not be altered under ANY CIRCUMSTANCES without contacting oneZero support [[[Undefined variable Variables.oneZero Suppot]]].
+
+SendBufferSizeWarning: This setting is experimental and should not be altered under ANY CIRCUMSTANCES without contacting oneZero support [[[Undefined variable Variables.oneZero Suppot]]].
+
+TCPInactivityTimeoutWarning: This setting is experimental and should not be altered under ANY CIRCUMSTANCES without contacting oneZero support [[[Undefined variable Variables.oneZero Suppot]]].
+
+MaxQueueSizeBefore- DisconnectWarning: This setting is experimental and should not be altered under ANY CIRCUMSTANCES without contacting oneZero support [[[Undefined variable Variables.oneZero Suppot]]].
+
+OSKernelThreadDelayMSControls the outgoing TCP communication thread delay on Hub ports.Integer (in milliseconds)
+
+FastRejectsOnTrades- DisconnectIf enabled, the plugin rejects all trades when the Hub is disconnected.If disabled, the plugin holds trades until the Hub reconnects. 0 = Disabled 1 = Enabled
+
+If enabled, the plugin rejects all trades when the Hub is disconnected.
+
+If disabled, the plugin holds trades until the Hub reconnects.
+
+0 = Disabled
+
+1 = Enabled
+
+LogUnknownTrade- NotificationsIf enabled, notifications and trade status updates are logged as unknown transactions when they come from accounts that are not processed by the Hub. If disabled, notifications are not logged for trades that aren't handled by the Hub.Note: Accounts are considered unknown based on the Manager settings within the Hub.0 = Disabled 1 = Enabled
+
+If enabled, notifications and trade status updates are logged as unknown transactions when they come from accounts that are not processed by the Hub.
+
+If disabled, notifications are not logged for trades that aren't handled by the Hub.
+
+Note: Accounts are considered unknown based on the Manager settings within the Hub.
+
+0 = Disabled
+
+1 = Enabled
+
+Execution TypesExecutionMarketExecutionLimitExecutionInstantExecutionStopThe execution types listed on the left are the original execution type in MT4. The OmniPlugin can be used to change original execution types to any of the following options when sent to the Hub. Options:0 — Market GTC: DefaultTrade requests are sent to liquidity providers until the total volume of the order fills, or the market order times out.1 — Limit IOCA single trade request is sent at the requested price or better. After trade requests are filled by liquidity providers, a partial or filled order is returned to the client. When the order timeout value is reached, the order is reported back to the client in its current order state.2 — Limit GTCA single trade request is sent at the requested price or better. Trade requests attempt to fill indefinitely until the entire order fills or the order timeout value is reached.3 — Market IOCA single trade request is sent to a liquidity provider at the best available price for the requested volume. The order if the trade is not filled immediately.4 — Market FOKA single trade request is sent to a liquidity provider at the best available price for the requested volume. The order is canceled when the timeout value is reached.Note: A risk alert e-mail is sent if a partial fill is returned.5 — Limit FOKA single trade request is sent at the requested price or better. The client receives either a filled order or a canceled order. The order is canceled when the timeout value is reached.Note: A risk alert e-mail is sent if a partial fill is returned.0, 1, 2, 3, 4, 5(described left)
+
+Execution Types
+
+ExecutionMarket
+
+ExecutionLimit
+
+ExecutionInstant
+
+ExecutionStop
+
+The execution types listed on the left are the original execution type in MT4. The OmniPlugin can be used to change original execution types to any of the following options when sent to the Hub.
+
+0 — Market GTC: Default
+
+Trade requests are sent to liquidity providers until the total volume of the order fills, or the market order times out.
+
+1 — Limit IOC
+
+A single trade request is sent at the requested price or better. After trade requests are filled by liquidity providers, a partial or filled order is returned to the client. When the order timeout value is reached, the order is reported back to the client in its current order state.
+
+2 — Limit GTC
+
+A single trade request is sent at the requested price or better. Trade requests attempt to fill indefinitely until the entire order fills or the order timeout value is reached.
+
+3 — Market IOC
+
+A single trade request is sent to a liquidity provider at the best available price for the requested volume. The order if the trade is not filled immediately.
+
+4 — Market FOK
+
+A single trade request is sent to a liquidity provider at the best available price for the requested volume. The order is canceled when the timeout value is reached.
+
+Note: A risk alert e-mail is sent if a partial fill is returned.
+
+5 — Limit FOK
+
+A single trade request is sent at the requested price or better. The client receives either a filled order or a canceled order. The order is canceled when the timeout value is reached.
+
+Note: A risk alert e-mail is sent if a partial fill is returned.
+
+0, 1, 2, 3, 4, 5
+
+(described left)
+
+UnresponsiveThreads- TimeoutSLength of time, in seconds, that a thread can be unresponsive before sending an unresponsive thread report.Integer (in seconds)
+
+WarnOnAPICallDurationMSLength of time, in milliseconds, an MT4 API call can take without being logged as unusually slow in the MT4 plugin logs.Integer (in milliseconds)
+
+►WarnOnAPICallDuration- ToBridgeIf enabled, when the amount of time specified in WarnONAPICallDurationMS has passed, a notification is sent to the Hub.0 = Disabled1 = Enabled
+
+0 = Disabled
+
+1 = Enabled
+
+FBLFileSplitSizeMBSize the FIX binary log (FBL) can reach before creating the next log.Integer (in MB)
+
+FBLDaysOfTrafficToRetainThe number of days to retain FBL FIX Binary Logs before deleting them from the host file system.Integer (in number of days)
+
+►FBLFileSplitTimeThe time to create a new FIX binary log after reaching FBLFileSplitSizeMB.Unix time format:00:00:00:0000HH:MM:SS:MILLISECONDS
+
+Unix time format:
+
+00:00:00:0000
+
+HH:MM:SS:MILLISECONDS
+
+►FBLFileSplitTimeZoneIndicates the timezone used by FBLFileSplitTime setting.TimezoneDefault: UTC/GMT
+
+Timezone
+
+Default: UTC/GMT
+
+FBLShouldIncludeAnnotations If enabled, FIX log events are added with the OZAnnotation tag to the FBL file.0 = Disabled1 = Enabled
+
+FBLShouldIncludeAnnotations
+
+0 = Disabled
+
+1 = Enabled
+
+LogFileSplitSizeMBSize the plugin log can reach in MB before creating the next log.Integer (in MB)
+
+►LogFileSplitSizeTimeTime used to create a new plugin log after reaching LogFileSplitSizeMB.Unix time format:00:00:00:0000HH:MM:SS:MILLISECONDS
+
+Unix time format:
+
+00:00:00:0000
+
+HH:MM:SS:MILLISECONDS
+
+►LogFileSplitTimeZoneTimezone used by the LogFileSplitSizeMB setting.TimezoneDefault: UTC/GMT
+
+Timezone
+
+Default: UTC/GMT
+
+SkipDividendsFor- DisabledGroupsIf enabled, indicates that dividends should not be issued to disabled groups.0 = Disabled1 = Enabled
+
+0 = Disabled
+
+1 = Enabled
+
+EnablePositionStreamIf enabled, allows the position data for this MT4 instance to be streamed into the Hub. 0 = Disabled1 = Enabled
+
+0 = Disabled
+
+1 = Enabled
+
+DisablePartialFillNotificationsIf enabled, MT4 does not send an alert notification to the MT4 Client Terminal, and will not switch the MT4 Client Terminal tab from "Trade" to "Mailbox" when an order is partially filled. 0 = Disabled1 = Enabled
+
+0 = Disabled
+
+1 = Enabled
+
+PreventOneSidedPricingIf enabled, any quote received by the OmniPlugin that doesn't have both a bid value and an ask value is ignored and not processed in the MT4 quote book.0 = Disabled1 = Enabled
+
+0 = Disabled
+
+1 = Enabled
+
+IncludeUserStatusInOrderDisabled by default. If enabled, the user account status is passed to the oneZero Hub. The user account status can then be used in Order Routing Mapping configurations on the oneZero Hub.0 = Disabled1 = Enabled
+
+0 = Disabled
+
+1 = Enabled

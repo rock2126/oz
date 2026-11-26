@@ -1,0 +1,116 @@
+# Taker Connection Rules
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Taker%20Related%20Settings/Taker_Connection_Rules.htm
+
+Taker Connection Rules
+
+Use Taker Connection Rules to set the contract size for financial instruments (e.g. CFDs), add price multipliers, and assign session profiles by Taker.
+
+Setting Description Value / Example
+
+Setting
+
+Description
+
+Value / Example
+
+Taker Connection ID Takers to which this rule applies. Examples: regex[<expr>] * <value>
+
+Taker Connection ID
+
+Takers to which this rule applies.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Core Symbol The core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table. Examples: * = any symbol regex[<expr>] = match symbol to regular expression
+
+Core Symbol
+
+The core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table.
+
+Examples:
+
+* = any symbol
+
+regex[<expr>] = match symbol to regular expression
+
+Symbol Group Path The Symbol Group Path that the rule applies to. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups. FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-broup of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path that the rule applies to.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups.
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-broup of FOREX (e.g. FOREX/BAML/MINOR)
+
+Contract Size Defines the size of the contract (in raw units of the underlying instrument) in which the Taker is quoting a symbol. Notes: Value must exceed 0. A value of 1.0 should be used if no volume conversion is required. A value of 1.0 is assumed for a symbol if field is left blank. Example: A Taker quotes .BRENT (oil) in contracts of 100, meaning a quote with a volume of 1 contains 100 units of .BRENT. In this case, the symbol multiplier for .BRENT should be set to 100. This means: When a quote with a volume of 400 comes from the Hub, it is divided by 100 so that the Taker sees a quote with a volume of 4 .BRENT. When an order is placed through the Hub for .BRENT at a volume of 4, the volume is multiplied by 100 when provided to Makers, resulting in an order of 400 units of .BRENT. If a Maker confirms it has filled 300 out of the requested 400 units, the units are divided by 100 and reported to the Taker as a volume of 3 .BRENT filled out of the requested 4.
+
+Contract Size
+
+Defines the size of the contract (in raw units of the underlying instrument) in which the Taker is quoting a symbol.
+
+Notes:
+
+Value must exceed 0.
+
+A value of 1.0 should be used if no volume conversion is required.
+
+A value of 1.0 is assumed for a symbol if field is left blank.
+
+Example:
+
+A Taker quotes .BRENT (oil) in contracts of 100, meaning a quote with a volume of 1 contains 100 units of .BRENT. In this case, the symbol multiplier for .BRENT should be set to 100.
+
+This means:
+
+When a quote with a volume of 400 comes from the Hub, it is divided by 100 so that the Taker sees a quote with a volume of 4 .BRENT.
+
+When an order is placed through the Hub for .BRENT at a volume of 4, the volume is multiplied by 100 when provided to Makers, resulting in an order of 400 units of .BRENT.
+
+If a Maker confirms it has filled 300 out of the requested 400 units, the units are divided by 100 and reported to the Taker as a volume of 3 .BRENT filled out of the requested 4.
+
+Price Multiplier Outgoing Taker prices are divided by this value (greater than 0) before receiving prices coming from the Hub. Notes: Value must be greater than 0. A value of 1.0 should be used if no volume conversion is required. A value of 1.0 is assumed for a symbol if field is left blank. Example: A Taker should view .GOLD quotes at an ask of $50.08, but the quoted price is $5.08. To correct the price, enter a price multiplier of 0.1. Note: The price multiplier is most often used in tangent with changes to the contract size.
+
+Price Multiplier
+
+Outgoing Taker prices are divided by this value (greater than 0) before receiving prices coming from the Hub.
+
+Notes:
+
+Value must be greater than 0.
+
+A value of 1.0 should be used if no volume conversion is required.
+
+A value of 1.0 is assumed for a symbol if field is left blank.
+
+Example:
+
+A Taker should view .GOLD quotes at an ask of $50.08, but the quoted price is $5.08. To correct the price, enter a price multiplier of 0.1.
+
+Note:
+
+The price multiplier is most often used in tangent with changes to the contract size.
+
+CFD If enabled, opens a CFD position for Taker-to-Broker trades and a non-CFD position for Broker-to-Maker trades. Note: We recommend enabling this feature when using a non-CFD Maker to price and trade CFD products to Takers. Boolean
+
+If enabled, opens a CFD position for Taker-to-Broker trades and a non-CFD position for Broker-to-Maker trades.
+
+Note: We recommend enabling this feature when using a non-CFD Maker to price and trade CFD products to Takers.
+
+Session Profile Name Session Profile associated with this Taker Connection Rule. Session Profile
+
+Session Profile Name
+
+Session Profile associated with this Taker Connection Rule.
+
+Session Profile

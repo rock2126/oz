@@ -1,0 +1,204 @@
+# Single Maker Stream Filter Configuration | Mappings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Maker%20Related%20Settings/Maker%20Quote%20Filtering%20Settings/SingleMakerFilter_Configuration_Mappings_Table.htm
+
+Single Maker Stream Filter Configuration | Mappings
+
+Using Quote Filtering settings, you can fine-tune your feeds to prevent bad quotes from entering both the risk management and the Taker quotebooks. Your quote filter settings will ultimately be configured based on your assessment of an instrument’s price behavior and a good understanding of the active markets pricing into the Hub.
+
+Single Maker Stream Filters offer the following functionality:
+
+Quotes from a single Maker can be checked against a defined moving average of previously received quotes from the same Maker.
+
+No other Makers or quotes in the system are used to check against the Bid and Ask prices.
+
+Filter settings determine the rules for calculating the moving average.
+
+Bid and Ask quotes that are deactivated (or filtered out), based on the settings, are calculated into the moving average, but are rejected from the risk management pricing and Taker price feeds.
+
+Single Maker Quote Filters must have at least one profile. Profiles can be scheduled in Scheduled Settings.
+
+To add a profile:
+
+Click  to add a new profile.
+
+Click  to name the profile.
+
+Rename the profile and click OK.
+
+To duplicate a profile:
+
+Click  on the profile you want to duplicate.
+
+A duplicate profile titled "New Profile" is created at the end of the profile tabs.
+
+To delete a profile:
+
+Click  on the profile you want to delete.
+
+In the Confirm window, click Yes.
+
+Settings Description Value / Examples
+
+Settings
+
+Description
+
+Value / Examples
+
+Maker Stream ID Maker Stream ID associated with this symbol. Maker Stream IDs
+
+Maker Stream ID
+
+Maker Stream ID associated with this symbol.
+
+Maker Stream IDs
+
+Core Symbol Filters Core Symbols that match this rule. Examples * = any symbol regex[<expr>] = match symbol to regular expression
+
+Core Symbol
+
+Filters Core Symbols that match this rule.
+
+Examples
+
+* = any symbol
+
+regex[<expr>] = match symbol to regular expression
+
+Symbol Group Path Further filters Core Symbols by their Symbol Group Path. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups. FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-broup of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+Further filters Core Symbols by their Symbol Group Path.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups.
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-broup of FOREX (e.g. FOREX/BAML/MINOR)
+
+Filter Name Unique name to identify this mapping. This setting is required for Single Maker Stream Filter functionality. Alphanumeric
+
+Filter Name
+
+Unique name to identify this mapping. This setting is required for Single Maker Stream Filter functionality.
+
+Alphanumeric
+
+Enabled Select to enable. Boolean
+
+Enabled
+
+Select to enable.
+
+Boolean
+
+Filter Style Determines how the filter compares incoming quotes to the moving average or benchmark Maker quote for comparison. Examples: Points: Current quotes are compared to the moving average or benchmark Maker quote for comparison based on points. Percentage: Current quotes are compared to the moving average or benchmark Maker quote for comparison based on a percentage. The value entered reflects a change in value of the last digit defined per symbol in Price Precision Decimal Places.
+
+Filter Style
+
+Determines how the filter compares incoming quotes to the moving average or benchmark Maker quote for comparison.
+
+Examples:
+
+Points: Current quotes are compared to the moving average or benchmark Maker quote for comparison based on points.
+
+Percentage: Current quotes are compared to the moving average or benchmark Maker quote for comparison based on a percentage. The value entered reflects a change in value of the last digit defined per symbol in Price Precision Decimal Places.
+
+Filter Value When 0, the quote filter window is ignored, but the Minimum / Maximum Spread Range and One Sided filters may still be applied. When non-zero, acts as the points / percentage value used to compare current quote to the moving average or benchmark Maker quote for comparison. When the current quote in points or percentages differs from the moving average / benchmark Maker filter for comparison by the filter value, the quote deactivates. Notes: Deactivated quotes are prevented from entering quote books. The quote is still used in filter calculations but cannot be traded on, and is not factored in exposure / margin calculations. Quotes deactivated due to a Single Maker Stream Filter will not be factored into a related benchmark filter. Integer
+
+Filter Value
+
+When 0, the quote filter window is ignored, but the Minimum / Maximum Spread Range and One Sided filters may still be applied. When non-zero, acts as the points / percentage value used to compare current quote to the moving average or benchmark Maker quote for comparison. When the current quote in points or percentages differs from the moving average / benchmark Maker filter for comparison by the filter value, the quote deactivates.
+
+Notes:
+
+Deactivated quotes are prevented from entering quote books.
+
+The quote is still used in filter calculations but cannot be traded on, and is not factored in exposure / margin calculations.
+
+Quotes deactivated due to a Single Maker Stream Filter will not be factored into a related benchmark filter.
+
+Integer
+
+Quote Window Number of quotes used to calculate the moving average. Quotes are not compared to the moving average until the window is full. When new quotes enter into a full window, the oldest quote is removed. Integer Must be in 2 .. 200 range.
+
+Quote Window
+
+Number of quotes used to calculate the moving average. Quotes are not compared to the moving average until the window is full. When new quotes enter into a full window, the oldest quote is removed.
+
+Integer Must be in 2 .. 200 range.
+
+Max Age of Quote Specifies the maximum amount of time that a quote can be active in the quote window. A quote is removed from the quote window when it reaches the max age. However, it is not removed from the Taker Stream. HH:MM:SS:MILI
+
+Max Age of Quote
+
+Specifies the maximum amount of time that a quote can be active in the quote window. A quote is removed from the quote window when it reaches the max age. However, it is not removed from the Taker Stream.
+
+HH:MM:SS:MILI
+
+Deactivation Alert Threshold When the number of filtered quotes exceeds this level, an alert message is logged. Disabled when set to 0. Integer
+
+Deactivation Alert Threshold
+
+When the number of filtered quotes exceeds this level, an alert message is logged. Disabled when set to 0.
+
+Integer
+
+One-Sided Quote Filtering Enabling One-Sided Quote Filtering deactivates one-sided quotes. Note: Filter only activates based on the Top-of-Book quote. If the Top-of-Book Bid or Ask is missing, the filter activates. Boolean
+
+One-Sided Quote Filtering
+
+Enabling One-Sided Quote Filtering deactivates one-sided quotes.
+
+Note: Filter only activates based on the Top-of-Book quote.
+
+If the Top-of-Book Bid or Ask is missing, the filter activates.
+
+Boolean
+
+►
+
+►
+
+Minimum Spread Range Specified in Points. If Top-of-Book spread for a quote is less than this value, the quote is deactivated. Disabled when left blank. Integer
+
+Minimum Spread Range
+
+Specified in Points. If Top-of-Book spread for a quote is less than this value, the quote is deactivated. Disabled when left blank.
+
+Integer
+
+Maximum Spread Range Specified in Points. If the spread for a quote is greater than this value, the quote is deactivated. Disabled when left blank. Integer
+
+Maximum Spread Range
+
+Specified in Points. If the spread for a quote is greater than this value, the quote is deactivated. Disabled when left blank.
+
+Integer
+
+Maximum Spread Range Should Test All Layers Feature available in version 8.0.1 of the Hub. Contact Support for more details Notes: This setting can only be applied when Maximum Spread Range is enabled. If disabled, only the top-of-book quotes are considered when applying the Maximum Spread Range filter. If enabled, all layers are considered when applying the Maximum Spread Range filter. Enabling this setting may increase quote latency since the max spread for ALL layers must be evaluated instead of just the top-of-book. Boolean
+
+Maximum Spread Range Should Test All Layers Feature available in version 8.0.1 of the Hub. Contact Support for more details
+
+Notes:
+
+This setting can only be applied when Maximum Spread Range is enabled.
+
+This setting can only be applied when Maximum Spread Range is enabled.
+
+If disabled, only the top-of-book quotes are considered when applying the Maximum Spread Range filter.
+
+If disabled, only the top-of-book quotes are considered when applying the Maximum Spread Range filter.
+
+If enabled, all layers are considered when applying the Maximum Spread Range filter.
+
+If enabled, all layers are considered when applying the Maximum Spread Range filter.
+
+Enabling this setting may increase quote latency since the max spread for ALL layers must be evaluated instead of just the top-of-book.
+
+Enabling this setting may increase quote latency since the max spread for ALL layers must be evaluated instead of just the top-of-book.
+
+Boolean

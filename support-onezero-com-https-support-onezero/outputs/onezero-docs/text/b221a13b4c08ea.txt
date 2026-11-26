@@ -1,0 +1,116 @@
+# Maker Pool Replay
+Source: https://documentation-external.onezero.com:4434/Reporting/Content/Insights/Maker%20Pool%20Replay/Maker%20Pool%20Replay.htm
+
+Maker Pool Replay
+
+Data Source Maker Pool Replay allows you to simulate performance with various Maker Pool configurations, using real-world trade data. You can combine data from your configured Maker Pools and Maker Streams to compare prices and PnL in a sandbox environment. This unlocks the potential to decide how to group your liquidity streams before you do so in your actual Hub, giving you confidence in your risk decision making.
+
+When configuring Maker Pool Replay, you select one or more Reference Maker Streams Reference Maker Streams include your current Maker Stream or Maker Pool configuration in the Hub. and one or more Target Maker Streams Target Maker streams include your current configuration plus any additional Maker Streams or Maker Pools you want to test.. The comparison between these two groups is at the core of Maker Pool Replay. You can cross-reference each liquidity source to ensure that your liquidity and risk management setups are operating optimally.
+
+The system aggregates the selected streams into a book with up to 10 layers of depth. If you include more than 10 Maker Streams in your Reference or Target Maker Pools, you do not get more depth in the results. Analyzing maker streams 1 to 1 gets the most accurate results. When adding streams to either pool, keep in mind that only the best 10 layers will make it into the tool.
+
+Note: When the Maker Pool Replay replays the trades, it purposely does not account for network or system(s) latency, last-look hold times, rejection percentages, or spread settings and routing rules. The result is not an exact replica of what happens in the real world, but the same logic is applied to both the reference and target pools.
+
+How does this help me?
+
+This report can help you answer questions like:
+
+How can I test changes to my liquidity without having to run the tests live in my production environment?
+
+How can I test changes to my liquidity without having to run the tests live in my production environment?
+
+If I added or removed a liquidity provider from a maker pool, what is the impact on my profit and loss?
+
+If I added or removed a liquidity provider from a maker pool, what is the impact on my profit and loss?
+
+If I add a liquidity provider, how valuable is their price in the European trading session?
+
+If I add a liquidity provider, how valuable is their price in the European trading session?
+
+Watch this video to learn more about the Maker Pool Replay dashboard:
+
+Watch this video to learn more about the Maker Pool Replay Results dashboard:
+
+Configuration
+
+The settings listed below filter the trade data used by the Maker Pool Replay to generate a report.
+
+Setting Description Example/Values
+
+Database Connections Select a Hub database from which to pull data.
+
+Time Period Select the time period from which to pull trade data.
+
+Trading Sessions Select one or more trade sessions from which to pull trade data. Trade sessions are broken up into the following options: Pacific: 22:00 - 00:00 UTC Asia: 00:00 - 08:00 UTC Europe: 08:00 - 14:00 UTC US: 14:00 - 22:00 UTC
+
+Trade sessions are broken up into the following options:
+
+Pacific: 22:00 - 00:00 UTC
+
+Pacific: 22:00 - 00:00 UTC
+
+Asia: 00:00 - 08:00 UTC
+
+Asia: 00:00 - 08:00 UTC
+
+Europe: 08:00 - 14:00 UTC
+
+Europe: 08:00 - 14:00 UTC
+
+US: 14:00 - 22:00 UTC
+
+US: 14:00 - 22:00 UTC
+
+Taker Classification Select a month to use for the Taker Classification information. Note: Classification data is updated monthly.
+
+Select a month to use for the Taker Classification information.
+
+Note: Classification data is updated monthly.
+
+Report Description Enter a description of your report in this free text field.
+
+Symbols Select one or more FX symbols, XAU/USD and XAG/USD from which to pull trade data. Note: You can select as many symbols as you need to ensure you have all necessary information.
+
+Select one or more FX symbols, XAU/USD and XAG/USD from which to pull trade data.
+
+Note: You can select as many symbols as you need to ensure you have all necessary information.
+
+Trade Aggregation Select either Orders or Trades. In your real Hub, a 2 million EUR/USD order was filled with a 1.5 million and a 500,000 trade. If you choose Orders, Maker Pool Replay may find a different combination of trades to fill the order, like two 1 million trades. If you choose Trades, Maker Pool Replay finds a 1.5 million trade and a 500,000 trade, regardless of whether they are the best options to fill the order with the configured settings.
+
+In your real Hub, a 2 million EUR/USD order was filled with a 1.5 million and a 500,000 trade.
+
+If you choose Orders, Maker Pool Replay may find a different combination of trades to fill the order, like two 1 million trades.
+
+If you choose Orders, Maker Pool Replay may find a different combination of trades to fill the order, like two 1 million trades.
+
+If you choose Trades, Maker Pool Replay finds a 1.5 million trade and a 500,000 trade, regardless of whether they are the best options to fill the order with the configured settings.
+
+If you choose Trades, Maker Pool Replay finds a 1.5 million trade and a 500,000 trade, regardless of whether they are the best options to fill the order with the configured settings.
+
+Reference Maker Stream Fill Type Select Sweepable or Full Amount. Sweepable allows Maker Pool Replay to sweep through the quote book, piecing together trades to fill the order. Full Amount requires Maker Pool Replay to use one quote to fill the entire order.
+
+Sweepable allows Maker Pool Replay to sweep through the quote book, piecing together trades to fill the order.
+
+Full Amount requires Maker Pool Replay to use one quote to fill the entire order.
+
+Reference Maker Streams Click the Add Reference Maker Streams button, then select the reference Maker Streams or Maker Pools. The reference streams or pools are usually the already-configured Makers in your Hub. You can enter a Bid or Ask skew when selecting Reference Maker Streams, adding or subtracting from the prices of a Maker Stream based on your costs or preference.
+
+Target Maker Stream Fill Type Select Sweepable or Full Amount. Sweepable allows Maker Pool Replay to sweep through the quote book, piecing together trades to fill the order. Full Amount requires Maker Pool Replay to use one quote to fill the entire order.
+
+Sweepable allows Maker Pool Replay to sweep through the quote book, piecing together trades to fill the order.
+
+Full Amount requires Maker Pool Replay to use one quote to fill the entire order.
+
+Target Maker Streams Click the Add Target Maker Streams button, then select the target Maker Streams or Maker Pools. The target maker streams and pools are usually the "test" streams, against which Data Source compares the Reference Maker Streams. You can enter a Bid or Ask skew when selecting Target Maker Streams, adding or subtracting from the prices of a Maker Stream based on your costs or preference.
+
+Supported Taker Flows Select one or more classifications of Taker Flows to include in the report generation.
+
+Minimum Taker Flow Conviction to Measure Select the minimum Taker Flow conviction to include in your report. Note: This field selects the minimum (equal to and greater than) conviction. Selecting Medium uses Medium, High, and Very High convictions. Selecting More Info Needed uses all convictions.
+
+Select the minimum Taker Flow conviction to include in your report.
+
+Note: This field selects the minimum (equal to and greater than) conviction.
+
+Selecting Medium uses Medium, High, and Very High convictions.
+
+Selecting More Info Needed uses all convictions.

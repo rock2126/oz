@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Use Case | Same Side of the Trade</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Use Case | Same Side of the Trade</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/ReplicationTradeCaptureAdapter/RTCA_UseCase1.htm">https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/ReplicationTradeCaptureAdapter/RTCA_UseCase1.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Use Case | Same Side of the Trade</h1>
+                                        <p>To better understand the power of the Replication Trade Capture Adapter, let’s take a look at a business case where your research leads you to want to replicate the trades of one trader for your own proprietary benefit. In this case, you’ll want to devise a SQL query and corresponding settings to place trades going in the same direction.</p>
+                                        <p><b>Example:</b><a name="kanchor95"></a><a name="kanchor96"></a> You want to mimic incoming trade requests to the Hub for Taker100 to symbol XAUUSD with any Maker. In the adapter settings you want to set the volume for the trade at 200%. The incoming trade request, corresponding SQL query, and replicated trade request are as follows:</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th colspan="2" class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Incoming Trade Request</p>
+                                                    </th>
+                                                    <th colspan="2" class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                        <p>SQL Query</p>
+                                                    </th>
+                                                    <th colspan="2" class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Replicated Trade Request</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Taker Connection ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Taker100</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Taker Connection ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Taker100</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Taker Connection ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>VirtualTaker</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Side</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>BUY</p>
+                                                    </td>
+                                                    <td rowspan="3" class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Core Symbol</p>
+                                                    </td>
+                                                    <td rowspan="3" class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>XAUUSD</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Side</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>BUY</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Core Symbol</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>XAUUSD</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Core Symbol</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>XAUUSD</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Volume</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">
+                                                        <p>45,000</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">
+                                                        <p>Volume</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>90,000</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h5><b>Explanation:</b> </h5>
+                                        <p><a name="kanchor97"></a>When a completed trade is written to the database, your SQL query is run. When there is a match, the PTR picks up the trade and sends a FIX message to the ReplicationTCA. The adapter introduces a new trade with a new Taker Connection ID based on the query and corresponding settings.</p>
+                                        <p><strong>Important:</strong><a name="kanchor98"></a><a name="kanchor99"></a> This is performed post-trade in an effort to ensure fairness to the originating trader who is expecting a traditional trading experience. Further, this ensures the additional volume does not cause slippage or a lack of fill for the client. We estimate your trade will occur &lt;1s from the originating trade.</p>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Content/Resources/Images/Booklets/RTCA/RTCA_UseCase1_600x408.png">
+                                        </p>
+                                    </div>
+                                    </article></html>

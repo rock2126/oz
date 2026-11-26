@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>MarginPlus Symbol Attributes</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>MarginPlus Symbol Attributes</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusSetUp/MarginPlusSymbolAttributes.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusSetUp/MarginPlusSymbolAttributes.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h3>
+                                            <madcap:conditionaltext data-mc-conditions="Default.ScreenOnly">MarginPlus </madcap:conditionaltext><a name="kanchor1420"></a>Symbol Attributes</h3>
+                                        <p>Symbol Attributes allow you to configure additional symbol metadata.
+This metadata can be applied to user tickets and provides information
+to front-end applications for their own development and controls.</p>
+                                        <p> </p>
+                                        <h5>MarginPlus Settings &gt; Symbol Attributes</h5>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Column</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Core Symbol</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The core symbol to which this rule applies.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Symbol Group Path</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The Symbol Group Path to which this rule applies.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Lot Size (Optional)</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The number of notional units per 1 lot.<br></p>
+                                                        <p> </p>
+                                                        <p><b>Note:</b> MarginPlus does not act on this value directly. It is only a configuration option set by a MarginPlus Administrator to inform the front end of the broker's preferred lot definition.</p>
+                                                        <p> </p>
+                                                        <p><b>Example:</b><a name="kanchor1421"></a> The Administrator configured this value as 10,000 for FX symbols. MarginPlus still expects ticket requests to specify notional units, but the front end can use the Lot Size configuration to display and manage tickets in lot sizes.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Min Order Volume (Optional)</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The minimum number of notional units that can be traded in a single ticket.</p>
+                                                        <p> </p>
+                                                        <p><b>Note:</b> Attempts to open, partially close, or edit tickets for a volume less than the Min Order Volume do not pass validation. However, if a ticket is already open for a volume that is less than the Min Order Volume, it passes validation on an attempt to close, since a request to close does not require a volume to be passed on the request.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Max Order Volume (Optional)</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The maximum number of notional units that can be traded in a
+single ticket.
+</p>
+                                                        <p> </p>
+                                                        <p><b>Notes:</b>
+                                                        </p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>Max Order Volume must be greater than zero and greater than
+the Min Order Volume, if set.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Attempts to open, partially close, or edit tickets for a volume
+greater than the Max Order Volume do not pass validation.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Attempts to close tickets are not validated against the Max
+Order Volume to prevent issues with any existing open tickets
+closing.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Order Volume Step Size (Optional)</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The step size that tickets for this symbol must adhere to.
+</p>
+                                                        <p> </p>
+                                                        <p><b>Note:</b> Attempts to open, partially close, or edit tickets with a volume
+greater than the Min Order Volume but not in an increment of Order
+Volume Step Size do not pass validation.
+</p>
+                                                        <p>However, if a ticket is already open for a volume that does not
+adhere to the Order Volume Step Size, it passes validation on an
+attempt to close, as a request to close does not require a volume to
+be passed on the request.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Default Order Volume (Optional)</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">
+                                                        <p>The default notional order size.
+</p>
+                                                        <p> </p>
+                                                        <p><b>Note:</b> This value is informational only and is not used by MarginPlus.
+It allows the broker to specify a default notional order size that
+front-end platforms can reference when determining the default
+trade volume to display.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

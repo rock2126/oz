@@ -1,0 +1,80 @@
+# MarginPlus Tickets
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusTickets/MarginPlusTicketOverview.htm
+
+MarginPlus Tickets
+
+With MarginPlus tickets, clients can track and interact with their positions at the per-request ticket level. The information related to these transactions, including profit and loss, swap charges, commission, and more is stored in these tickets.
+
+Note: MarginPlus includes internal safeguards to help selected in-progress ticket and ledger operations recover after an unexpected application restart. This recovery behavior is handled by MarginPlus and does not require any client or administrator action.
+
+Opening a ticket:
+
+MarginPlus receives a request to create a ticket as either a market or pending order.
+
+MarginPlus receives a request to create a ticket as either a market or pending order.
+
+MarginPlus creates a ticket to track the request.
+
+MarginPlus creates a ticket to track the request.
+
+If the request passes the configured criteria check, MarginPlus sends an order to the Hub, which attempts to fill the request.
+
+If the request passes the configured criteria check, MarginPlus sends an order to the Hub, which attempts to fill the request.
+
+If the order is filled and returned to MarginPlus, that ticket now has an Open status.
+
+If the order is filled and returned to MarginPlus, that ticket now has an Open status.
+
+Closing a ticket:
+
+The client can close an open ticket at any time, by sending a close request to attempt to close the ticket. This request prompts MarginPlus to send an order to the Hub in the opposite direction of the ticket. If the order is filled by the Hub, the ticket is moved to the Closed state. If the order is not filled, the ticket is moved back to an Open state.
+
+Notes:
+
+Tickets may comprise multiple orders as needed to fill the trade request.
+
+Tickets may comprise multiple orders as needed to fill the trade request.
+
+If a symbol is removed from the Hub’s Symbol Settings list but still has tickets in an open or pending state in MarginPlus, the account cannot load until the symbol is added back to the Symbol Settings list.
+
+If a symbol is removed from the Hub’s Symbol Settings list but still has tickets in an open or pending state in MarginPlus, the account cannot load until the symbol is added back to the Symbol Settings list.
+
+All calculations on tickets, including profit and loss, commission, margin level, swap charges, and pricing are applied in the account’s deposit currency, as configured in the Account Groups settings.
+
+All calculations on tickets, including profit and loss, commission, margin level, swap charges, and pricing are applied in the account’s deposit currency, as configured in the Account Groups settings.
+
+Warning: Do not change any Symbol Volume or Price Precision values while the MarginPlus Hub has pending or open tickets on the symbol. Contact oneZero Support for more information.
+
+Ticket Statuses
+
+MarginPlus Tickets have one of the following statuses:
+
+Ticket Status Description
+
+Pending Open A ticket for a new trade is created but has not activated an order attempt in the Hub.
+
+Activating Open A ticket for a new trade has activated an order in the Hub, pending execution.
+
+Rejected Open An attempt to open a new ticket wasn't completed and is rejected. The ticket is no longer live.
+
+Canceled Open A ticket to open a new buy or sell trade is canceled by the client or broker.
+
+Open A ticket for a new trade is now open after an order has been executed in the Hub.
+
+Activating Open A close request is received for an open ticket and is being processed.
+
+Closed A close request on an open ticket is completed. The ticket is now fully closed, and the client's cash balance reflects the ticket's realized P&L, commissions, and swap charges.
+
+Pending vs Activating Tickets
+
+A Pending status indicates that an order has not yet been attempted in the Hub. This status usually applies to limit orders.
+
+A Pending status indicates that an order has not yet been attempted in the Hub. This status usually applies to limit orders.
+
+An Activating status indicates that an order has been attempted in the Hub, but is pending execution.
+
+An Activating status indicates that an order has been attempted in the Hub, but is pending execution.
+
+Pending Order Activation: Pending orders (Limit, Stop Limit, Take Profit, and Stop Loss) are event‑driven. They are only evaluated for activation when a new price tick arrives after the Hub receives the order. They do not trigger based on the last known price.
+
+Example: If you place a Buy Limit at 1.10000 and the existing Ask on MarginPlus is 1.09999, it does not activate immediately based on that price. The order only activates when a new tick arrives at 1.10000 or lower.

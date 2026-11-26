@@ -1,0 +1,76 @@
+# Use Case | Small Volume - Digital Currency Quotes
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/Volume%20Bands/VWAP/UseCase_VolumeBands.htm
+
+Use Case | Small Volume - Digital Currency Quotes
+
+Because digital currencies are often quoted for a fraction of the security, your quote books can run thousands of quotes deep. Volume Bands are the perfect solution for consolidating quotes to your clients while preserving the benefit of trading on the underlying quotes.
+
+Example: You do a large business in digital currency with several Takers that you’ve set up in a Taker Stream in your Hub settings. You set up your Volume Band Profile to capture smaller quotes into larger bands in order to consolidate numerous quotes in the book. In the Settings Rules, you select the Volume Band Profile for the corresponding Taker Stream and the CryptoA symbol. You configure the following settings:
+
+Volume Band Profile Settings Values Settings Rules Values
+
+Volume Band Profile Settings
+
+Values
+
+Settings Rules
+
+Values
+
+Name CryptoA-VolBand Symbol CryptoA
+
+Name
+
+CryptoA-VolBand
+
+Symbol
+
+CryptoA
+
+Layers .26 .5 .75 Symbol Group *
+
+Layers
+
+.26
+
+.5
+
+.75
+
+Symbol Group
+
+*
+
+Spreads 2/4 4/6 6/8 Taker Stream FireforFive
+
+Spreads
+
+2/4
+
+4/6
+
+6/8
+
+Taker Stream
+
+FireforFive
+
+Overflow Layer Spreads 8/10 Type Failover
+
+Overflow Layer Spreads
+
+8/10
+
+Type
+
+Failover
+
+Result:
+
+A Market IOC order comes in for CryptoA for 0.5 units at the price of 150.124.
+
+Quotes for the security are aggregated by volume and spreads are applied based on the configured layers in the Volume Band Profile (see settings above). The Core book of resulting volume-banded quotes is presented to Takers.
+
+The order is filled and executed using the underlying quotes in the corresponding Volume Band.
+
+Note: For the purposes of the example, this is a small sampling of quotes for the fictional currency. Many cryptocurrencies can well have hundreds to even thousands of quotes in the feed.

@@ -1,0 +1,196 @@
+# MarginPlus Take Profit/Stop Loss Volume
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusTickets/MarginPlusTakeProfitStopLossVolume.htm
+
+MarginPlus Take Profit/Stop Loss Volume
+
+The Take Profit Volume and Stop Loss Volume (TP/SL Volume) fields allow clients to set a volume connected to their Take Profit or Stop Loss Price on Open tickets. If the Take Profit or Stop Loss Price is reached and MarginPlus attempts to close the ticket, then the close attempt is sent for the volume specified in the Take Profit or Stop Loss Volume field. These fields are optional.
+
+Take Profit/Stop Loss Volume Activation
+
+When an Open ticket with a TP/SL Volume value is moved into Activating Close status, MarginPlus sends an order to close for the volume specified.
+
+If the filled close volume is equal to the total volume of the Open ticket: The ticket is closed.
+
+If the filled close volume is equal to the total volume of the Open ticket:
+
+The ticket is closed.
+
+The ticket is closed.
+
+If the filled close volume is less than the total volume on the ticket: The ticket is closed and a new ticket is opened at the same open price for the remainder of the volume. The TP/SL Volume on the new ticket is reduced by the filled volume on the close. If the close reduces the TP/SL volume to less than or equal to 0, the TP/SL price and volume fields are cleared.
+
+If the filled close volume is less than the total volume on the ticket:
+
+The ticket is closed and a new ticket is opened at the same open price for the remainder of the volume.
+
+The ticket is closed and a new ticket is opened at the same open price for the remainder of the volume.
+
+The TP/SL Volume on the new ticket is reduced by the filled volume on the close. If the close reduces the TP/SL volume to less than or equal to 0, the TP/SL price and volume fields are cleared.
+
+The TP/SL Volume on the new ticket is reduced by the filled volume on the close. If the close reduces the TP/SL volume to less than or equal to 0, the TP/SL price and volume fields are cleared.
+
+If a ticket is moved into Activating Close but the close order has no volume filled: The ticket is moved back to Open status. The TP/SL values remain intact.
+
+If a ticket is moved into Activating Close but the close order has no volume filled:
+
+The ticket is moved back to Open status.
+
+The ticket is moved back to Open status.
+
+The TP/SL values remain intact.
+
+The TP/SL values remain intact.
+
+Example: Take Profit/Stop Loss Volume - Single Value Order Filled
+
+Adding volume values: A client has an Open ticket for 1,000,000 EUR/USD. The current price of EUR/USD is 1.12.
+
+They add a Take Profit Price of 1.15 and a Take Profit Volume of 500,000 EUR/USD.
+
+Price moves:
+
+The price of EUR/USD moves to 1.15.
+
+The price of EUR/USD moves to 1.15.
+
+The ticket moves to an Activating Close status, and MarginPlus sends a close order attempt for the Take Profit Volume of 500,000.
+
+The ticket moves to an Activating Close status, and MarginPlus sends a close order attempt for the Take Profit Volume of 500,000.
+
+The close order is filled and the initial ticket is closed for 500,000 EUR/USD at 1.15.
+
+The close order is filled and the initial ticket is closed for 500,000 EUR/USD at 1.15.
+
+Result:
+
+A new ticket is opened for the remaining 500,000 EUR/USD at the open price.
+
+A new ticket is opened for the remaining 500,000 EUR/USD at the open price.
+
+The Take Profit Price and Volume values are cleared on the new ticket, since the filled order volume reduces the TP Volume from 500,000 to 0.
+
+The Take Profit Price and Volume values are cleared on the new ticket, since the filled order volume reduces the TP Volume from 500,000 to 0.
+
+Example: Take Profit/Stop Loss Volume - Double Value Order Filled
+
+Adding volume values: A client has an Open ticket for 1,000,000 EUR/USD. The current price of EUR/USD is 1.12.
+
+They add a Take Profit Price of 1.15 and a Take Profit Volume of 500,000 EUR/USD.
+
+They add a Stop Loss Price of 1.10 and a Stop Loss Volume of 800,000 EUR/USD.
+
+Price moves:
+
+The price of EUR/USD moves to 1.15.
+
+The price of EUR/USD moves to 1.15.
+
+The ticket moves to an Activating Close status, and MarginPlus sends a close order attempt for the Take Profit Volume of 500,000.
+
+The ticket moves to an Activating Close status, and MarginPlus sends a close order attempt for the Take Profit Volume of 500,000.
+
+The close order is filled and the initial ticket is closed for 500,000 EUR/USD at 1.15.
+
+The close order is filled and the initial ticket is closed for 500,000 EUR/USD at 1.15.
+
+Result:
+
+A new ticket is opened for the remaining 500,000 EUR/USD at the open price.
+
+A new ticket is opened for the remaining 500,000 EUR/USD at the open price.
+
+The Take Profit Price and Volume values are cleared on the new ticket, since the filled order volume reduces the TP Volume from 500,000 to 0.
+
+The Take Profit Price and Volume values are cleared on the new ticket, since the filled order volume reduces the TP Volume from 500,000 to 0.
+
+The Stop Loss Volume is reduced by the filled volume on the close, from 800,000 (initial SL Volume) - 500,000 (volume filled on the take profit close) = 300,000 (remaining SL Volume).
+
+The Stop Loss Volume is reduced by the filled volume on the close, from 800,000 (initial SL Volume) - 500,000 (volume filled on the take profit close) = 300,000 (remaining SL Volume).
+
+Example: Take Profit/Stop Loss Volume - Order Partially Filled
+
+Adding volume values: A client has an Open ticket for 1,000,000 EUR/USD. The current price of EUR/USD is 1.12.
+
+They add a Take Profit Price of 1.15 and a Take Profit Volume of 500,000 EUR/USD.
+
+Price moves:
+
+The price of EUR/USD moves to 1.15.
+
+The price of EUR/USD moves to 1.15.
+
+The ticket moves to an Activating Close status, and MarginPlus sends a close order attempt for the Take Profit Volume of 500,000.
+
+The ticket moves to an Activating Close status, and MarginPlus sends a close order attempt for the Take Profit Volume of 500,000.
+
+The close order is partially filled and the initial ticket is closed for 300,000 EUR/USD at 1.15.
+
+The close order is partially filled and the initial ticket is closed for 300,000 EUR/USD at 1.15.
+
+Result:
+
+A new ticket is opened for the remaining 700,000 EUR/USD at the open price.
+
+A new ticket is opened for the remaining 700,000 EUR/USD at the open price.
+
+The Take Profit Volume value is modified to account for the volume closed: 500,000 - 300,000 = 200,000. This ensures that the initial volume set on the TP/SL is still honored.
+
+The Take Profit Volume value is modified to account for the volume closed: 500,000 - 300,000 = 200,000. This ensures that the initial volume set on the TP/SL is still honored.
+
+Example: Take Profit/Stop Loss Volume - Order Unfilled
+
+Adding volume values: A client has an Open ticket for 1,000,000 EUR/USD. The current price of EUR/USD is 1.12.
+
+They add a Stop Loss Price of 1.09 and a Stop Loss Volume of 500,000 EUR/USD.
+
+Price moves:
+
+The price of EUR/USD moves to 1.09.
+
+The price of EUR/USD moves to 1.09.
+
+The ticket moves to an Activating Close status, and MarginPlus sends a close order for a volume of 500,000 EUR/USD.
+
+The ticket moves to an Activating Close status, and MarginPlus sends a close order for a volume of 500,000 EUR/USD.
+
+The close order is not filled and the initial ticket moves back to an Open status.
+
+The close order is not filled and the initial ticket moves back to an Open status.
+
+Result: The Stop Loss Volume value remains intact at 500,000 EUR/USD, since no volume was filled.
+
+Validation Rules
+
+The value of the TP/SL Volume must be greater than 0 and less than or equal to the volume of the open ticket.
+
+The value of the TP/SL Volume must be greater than 0 and less than or equal to the volume of the open ticket.
+
+The values must adhere to the minimum and step size rules set in the Symbol Attributes.
+
+The values must adhere to the minimum and step size rules set in the Symbol Attributes.
+
+The TP/SL Volumes can be the same volume or different volumes, and they can be provided together or independently.
+
+The TP/SL Volumes can be the same volume or different volumes, and they can be provided together or independently.
+
+The values can only be added to or edited on tickets with an Open status.
+
+The values can only be added to or edited on tickets with an Open status.
+
+The values can only be set if a price exists or is supplied in the same request.
+
+The values can only be set if a price exists or is supplied in the same request.
+
+If a price is removed, any volume stop loss or volume take profit is cleared.
+
+If a price is removed, any volume stop loss or volume take profit is cleared.
+
+Notes:
+
+TP/SL Volume works with Trailing Stop Loss values.
+
+TP/SL Volume works with Trailing Stop Loss values.
+
+During a split or reverse split, TP/SL volume values are cleared.
+
+During a split or reverse split, TP/SL volume values are cleared.

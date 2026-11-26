@@ -1,0 +1,496 @@
+# System
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Admin/System.htm
+
+System
+
+Use the System page to run administrator tools (such as restarting the Hub and sending test emails), view and upload product licenses, schedule actions, and examine Hub performance metrics.
+
+Tools for managing Hub services and test messages.
+
+Administrator Tools Description
+
+Administrator Tools
+
+Description
+
+Restart Service Restarts the Hub.
+
+Restart Service
+
+Restarts the Hub.
+
+Restart Web UI Service Restarts the Hub web application without restarting the OS application.
+
+Restart Web UI Service
+
+Restarts the Hub web application without restarting the OS application.
+
+Send Test Email Sends a test message to the addresses configured in all sub-groups of the Common Settings.
+
+Send Test Email
+
+Sends a test message to the addresses configured in all sub-groups of the Common Settings.
+
+Send Risk Management Feed Test Message Sends a test message to check the Risk Management feed's RabbitMQ connection.
+
+Send Risk Management Feed Test Message
+
+Sends a test message to check the Risk Management feed's RabbitMQ connection.
+
+Run Initial Configuration Runs the initial configuration for the Hub.
+
+Run Initial Configuration
+
+Runs the initial configuration for the Hub.
+
+Log Performance Counters For diagnostic use only; contact oneZero Support support@onezero.com for more information.
+
+Log Performance Counters
+
+For diagnostic use only; contact oneZero Support support@onezero.com for more information.
+
+Repair Tickets For diagnostic use only; contact oneZero Support support@onezero.com for more information.
+
+Repair Tickets
+
+For diagnostic use only; contact oneZero Support support@onezero.com for more information.
+
+Load New License Dynamically loads new license files to the Hub without restarting. Guideline: Any license file must be added to the correct folder for this tool to function correctly.
+
+Load New License
+
+Dynamically loads new license files to the Hub without restarting. Guideline: Any license file must be added to the correct folder for this tool to function correctly.
+
+Load New Adapter DIIs Dynamically loads new Maker and Taker .dll files to the Hub without restarting. Guideline: Any .dll file must be added to the correct folder for this tool to function correctly.
+
+Load New Adapter DIIs
+
+Dynamically loads new Maker and Taker .dll files to the Hub without restarting.
+
+Guideline: Any .dll file must be added to the correct folder for this tool to function correctly.
+
+Profiling For diagnostic use only; contact oneZero Support support@onezero.com for more information.
+
+Profiling
+
+For diagnostic use only; contact oneZero Support support@onezero.com for more information.
+
+Clear Queued Email Alerts Clears the backlog of queued emails. Contact oneZero Support support@onezero.com for more information.
+
+Clears the backlog of queued emails. Contact oneZero Support support@onezero.com for more information.
+
+Shows all product licenses enabled for the Hub.
+
+Guideline: Product licenses are located in the 'Licenses' folder of the Hub root directory, and any new license must be installed here before it is uploaded.
+
+To upload a license:
+
+Click the Upload License link at the bottom of the tile.
+
+Select Choose File to open the licenses folder of the Hub.
+
+Choose .lic file.
+
+Click OK.
+
+Click Upload to upload the license.
+
+To generate a Machine ID:
+
+Select the Generate Machine ID link at the bottom of the tile.
+
+The Machine ID is automatically highlighted in the Machine Identity Key window. Copy the Machine ID and send it to your oneZero Support support@onezero.com representative.
+
+Select a type of action to schedule from the dropdown. To schedule an event for that action, click the  icon. Additionally, you may import and export .csv files of scheduled actions using  (export) and  (import).
+
+The following table outlines the available scheduled actions. The settings covered in the Description / Settings column are found in the pop-up window that appears when you click  to schedule an action.
+
+Note: The Hub must be running at the time of a scheduled action for the action to process correctly. If the Hub is not running during an action's scheduled time, the action is not executed. The Hub reports the action's status as Time Missed in the Scheduled Actions (Inactive) section of the System settings.
+
+Scheduled Action Type Description / Settings
+
+Scheduled Action Type
+
+Description / Settings
+
+Systematic Hedge Tip Schedule an Systematic Hedge tip. Settings: Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and . Group: Select the Systematic Hedge Group you would like to tip, or the Systematic Hedge group that contains the individual bucket you would like to tip. Bucket: Select the Bucket you would like to tip, or select All to tip all buckets in the group. Comment: A field for adding comments. Note: The contents of this field have no impact on the Hub's behavior.
+
+Systematic Hedge Tip
+
+Schedule an Systematic Hedge tip.
+
+Settings:
+
+Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and .
+
+Group: Select the Systematic Hedge Group you would like to tip, or the Systematic Hedge group that contains the individual bucket you would like to tip.
+
+Bucket: Select the Bucket you would like to tip, or select All to tip all buckets in the group.
+
+Comment: A field for adding comments. Note: The contents of this field have no impact on the Hub's behavior.
+
+Execute CFD Dividend List Schedule CFD dividends to be issued at a specific time. CFD dividends can be configured uploading a CSV file that includes the CFD dividend data or by adding rows and configuring each dividend manually. Settings: Issue Mode: Indicates whether the dividend is issued to Makers or Takers. Maker Entity: Enter the maker entity that the dividend is issued to, if using the Maker issue mode. Taker Entity: Enter the taker entity that the dividend is issued to, if using the Taker issue mode. Comment: An optional text field for comments. Short Value: The per unit value distributed to the entity for short positions. Long Value: The per unit value distributed to the entity for long positions. Currency: The currency in which the dividend is issued. Send to Takers: If enabled, dividends are sent downstream to Takers, regardless of the Feed to Takers setting in the Taker channels. If disabled, dividends may not be sent downstream to takers. Note: If you handle your downstream dividends outside of the Hub, clearing Send to Takers retains the dividend data without sending the dividends to Takers. Canceled by Versioning Schedule for Future: If enabled, schedules the dividend to be issued at a specific time. If disabled, the dividend is issued immediately after clicking Validate. Time to Execute: Enter the date and time at which the dividend should be issued. Uploading a CSV template Download the Execute CFD Dividend template by clicking  and selecting Export 'ExecuteCFDDividend' Bulk Template. You can edit this file with the list of CFD dividends to issue, and thenand use it to bulk upload a list of CFD dividends to execute. Notes: When setting up the CSV for to issue dividends to a maker, the Taker Entity field must contain a set of empty brackets. Similarly, when setting up the CSV to issue dividends to a taker, the Maker Entity field must contain a set of empty brackets. For dividends issued to makers, the Send to Takers field must be set to FALSE.
+
+Schedule CFD dividends to be issued at a specific time.
+
+CFD dividends can be configured uploading a CSV file that includes the CFD dividend data or by adding rows and configuring each dividend manually.
+
+Settings:
+
+Issue Mode: Indicates whether the dividend is issued to Makers or Takers.
+
+Maker Entity: Enter the maker entity that the dividend is issued to, if using the Maker issue mode.
+
+Taker Entity: Enter the taker entity that the dividend is issued to, if using the Taker issue mode.
+
+Comment: An optional text field for comments.
+
+Short Value: The per unit value distributed to the entity for short positions.
+
+Long Value: The per unit value distributed to the entity for long positions.
+
+Currency: The currency in which the dividend is issued.
+
+Send to Takers: If enabled, dividends are sent downstream to Takers, regardless of the Feed to Takers setting in the Taker channels. If disabled, dividends may not be sent downstream to takers. Note: If you handle your downstream dividends outside of the Hub, clearing Send to Takers retains the dividend data without sending the dividends to Takers.
+
+Canceled by Versioning
+
+Schedule for Future: If enabled, schedules the dividend to be issued at a specific time. If disabled, the dividend is issued immediately after clicking Validate.
+
+Time to Execute: Enter the date and time at which the dividend should be issued.
+
+Uploading a CSV template
+
+Download the Execute CFD Dividend template by clicking  and selecting Export 'ExecuteCFDDividend' Bulk Template.
+
+You can edit this file with the list of CFD dividends to issue, and thenand use it to bulk upload a list of CFD dividends to execute.
+
+Notes:
+
+When setting up the CSV for to issue dividends to a maker, the Taker Entity field must contain a set of empty brackets. Similarly, when setting up the CSV to issue dividends to a taker, the Maker Entity field must contain a set of empty brackets.
+
+For dividends issued to makers, the Send to Takers field must be set to FALSE.
+
+Flatten Maker Entity Positions Book adjustment trades to flatten a Maker Entity's positions to zero at a specific time. Settings: Maker Entity: Select the Maker Entity from the dropdown. Core Symbol Filter: Enter the core symbol. You may use wildcard (*) and regex symbols. Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior. Maintain Portfolio Positions: If enabled, net portfolio positions are maintained. If disabled, net portfolio positions are adjusted. Note: Maintain Portfolio Positions only impacts non-default Portfolio profiles. Schedule for Later: If enabled, enter the date and time for the action in the Scheduled Date and Time field. If disabled, all Maker Entity positions are flattened immediately. Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking  and .
+
+Flatten Maker Entity Positions
+
+Book adjustment trades to flatten a Maker Entity's positions to zero at a specific time.
+
+Settings:
+
+Maker Entity: Select the Maker Entity from the dropdown.
+
+Core Symbol Filter: Enter the core symbol. You may use wildcard (*) and regex symbols.
+
+Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior.
+
+Maintain Portfolio Positions: If enabled, net portfolio positions are maintained. If disabled, net portfolio positions are adjusted. Note: Maintain Portfolio Positions only impacts non-default Portfolio profiles.
+
+Schedule for Later: If enabled, enter the date and time for the action in the Scheduled Date and Time field. If disabled, all Maker Entity positions are flattened immediately.
+
+Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking  and .
+
+Flatten Portfolio Position Book adjustment trades to flatten a portfolio's position. Settings: Portfolio: Select the portfolio that you'd like to flatten from the dropdown. Symbol: Select the symbol to use in the adjustment trades from the dropdown. Comment: Add optional notes in this field.
+
+Book adjustment trades to flatten a portfolio's position.
+
+Settings:
+
+Portfolio: Select the portfolio that you'd like to flatten from the dropdown.
+
+Symbol: Select the symbol to use in the adjustment trades from the dropdown.
+
+Comment: Add optional notes in this field.
+
+Flatten Taker Entity Positions Book adjustment trades to flatten a Taker's positions to zero at a specific time. Settings: Taker Entity: Select the Taker from the dropdown. Symbol Filter Type: Select the symbol filter type. You can filter for either taker symbols or core symbols. Symbol Filter: Enter the core symbol. You can use wildcard (*) and regex symbols. Comment: A field for adding comments. Note: The contents of this field have no impact on the Hub's behavior. Maintain Portfolio Positions: If enabled, net portfolio positions are maintained. If disabled, net portfolio positions are adjusted. Note: Maintain Portfolio Positions only impacts non-default Portfolio profiles. Schedule for Later: If enabled, enter the date and time for the action in the Scheduled Date and Time field. If disabled, all Taker Entity positions are flattened immediately. Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking  and .
+
+Flatten Taker Entity Positions
+
+Book adjustment trades to flatten a Taker's positions to zero at a specific time.
+
+Settings:
+
+Taker Entity: Select the Taker from the dropdown.
+
+Symbol Filter Type: Select the symbol filter type. You can filter for either taker symbols or core symbols.
+
+Symbol Filter: Enter the core symbol. You can use wildcard (*) and regex symbols.
+
+Comment: A field for adding comments. Note: The contents of this field have no impact on the Hub's behavior.
+
+Maintain Portfolio Positions: If enabled, net portfolio positions are maintained. If disabled, net portfolio positions are adjusted. Note: Maintain Portfolio Positions only impacts non-default Portfolio profiles.
+
+Schedule for Later: If enabled, enter the date and time for the action in the Scheduled Date and Time field. If disabled, all Taker Entity positions are flattened immediately.
+
+Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking  and .
+
+Hub Restart Restart Hub at a specific time. Setting: Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking  and .
+
+Hub Restart
+
+Restart Hub at a specific time.
+
+Setting:
+
+Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking  and .
+
+Manual Roll This action allows you to manually upload near and far leg rates for rolling forward and future contracts on expiration. Note: This action always runs as a part of the Hub's End of Day process, so it cannot be scheduled for any other time. Settings: Near Leg Instrument: Enter the instrument on which the closing transaction should be applied. Far Leg Instrument: Enter the instrument on which the opening transaction should be applied. Near Leg Rate: Enter the rate used to close out the current position. This field is optional. Far Leg Rate: Enter the rate used to open the new position. This field is optional. Far Leg Value Date: Enter the Value Date for the Far Leg part of the transaction. This field is optional. Roll Date: Enter the date on which the roll takes place.
+
+This action allows you to manually upload near and far leg rates for rolling forward and future contracts on expiration.
+
+Note: This action always runs as a part of the Hub's End of Day process, so it cannot be scheduled for any other time.
+
+Settings:
+
+Near Leg Instrument: Enter the instrument on which the closing transaction should be applied.
+
+Far Leg Instrument: Enter the instrument on which the opening transaction should be applied.
+
+Near Leg Rate: Enter the rate used to close out the current position. This field is optional.
+
+Far Leg Rate: Enter the rate used to open the new position. This field is optional.
+
+Far Leg Value Date: Enter the Value Date for the Far Leg part of the transaction. This field is optional.
+
+Roll Date: Enter the date on which the roll takes place.
+
+Migrate Maker Entity Positions Migrate positions between Makers at a specific time. Settings: From Maker Entity: Select a Maker from the dropdown from which positions are migrated. To Maker Entity: Select a Maker from the dropdown to which positions are migrated. Core Symbol Filter: Enter the core symbol. You may use wildcard (*) and regex symbols. Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior. Schedule for Later: If enabled, enter the date and time for the action in the Scheduled Date and Time field. If disabled, all positions are migrated immediately. Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and .
+
+Migrate Maker Entity Positions
+
+Migrate positions between Makers at a specific time.
+
+Settings:
+
+From Maker Entity: Select a Maker from the dropdown from which positions are migrated.
+
+To Maker Entity: Select a Maker from the dropdown to which positions are migrated.
+
+Core Symbol Filter: Enter the core symbol. You may use wildcard (*) and regex symbols.
+
+Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior.
+
+Schedule for Later: If enabled, enter the date and time for the action in the Scheduled Date and Time field. If disabled, all positions are migrated immediately.
+
+Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and .
+
+Migrate Positions Between Portfolios Migrate existing positions between portfolios. Settings: Taker Login: Enter the Taker Login from which positions are migrated. Taker Entity: Select the Taker Entity from which positions are migrated. Portfolio From: Select the Portfolio from which positions are migrated. Portfolio To: Select the portfolio to which to which positions are migrated. Taker Group: Enter the Taker Group to which the migration applies. Symbol: Select the symbol for the migration. Comment: Add notes in this field.
+
+Migrate existing positions between portfolios.
+
+Settings:
+
+Taker Login: Enter the Taker Login from which positions are migrated.
+
+Taker Entity: Select the Taker Entity from which positions are migrated.
+
+Portfolio From: Select the Portfolio from which positions are migrated.
+
+Portfolio To: Select the portfolio to which to which positions are migrated.
+
+Taker Group: Enter the Taker Group to which the migration applies.
+
+Symbol: Select the symbol for the migration.
+
+Comment: Add notes in this field.
+
+Migrate Positions from Margin Account Migrate positions from a Margin Account to either a Taker Login or a Taker. Settings: Margin Account ID: Enter the unique identifier for the Margin Account from which positions are migrated. Taker Login: Enter the Taker Login to which positions are migrated. Takers: Using the dropdown, select the Taker to which positions are migrated. Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior.
+
+Migrate Positions from Margin Account
+
+Migrate positions from a Margin Account to either a Taker Login or a Taker.
+
+Settings:
+
+Margin Account ID: Enter the unique identifier for the Margin Account from which positions are migrated.
+
+Taker Login: Enter the Taker Login to which positions are migrated.
+
+Takers: Using the dropdown, select the Taker to which positions are migrated.
+
+Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior.
+
+Migrate Positions to Margin Accounts Migrate positions to a Margin account from either a Taker Login, a Taker, or a Maker. Settings: Taker Login: Enter the Taker Login from which positions are migrated. Takers: Using the dropdown, select the Taker from which positions are migrated. Makers: Using the dropdown, select the Maker from which positions are migrated. Margin Account ID: Enter the unique identifier for the margin account to which the position is moved. Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior.
+
+Migrate Positions to Margin Accounts
+
+Migrate positions to a Margin account from either a Taker Login, a Taker, or a Maker.
+
+Settings:
+
+Taker Login: Enter the Taker Login from which positions are migrated.
+
+Takers: Using the dropdown, select the Taker from which positions are migrated.
+
+Makers: Using the dropdown, select the Maker from which positions are migrated.
+
+Margin Account ID: Enter the unique identifier for the margin account to which the position is moved.
+
+Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior.
+
+Migrate Taker Entity Positions Migrate positions between Takers at a specific time. Settings: From Taker Entity: Select the Taker from the which the position is migrated. To Taker Entity: Select the Taker to which the position is migrated. Taker Symbol Filter: Enter the taker symbol. You may use wildcard (*) and regex symbols. Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior. Schedule for Later: If enabled, enter the date and time for the action in the Scheduled Date and Time field. If disabled, all Taker Entity positions are migrated immediately. Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and .
+
+Migrate Taker Entity Positions
+
+Migrate positions between Takers at a specific time.
+
+Settings:
+
+From Taker Entity: Select the Taker from the which the position is migrated.
+
+To Taker Entity: Select the Taker to which the position is migrated.
+
+Taker Symbol Filter: Enter the taker symbol. You may use wildcard (*) and regex symbols.
+
+Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior.
+
+Schedule for Later: If enabled, enter the date and time for the action in the Scheduled Date and Time field. If disabled, all Taker Entity positions are migrated immediately.
+
+Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and .
+
+Modify Maker Connection Controls Change Maker connection controls at a specific time. Settings: Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and . Maker ID: Using the dropdown, select the Maker that should have its connection controls modified, or select (*) for all Makers. Action: Using the dropdown, select Connect, Disconnect (Wait for Trades), Disconnect (Cancel Trades), Disconnect (Abrupt), Cycle Connection (Wait for Trades), Cycle Connection (Cancel Trades), or Cycle Connection (Abrupt). Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior.
+
+Modify Maker Connection Controls
+
+Change Maker connection controls at a specific time.
+
+Settings:
+
+Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and .
+
+Maker ID: Using the dropdown, select the Maker that should have its connection controls modified, or select (*) for all Makers.
+
+Action: Using the dropdown, select Connect, Disconnect (Wait for Trades), Disconnect (Cancel Trades), Disconnect (Abrupt), Cycle Connection (Wait for Trades), Cycle Connection (Cancel Trades), or Cycle Connection (Abrupt).
+
+Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior.
+
+Modify Maker Quote Controls Change Maker quote controls at a specific time. Settings: Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and . Maker ID: Using the dropdown, select the Maker that should have its connection controls modified, or * for all Makers. Core Symbol: Select the core symbol that should have its connection controls modified from the dropdown, or select* for all Core Symbols. Bid: Choose whether bidding should be enabled, disabled, or whether the value (either enabled or disabled) should be maintained. Ask: Choose whether asking should be enabled, disabled, or whether the value (either enabled or disabled) should be maintained. Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior.
+
+Modify Maker Quote Controls
+
+Change Maker quote controls at a specific time.
+
+Settings:
+
+Scheduled Action Date and Time: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and .
+
+Maker ID: Using the dropdown, select the Maker that should have its connection controls modified, or * for all Makers.
+
+Core Symbol: Select the core symbol that should have its connection controls modified from the dropdown, or select* for all Core Symbols.
+
+Bid: Choose whether bidding should be enabled, disabled, or whether the value (either enabled or disabled) should be maintained.
+
+Ask: Choose whether asking should be enabled, disabled, or whether the value (either enabled or disabled) should be maintained.
+
+Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior.
+
+Remove Adapter Warning: Contact oneZero Support before altering this setting.
+
+Warning: Contact oneZero Support before altering this setting.
+
+Symbol to Instrument Position Transfer Move Maker, Taker, and Warehouse positions from one symbol to another. Settings: Date: Select the date. All position transfers happen at the end of the scheduled date. Note: Fridays are recommended for position transfers. From Symbol: Select the symbol from which you want to transfer. The "From Symbol" can be instrument-backed, but it does not need to be. To Symbol: Select the symbol to which you want to transfer. The "To Symbol" must be instrument-backed. Note: You can schedule multiple position transfers at one time using the Add Row button. You can also import or export a CSV file.
+
+Move Maker, Taker, and Warehouse positions from one symbol to another.
+
+Settings:
+
+Date: Select the date. All position transfers happen at the end of the scheduled date. Note: Fridays are recommended for position transfers.
+
+From Symbol: Select the symbol from which you want to transfer. The "From Symbol" can be instrument-backed, but it does not need to be.
+
+To Symbol: Select the symbol to which you want to transfer. The "To Symbol" must be instrument-backed.
+
+Note: You can schedule multiple position transfers at one time using the Add Row button. You can also import or export a CSV file.
+
+Update Symbol Price in DB If no price is provided by a Maker, this setting provides a means to manually update a symbol price to a price in the Hub database's Symbol Price Table. Note: This can be useful when a price is needed to calculate exposure but a Maker cannot provide a price. Settings: Symbols: Select the symbol to recalculate. Bid: Enter the bid price to which symbol should update. Ask: Enter the ask price to which symbol should update. Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior. Schedule For Later: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and .
+
+Update Symbol Price in DB
+
+If no price is provided by a Maker, this setting provides a means to manually update a symbol price to a price in the Hub database's Symbol Price Table. Note: This can be useful when a price is needed to calculate exposure but a Maker cannot provide a price.
+
+Settings:
+
+Symbols: Select the symbol to recalculate.
+
+Bid: Enter the bid price to which symbol should update.
+
+Ask: Enter the ask price to which symbol should update.
+
+Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior.
+
+Schedule For Later: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and .
+
+Update Fixing Rate in DB If no fixing rate is provided by a Maker, or if the Maker-provided rate is incorrect, this setting provides a means to manually update a fixing rate to an NDF in the Hub database. Note: You can reupload a fixing rate up until the end of day on the value date for the NDF. Settings: Base Currency: Enter the base currency of the NDF. Term Currency: Enter the term currency of the NDF. Fixing Date: Select the fixing date for the NDF. Fixing Rate: Enter the fixing rate for the NDF. Fixing Source: Enter the source of the fixing rate for the NDF. Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior. Apply Fixing Transaction: Enable this setting to apply a fixing transaction to calculate PnL. If you are correcting a previously uploaded fixing rate, enabling this toggle fixes the PnL. Schedule For Later: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and .
+
+If no fixing rate is provided by a Maker, or if the Maker-provided rate is incorrect, this setting provides a means to manually update a fixing rate to an NDF in the Hub database.
+
+Note: You can reupload a fixing rate up until the end of day on the value date for the NDF.
+
+Settings:
+
+Base Currency: Enter the base currency of the NDF.
+
+Term Currency: Enter the term currency of the NDF.
+
+Fixing Date: Select the fixing date for the NDF.
+
+Fixing Rate: Enter the fixing rate for the NDF.
+
+Fixing Source: Enter the source of the fixing rate for the NDF.
+
+Comment: A field for adding comments. Note: The contents of this field have no impact on Hub's behavior.
+
+Apply Fixing Transaction: Enable this setting to apply a fixing transaction to calculate PnL. If you are correcting a previously uploaded fixing rate, enabling this toggle fixes the PnL.
+
+Schedule For Later: Enter the date and time in YYYY-MM-DD HH:MM format, or select the date and time by clicking and .
+
+Scheduled Actions (Upcoming)
+
+Scheduled Actions appear in their order of upcoming execution.
+
+Element Description
+
+Element
+
+Description
+
+Available Operations Further operations that can be made to the scheduled action.
+
+Available Operations
+
+Further operations that can be made to the scheduled action.
+
+Scheduled Time (UTC) Time when action occurs.
+
+Scheduled Time (UTC)
+
+Time when action occurs.
+
+Action Name Names the process occurring.
+
+Action Name
+
+Names the process occurring.
+
+Initiating ... Indicates whether process is initiated or deferred.
+
+Initiating ...
+
+Indicates whether process is initiated or deferred.
+
+User-Specified Comment Any comments added to the action.
+
+User-Specified Comment
+
+Any comments added to the action.
+
+Action Details Further details pertaining to the action.
+
+Action Details
+
+Further details pertaining to the action.
+
+The Performance Counter provides details pertaining to Hub's operations.
+
+Click  to filter counters.

@@ -1,0 +1,84 @@
+# Aggregation Priority - Use Case
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MakerPools9_1/Aggregation%20Priority_Use%20Case.htm
+
+Aggregation Priority - Use Case
+
+Aggregation Priority is a Maker Pools setting that determines how the Hub prioritizes quotes in the quote book. It is only relevant for Aggregation setups where multiple Makers offer the same quoted price. For instance, when Aggregation Priority is set to Quote Age, the most recent quote is offered at top-of-book in the Hub's outgoing quote book.
+
+Options include:
+
+Maker Priority: Quote priority is based on the order of Maker Stream IDs in the Maker Entities section of the Maker Pools settings.
+
+Maker Priority: Quote priority is based on the order of Maker Stream IDs in the Maker Entities section of the Maker Pools settings.
+
+Quote Age: Quote priority is given to the most recent quote.
+
+Quote Age: Quote priority is given to the most recent quote.
+
+Quote Volume: Quote priority is given to the quote with the most volume.
+
+Quote Volume: Quote priority is given to the quote with the most volume.
+
+Note: Aggregation Priority must be set to Maker Priority when the Feed Type is Exchange, Failover, or Ticket.
+
+Aggregation Priority Examples
+
+Your Hub receives the following series of quotes for the symbol EUR/USD:
+
+Bid Time Bid Maker Bid Volume Bid Spread Ask Ask Volume Ask Maker Ask Time
+
+15:18:50 Maker A 1,000,000 1.16540 0.5 1.16545 1,000,000 Maker A 15:18:50
+
+15:18:52 Maker C 1,500,000 1.16540 0.5 1.16545 1,500,000 Maker C 15:18:52
+
+15:18:53 Maker B 500,000 1.16540 0.5 1.16545 500,000 Maker B 15:18:53
+
+All three quotes have the same price, so the Aggregation Priority setting is used to determine how they are ordered in the outgoing quote book to takers. The following sections describe how each setting option impacts the quote book order.
+
+Aggregation Priority: Maker Priority
+
+The Hub prioritizes the quotes based on the Maker Stream ID order in the Maker Pools settings. Your makers were added to the Maker Pool in alphabetical order, so the Hub orders the quotes as follows:
+
+Bid Time Bid Maker Bid Volume Bid Spread Ask Ask Volume Ask Maker Ask Time
+
+15:18:50 Maker A 1,000,000 1.16540 0.5 1.16545 1,000,000 Maker A 15:18:50
+
+15:18:53 Maker B 500,000 1.16540 0.5 1.16545 500,000 Maker B 15:18:53
+
+15:18:52 Maker C 1,500,000 1.16540 0.5 1.16545 1,500,000 Maker C 15:18:52
+
+Aggregation Priority: Quote Age
+
+The Hub prioritizes the quote book based on how recently the Hub received the makers' quotes. Maker B's quote was received most recently, then Maker C's, with Maker's A's quote being the oldest, as follows:
+
+Bid Time Bid Maker Bid Volume Bid Spread Ask Ask Volume Ask Maker Ask Time
+
+15:18:53 Maker B 500,000 1.16540 0.5 1.16545 500,000 Maker B 15:18:53
+
+15:18:52 Maker C 1,500,000 1.16540 0.5 1.16545 1,500,000 Maker C 15:18:52
+
+15:18:50 Maker A 1,000,000 1.16540 0.5 1.16545 1,000,000 Maker A 15:18:50
+
+Aggregation Priority: Quote Volume (High to Low)
+
+The Hub prioritizes quotes based on the volume from the highest to the lowest. Maker C's quote is for the highest volume at 1.5 million, then Maker A's quote for 1 million, and finally Maker B's quote for 500,000, as follows:
+
+Bid Time Bid Maker Bid Volume Bid Spread Ask Ask Volume Ask Maker Ask Time
+
+15:18:52 Maker C 1,500,000 1.16540 0.5 1.16545 1,500,000 Maker C 15:18:52
+
+15:18:50 Maker A 1,000,000 1.16540 0.5 1.16545 1,000,000 Maker A 15:18:50
+
+15:18:53 Maker B 500,000 1.16540 0.5 1.16545 500,000 Maker B 15:18:53
+
+Aggregation Priority: Quote Volume (Low to High)
+
+The Hub prioritizes quotes based on the volume from the lowest to the highest. Maker B's quote is for the lowest volume at 500,000, then Maker A's quote for 1 million, and finally Maker C's quote for 1.5 million, as follows:
+
+Bid Time Bid Maker Bid Volume Bid Spread Ask Ask Volume Ask Maker Ask Time
+
+15:18:53 Maker B 500,000 1.16540 0.5 1.16545 500,000 Maker B 15:18:53
+
+15:18:50 Maker A 1,000,000 1.16540 0.5 1.16545 1,000,000 Maker A 15:18:50
+
+15:18:52 Maker C 1,500,000 1.16540 0.5 1.16545 1,500,000 Maker C 15:18:52

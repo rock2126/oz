@@ -1,0 +1,222 @@
+©  2022 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+ 
+ 
+Maker Pool Replay
+Quick Reference Guide
+APRIL 2022
+Maker Pool Replay  |  Overview
+Data Source Maker Pool Replay allows you to simulate performance with 
+various Maker Pool configurations, using real-world trade data. You can 
+combine data from your configured Maker Pools and Maker Streams to 
+compare prices and PnL in a sandbox environment. This unlocks the 
+potential to decide how to group your liquidity streams before you do so 
+in your actual Hub, giving you confidence in your risk decision making.
+When configuring Maker Pool Replay, you select one or more Reference 
+Maker Streams and one or more Target Maker Streams. The comparison between these two groups is at the 
+core of Maker Pool Replay. You can cross-reference each liquidity source to ensure that your liquidity and 
+risk management setups are operating optimally.
+Benefits
+ z Identify optimal Maker 
+Streams per Symbol, 
+Trade Session, and Taker 
+Login Classification
+ z Test changes without 
+impacting real-world Hub
+Real-world trade data
+Maker Stream 
+1
+Maker Stream 
+2
+Maker 
+Pool 
+Replay
+Maker Stream 
+1
+Maker Streams 
+1 and 2
+VS.
+Data Source
+Reference Maker Stream(s)
+Target Maker Stream(s)Hub
+Liquidity
+Liquidity
+        Definitions: Reference and Target Maker Streams
+• Reference Maker Streams include your current Maker Stream or Maker Pool configuration in the Hub. 
+• Target Maker Streams include your current configuration plus any additional Maker Streams or Maker 
+Pools you want to test.
+
+2
+oneZero | Maker Pool Replay Quick Reference Guide
+©  2022 oneZero Financial Systems. All rights reserved. This document is confidential and 
+proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+Configuring and Running Maker Pool Replay
+Run reports by selecting Maker Pool Replay Generation from your Data Source Advanced homepage. 
+The data you choose to include in your report generation then populates the Maker Pool Replay Results 
+dashboard.
+To configure Maker Pool Replay
+1. Open ARMS to your homepage.
+2. Select Maker Pool Replay Generation from the Data Source section.
+3. Fill out the fields as follows:
+Field Description
+Database Connections Select the Hub Instance from which Maker Pool Replay pulls data.
+Time Period Select the time period from which Maker Pool Replay pulls data.
+Trading Sessions Select one or more trade sessions from which Maker Pool Replay pulls 
+data:
+• Pacific: 22:00 - 00:00             •       Asia: 00:00 - 08:00
+• Europe: 08:00 - 14:00            •       US: 14:00 - 22:00
+Taker Classification Select a month from which Maker Pool Replay pulls data.
+Note: Classification data is updated monthly.
+Report Description Enter a description of your report in this free text field.
+Symbols Select one or more symbols on which to pull trade data. You can select as 
+many symbols as you need.
+Trade Aggregation Select either Orders or Trades.
+Example: In your real Hub, a 2 million EUR/USD order was filled with two 
+trades: 1.5 million and 500,000.
+ z If you select Orders, Maker Pool Replay may find a different 
+combination of trades to fill the orders, like two 1 million trades.
+ z If you select Trades, Maker Pool Replay finds a 1.5 million trade and 
+a 500,000 trade, regardless of whether they are the best options to 
+fill the order with the configured settings.
+          Important: Maker Pool Replay aggregates the prices of the selected Maker Streams, and creates a new
+book with the top 10 layers of depth. If you select 12 Makers as Reference Maker Streams, it only uses the 
+top 10 layers of liquidity, so some Makers do not appear even though they were selected.
+   Note: You can run up to 100 Maker Pool Replay Reports per month.
+
+3
+oneZero | Maker Pool Replay Quick Reference Guide
+©  2022 oneZero Financial Systems. All rights reserved. This document is confidential and 
+proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+           Important: Maker Pool Replay looks at pure trade data. It treats all trades as though they were
+accepted and filled by the Liquidity Provider, excluding routing rules and network latency. The 
+timestamps used are for received quotes, not filled or rejected quotes.
+          Definition: Conviction
+The strength of the Hub’s classification for each Maker Stream, Taker Stream, and Taker Login. The more 
+orders that fit the given classification, the higher the conviction.
+          Definitions: Classification, Sharp, Passive, Soft
+The Hub uses a classification for Maker Streams, Taker Streams, and Taker Logins to help clarify risk 
+management decision-making. The classifications are as follows:
+• Sharp: The Markout graph trends down, usually crossing the x-axis.
+• Passive: The Markout graph is relatively unchanged throughout the time horizon.
+• Soft: The Markout graph trends up, generally getting better with time.
+Field Description
+Reference Maker Stream Fill 
+Type
+Select Sweepable or Full Amount. Sweepable allows Maker Pool Replay 
+to sweep through the quote book, piecing together trades to fill the 
+order. Full Amount required Maker Pool Replay to use one quote to fill 
+the entire order.
+Reference Maker Streams Click the Add Reference Maker Streams button, then select the Reference 
+Maker Streams for this report. 
+You can enter a Bid or Ask Skew when selecting Maker Streams, adding 
+or subtracting from the prices of a Maker Stream based on your costs or 
+preference.
+Target Maker Stream Fill 
+Type
+Select Sweepable or Full Amount. See Reference Maker Stream Fill Type.
+Target Maker Streams Select the Target Maker Streams for this report. For Bid and Ask Skew, 
+see Reference Maker Streams.
+Supported Taker Flows Select one or more classifications of Taker Flows to include in this report.
+Minimum Taker Flow 
+Conviction to Measure
+Select the minimum Taker Flow conviction to include in your report.
+Note: This field selects the minimum (equal to and greater than) 
+conviction. Selecting Medium includes Medium, High, and Very High 
+convictions. Selecting More Info Needed includes all convictions.
+4. Click Generate Report.
+Result: Your Maker Pool Replay Report generates. Click the link on the following page to view the Maker 
+Pool Replay Results dashboard.
+
+4
+oneZero | Maker Pool Replay Quick Reference Guide
+©  2022 oneZero Financial Systems. All rights reserved. This document is confidential and 
+proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+Maker Pool Replay Results Dashboard
+Once you’ve run a Maker Pool Replay report, the Maker Pool Replay Results Dashboard opens. This 
+dashboard breaks down your configured Replay report into a number of useful charts and graphs comparing 
+the performance of your Reference and Target Maker Streams, as well as the real-world results from the 
+oneZero Hub.
+Chart and Description
+1. Price Differential Summary
+A high-level overview of the PnL difference 
+between your Reference and Target Maker 
+Streams.
+2. Maker Stream Market Share
+The percentage of market share for each 
+Maker Stream.
+3. Trade Level Distribution
+The percentage of each Hub classification 
+in the real-world Maker Streams.
+4. Maker Stream Volume
+A breakdown of each Maker Stream by 
+Symbol and volume.
+5. Maker Stream Trade Session
+A breakdown of each Maker Stream by 
+Trade Session.
+6. Maker Stream Classifications
+A breakdown of each Maker Stream by Hub 
+Classification.
+7. Original Maker Streams
+An overview of the real-world execution 
+data of your selected Maker Streams, 
+showing you what actually happened with 
+these trades.
+8. Trade Price Differential
+A more granular breakdown comparison of 
+your Maker Streams.
+
+5
+oneZero | Maker Pool Replay Quick Reference Guide
+©  2022 oneZero Financial Systems. All rights reserved. This document is confidential and 
+proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+Use Case 1 | Comparing Maker Pools
+You are considering adding a new Maker Stream to your existing Maker Pool configuration. Using Maker Pool 
+Replay, you can analyze the impact this addition would have on your PnL without making the change in your 
+real-world Hub.
+Explanation: You configure the Maker Pool Replay  
+GUI as it’s configured in the image to the right. You’ve 
+included all Trading Sessions and Taker Flows, selected 
+the symbols you want to include in your report, and 
+chosen Previous Month as the time period for the data.
+In this example, your Reference Maker Stream, Maker 
+Pool 2, is your current Hub liquidity configuration. Your 
+Target Maker Streams include Maker Pool 2 and a new 
+stream, Maker Stream 3.
+Result: Your Maker Pool Replay Results dashboard 
+breaks down and compares your current liquidity 
+configuration, or Reference Maker Streams, with your 
+proposed new combination, or Target Maker Streams. 
+You find that the addition of Maker Stream 3 improves 
+your PnL, so you decide to add it to Maker Pool 2 in 
+your selected Hub instance.
+Note: If you found that your PnL was worse with the 
+addition of the new Maker Stream, you can refrain from 
+adding it to Maker Pool 2, without a negative impact to 
+your real liquidity pool.
+ARMS Homepage | Data Source Maker Pool Replay Generation
+
+6
+oneZero | Maker Pool Replay Quick Reference Guide
+©  2022 oneZero Financial Systems. All rights reserved. 
+This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+www.onezero.com | sales@onezero.com
+Use Case 2 | Comparing Makers by Trade Session
+You currently have your liquidity providers grouped in Maker Pools regardless of the trade session. You 
+decide to run a Maker Pool Replay report and focus on the Trade Session chart, to see if any of your Maker 
+Streams or Liquidity Providers are better suited for certain Trade Sessions.
+Explanation: You run a Maker Pool Replay report comparing 
+your current Maker Pool 1 with a new setup consisting of 
+Maker Pool 1 and a new Liquidity Provider, through Maker 
+Stream 2. Both provide liquidity 24 hours a day, through all 
+Trade Sessions. You choose to filter on three symbols, AUD/
+JPY, AUD/NZD, and NZD/JPY. While scrolling through the 
+Maker Pool Replay Results dashboard, you stop at the Maker 
+Streams by Trade Session charts.
+ Data Source Maker Pool Replay Generation
+You compare the charts, and notice that overall, your current Maker Pool 1 generally outperforms the new 
+LP Maker Stream 2. However, in the Pacific trade session, you notice that Maker Stream 2 actually equals or 
+outperforms Maker Pool 1 on AUD/JPY and AUD/NZD:
+Reference Maker Streams | Trade Sessions Target Maker Streams | Trade Sessions
+Result: The ratio of trades and volume between Maker Pool 1 and Maker Stream 2, while normally at least 
+2:1, is significantly closer to 1:1 on AUD/JPY and AUD/NZD in the Pacific trade session. You decide that you’d 
+benefit from adding the new LP , Maker Stream 2, to your liquidity configuration on AUD/JPY and AUD/NZD 
+during the hours of the Pacific trade session. 

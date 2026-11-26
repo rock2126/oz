@@ -1,0 +1,45 @@
+Reporting 8.10 Release Notes
+June 2026
+Release Summary
+
+
+The Reporting 8.10 release introduces microsecond precision for DNA file names, along with other miscellaneous fixes and improvements.
+
+Release Details
+
+
+Microsecond Precision in DNA File Names
+
+NEW | To improve file uniqueness and prevent potential filename collisions, oneZero is adding microsecond precision to timestamps used in DNA file names and/or object key paths. This change is intended to ensure that files generated within the same second remain uniquely identifiable.
+
+This update may affect automated processes that depend on the current filename or key-path format, including file-matching patterns, parsers, ingestion jobs, archive rules, or downstream reconciliation workflows.
+
+The change may apply to the following DNA-delivered file types, where applicable to your service:
+
+Trades files
+
+No change is expected to the file contents as part of this update; however, review any integrations that rely on filename or key-path timestamp formatting.
+
+Action required:
+Please ensure your ingestion and monitoring processes can accept timestamps with microsecond precision in DNA filenames and object keys.
+
+This change will be incorporated into new Hub releases on or after Friday July 10th.
+
+Example:
+
+Current format:
+20260527-12'26'07_to_20260527-12'26'24_Trades_v30.csv
+
+New format:
+20260527-12'26'07'026967_to_20260527-12'26'24'305658_Trades_v30.csv
+
+
+Other Release Notes
+
+IMPROVED | Improved visual consistency on the Trade Statistics dashboard.
+
+UPDATED | Updated filters on the Maker Pool Details dashboard to improve usability.
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

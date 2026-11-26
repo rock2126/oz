@@ -1,0 +1,178 @@
+ 
+    
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Data Source DNA 
+OZ Markout File 
+Specification 
+ 
+Confidential and Proprietary 
+All information contained in this document is proprietary information of oneZero Financial Systems LLC and 
+should only be distributed, shared or otherwise made available to customers and partners of oneZero 
+Financial Systems under an existing NDA agreement. 
+ 
+ 
+ 
+
+
+1 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+Revision History 
+ 
+ 
+OZ Markout File 
+Version 
+Change Description 
+v1 Spec created. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+2 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+Description 
+The OZ Markout file provides market impact data for each symbol in your Hub. 
+ 
+S3 Data Delivery 
+The data for each symbol is broken into hourly Intraday market impact snapshots, which are then loaded into the 
+S3 bucket.  
+ 
+Note: Any trades that occur at or after 22:00 are put into an InterDay file. This file exists because Data Source 
+may not have all the quotes required to process the MI time slices. The file is replaced with a complete one the 
+next day, when Data Source is able to fill in the timespans. 
+ 
+Market Impact (MI) 
+• The MI for a single trade is the short-term P&L of that trade, using a market data mid-point at various points 
+in time: 
+o The inception of the trade (t = 0) 
+o Future points in time from the inception (t = 500ms, or t = 30s)  
+o Points in time before the trade, usually right before it occurs (t = -250ms) 
+ 
+Note: The market impact is displayed from the trader’s perspective. This means that market impact is negative. 
+ 
+ 
+Calculations 
+     Market Impact in Price Space:  
+• Buy: Mid Price – Trade Price 
+• Sell: Trade Price – Mid Price 
+o If no mid price is available, market impact is recorded as null. 
+ 
+Market Impact in USD = (Market Impact in Price Space x 1,000,000) / Mid Price 
+Note: While this is called USD, it is just the basis point move. 
+ 
+Mid Price = (Bid Price + Ask Price) / 2  
+• The Bid and Ask prices used in this calculation come from the risk maker pool for each symbol. The prices from that 
+maker pool are aggregated using Advanced Aggregation. 
+ 
+Trade Price = Taker Executed Price. If Taker Executed Price = 0, Trade Price = Matched Price of the maker order.  
+• Trade time is the executed time of the maker order. All other times are based on this trade time (T = 0).  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+3 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+Schema 
+ 
+Field Description 
+trade_id   The id of the trade. 
+trade_time The time at which the trade is executed. 
+core_symbol The core symbol that is traded. 
+mi_maas_ The markout at the time specified. 
+Examples: 
+mi_maas_neg_10: The markout 10 seconds before the trade, or -10. 
+mi_maas_500_ms: The markout 500ms after the trade. 
+mi_maas_40: The markout 40 seconds after the trade. 
+mi_maas_usd_ The markout in USD at the time specified. 
+Examples: 
+mi_maas_usd_neg_10: The markout 10 seconds before the trade, or -10, in 
+USD. 
+mi_maas_usd_500_ms: The markout 500ms after the trade in USD. 
+mi_maas_usd_40: The markout 40 seconds after the trade in USD. 
+
+4 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary  
+Sample Values (truncated) 
+trade_id 1234567890 
+trade_time 1/1/2025 09:09:37 
+core_symbol EUR/USD 
+mi_maas_neg_20 -0.000295 
+mi_maas_neg_500ms -0.000295 
+mi_maas_0 -0.000295 
+mi_maas_1 -0.000295 
+mi_maas_300 -0.00031 
+mi_maas_2700 -0.000435 
+mi_maas_usd_neg_20 -250.874872968 
+mi_maas_usd_neg_500ms -250.874872968 
+mi_maas_usd_0 -250.874872968 
+mi_maas_usd_1   -250.874872968 
+mi_maas_usd_300   -263.634585456 
+mi_maas_usd_2700   -369.978184045 
+ 
+ 

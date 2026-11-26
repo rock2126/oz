@@ -1,0 +1,32 @@
+# Use Case | Using Settings Scheduler during a News Event
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Settings_Scheduler/SettingsScheduler_UseCase2.htm
+
+Use Case | Using Settings Scheduler during a News Event
+
+During major news events markets can become less stable. For example, when the Federal Reserve of the United States announces a change in interest rates, currency prices may have increased volatility. In this case, the US Dollar will likely strengthen or weaken quickly against other currencies during a relatively short period of time. When there is market volatility, your risk is greater.
+
+You can use Settings Scheduler to schedule settings changes around upcoming events in order to manage your risk.
+
+Example:
+
+You want to be able to manage your risk during major news events by sending all new trade requests to your Makers. You create a profile in your Order Routing Mappings called All to Hedge, which uses an Order Routing Profile that sends all incoming trade requests out to the market (via hedging).
+
+Around 2 minutes prior to when the Federal Reserve is scheduled to make an announcement, you schedule the All to Hedge profile in the Scheduled Settings. The profile is in effect from 1:58 PM to 4:00 PM when your trading day ends and the market closes in New York.
+
+Explanation:
+
+Rumors abound that the Federal Reserve of the United States is planning rate change on their key interest rate. An announcement is scheduled for 2:00 PM EST.
+
+At 1:58 PM the Trade Execution Mappings profile All to Hedge is enabled automatically by the Settings Scheduler.
+
+At 1:59 PM, market prices are spiking. The US Dollar is strengthening quickly against all other currencies, especially less liquid currencies, e.g. NZD/USD.
+
+At 2:00 PM, there is an announcement from the Federal Reserve that their key interest rate is being raised 1/4 point. The market settles briefly before volatility resumes, with prices spiking and dropping quickly.
+
+Between 1:59 PM and 2:38 PM, the US Dollar rises 34 points against the GBP.
+
+At 4:00 PM, the All to Hedge profile is disabled automatically by the Settings Scheduler and your Default profile is reapplied. The market in New York closes.
+
+Result:
+
+By scheduling your Hub settings to send all of your incoming trade requests out to the market during the period around the news event, you have avoided taking on the risk until the impact of the announcement was determined. In this particular case, you would have potentially escaped large losses, especially where you were short the US Dollar.

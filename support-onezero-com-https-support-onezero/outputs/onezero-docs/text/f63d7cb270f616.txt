@@ -1,0 +1,64 @@
+# TWAP Trade Strategy Instances Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/AlgoTrading/TWAP%20Trade%20Strategy%20Instances.htm
+
+TWAP Trade Strategy Instances Settings
+
+A time-weighted average price (TWAP) strategy divides large orders into a configured number of slices and submits the smaller "sliced" trades to market over a configured duration of time. This strategy can be used to execute large orders without significantly affecting the market price.
+
+The strategies set up in this section are available as default order strategies in the New Order window.
+
+Setting Description
+
+Instance Name A unique name for this instance of the TWAP strategy. Note: The name entered in this field can be selected as an Order Type in the New Order window.
+
+A unique name for this instance of the TWAP strategy.
+
+Note: The name entered in this field can be selected as an Order Type in the New Order window.
+
+Display Name Sets an optional display name for this TWAP strategy instance that appears in the Order Type dropdown of the New Order window. If blank, the Instance Name is shown instead. Note: If multiple instances share the same Display Name, the UI shows the Instance Name to distinguish duplicates.
+
+Sets an optional display name for this TWAP strategy instance that appears in the Order Type dropdown of the New Order window. If blank, the Instance Name is shown instead.
+
+Note: If multiple instances share the same Display Name, the UI shows the Instance Name to distinguish duplicates.
+
+Behavior if Not Completed If an order submitted using this strategy instance is not filled before the Timeout value, the option selected here determines whether the order is canceled or the remainder is filled. Options: Cancel: If the Timeout value is reached, all unfilled pending orders are canceled. Fill Remainder: If the Timeout value is reached, the Hub walks the book and submits a market order for the value of the unfilled pending orders.
+
+If an order submitted using this strategy instance is not filled before the Timeout value, the option selected here determines whether the order is canceled or the remainder is filled.
+
+Options:
+
+Cancel: If the Timeout value is reached, all unfilled pending orders are canceled.
+
+Fill Remainder: If the Timeout value is reached, the Hub walks the book and submits a market order for the value of the unfilled pending orders.
+
+Timeout Determines the maximum amount of time that orders submitted via this strategy instance can remain pending without a fill.
+
+Num Slice Determines how many smaller orders the original order is broken into. Notes: For each strategy instance, you can set either Number of Slices or Size of a Slice. Entering a number here removes any value entered in Size of a Slice. Any TWAP order with Number of Slices set to 1 is rejected by the Hub.
+
+Determines how many smaller orders the original order is broken into.
+
+Notes:
+
+For each strategy instance, you can set either Number of Slices or Size of a Slice. Entering a number here removes any value entered in Size of a Slice.
+
+For each strategy instance, you can set either Number of Slices or Size of a Slice. Entering a number here removes any value entered in Size of a Slice.
+
+Any TWAP order with Number of Slices set to 1 is rejected by the Hub.
+
+Any TWAP order with Number of Slices set to 1 is rejected by the Hub.
+
+Slice Size Determines the order volume for each slice that the original order is broken into. Notes: For each strategy instance, you can set either Size of a Slice or Number of Slices. Entering a number here removes any value entered in Number of Slices. Any TWAP Order with Size of a Slice set to a value greater than the notional amount of the order is rejected by the Hub.
+
+Determines the order volume for each slice that the original order is broken into.
+
+Notes:
+
+For each strategy instance, you can set either Size of a Slice or Number of Slices. Entering a number here removes any value entered in Number of Slices.
+
+For each strategy instance, you can set either Size of a Slice or Number of Slices. Entering a number here removes any value entered in Number of Slices.
+
+Any TWAP Order with Size of a Slice set to a value greater than the notional amount of the order is rejected by the Hub.
+
+Any TWAP Order with Size of a Slice set to a value greater than the notional amount of the order is rejected by the Hub.
+
+Duration Sets the interval of time over which sliced orders are sent to market.

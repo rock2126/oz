@@ -1,0 +1,112 @@
+Hub 10.15.0 Release Notes
+May 2026
+Release Summary
+
+
+The oneZero 10.15.0 release introduces Order Attributes, the LMAX Perp Futures Maker Adapter, a Checks panel in the RFQ Stream Watch tile, and a new Spot Quote Monitor tile in the Hub. It also includes feature enhancements, updates, and miscellaneous bug fixes.
+
+Release Details
+
+
+NEW | Added a new Order Attributes feature that associates internal attributes with orders for reporting and analysis purposes. Administrators define customized attributes and assign them per Taker Entity or Broker Entity. Hub users can then select these attributes when placing an order on the trade montages.
+
+NEW | Added a new Spot Quote Monitor tile that displays top-of-book bid and ask rates from configured makers across all FX spot symbols in a grid layout.
+
+NEW | Added a new Trades Preserves Original Taker Login setting to the Pricing Algo Taker Adapter settings, allowing the original taker login to be passed through the trade lifecycle to improve client-level reporting and order routing.
+
+NEW | MarginPlus End-of-Day data is now captured for extraction.
+
+NEW | Added a new Checks panel to the RFQ Stream Watch window that shows the status for pricing, credit check, and DI rules, as well as any DI Rule Details.
+
+NEW | Added a new LMAX Perp Futures Maker Adapter.
+
+NEW | Added Forwards and NDFs support to the BAML Maker Adapter.
+
+ 
+
+Updates & Improvements
+
+UPDATED | Updated Local Entities to be ordered based on a user-defined sequence instead of a numerical UUID. 
+
+UPDATED | Updated the Hub holiday calendar to accommodate the latest updates as of 2026-05-20 from Copp-Clark.
+
+UPDATED | Spread multiplier is now displayed in the RFQ Pricing Diagnostic Info tile for instruments with relevant spread configurations.
+
+UPDATED | Updated Hub behavior so that external algo trade strategies can be placed without any parameters.
+
+UPDATED | Spread multipliers can now be set for each currency pair, tenor, and amount priced using the ESP to RFQ pricer. 
+
+UPDATED | MarginPlus conversion rates are captured and stored when a ticket is opened and again when it is closed.
+
+IMPROVED | Made various improvements to the Order Log tile to enhance legibility and overall display.
+
+IMPROVED | MarginPlus accounts now include an identifier to link the account to external system accounts.
+
+IMPROVED | Updated MarginPlus-related API documentation to improve usability.
+IMPORTANT: After upgrade, critical API functionality may be impacted. Old paths may return a 301 redirect to the new paths. We recommend updating API endpoints to the new paths.
+
+ 
+
+Fixes
+
+FIXED | Fixed an issue with Synchronous Hedge that caused the initial taker trade to be cancelled instead of receiving a partial fill.
+
+FIXED | Fixed a spread betting issue that caused the Hub to round with volume decimal places instead of the decimal places of the underlying symbol.
+
+FIXED | Fixed an issue that could prevent read-only Margin Users from accessing the Hub UI under isolated circumstances.
+
+FIXED | Fixed an issue that could prevent the Hub from correctly validating settings against local entities.
+
+FIXED | Fixed an issue that prevented custom dashboards from being saved.
+
+FIXED | Removed external algo strategies from the Risk ESP montage’s New Order window.
+
+FIXED | Added new logging messages to improve investigations for risk alerts due to exposure conversion errors.
+
+FIXED | Resolved an issue in the Portfolio tile that could prevent the market rate value from displaying correctly in the Asset tab.
+
+FIXED | Fixed a display issue with the Add Tile menu that caused misalignment in small browser sizes.
+
+FIXED | Fixed a Hub stability issue caused by repeated last price quote messages being sent between multiple Hubs.
+
+FIXED | Fixed an issue that could cause inconsistent Maker comments for filled orders in ARMS.
+
+FIXED | Fixed a Stream Watch issue that prevented some makers from displaying in the third row of the Makers status panel.
+
+FIXED | Fixed an issue that prevented requested rates from being shown in the Order Log for rejected swap trades.
+
+ 
+
+What's new in this release?
+
+
+NEW | Order Attributes feature
+
+NEW | Spot Quote Monitor tile
+
+NEW | Pricing Algo Taker Adapter setting
+
+NEW | Checks panel to the RFQ Stream Watch window
+
+NEW | LMAX Perp Futures Maker Adapter
+
+NEW | Forwards and NDFs support
+
+Related Hotfixes
+
+Hub 10.15.12 Release Notes - August 2026
+Hub 10.15.11 Release Notes - August 2026
+Hub 10.15.10 Release Notes - July 2026
+Hub 10.15.9 Release Notes - July 2026
+Hub 10.15.8 Release Notes - July 2026
+Hub 10.15.7 Release Notes - July 2026
+Hub 10.15.6 Release Notes - July 2026
+Hub 10.15.5 Release Notes - June 2026
+Hub 10.15.4 Release Notes - June 2026
+Hub 10.15.3 Release Notes - June 2026
+Hub 10.15.2 Release Notes - June 2026
+Hub 10.15.1 Release Notes - May 2026
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

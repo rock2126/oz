@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>How does Target Spread work?</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>How does Target Spread work?</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Target_Spread_8_7/TargetSpread_TargetSpread_how.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Target_Spread_8_7/TargetSpread_TargetSpread_how.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor938"></a>How does Target Spread work?</h1>
+                                        <p><a name="kanchor939"></a><a name="kanchor940"></a>Let’s calculate quotes with just Target Spread applied using the following settings. Here, if the market spread for the Taker Stream is less than or equal to 10, Liquidity Hub adjusts the outgoing price to maintain a consistent spread of 2. If the spread is 11 or over, the Hub takes the quote, adds in the configured core spread, and adjusts the outgoing price.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1"><a name="kanchor941"></a>Core Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Symbol Group</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header1"><a name="kanchor942"></a><a name="kanchor943"></a>Bid Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1"><a name="kanchor944"></a><a name="kanchor945"></a>Ask Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Target Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header1">Initial Target Spread Theshold</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Type</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1"><a name="kanchor946"></a>Maker Pool</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">*</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">PacRim</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1">-5</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">5</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1">10</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1"><a name="kanchor947"></a>Failover</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">MPool-1</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>As illustrated in the tables below, the first three layers of the market quotes have a spread less than or equal to 10; therefore, the outgoing prices are adjusted to have a consistent spread of 2. The last layer, however, exceeds the Initial Target Spread Threshold of 10 and has the configured core spread applied to the outgoing price.</p>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/Booklets/Target%20Spread%208.7/TargetSpread_tables_800x376.png">
+                                        </p>
+                                    </div>
+                                    </article></html>

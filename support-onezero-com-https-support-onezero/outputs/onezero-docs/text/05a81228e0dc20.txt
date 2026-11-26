@@ -1,0 +1,66 @@
+# Order Rate Throttling Controls
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/BehaviorControls/Behavior_Controls_Order_Rate_Throt.htm
+
+Order Rate Throttling Controls
+
+Use the Order Rate Throttling Controls to set a threshold for how many trades per second are allowed into the Hub. You can set up rules that set order rate throttling limits based on the type of order and time in force, as well as the Classification ID for incoming orders.
+
+Setting Description
+
+ClassificationID The Classification ID for the incoming order this rule applies to. Classification IDs are configured in the Hub App settings, where this identifier can encompass specific Takers, Taker Logins, and Taker Groups.
+
+Order Type The type of order this rule applies to. Options: AnyMarketLimitPreviously QuotedStop LimitPeg Limit
+
+Options:
+
+Any
+
+Market
+
+Limit
+
+Previously Quoted
+
+Stop Limit
+
+Peg Limit
+
+Time in Force The type of time in force attributes an order must have for this rule to apply to it. Options: Any GTC IOC FOK
+
+The type of time in force attributes an order must have for this rule to apply to it.
+
+Options:
+
+Any
+
+GTC
+
+IOC
+
+FOK
+
+Max Orders Over Duration The maximum number of orders allowed over a specified duration. If this limit is exceeded, orders are rejected. Example: Max Orders Over Duration is set to 5 and Duration is set to 2 seconds. If more than 5 orders that match this rule occur over a 2 second period, new incoming orders are rejected until less than 5 occur over the previous 2 second period. Notes: This setting is available in versions 8.7+. This limit applies only to orders that match this rule.
+
+The maximum number of orders allowed over a specified duration. If this limit is exceeded, orders are rejected.
+
+Example: Max Orders Over Duration is set to 5 and Duration is set to 2 seconds. If more than 5 orders that match this rule occur over a 2 second period, new incoming orders are rejected until less than 5 occur over the previous 2 second period.
+
+Notes:
+
+This setting is available in versions 8.7+.
+
+This limit applies only to orders that match this rule.
+
+Duration The period of time over which the maximum number of orders is limited. Note: This setting is available in versions 8.7+.
+
+The period of time over which the maximum number of orders is limited.
+
+Rate Limiting Threshold The maximum number of orders per second allowed, when orders match (have the same requested price and volume) and are from the same Taker. If the limit is exceeded, subsequent orders during the given time period are rejected. Note: This setting is deprecated in versions 8.7+.
+
+The maximum number of orders per second allowed, when orders match (have the same requested price and volume) and are from the same Taker.
+
+If the limit is exceeded, subsequent orders during the given time period are rejected.
+
+Note: This setting is deprecated in versions 8.7+.
+
+Enabled If enabled, the rule is enabled.

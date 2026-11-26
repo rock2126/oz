@@ -1,0 +1,168 @@
+# Limit Level Controls
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/BehaviorControls/Behavior_Controls_Limit_Levels.htm
+
+Limit Level Controls
+
+Use limit levels to restrict how far outside the market a Taker order is allowed to be. You can create rules that apply Limit Level Controls to orders based on Classification ID, order type, symbol and symbol group, tenor range, and volume range. A Limit Level rule places a limit on the allowed difference between an order's requested price and the top-of-book rate. This limit can be configured based on points or as a percentage of difference.
+
+Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.
+
+Note: Limit level control behavior may differ depending on the instrument (e.g. swaps).
+
+Setting Description
+
+Classification ID The Classification ID for the incoming order this rule applies to. Classification IDs are configured in the Hub App settings, where this identifier can encompass specific Takers, Taker Logins, and Taker Groups.
+
+Order Type The type of order this rule applies to. Options: Any Market Limit Previously Quoted Stop Limit Peg Limit
+
+The type of order this rule applies to.
+
+Options:
+
+Any
+
+Market
+
+Limit
+
+Previously Quoted
+
+Stop Limit
+
+Peg Limit
+
+Maker Symbol The symbol this rule applies to, formatted with an identifier recognized by Makers.Examples:regex[<expr>]*<value>
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Symbol Group Path The Symbol Group Path that this rule applies to.Examples:* = matches all groups and sub-groupsFOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groupsFOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Minimum Tenor Range Sets the minimum tenor of the tenor range that this rule applies to. Notes: All tenors available in the Hub are included in the dropdown menu, except for IMM dates. Both Minimum Tenor and Maximum Tenor must be set to the same type of value (wildcard * or a non-wildcard tenor value) for any single rule.
+
+Sets the minimum tenor of the tenor range that this rule applies to.
+
+Notes:
+
+All tenors available in the Hub are included in the dropdown menu, except for IMM dates.
+
+All tenors available in the Hub are included in the dropdown menu, except for IMM dates.
+
+Both Minimum Tenor and Maximum Tenor must be set to the same type of value (wildcard * or a non-wildcard tenor value) for any single rule.
+
+Both Minimum Tenor and Maximum Tenor must be set to the same type of value (wildcard * or a non-wildcard tenor value) for any single rule.
+
+Minimum Tenor Inclusive If enabled, the classification rule applies to orders with tenors selected in Minimum Tenor Range or longer. If disabled, the classification rule only applies to orders with tenors longer than the Minimum Tenor Range.
+
+If enabled, the classification rule applies to orders with tenors selected in Minimum Tenor Range or longer.
+
+If disabled, the classification rule only applies to orders with tenors longer than the Minimum Tenor Range.
+
+Maximum Tenor Range Sets the maximum tenor of the tenor range that this rule applies to. Notes: All tenors available in the Hub are included in the dropdown menu, except for IMM dates. Both Minimum Tenor and Maximum Tenor must be set to the same type of value (wildcard * or a non-wildcard tenor value) for any single rule.
+
+Sets the maximum tenor of the tenor range that this rule applies to.
+
+Notes:
+
+All tenors available in the Hub are included in the dropdown menu, except for IMM dates.
+
+All tenors available in the Hub are included in the dropdown menu, except for IMM dates.
+
+Both Minimum Tenor and Maximum Tenor must be set to the same type of value (wildcard * or a non-wildcard tenor value) for any single rule.
+
+Both Minimum Tenor and Maximum Tenor must be set to the same type of value (wildcard * or a non-wildcard tenor value) for any single rule.
+
+Maximum Tenor Inclusive If enabled, the classification rule applies to orders with tenors selected in the Maximum Tenor Range or shorter. If disabled, the classification rule only applies to orders with tenors shorter than the Maximum Tenor Range.
+
+If enabled, the classification rule applies to orders with tenors selected in the Maximum Tenor Range or shorter.
+
+If disabled, the classification rule only applies to orders with tenors shorter than the Maximum Tenor Range.
+
+Min Volume Sets the minimum volume allowed for this rule. Notes: Either Min Volume or Max Volume must be set. If this value is left blank, there is no lower volume boundary on allowed orders. Volume is checked against the base quantity of an order. Any orders using term currency are converted to base currency before being checked against Min Volume.
+
+Sets the minimum volume allowed for this rule.
+
+Notes:
+
+Either Min Volume or Max Volume must be set.
+
+If this value is left blank, there is no lower volume boundary on allowed orders.
+
+Volume is checked against the base quantity of an order. Any orders using term currency are converted to base currency before being checked against Min Volume.
+
+Volume is checked against the base quantity of an order. Any orders using term currency are converted to base currency before being checked against Min Volume.
+
+Max Volume Sets the maximum volume allowed for this rule. Note: Either Min Volume or Max Volume must be set. If this value is left blank, there is no upper volume boundary on allowed orders. The rule applies to orders with any volume less than or equal to the value set here. Volume is checked against the base quantity of an order. Any orders using term currency are converted to base currency before being checked against Max Volume.
+
+Sets the maximum volume allowed for this rule.
+
+Note:
+
+Either Min Volume or Max Volume must be set.
+
+If this value is left blank, there is no upper volume boundary on allowed orders.
+
+The rule applies to orders with any volume less than or equal to the value set here.
+
+The rule applies to orders with any volume less than or equal to the value set here.
+
+Volume is checked against the base quantity of an order. Any orders using term currency are converted to base currency before being checked against Max Volume.
+
+Volume is checked against the base quantity of an order. Any orders using term currency are converted to base currency before being checked against Max Volume.
+
+Limit Level Style Determines the metric for how the Limit Level is compared to the estimated top-of-book price.Options:PointsPercentage
+
+Options:
+
+Points
+
+Percentage
+
+Limit Level Value The allowed gap by which the requested price can differ from the estimated top-of-book price. The gap is measured by either percentage or points depending on the Limit Level Style field. Note: Limit Level Value is supported in the Hub until version 10.1. After version 10.1, Limit Level Value is replaced by the Max Positive Value and Max Negative Value settings.
+
+The allowed gap by which the requested price can differ from the estimated top-of-book price. The gap is measured by either percentage or points depending on the Limit Level Style field.
+
+Note: Limit Level Value is supported in the Hub until version 10.1. After version 10.1, Limit Level Value is replaced by the Max Positive Value and Max Negative Value settings.
+
+Max Positive Value Sets an allowed gap by which the requested price can be greater than the top-of-book price. Notes: The gap is measured by either percentage or points depending on the Limit Level Style field. The value set here must be greater than or equal to zero.
+
+Sets an allowed gap by which the requested price can be greater than the top-of-book price.
+
+Notes:
+
+The gap is measured by either percentage or points depending on the Limit Level Style field.
+
+The gap is measured by either percentage or points depending on the Limit Level Style field.
+
+The value set here must be greater than or equal to zero.
+
+The value set here must be greater than or equal to zero.
+
+Max Negative Value Sets an allowed gap by which the requested price can be less than the top-of-book price. Notes: The gap is measured by either percentage or points depending on the Limit Level Style field. The value set here must be greater than or equal to zero.
+
+Sets an allowed gap by which the requested price can be less than the top-of-book price.
+
+Notes:
+
+The gap is measured by either percentage or points depending on the Limit Level Style field.
+
+The gap is measured by either percentage or points depending on the Limit Level Style field.
+
+The value set here must be greater than or equal to zero.
+
+The value set here must be greater than or equal to zero.
+
+Enabled If selected, the rule is enabled.

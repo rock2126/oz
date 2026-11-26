@@ -1,0 +1,74 @@
+# Conversion Rate Profiles
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/MarginAccountsSettings/MarginAccts_ConvRateProfiles.htm
+
+Conversion Rate Profiles
+
+Conversion Rate Profiles control setting related to markup on margin currency conversions. You can create and apply these profiles to individual margin accounts created in Entity Accounts and Taker Login Accounts.
+
+Note: The rate used on currency conversions is the risk management rate, which is the best price on the Hub at the time of the cash sweep. These markups are applied the risk management rate in order to convert P&L in the cash sweep.
+
+Setting Description
+
+Setting
+
+Description
+
+Name A unique name for the profile.
+
+Name
+
+A unique name for the profile.
+
+Row-Level Settings
+
+For each Conversion Rate Profile, configure the following settings in the Items table.
+
+Setting Description
+
+Setting
+
+Description
+
+Core Symbol The core symbol to which this rule applies. Examples: regex[<expr>] * <value>
+
+Core Symbol
+
+The core symbol to which this rule applies.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Symbol Group Path The Symbol Group Path that the rule applies to. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path that the rule applies to.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Markup Points The markup value for this rule in points. This amount is applied when the corresponding symbol (or group of symbols) uses a cross-currency pair to convert balances to the account currency. The markup value is applied when converting: Settled P&L Commissions, when the commission currency is different from the account currency Swap charged, when the swap mode is Ledger Example: If the Core Symbol is set to EUR/USD, the markup value entered here is applied when converting EUR to the USD account balance.
+
+Markup Points
+
+The markup value for this rule in points. This amount is applied when the corresponding symbol (or group of symbols) uses a cross-currency pair to convert balances to the account currency.
+
+The markup value is applied when converting:
+
+Settled P&L
+
+Commissions, when the commission currency is different from the account currency
+
+Swap charged, when the swap mode is Ledger
+
+Example: If the Core Symbol is set to EUR/USD, the markup value entered here is applied when converting EUR to the USD account balance.

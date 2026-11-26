@@ -1,0 +1,116 @@
+Hub 10.17.0 Release Notes
+August 2026
+Release Summary
+
+
+The oneZero 10.17.0 release introduces Layered Systematic Hedging, allowing you to configure multiple hedge strategies across different notional ranges for a portfolio’s position or currency-level exposure. It also adds support for new multi-leg FX instrument types, enhancements to Spot Rate Manager, new RFQ Maker Adapters, and additional usability improvements and bug fixes throughout the Hub. 
+
+Release Details
+
+
+NEW | The new Layered Systematic Hedging feature allows Hub users to configure multiple hedge strategies across different notional ranges for a portfolio’s position or currency-level exposure. Users can define strategy ranges that become more aggressive as exposure increases, configure whether each strategy targets a specific notional level or fully offsets the exposure, and control whether strategies run together or replace one another. The Portfolio tile now shows hedge strategy status and progress, allowing users to keep track of hedge strategy status and drill down into configured hedge layers for a symbol or currency. This is a licensed feature, contact oneZero support for more information. 
+
+NEW | Added a new Layered tab to the Portfolio tile to view and manage positions subject to the new layered systematic hedge feature. This is a licensed feature. Contact oneZero support for more information.
+
+NEW | Added a new Exclusive Event Group setting to the Spot Rate Manager Settings. When enabled, you can configure a single event group on the SRM tile.
+
+NEW | Updated the Spot Rate Manager tile with a Clear Override button for rows with an active manual override, allowing you to remove the manual event and restore the scheduled event for the symbol.
+
+NEW | Added a new setting, Is Inverted, to Asset Settings. When enabled on an FX asset, the asset is treated as the inverted representation of a currency pair, which allows the Hub to identify it from the normalized pair when both pairs are configured.
+
+NEW | Added two new settings, Order Type and Time-In-Force, to the Taker Order Depletion Pool Rules.
+
+NEW | Added a tooltip to the Hub connectivity indicator that shows when the Hub is connected but still starting up and not yet ready to serve requests.
+
+NEW | Added an Active Events column to the Spot Rate Manager tile, showing which scheduled events are currently active for each symbol.
+
+NEW | Added Taker Color as an optional Order Routing condition, allowing MT4 and MT5 account Color values to be used for routing orders.
+
+NEW | Added support for Forwards and NDFs to the Citi ESP Maker Adapter.
+
+NEW | Added support for forwards and NDFs to the SCB Maker Adapter.
+
+NEW | Added support for the Deutsche Bank Autobahn FX Algos Maker Adapter, enabling the Hub to submit supported Deutsche Bank FX algo orders.
+
+NEW | Added the Barclays RFQ Maker Adapter.
+
+NEW | Added a new Citi RFQ Maker Adapter.
+
+NEW | Updated RFQ Notional Range Profiles to support greater decimal precision for Basis Points markup.
+
+ 
+
+Updates & Improvements
+
+UPDATED | Updated the Dealer Intervention UI to highlight the executed side of the market after an order has completed, making it easier to see whether the client hit the bid or lifted the ask. The UI also now displays a rejection message for failed intervention requests, ensuring no misleading success status is shown. 
+
+UPDATED | Added a Reference Currency field to Order Routing Mappings. When set, the Hub converts order volume to the selected currency before evaluating the mapping’s Minimum Order Quantity and Maximum Order Quantity checks.
+
+UPDATED | Updated the OZFIX Maker Adapter so that algo strategy orders use the submitted order type and time-in-force values instead of settings-based Execution Method mappings.
+
+UPDATED | Updated Save to Library access to use effective administrator permissions. Users in custom groups with Entity Access Type = Administrator can now see and use the action without being explicitly mapped to WebAdmin.
+
+UPDATED | Updated the Hub holiday calendar to accommodate the latest updates as of 2026-07-27, 2026-07-28, 2026-7-30, 2026-08-07 and 2026-08-10 from Copp-Clark.
+
+UPDATED | Updated the Hub Trades file to version 32.
+
+ 
+
+Fixes
+
+FIXED | Fixed a display issue where the Price Precision Decimal Places confirmation dialog could appear unnecessarily when importing new Symbols or Instrument Definitions rows from CSV or XLSX files.
+
+FIXED | Fixed a Hub UI issue that prevented service status from updating after the service was restarted.
+
+FIXED | Fixed an issue in the RFQ Stream Watch tile that caused the tooltip message to appear twice when hovering over an RFQ row.
+
+FIXED | Fixed an issue that could cause the Position Change tile to show inconsistent buy/sell values for risk-decomposed forward trades.
+
+FIXED | Fixed an issue where the Position Change tile could aggregate non-FX positions together instead of separating them by core symbol.
+
+FIXED | Fixed an issue that prevented the Fills filter from working properly on the Order Log tile.
+
+FIXED | Fixed an issue with Order Ticket permissions that caused some settings to be incorrectly restricted by Trade Montage permissions, preventing orders from being quoted or submitted.
+
+FIXED | Fixed margin-account validation for multi-leg RFQ trades so unsupported requests are rejected with a clear margin-check failure.
+
+FIXED | Fixed an isolated issue where margin account order REST API calls could time out on certain Hubs.
+
+FIXED | Fixed an issue where MT5 could receive stale quote updates after one-sided quotes were blocked when PreventOneSidedPricing was enabled.
+
+FIXED | Fixed an issue where the MT5OmniGateway could fail to load after certain MT5 upgrades.
+
+FIXED | Fixed an issue that could cause OmniGateway to fail to connect.
+
+FIXED | Fixed an issue that could cause the oneZero MT4 Services Plugin to fail to stream information to MT Journals correctly.
+
+FIXED | Fixed an issue where the near-leg forward markup for uneven Fwd-Fwd swaps was using the far-leg tenor instead of the near-leg tenor.
+
+FIXED | Fixed an issue with NDF fixing-date calculations that could result in an incorrect fixing date being sent and the order being rejected.
+
+FIXED | Fixed an issue that caused a validation error when using a trades-only session on the EBS Markets Maker Adapter.
+
+What's new in this release?
+
+Layered Systematic Hedging
+Added a Layered tab to the Portfolio tile
+Spot Rate Manager enhancements
+Barclays RFQ Maker Adapter
+Citi RFQ Maker Adapter
+Related Hotfixes
+
+Hub 10.17.11 Release Notes - October 2026
+Hub 10.17.10 Release Notes - October 2026
+Hub 10.17.9 Release Notes - October 2026
+Hub 10.17.8 Release Notes - October 2026
+Hub 10.17.7 Release Notes - October 2026
+Hub 10.17.6 Release Notes - September 2026
+Hub 10.17.5 Release Notes - September 2026
+Hub 10.17.4 Release Notes - September 2026
+Hub 10.17.3 Release Notes - September 2026
+Hub 10.17.2 Release Notes - August 2026
+Hub 10.17.1 Release Notes - August 2026
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

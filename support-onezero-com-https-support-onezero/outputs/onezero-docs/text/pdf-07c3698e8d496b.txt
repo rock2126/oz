@@ -1,0 +1,228 @@
+Settings Scheduler
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+SettingsSchedulerFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Settings Scheduler 1
+Legal Information 2
+Table of Contents 3
+Settings Scheduler 4
+How to Configure the Settings Scheduler 5
+Use Case | Using Settings Scheduler during Market Open 9
+Use Case | Using Settings Scheduler during a News Event 10
+
+SettingsSchedulerFeatureBooklet
+Settings Scheduler 
+You can use the Settings Scheduler to schedule settings profiles to run on either a recurring day 
+and time or on recurring days and times.
+The Settings Scheduler is available for the following settings:
+ l Settings Rules l Order Routing Mappings l Single Maker Stream Quote Filters l Benchmark Quote Filters l Latent Quote Filters l Inverted Quote Filters l Quote Timeout Rules
+The Settings Scheduler consists of a view-only Settings Schedule calendar tile showing sched-
+uled events for the relevant settings, which can be added to any dashboard, and a Scheduled 
+Entries editable calendar on the Scheduled Settings page. On the Scheduled Settings page, you 
+can specify when each profile is enabled and disabled.
+-4-
+
+SettingsSchedulerFeatureBooklet
+How to Configure the Settings Scheduler
+The Settings Scheduler must be configured in three parts. To use it, you will:
+ 1. Configure additional profiles on the respective Settings page or pages.
+ 2. Schedule profiles on the Scheduled Settings page.
+ 3. Add the Settings Schedule tile to the desired Dashboard.
+Understanding Settings Scheduler Profiles
+Add profiles on the setting page for the relevant setting (e.g. schedule a Settings Rules profile via 
+Settings Rules). A group of settings with scheduling enabled must have at least one profile 
+enabled, the default profile.
+Specify when each profile is enabled and disabled on the Scheduled Settings page. Profiles with 
+overlapping times in the scheduler are allowed, but one of the profiles must be disabled.
+Default Profiles
+When there is no profile scheduled, the Default profile is used to process incoming trade 
+requests. The initial set of rules for any schedule-able settings is automatically designated as the 
+Default profile for those settings. The Default profile cannot be removed or scheduled, but can be 
+edited.
+Tips for Using Scheduled Settings Profiles
+ l Hover over the profile in the scheduler to view event information.
+ l Hover over the profile and click the close button  to delete the profile Event from the sched-
+uler. This action does not the delete the profile itself from its associated settings.
+ l Drag and drop profiles on the time-line to make quick changes to the schedule.
+Adding Profiles
+To add a new profile to the settings you would like to schedule:
+ 1. Do one of the following:
+ l Click Settings > Symbol Settings and scroll to Settings Rules.
+ l Click Settings > Warehouse and scroll to Order Routing Mappings.
+ 2. Do one of the following to add a new profile to your settings: 
+-5-
+
+SettingsSchedulerFeatureBooklet
+ l Click the copy button  to duplicate the selected profile.
+ l Click the plus icon  to add a new, blank profile.
+ 3. Click the edit button to rename the profile and then click OK.
+ 4. Make additions or changes to the settings as needed.
+ 5. Click Save & Apply Dynamic Settings.
+Result: 
+The new profile is added to the settings and can now be scheduled using the Settings Scheduler.
+Note: 
+These instructions assume that a Default Profile is already configured.
+Scheduling Profiles
+To schedule profiles:
+ 1. Click Settings > Scheduled Settings.
+ 2. Select the Time Zone from the dropdown.
+ 3. Click Day or Week for viewing the schedule.
+ 4. Tip: When Day is selected, you can scroll through the days of the week using the control 
+arrows on the left.
+ 5. Open the Event box by double-clicking in the date and time area of the row for the setting you 
+want to schedule.
+ 6. Select the Profile to be enabled from the dropdown.
+ 7. Select the Enable checkbox.
+Note: Clear the Enable checkbox to disable the profile in the scheduler.
+ 8. Type any Comments in the box.
+ 9. Add the Start and End days and times.
+ 10. Click OK.
+-6-
+
+SettingsSchedulerFeatureBooklet
+ 11. Select the Send Notifications for Scheduled Settings Transitions checkbox if you want an 
+email sent to indicate a transition in the schedule from one profile to another.
+ 12. Click Save and Apply Dynamic Settings.
+Result: 
+The selected profile for either Symbols Settings Rules or Order Routing Mappings is now sched-
+uled and will adhere to the configured settings in the Event box. During the scheduled time-
+frame, your incoming trade requests are subject to the specified profile settings.
+Notes:
+ l Profiles with overlapping times in the scheduler are allowed, but one of the profiles must be 
+disabled.
+ l Allow for one (1) second between the scheduled time and the time the profile is activated 
+by the Hub.
+Viewing the Settings Scheduler
+You may view the Settings Schedule as a read-only service tile on one or more Dashboards.
+To view the Settings Schedule:
+ 1. Select the Dashboard to which you would like to add the Settings Schedule tile.
+ 2. Click the plus button to open the services menu.
+ 3. Select Settings Schedule from the Status menu.
+Result: 
+The Settings Schedule tile is added to the selected Dashboard, and can be moved and resized 
+as needed.
+To view the Settings Schedule tile and add it to Dashboards, users must have Admin per-
+missions.
+Assigning Permissions
+To give a user permission to view the Settings Schedule:
+ 1. Go to Admin > Users and Groups.
+ 2. Click the edit button for the group you would like to give permissions to.
+ 3. In Permissions > Default Page Permissions, enable Scheduled Settings by checking the box.
+-7-
+
+SettingsSchedulerFeatureBooklet
+Understanding Profile Scheduling
+Day Settings
+Use the Day setting to schedule a settings profile to recur on each day that you indicate in the 
+Event box. For example, if you schedule Monday 8:30 AM to 9:00 AM, the specified settings pro-
+file will take effect every Monday from 8:30 AM to 9:00 AM.
+Week Settings
+Use the Week setting to schedule a settings profile to recur on the days and times you indicate in 
+the Event box. For example, if you schedule Tuesday 3:00 PM to Thursday 3:00 PM, the spe-
+cified settings profile will take effect every week from Tuesday at 3:00 PM through Thursday at 
+3:00 PM.
+Important: Allow for one (1) second from the scheduled time to the time the indicated settings pro-
+file takes effect in the Hub.
+Example: You want the Higher Spreads profile for your Settings Rules to go into effect at exactly 
+20:00:00 every Wednesday. Set the scheduled time for 19:59:59 to allow for the 1 second it 
+takes for the Hub to activate the settings profile.
+-8-
+
+SettingsSchedulerFeatureBooklet
+Use Case | Using Settings Scheduler during 
+Market Open
+Often when markets first open, there can be a period of volatility during which currency prices 
+may be less stable. During this period you want to ensure that you're managing your risk by pro-
+tecting profits and avoiding losses. This is the perfect time to use Settings Scheduler by auto-
+matically enabling a Settings Rule profile that widens your spreads to provide you with a buffer.
+Example:
+ You want to be able to manage your risk during the opening half hour of each trading day in the 
+major markets. Using the Tokyo market as an example, you create a Settings Rule profile called 
+Higher Spreads that widens the Bid and Ask spread to 10 points (5 points in each direction) for 
+all symbols. Once the market has been open for half an hour, the markets have settled, and your 
+risk has subsided, the Higher Spreads profile is disabled automatically and your Default set of 
+rules takes effect.
+Explanation:
+ 1. At 9:00 AM JST, the Japanese Tokyo market opens. The Higher Spreads profile is enabled 
+automatically by the Settings Scheduler.
+ 2. At market open, currency prices are especially volatile, most notably with the JPY strength-
+ening against the USD.
+ 3. Trades placed on the Taker Streams that use the enabled Settings Rules have higher 
+spreads applied, thus mitigating some risk and providing you with a profit buffer.
+ 4. At 9:30 AM JST, the Higher Spreads profile is disabled automatically by the Settings Sched-
+uler. The Default profile for your Settings Rules is reapplied.
+Result:
+You have avoided taking on some of the risk inherent in a volatile market. This was accom-
+plished by scheduling your Hub settings to widen the Bid and Ask spreads by 10 points col-
+lectively on your incoming trade requests during the opening of the Tokyo stock exchange. In 
+this particular case, you potentially protected your profits and avoided large losses.
+-9-
+
+SettingsSchedulerFeatureBooklet
+Use Case | Using Settings Scheduler during a 
+News Event
+During major news events markets can become less stable. For example, when the Federal 
+Reserve of the United States announces a change in interest rates, currency prices may have 
+increased volatility. In this case, the US Dollar will likely strengthen or weaken quickly against 
+other currencies during a relatively short period of time. When there is market volatility, your risk 
+is greater. 
+You can use Settings Scheduler to schedule settings changes around upcoming events in order 
+to manage your risk.
+Example: 
+You want to be able to manage your risk during major news events by sending all new trade 
+requests to your  Makers. You create a profile in your Order Routing Mappings called All to 
+Hedge, which uses an Order Routing Profile that sends all incoming trade requests out to the 
+market (via hedging). 
+Around 2 minutes prior to when the Federal Reserve is scheduled to make an announcement, 
+you schedule the All to Hedge profile in the Scheduled Settings. The profile is in effect from 1:58 
+PM to 4:00 PM when your trading day ends and the market closes in New York.
+Explanation:
+ 1. Rumors abound that the Federal Reserve of the United States is planning rate change on 
+their key interest rate. An announcement is scheduled for 2:00 PM EST.
+ 2. At 1:58 PM the Trade Execution Mappings profile All to Hedge is enabled automatically by 
+the Settings Scheduler.
+ 3. At 1:59 PM, market prices are spiking. The US Dollar is strengthening quickly against all 
+other currencies, especially less liquid currencies, e.g. NZD/USD.
+ 4. At 2:00 PM, there is an announcement from the Federal Reserve that their key interest rate is 
+being raised 1/4 point. The market settles briefly before volatility resumes, with prices spiking 
+and dropping quickly.
+ 5. Between 1:59 PM and 2:38 PM, the US Dollar rises 34 points against the GBP.
+ 6. At 4:00 PM, the All to Hedge profile is disabled automatically by the Settings Scheduler and 
+your Default profile is reapplied. The market in New York closes.
+Result: 
+By scheduling your Hub settings to send all of your incoming trade requests out to the market dur-
+ing the period around the news event, you have avoided taking on the risk until the impact of the 
+-10-
+
+SettingsSchedulerFeatureBooklet
+announcement was determined. In this particular case, you would have potentially escaped 
+large losses, especially where you were short the US Dollar.
+-11-

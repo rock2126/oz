@@ -1,0 +1,144 @@
+# Hub End-of-Day Process
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/HubEndofDayProcess/HubEndofDayProcess.htm
+
+Hub End-of-Day Process
+
+At 5 p.m. each day, the Hub conducts an End-of-Day process. This page guides you through the process, including margin and systematic hedge considerations.
+
+Notes:
+
+The time at which the End-of-Day process occurs depends on the Time Zone and Local Close Time configurations in Symbol Settings > Value Date Configurations.
+
+The time at which the End-of-Day process occurs depends on the Time Zone and Local Close Time configurations in Symbol Settings > Value Date Configurations.
+
+Some steps occur for all accounts, and others only occur for margin accounts.
+
+Some steps occur for all accounts, and others only occur for margin accounts.
+
+End-of-Day Process
+
+All Accounts: At 5 p.m., the Hub performs its End-of-Day process in the following order:
+
+If the RiskMeasurePnL license is enabled, write the P&L as it stands at 5 p.m. to the Data Source CSV files.
+
+If the RiskMeasurePnL license is enabled, write the P&L as it stands at 5 p.m. to the Data Source CSV files.
+
+Write the systematic hedge bucket state to the database.
+
+Write the systematic hedge bucket state to the database.
+
+Perform End-of-Day scheduled actions and update the database. Manual Roll Manual Roll applies to forward and futures contracts.
+
+Perform End-of-Day scheduled actions and update the database.
+
+Manual Roll Manual Roll applies to forward and futures contracts.
+
+Manual Roll
+
+Manual Roll applies to forward and futures contracts.
+
+Manual Roll applies to forward and futures contracts.
+
+Perform an End-of-Day auto-roll based on your Value Date Configurations, which consists of: Alerting users of symbols that are not configured to auto-roll. These symbols settle in step 4d. Rolling forward positions for symbols that are configured to auto-roll. The Hub sends an order in the opposite direction to net out the current position, then sends an order in the original direction to re-establish the position. Every position has a taker-to-broker roll and a broker-to-maker roll, so the Hub nets the position based on the maker to ensure that the position does not generate P&L. Applying swaps charges for margin accounts. A swaps charge is credited or debited every night that a position is held in a margin account. If the Swaps Profile Mode is set to Swap, the swaps charge is added or subtracted from the far leg price when the position is rolled. If the Swaps Profile Mode is set to Ledger, the credit or debit is calculated during the roll. It is immediately converted from the term currency into the account currency and then charged to the account ledger. The far leg price is unaffected by the swap charge. To learn more about Swaps Profile Modes, click here. Letting positions settle for symbols that are configured to settle.
+
+Perform an End-of-Day auto-roll based on your Value Date Configurations, which consists of:
+
+Alerting users of symbols that are not configured to auto-roll. These symbols settle in step 4d.
+
+Alerting users of symbols that are not configured to auto-roll. These symbols settle in step 4d.
+
+Rolling forward positions for symbols that are configured to auto-roll. The Hub sends an order in the opposite direction to net out the current position, then sends an order in the original direction to re-establish the position. Every position has a taker-to-broker roll and a broker-to-maker roll, so the Hub nets the position based on the maker to ensure that the position does not generate P&L.
+
+Rolling forward positions for symbols that are configured to auto-roll. The Hub sends an order in the opposite direction to net out the current position, then sends an order in the original direction to re-establish the position. Every position has a taker-to-broker roll and a broker-to-maker roll, so the Hub nets the position based on the maker to ensure that the position does not generate P&L.
+
+Applying swaps charges for margin accounts. A swaps charge is credited or debited every night that a position is held in a margin account. If the Swaps Profile Mode is set to Swap, the swaps charge is added or subtracted from the far leg price when the position is rolled. If the Swaps Profile Mode is set to Ledger, the credit or debit is calculated during the roll. It is immediately converted from the term currency into the account currency and then charged to the account ledger. The far leg price is unaffected by the swap charge. To learn more about Swaps Profile Modes, click here.
+
+Applying swaps charges for margin accounts. A swaps charge is credited or debited every night that a position is held in a margin account.
+
+If the Swaps Profile Mode is set to Swap, the swaps charge is added or subtracted from the far leg price when the position is rolled.
+
+If the Swaps Profile Mode is set to Swap, the swaps charge is added or subtracted from the far leg price when the position is rolled.
+
+If the Swaps Profile Mode is set to Ledger, the credit or debit is calculated during the roll. It is immediately converted from the term currency into the account currency and then charged to the account ledger. The far leg price is unaffected by the swap charge. To learn more about Swaps Profile Modes, click here.
+
+If the Swaps Profile Mode is set to Ledger, the credit or debit is calculated during the roll. It is immediately converted from the term currency into the account currency and then charged to the account ledger. The far leg price is unaffected by the swap charge.
+
+To learn more about Swaps Profile Modes, click here.
+
+To learn more about Swaps Profile Modes, click here.
+
+Letting positions settle for symbols that are configured to settle.
+
+Letting positions settle for symbols that are configured to settle.
+
+To learn more about how Value Date Configurations can affect your Hub at EoD, click here.
+
+Margin Accounts: If the account is a margin account, the Hub then performs steps 5-7 below. If not, it skips to step 8.
+
+Update the margin account state after positions settle. This step updates all account details in the Hub to align with potential changes to positions, margin utilization, P&L, and more.
+
+Update the margin account state after positions settle.
+
+This step updates all account details in the Hub to align with potential changes to positions, margin utilization, P&L, and more.
+
+This step updates all account details in the Hub to align with potential changes to positions, margin utilization, P&L, and more.
+
+Generate the margin statement.
+
+Generate the margin statement.
+
+Write the margin account state to the database.
+
+Write the margin account state to the database.
+
+To learn more about the implications of the EoD process on margin accounts, click here.
+
+All Accounts: For all Hub accounts, the Hub then performs steps 8-13 below.
+
+Create Data Source CSV files from End-of-Day data dumps, including margin system files if the account is a margin account.
+
+Create Data Source CSV files from End-of-Day data dumps, including margin system files if the account is a margin account.
+
+If the RiskMeasurePnL license is enabled, write the realized P&L markers to the database for each portfolio.
+
+If the RiskMeasurePnL license is enabled, write the realized P&L markers to the database for each portfolio.
+
+If the RiskMeasurePnL license is enabled, write the daily P&L markers to the database for day start P&L for each portfolio.
+
+If the RiskMeasurePnL license is enabled, write the daily P&L markers to the database for day start P&L for each portfolio.
+
+Write mark-to-market price records to the database. The Hub stores both risk management and taker rates. The database uses the ProviderType attribute to distinguish between risk management and taker rates. Taker rates are used for margin P&L calculations. Risk management rates are used for swaps and conversions.
+
+Write mark-to-market price records to the database.
+
+The Hub stores both risk management and taker rates.
+
+The Hub stores both risk management and taker rates.
+
+The database uses the ProviderType attribute to distinguish between risk management and taker rates.
+
+The database uses the ProviderType attribute to distinguish between risk management and taker rates.
+
+Taker rates are used for margin P&L calculations.
+
+Taker rates are used for margin P&L calculations.
+
+Risk management rates are used for swaps and conversions.
+
+Risk management rates are used for swaps and conversions.
+
+Cancel any pending systematic hedge trades.
+
+Cancel any pending systematic hedge trades.
+
+Cancel quotes stream subscriptions for symbols that are not rolling. The Hub no longer receives quotes from those streams, as the positions are closed out.
+
+Cancel quotes stream subscriptions for symbols that are not rolling. The Hub no longer receives quotes from those streams, as the positions are closed out.
+
+Quick Links:
+
+EoD Value Date Configurations
+
+EoD Margin Accounts
+
+EoD ARMS

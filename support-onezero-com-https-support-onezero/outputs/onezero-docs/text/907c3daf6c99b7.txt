@@ -1,0 +1,778 @@
+# Native Taker Adapter Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/NativeTakerAdapterSettings/Native_Taker_Adapter_Settings.htm
+
+Native Taker Adapter Settings
+
+Use the Native Taker Adapter Settings to configure your Taker Adapters.
+
+Use these settings to obfuscate An agreement to buy or sell a currency at a specified price on a future date. Currency futures are traded on a regulated exchange, such as the International Monetary Market. the Maker and Provider identifiers in messages to Takers.
+
+Setting Description Value / Example
+
+Setting
+
+Description
+
+Value / Example
+
+Maker Entity The Maker identifier to obfuscate with a different value. Note: Maker Entity is specified in the Maker Entity field of that Maker's Maker Adapter Settings page. Examples: regex[<expr>] * <value>
+
+Maker Entity
+
+The Maker identifier to obfuscate with a different value.
+
+Note: Maker Entity is specified in the Maker Entity field of that Maker's Maker Adapter Settings page.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Provider The Provider name to obfuscate with a different value. Note: The Provider name is specified in another Maker Entity field of the Maker Adapter Settings page. Examples: regex[<expr>] * <value>
+
+Provider
+
+The Provider name to obfuscate with a different value.
+
+Note: The Provider name is specified in another Maker Entity field of the Maker Adapter Settings page.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Connection ID The Taker Connection ID for which the Maker Entity and Provider are obfuscated. Examples: regex[<expr>] * <value>
+
+Taker Connection ID
+
+The Taker Connection ID for which the Maker Entity and Provider are obfuscated.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Symbol Taker symbol for which the provider is obfuscated. To select all Taker Symbols, enter a wildcard (*). Guidelines: This value can be the symbol specified in the Taker Symbol column of the Symbol Settings page. If no Taker symbol is specified on the Symbol Settings Page, either the core symbol for non-FX instruments or the symbol without the forward slash may be specified. Examples: regex[<expr>] * <value>
+
+Taker Symbol
+
+Taker symbol for which the provider is obfuscated. To select all Taker Symbols, enter a wildcard (*).
+
+Guidelines:
+
+This value can be the symbol specified in the Taker Symbol column of the Symbol Settings page.
+
+If no Taker symbol is specified on the Symbol Settings Page, either the core symbol for non-FX instruments or the symbol without the forward slash may be specified.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Obfuscated Provider ID The value that replaces the Provider field in messages to the Taker. Alphanumeric
+
+Obfuscated Provider ID
+
+The value that replaces the Provider field in messages to the Taker.
+
+Alphanumeric
+
+Default Provider Obfuscation Settings
+
+Setting Description
+
+Setting
+
+Description
+
+Default Obfuscated Provider ID If a value is entered here, the value replaces the names of all quote providers not specified in the Provider Obfuscation Mappings.
+
+Default Obfuscated Provider ID
+
+If a value is entered here, the value replaces the names of all quote providers not specified in the Provider Obfuscation Mappings.
+
+Use these settings to add Taker connections to the adapter. The native Taker adapter listens for the Omni Plugin to initiate the session.
+
+Setting Description Value / Example
+
+Setting
+
+Description
+
+Value / Example
+
+Enabled If enabled, enables the Native Taker connection defined on this row. Boolean
+
+Enabled
+
+If enabled, enables the Native Taker connection defined on this row.
+
+Boolean
+
+Entity Select the Entity you want to connect to this Taker Adapter.
+
+Taker Connection IDs Input a list of Taker identifiers associated with this Native Taker Entity. To add Taker Connection IDs: Click on the field. The Editing: Taker Connection IDs window opens. Click Add Row and enter valid Taker Connection IDs on the each new row as needed. Guideline: The Taker Connection ID matches the Agent ID defined in the corresponding Omni Plugin. Alphanumeric
+
+Taker Connection IDs
+
+Input a list of Taker identifiers associated with this Native Taker Entity.
+
+To add Taker Connection IDs:
+
+Click on the field. The Editing: Taker Connection IDs window opens.
+
+Click on the field. The Editing: Taker Connection IDs window opens.
+
+Click Add Row and enter valid Taker Connection IDs on the each new row as needed.
+
+Click Add Row and enter valid Taker Connection IDs on the each new row as needed.
+
+Guideline: The Taker Connection ID matches the Agent ID defined in the corresponding Omni Plugin.
+
+Alphanumeric
+
+On Behalf of Taker Connection IDs Additional Takers that can be traded for on this connection. Alphanumeric
+
+On Behalf of Taker Connection IDs
+
+Additional Takers that can be traded for on this connection.
+
+Alphanumeric
+
+Trade Port The port that the Native Taker connection listens to for incoming trades. Integer
+
+Trade Port
+
+The port that the Native Taker connection listens to for incoming trades.
+
+Integer
+
+Quote Port The port that the Native Taker connection listens to for incoming quotes. Integer
+
+Quote Port
+
+The port that the Native Taker connection listens to for incoming quotes.
+
+Integer
+
+Allow Taker To Specify Spread In Orders If enabled, the Taker can specify a spread as part of their order. If disabled, spread specified by the Taker in incoming messages is ignored. Integer
+
+Allow Taker To Specify Spread In Orders
+
+If enabled, the Taker can specify a spread as part of their order. If disabled, spread specified by the Taker in incoming messages is ignored.
+
+Integer
+
+Session Connection Time Range Settings
+
+Setting Description
+
+Setting
+
+Description
+
+Time Zone Enter the Time Range's time zone. Available Time Zones: UTC/GMT (Default) America/New York Pacific/Auckland Europe/London Europe/Moscow Europe/Zurich Asia/Dubai Asia/Jakarta Asia/Hong_Kong Asia/Singapore Asia/Tokyo Australia/Sydney America/Chicago
+
+Time Zone
+
+Enter the Time Range's time zone.
+
+Available Time Zones:
+
+UTC/GMT (Default) America/New York Pacific/Auckland Europe/London Europe/Moscow Europe/Zurich Asia/Dubai Asia/Jakarta Asia/Hong_Kong Asia/Singapore Asia/Tokyo Australia/Sydney America/Chicago
+
+UTC/GMT (Default)
+
+America/New York
+
+Pacific/Auckland
+
+Europe/London
+
+Europe/Moscow
+
+Europe/Zurich
+
+Asia/Dubai
+
+Asia/Jakarta
+
+Asia/Hong_Kong
+
+Asia/Singapore
+
+Asia/Tokyo
+
+Australia/Sydney
+
+America/Chicago
+
+Start Time Of Day The time of day at which the session connection starts in HH:MM:SS:UUUUUU.
+
+Start Time Of Day
+
+The time of day at which the session connection starts in HH:MM:SS:UUUUUU.
+
+Start Day Of The Week The day of the week at which the session connection stats. Options: MTWThFSaSun
+
+Start Day Of The Week
+
+The day of the week at which the session connection stats.
+
+Options: MTWThFSaSun
+
+End Time Of Day The time of day at which the session connection ends in HH:MM:SS:UUUUUU.
+
+End Time Of Day
+
+The time of day at which the session connection ends in HH:MM:SS:UUUUUU.
+
+End Day of the Week The day of the week at which the session connection stats. Options: MTWThFSaSun
+
+End Day of the Week
+
+The day of the week at which the session connection stats.
+
+Options: MTWThFSaSun
+
+Warning:These settings are experimental and should not be altered under any circumstances without contacting oneZero support.
+
+Setting Description
+
+Setting
+
+Description
+
+Receive Buffer Size Sets the TCP Stack's SO_RCVBUF value. When using a value of -1, the option is left at its default value. Guideline: Specified in bytes.
+
+Receive Buffer Size
+
+Sets the TCP Stack's SO_RCVBUF value. When using a value of -1, the option is left at its default value. Guideline: Specified in bytes.
+
+Internal Receive Buffer Size Sets the size of the internal buffer we copy data into from the TCP stack. Decreasing this can potentially help reduce latency during periods of heavy network congestion, at the cost of increased CPU usage during normal operation. A value of -1 enables Real Time Mode: Messages are read using buffer sizes matched exactly to the size of the next incoming message. This currently only applies to FIX connections. Specified in bytes.
+
+Internal Receive Buffer Size
+
+Sets the size of the internal buffer we copy data into from the TCP stack. Decreasing this can potentially help reduce latency during periods of heavy network congestion, at the cost of increased CPU usage during normal operation. A value of -1 enables Real Time Mode:
+
+Messages are read using buffer sizes matched exactly to the size of the next incoming message.
+
+Messages are read using buffer sizes matched exactly to the size of the next incoming message.
+
+This currently only applies to FIX connections. Specified in bytes.
+
+Send Buffer Size Sets the TCP Stack's SO_SNDBUF value. When using a value of -1, the option is left at its default value. Specified in bytes.
+
+Send Buffer Size
+
+Sets the TCP Stack's SO_SNDBUF value. When using a value of -1, the option is left at its default value. Specified in bytes.
+
+Internal Send Buffer Size Sets the size of the internal buffer we copy data into before passing it to the TCP stack. Decreasing this can potentially help reduce latency during periods of heavy network congestion, at the cost of increased CPU usage during normal operation. Tuning Examples Tuning this can be beneficial to: Reduce CPU overhead during normal operation by batching messages together and reducing the number of asynchronous TCS send calls dispatched. Enable some level of buffering even when TCPNoDelay is on. Size the data fed into the TCP Stack to match frame sizes for optional throughput. A value of -1 enables Real Time Mode: Messages are sent to the TCP Stack immediately, without any attempt at buffering them internally (may still be buffered in TCP Stack, depending on TCPNoDelay settings). This currently only applies to FIX connections. Specified in bytes.
+
+Internal Send Buffer Size
+
+Sets the size of the internal buffer we copy data into before passing it to the TCP stack. Decreasing this can potentially help reduce latency during periods of heavy network congestion, at the cost of increased CPU usage during normal operation.
+
+Tuning Examples
+
+Tuning this can be beneficial to:
+
+Reduce CPU overhead during normal operation by batching messages together and reducing the number of asynchronous TCS send calls dispatched.
+
+Enable some level of buffering even when TCPNoDelay is on.
+
+Size the data fed into the TCP Stack to match frame sizes for optional throughput.
+
+A value of -1 enables Real Time Mode:
+
+Messages are sent to the TCP Stack immediately, without any attempt at buffering them internally (may still be buffered in TCP Stack, depending on TCPNoDelay settings).
+
+This currently only applies to FIX connections. Specified in bytes.
+
+Inactivity Timeout Period of inactivity over TCP before the Hub forces a disconnect from the taker.
+
+Inactivity Timeout
+
+Period of inactivity over TCP before the Hub forces a disconnect from the taker.
+
+Max Queue Size Before Forced Disconnect Number of FIX messages allowed to build up in the queue before forcing a disconnect from the Taker.
+
+Max Queue Size Before Forced Disconnect
+
+Number of FIX messages allowed to build up in the queue before forcing a disconnect from the Taker.
+
+Max Individual Message Size Size limit, in bytes, of a received message before the Hub forces a disconnection. Specified in bytes.
+
+Max Individual Message Size
+
+Size limit, in bytes, of a received message before the Hub forces a disconnection. Specified in bytes.
+
+TCP No Delay If disabled, reduces network congestion during volume situations, at the cost of minor latency. Warning: Do not change this without consulting oneZero Support support@onezero.com, as doing so may negatively affect the performance of your entire network.
+
+TCP No Delay
+
+If disabled, reduces network congestion during volume situations, at the cost of minor latency.
+
+Warning: Do not change this without consulting oneZero Support support@onezero.com, as doing so may negatively affect the performance of your entire network.
+
+These settings control the rate at which quotes for a symbol are sent to Takers.
+
+Controls the rate at which quotes for a symbol are sent to takers. The rules are evaluated in order, and the update period from the first matching rule is used to determine the rate of quotes for a symbol. If none of these user-specified rules match, the system uses an implicit match-all rule that has a zero time update period.
+
+Set of rules to use to throttle quotes on a per symbol and/or per MT4 basis. If none of these user-specified rules match, the system uses an implicit match-all rule that has a zero-time update period.
+
+Setting Description
+
+Setting
+
+Description
+
+Taker Symbol Filter Taker symbol on which quote throttling is applied for this rule. Note: Taker Symbol is specified in the Taker Symbol column of the Symbol Settings. Examples: regex[<expr>] * <value>
+
+Taker Symbol Filter
+
+Taker symbol on which quote throttling is applied for this rule.
+
+Note: Taker Symbol is specified in the Taker Symbol column of the Symbol Settings.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Connection ID Filter Identifier for the Taker on which quote throttling is applied for this rule. Examples: regex[<expr>] * <value>
+
+Taker Connection ID Filter
+
+Identifier for the Taker on which quote throttling is applied for this rule.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Update Period The period between price updates for the specified symbol to the specified Taker. Note: To enable throttling, Enable Quote Throttling must be selected. Example: For 5 quotes per second, the Update Period should be set to 00:00:00.200.
+
+Update Period
+
+The period between price updates for the specified symbol to the specified Taker. Note: To enable throttling, Enable Quote Throttling must be selected.
+
+Example: For 5 quotes per second, the Update Period should be set to 00:00:00.200.
+
+Other Quote Throttling Settings
+
+Setting Description
+
+Setting
+
+Description
+
+Enable Quote Throttling And Latent Quote Dropping If enabled, the Native Taker Adapter throttles quotes to the Taker based on the Quote Throttling settings rules.
+
+Enable Quote Throttling And Latent Quote Dropping
+
+If enabled, the Native Taker Adapter throttles quotes to the Taker based on the Quote Throttling settings rules.
+
+These settings allow you to translate symbol names sent to specific takers when the taker uses symbol naming conventions that are different from the Hub's core symbols. The translation applies to all quote data and trade requests sent to the configured taker connection.
+
+Examples:
+
+Taker requires specific symbol formats (e.g., "EUR/USD" instead of "EURUSD")
+
+Multiple takers require different symbol representations for the same instrument
+
+Notes:
+
+Symbols are translated outbound to the taker only. The Hub continues to use the original taker symbol name internally.
+
+Translation rules are evaluated sequentially. The first matching rule for a symbol is applied, and subsequent matching rules are ignored.
+
+Setting Description
+
+Setting
+
+Description
+
+Taker Connection ID Identifier for the taker connection to which symbol translation is applied.
+
+Taker Connection ID
+
+Identifier for the taker connection to which symbol translation is applied.
+
+Taker Symbol The original taker symbol name (as known by the Hub) on which the translation is applied. Examples: regex[<expr>] * <value>
+
+The original taker symbol name (as known by the Hub) on which the translation is applied.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Symbol Group Path Optional filter to apply translation only to symbols in specific symbol groups. Examples: regex[<expr>] * <value>
+
+Optional filter to apply translation only to symbols in specific symbol groups.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Translated Symbol The symbol name sent to the taker in place of the original taker symbol. Example: If Taker Symbol is EURUSD, Translated Symbol could be EUR/USD or EURUSD.FX depending on taker requirements.
+
+The symbol name sent to the taker in place of the original taker symbol.
+
+Example: If Taker Symbol is EURUSD, Translated Symbol could be EUR/USD or EURUSD.FX depending on taker requirements.
+
+Validation and Error Handling
+
+The system validates translation rules at startup and during configuration updates:
+
+Duplicate Translated Symbols: If multiple taker symbols attempt to translate to the same translated symbol, all conflicting rules are rejected and logged as errors.
+
+Symbol Name Conflicts: If a translated symbol name matches an existing untranslated taker symbol in the adapter, the translation rule is rejected and logged as an error.
+
+Connection ID Mismatch: Translation rules referencing non-existent taker connection IDs are ignored.
+
+These settings contain an ordered list of rules which define a set of order characteristics (Taker Entity, Taker Login, Taker Group, etc). A Classification ID for each rule set is applied to every order that matches the rule set. The Classification IDs can be used later on this page to apply Order Modification Settings. These settings are applied prior to further sorting and trade routing determined by the Symbol Settings.
+
+Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.
+
+Notes:
+
+If no rules match the order's characteristics, the Default Classification ID is associated with the order.
+
+The Classification IDs configured in the Native Taker Adapter settings apply only to the Native Taker and not to outgoing orders passed through other areas of the Hub.
+
+Setting Description
+
+Taker Entity Taker identifier selected from the dropdown. Examples: regex[<expr>] * <value>
+
+Taker identifier selected from the dropdown.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Login The Login of the end user to which the rule applies. Examples: regex[<expr>] * <value>
+
+The Login of the end user to which the rule applies.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Group The Taker group to which the rule applies. Examples: regex[<expr>] * <value>
+
+The Taker group to which the rule applies.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Symbol The symbol requested by the Taker. Examples: regex[<expr>] * <value>
+
+The symbol requested by the Taker.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Classification ID Identifier used to apply Order Modification Settings to the trades that match this rule.
+
+Default
+
+Classification ID Filter must match an order's classification ID to choose this entry.
+
+Use these settings to automatically modify the order type, time in force method, and On Behalf Of Taker Connection ID. You can make these modifications based on Classification ID, original order type, and original order time in force method, allowing you a great degree of control.
+
+Settings Description
+
+Settings
+
+Description
+
+Classification ID The classification identifier assigned in the Order Classification settings. Examples: regex[<expr>] * <value>
+
+Classification ID
+
+The classification identifier assigned in the Order Classification settings.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Input Order Type The execution method of the incoming Taker trade request to which this rule applies. Options: Any Instant Market Limit Stop Previously Quoted Exchange
+
+Input Order Type
+
+The execution method of the incoming Taker trade request to which this rule applies.
+
+Options:
+
+Any
+
+Instant
+
+Market
+
+Limit
+
+Stop
+
+Previously Quoted
+
+Exchange
+
+Input Time in Force The time-in-force method of the incoming Taker trade request to which this rule applies. Options: Any GTC IOC FOK
+
+Input Time in Force
+
+The time-in-force method of the incoming Taker trade request to which this rule applies.
+
+Options:
+
+Any
+
+GTC
+
+IOC
+
+FOK
+
+Modified Order Type The modified order type to be applied to the request in place of the original Input Order Type. Options: Any Instant Market Limit Stop Previously Quoted Exchange
+
+Modified Order Type
+
+The modified order type to be applied to the request in place of the original Input Order Type.
+
+Options:
+
+Any
+
+Instant
+
+Market
+
+Limit
+
+Stop
+
+Previously Quoted
+
+Exchange
+
+Modified Time In Force The modified time-in-force method to be applied to the request in place of the original Input Time In Force. Options: Any GTC IOC FOK
+
+Modified Time In Force
+
+The modified time-in-force method to be applied to the request in place of the original Input Time In Force.
+
+Options:
+
+Any
+
+GTC
+
+IOC
+
+FOK
+
+Modified OBO Taker Connection ID The modified identifier for the Taker the trade is made on behalf of.
+
+Modified OBO Taker Connection ID
+
+The modified identifier for the Taker the trade is made on behalf of.
+
+Default
+
+Anything that does not match a specific rule Order Modification Rule uses this configuration.
+
+Setting Description
+
+Setting
+
+Description
+
+Modified Order Type The modified order type to be applied to trade requests by default. Options: Any Market Limit Previously Quoted
+
+Modified Order Type
+
+The modified order type to be applied to trade requests by default.
+
+Options:
+
+Any
+
+Market
+
+Limit
+
+Previously Quoted
+
+Modified Time In Force The modified time-in-force method to be applied to trade requests by default. Options: Any GTC IOC FOK
+
+Modified Time In Force
+
+The modified time-in-force method to be applied to trade requests by default.
+
+Options:
+
+Any
+
+GTC
+
+IOC
+
+FOK
+
+On Behalf of Taker Connection ID The modified identifier for the Taker the trade is made on behalf of.
+
+On Behalf of Taker Connection ID
+
+The modified identifier for the Taker the trade is made on behalf of.
+
+Setting Description
+
+Setting
+
+Description
+
+Persist GTC Orders If enabled upon Hub shutdown, cancellations are not sent to the Taker for outstanding GTC orders. Upon restart, the orders are resumed and added back into the order book. If disabled upon Hub shutdown, cancellations are sent to the Taker for outstanding GTC orders. These orders are not resumed upon restart and are not added back into the order book.
+
+Persist GTC Orders
+
+If enabled upon Hub shutdown, cancellations are not sent to the Taker for outstanding GTC orders. Upon restart, the orders are resumed and added back into the order book.
+
+If disabled upon Hub shutdown, cancellations are sent to the Taker for outstanding GTC orders. These orders are not resumed upon restart and are not added back into the order book.
+
+Allow Filling Orders at Taker Requested Price If enabled, orders can be filled at the price requested by the Taker.
+
+Allow Filling Orders at Taker Requested Price
+
+If enabled, orders can be filled at the price requested by the Taker.
+
+Connection Verification Method Determines method for verifying that Native network connections are running compatible versions. The check is run during an initial "handshake" phase, and if it fails then the connection is terminated. The options below are arranged from safest to least safe in regards to error causation. Recommendation: Use the most conservative option possible given your available connections. FullVersionCheck: Verifies that connections have the same full module version (e.g. 8.1.5) and matching API versions. This the strictest and safest option, and is recommended by default. PartialVersionCheck: Verifies that connections have the same Major.Minor module version (e.g. 8.1) and matching API versions. This option provides some flexibility, and is reasonably safe. APIVersionCheckOnly: Verifies that connection APIs match, such that each endpoint's send messages, receive messages, and parameters are checked against each other. Modules with different version numbers can successfully connect, but this option should only be used when necessary.
+
+Connection Verification Method
+
+Determines method for verifying that Native network connections are running compatible versions. The check is run during an initial "handshake" phase, and if it fails then the connection is terminated. The options below are arranged from safest to least safe in regards to error causation.
+
+Recommendation: Use the most conservative option possible given your available connections.
+
+FullVersionCheck: Verifies that connections have the same full module version (e.g. 8.1.5) and matching API versions. This the strictest and safest option, and is recommended by default.
+
+PartialVersionCheck: Verifies that connections have the same Major.Minor module version (e.g. 8.1) and matching API versions. This option provides some flexibility, and is reasonably safe.
+
+APIVersionCheckOnly: Verifies that connection APIs match, such that each endpoint's send messages, receive messages, and parameters are checked against each other. Modules with different version numbers can successfully connect, but this option should only be used when necessary.
+
+Send Indicative Quotes If enabled, indicative quotes (those not currently being filled by the Maker) are sent to the Taker. If disabled, indicative quotes are not sent to the Taker.
+
+Send Indicative Quotes
+
+If enabled, indicative quotes (those not currently being filled by the Maker) are sent to the Taker.
+
+If disabled, indicative quotes are not sent to the Taker.
+
+Send Quote Min Qty Field If enabled, the MinQty field is included with quote messages.
+
+Send Quote Min Qty Field
+
+If enabled, the MinQty field is included with quote messages.
+
+Include Counterparty Details in Execution Reports If enabled, execution reports include information about counterparties.
+
+Include Counterparty Details in Execution Reports
+
+If enabled, execution reports include information about counterparties.
+
+Include Volume in Counterparty Details If enabled, execution reports include information about the volume associated with each counterparty. Note: This setting only takes effect if Include Counterparty Details in Execution Reports is checked.
+
+Include Volume in Counterparty Details
+
+If enabled, execution reports include information about the volume associated with each counterparty.
+
+Note: This setting only takes effect if Include Counterparty Details in Execution Reports is checked.
+
+Include Price in Counterparty Details If enabled, execution reports include information about the price associated with each counterparty. Note: This setting only takes effect if Include Counterparty Details in Execution Reports is checked.
+
+Include Price in Counterparty Details
+
+If enabled, execution reports include information about the price associated with each counterparty.
+
+Note: This setting only takes effect if Include Counterparty Details in Execution Reports is checked.
+
+Include Trade ID in Counterparty Details If enabled, execution reports include information about the Trade ID associated with each counterparty. Note: This setting only takes effect if Include Counterparty Details in Execution Reports is checked.
+
+Include Trade ID in Counterparty Details
+
+If enabled, execution reports include information about the Trade ID associated with each counterparty.
+
+Note: This setting only takes effect if Include Counterparty Details in Execution Reports is checked.
+
+Obfuscate Counterparties If enabled, counterparty names in execution reports are obfuscated by the rules defined in the Provider Obfuscation settings.
+
+Obfuscate Counterparties
+
+If enabled, counterparty names in execution reports are obfuscated by the rules defined in the Provider Obfuscation settings.
+
+Include Platform In Counterparty Details If enabled, execution reports include the platform associated with each counterparty. Note: This setting only takes effect if Include Counterparty Details in Execution Reports is checked.
+
+If enabled, execution reports include the platform associated with each counterparty.
+
+Note: This setting only takes effect if Include Counterparty Details in Execution Reports is checked.
+
+Message Logging Dictionary XML Filename The name of the XML file containing message type and field definitions for message logging.
+
+Message Logging Dictionary XML Filename
+
+The name of the XML file containing message type and field definitions for message logging.
+
+Split Log by Taker Connection ID If enabled, traffic logs are split by Taker Connection ID. If disabled, a single traffic log is generated for all Taker Connection IDs per adapter.
+
+Split Log by Taker Connection ID
+
+If enabled, traffic logs are split by Taker Connection ID. If disabled, a single traffic log is generated for all Taker Connection IDs per adapter.

@@ -1,0 +1,116 @@
+# Order Volume Controls
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/BehaviorControls/Behavior_Controls_Order_Vol.htm
+
+Order Volume Controls
+
+Order Volume Controls allow you to set a volume limit on the size of any trade executed in the Hub. You may set a max volume for any symbol or group of symbols. A trade request matching a rule is rejected if its raw requested volume exceeds the maximum volume limit.
+
+Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.
+
+Setting Description
+
+Classification ID Identifier for this classification rule used for grouping volume controls on symbols.
+
+Core Symbol The symbol that this max volume rule applies to. Examples: regex[<expr>] * <value>
+
+The symbol that this max volume rule applies to.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Symbol Group Path The Symbol Group Path that this max volume rule applies to. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+The Symbol Group Path that this max volume rule applies to.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Minimum Tenor Range Sets the minimum tenor of the tenor range that this rule applies to. Note: Select NA to allow any tenor range.
+
+Sets the minimum tenor of the tenor range that this rule applies to.
+
+Note: Select NA to allow any tenor range.
+
+Minimum Range Inclusive If enabled, the classification rule applies to orders with tenors selected in Minimum Tenor Range or longer. If disabled, the classification rule only applies to orders with tenors longer than the Minimum Tenor Range.
+
+If enabled, the classification rule applies to orders with tenors selected in Minimum Tenor Range or longer.
+
+If disabled, the classification rule only applies to orders with tenors longer than the Minimum Tenor Range.
+
+Maximum Tenor Range Sets the maximum tenor of the tenor range that this rule applies to. Note: Select NA to allow any tenor range.
+
+Sets the maximum tenor of the tenor range that this rule applies to.
+
+Note: Select NA to allow any tenor range.
+
+Maximum Range Inclusive If enabled, the classification rule applies to orders with tenors selected in the Maximum Tenor Range or shorter. If disabled, the classification rule only applies to orders with tenors shorter than the Maximum Tenor Range.
+
+If enabled, the classification rule applies to orders with tenors selected in the Maximum Tenor Range or shorter.
+
+If disabled, the classification rule only applies to orders with tenors shorter than the Maximum Tenor Range.
+
+Reference Currency Sets the currency used as the basis for the order volume limits in this rule. The Hub converts the base currency to the reference currency before checking the volume range. If not set, limits are evaluated against the base currency. Note: If a currency cannot be found to convert into the reference currency, the order is rejected.
+
+Sets the currency used as the basis for the order volume limits in this rule. The Hub converts the base currency to the reference currency before checking the volume range.
+
+If not set, limits are evaluated against the base currency.
+
+Note: If a currency cannot be found to convert into the reference currency, the order is rejected.
+
+Step Size Sets the accepted size of incoming orders to a multiple of the value configured. Note: Step Size is checked against the original order volume, not the notional volume of the Reference Currency (if set). Example: You set the Step Size value to 1,000. An incoming order with a volume of 500,000 is accepted. An incoming order with a value of 500,423 is rejected.
+
+Sets the accepted size of incoming orders to a multiple of the value configured.
+
+Note: Step Size is checked against the original order volume, not the notional volume of the Reference Currency (if set).
+
+Example: You set the Step Size value to 1,000. An incoming order with a volume of 500,000 is accepted. An incoming order with a value of 500,423 is rejected.
+
+Min Volume The minimum volume allowed for any order matching this rule. If an order has a volume less or equal to Min Volume, it is rejected. If an order has a volume greater than Min Volume and less or equal to Max volume, it is processed as normal.
+
+The minimum volume allowed for any order matching this rule.
+
+If an order has a volume less or equal to Min Volume, it is rejected.
+
+If an order has a volume less or equal to Min Volume, it is rejected.
+
+If an order has a volume greater than Min Volume and less or equal to Max volume, it is processed as normal.
+
+If an order has a volume greater than Min Volume and less or equal to Max volume, it is processed as normal.
+
+Max Volume The maximum volume allowed for any order matching this rule. If an order has a volume greater than Max Volume, it is rejected. If an order has a volume greater than Min Volume and less than or equal to Max Volume, it is processed as normal.
+
+The maximum volume allowed for any order matching this rule.
+
+If an order has a volume greater than Max Volume, it is rejected.
+
+If an order has a volume greater than Max Volume, it is rejected.
+
+If an order has a volume greater than Min Volume and less than or equal to Max Volume, it is processed as normal.
+
+If an order has a volume greater than Min Volume and less than or equal to Max Volume, it is processed as normal.
+
+Max Volume Alert Percentage The volume threshold at which an incoming order or an RFQ triggers an alert. The alert occurs when the requested volume meets or exceeds the percentage of Max Volume. If the threshold is not in effect when Max Volume is not set, an alert is not triggered.
+
+Alert Enabled If enabled, an alert is sent when an order's volume meets or exceeds Max Volume Alert Percentage. If disabled, no alert is sent.
+
+If enabled, an alert is sent when an order's volume meets or exceeds Max Volume Alert Percentage.
+
+If disabled, no alert is sent.
+
+Only Allow for Volume Alerts If enabled, alerts are sent only when it can be calculated that an order's volume meets or exceeds the Max Volume Alert Percentage. Alerts are not sent when the Hub cannot find a rate to convert an order's notional value to the currency the limit is defined in. If disabled, alerts are sent when an order's volume meets or exceeds the Max Volume Alert Percentage, and when the Hub cannot find a rate to convert an order's notional value to the currency the limit is defined in.
+
+If enabled, alerts are sent only when it can be calculated that an order's volume meets or exceeds the Max Volume Alert Percentage. Alerts are not sent when the Hub cannot find a rate to convert an order's notional value to the currency the limit is defined in.
+
+If disabled, alerts are sent when an order's volume meets or exceeds the Max Volume Alert Percentage, and when the Hub cannot find a rate to convert an order's notional value to the currency the limit is defined in.
+
+Enabled If checked, the rule is enabled. If blank, the rule is disabled.

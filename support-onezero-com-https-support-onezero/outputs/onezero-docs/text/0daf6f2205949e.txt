@@ -1,0 +1,300 @@
+# Order Routing Profiles
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/OrderRoutingSettings/Order_Routing_Profiles.htm
+
+Order Routing Profiles
+
+A list of named parameter sets, each of which define the parameters used to configure how an order should be routed. Select the Order Routing Mode for the profile, and further customize executions for the orders routed through the profile. Order Routing Profiles can be location-aware. To learn more, contact support at support@onezero.com.
+
+Click Add Row to add a rule to the mappings. You may also import and export a CSV list of rules.
+
+Setting Description
+
+Setting
+
+Description
+
+Profile Name Name of the profile (later used in Order Routing Mappings).
+
+Profile Name
+
+Name of the profile (later used in Order Routing Mappings).
+
+Order Routing Mode Determines the primary method of executing the order. Options: Synchronous Hedge: Orders matching this rule are sent to market for execution. Warehouse: Orders matching this rule are executed internally in the Hub. Percentage Controlled Warehousing: Orders matching this rule have a portion hedged (the percent specified in the Percent for Hedge field) and a portion warehoused. The executed price of the warehoused portion is set to match the price of the hedged portion. Reject: Orders matching this rule are rejected. Asynchronous Hedge: Orders matching this rule are warehoused using the price matched from the best Maker quote. The warehouse immediately hedges against them. Important: Depending on the Order Routing Mode selected, different Order Routing Settings may be applicable. The Order Routing Settings applicable to each Order Routing Mode option are covered in Order Routing Mode Setting Options. Certain scenarios and configurations may cause a rule set to be executed in a mode other than the one set here. Be sure to read all tool tips when populating fields.
+
+Order Routing Mode
+
+Determines the primary method of executing the order.
+
+Options:
+
+Synchronous Hedge: Orders matching this rule are sent to market for execution.
+
+Warehouse: Orders matching this rule are executed internally in the Hub.
+
+Percentage Controlled Warehousing: Orders matching this rule have a portion hedged (the percent specified in the Percent for Hedge field) and a portion warehoused. The executed price of the warehoused portion is set to match the price of the hedged portion.
+
+Reject: Orders matching this rule are rejected.
+
+Asynchronous Hedge: Orders matching this rule are warehoused using the price matched from the best Maker quote. The warehouse immediately hedges against them.
+
+Important:
+
+Depending on the Order Routing Mode selected, different Order Routing Settings may be applicable. The Order Routing Settings applicable to each Order Routing Mode option are covered in Order Routing Mode Setting Options.
+
+Certain scenarios and configurations may cause a rule set to be executed in a mode other than the one set here. Be sure to read all tool tips when populating fields.
+
+Percent for Hedge The Hub synchronously hedges this percentage of the requested order quantity and warehouses the remainder. If Percent for Hedge results in the size of the hedged portion being less than Minimum Order Quantity (Hedge), then the entire order is warehoused. If the percentage results in a hedged quantity that is not evenly divisible by the Order Step Size (Hedge), then the remaining portion is executed at warehouse instead (resulting orders that may cause a warehouse limit check to fail may fully or partially fail to fill). Warning: Order Routing Mode must be set to Percentage-Controlled Warehousing for this rule to take effect. Notes: This value must be between 0 and 100, inclusive. If a partial fill of the hedged portion of the order occurs, then the amount warehoused is adjusted proportionally based on the filled quantity rather than the originally requested quantity.
+
+Percent for Hedge
+
+The Hub synchronously hedges this percentage of the requested order quantity and warehouses the remainder.
+
+If Percent for Hedge results in the size of the hedged portion being less than Minimum Order Quantity (Hedge), then the entire order is warehoused.
+
+If the percentage results in a hedged quantity that is not evenly divisible by the Order Step Size (Hedge), then the remaining portion is executed at warehouse instead (resulting orders that may cause a warehouse limit check to fail may fully or partially fail to fill).
+
+Warning: Order Routing Mode must be set to Percentage-Controlled Warehousing for this rule to take effect.
+
+Notes:
+
+This value must be between 0 and 100, inclusive.
+
+If a partial fill of the hedged portion of the order occurs, then the amount warehoused is adjusted proportionally based on the filled quantity rather than the originally requested quantity.
+
+Viewing and Editing Row-Level Settings
+
+To view row-level settings, click the arrow on the left.
+
+To move a row, click  and drag and drop the row.
+
+To delete a row, double click .
+
+To duplicate a row, click .
+
+Order Quantity Settings
+
+These settings depend on the Order Quantity of an order, and can change the behavior of an order execution.
+
+Setting Description
+
+Setting
+
+Description
+
+Max Order Quantity If an order's quantity is greater than this value, then the following rules take effect: If Execution Mode is set to Synchronous Hedge, then the order is rejected. If Execution Mode is set to Warehouse, then the order is executed via Synchronous Hedge. If Execution Mode is set to Percentage Controlled Warehousing, then the order is rejected. If Execution Mode is set to Reject, then the order is rejected. If Execution Mode is set to Asynchronous Hedge, then the order is executed via Synchronous Hedge. Warning: This setting is inactive if the value is set to zero.
+
+Max Order Quantity
+
+If an order's quantity is greater than this value, then the following rules take effect:
+
+If Execution Mode is set to Synchronous Hedge, then the order is rejected.
+
+If Execution Mode is set to Warehouse, then the order is executed via Synchronous Hedge.
+
+If Execution Mode is set to Percentage Controlled Warehousing, then the order is rejected.
+
+If Execution Mode is set to Reject, then the order is rejected.
+
+If Execution Mode is set to Asynchronous Hedge, then the order is executed via Synchronous Hedge.
+
+Warning: This setting is inactive if the value is set to zero.
+
+Minimum Order Quantity (Hedge) If the hedged portion of the order is less than this value, then the entire order is warehoused. Warning: If a portion of an order is warehoused because of the Minimum Order Quantity (Hedge) setting and that portion may cause a breach of a Warehouse NOP limit, then the warehoused portion may be rejected or partially filled (depending on the value of In-progress orders: when limit is exceeded).
+
+Minimum Order Quantity (Hedge)
+
+If the hedged portion of the order is less than this value, then the entire order is warehoused.
+
+Warning: If a portion of an order is warehoused because of the Minimum Order Quantity (Hedge) setting and that portion may cause a breach of a Warehouse NOP limit, then the warehoused portion may be rejected or partially filled (depending on the value of In-progress orders: when limit is exceeded).
+
+Order Step Size (Hedge) If this number is greater than zero, the hedged portion of any percentage-controlled warehousing order rounds downward to the nearest multiple of this value. Any remaining quantity is warehoused. Note: If the resulting adjusted order would cause a warehouse limit check to fail, the order may completely or partially fail to fill.
+
+Order Step Size (Hedge)
+
+If this number is greater than zero, the hedged portion of any percentage-controlled warehousing order rounds downward to the nearest multiple of this value. Any remaining quantity is warehoused.
+
+Note: If the resulting adjusted order would cause a warehouse limit check to fail, the order may completely or partially fail to fill.
+
+Maximum Order Quantity Precision Decimal Places (Hedge) Determines the maximum precision allowed in the hedged portion of a partially warehoused order. When a order matches a warehousing rule, the hedged portion of the order rounds to a maximum number of decimal places, which is the lesser of this value and the symbol's precision specified in the Symbol Settings. Any remainder after rounding the hedged portion is applied to the warehoused portion. Guideline: This value must be either -1 or a value of 0 or greater, where -1 means "use the Volume Precision Decimal Places specified for the symbol in the symbol settings". Notes: When the quantity precision specified here is less than what is specified for the symbol being traded, a higher-than-expected portion of the order may end up warehoused in order to maintain total quantity. In particular, some portion of the order may ended up being warehoused even if Percent for Hedge is 100 or if Minimum Order Quantity (Hedge) is set to true. To use this setting, the Order Routing Mode must be set to Percentage Controlled Warehousing.
+
+Maximum Order Quantity Precision Decimal Places (Hedge)
+
+Determines the maximum precision allowed in the hedged portion of a partially warehoused order. When a order matches a warehousing rule, the hedged portion of the order rounds to a maximum number of decimal places, which is the lesser of this value and the symbol's precision specified in the Symbol Settings. Any remainder after rounding the hedged portion is applied to the warehoused portion.
+
+Guideline: This value must be either -1 or a value of 0 or greater, where -1 means "use the Volume Precision Decimal Places specified for the symbol in the symbol settings".
+
+Notes:
+
+When the quantity precision specified here is less than what is specified for the symbol being traded, a higher-than-expected portion of the order may end up warehoused in order to maintain total quantity. In particular, some portion of the order may ended up being warehoused even if Percent for Hedge is 100 or if Minimum Order Quantity (Hedge) is set to true.
+
+To use this setting, the Order Routing Mode must be set to Percentage Controlled Warehousing.
+
+Enforce Order Step Size If enabled, the warehoused portion of a Percentage Controlled Warehoused order is filled to the nearest multiple of the Order Step Size. This may result in a partial fill for the taker. If disabled, the warehoused portion of a Percentage Controlled Warehouse order is filled regardless of the Order Step Size.
+
+If enabled, the warehoused portion of a Percentage Controlled Warehoused order is filled to the nearest multiple of the Order Step Size. This may result in a partial fill for the taker.
+
+If disabled, the warehoused portion of a Percentage Controlled Warehouse order is filled regardless of the Order Step Size.
+
+Stream and Pool Routing Settings
+
+These settings apply when you attempt to route an order to a different Maker Pool or Taker Stream for execution.
+
+Setting Description
+
+Setting
+
+Description
+
+Synchronous Hedge Trade Maker Pool If configured, and if Order Routing Mode is set to Synchronous Hedge, this Maker Pool is used to fill orders in this Order Routing Profile, regardless of the Maker Pool used to send prices to a Taker. This field is optional. Markups for the trade are derived from the price channel assigned to the taker by computing a volume-weighted average of the min/max/target spread markups (VWAM) for the full volume of the trade. The VWAM is applied uniformly to all fills received from the trade maker pool.
+
+If configured, and if Order Routing Mode is set to Synchronous Hedge, this Maker Pool is used to fill orders in this Order Routing Profile, regardless of the Maker Pool used to send prices to a Taker. This field is optional.
+
+Markups for the trade are derived from the price channel assigned to the taker by computing a volume-weighted average of the min/max/target spread markups (VWAM) for the full volume of the trade. The VWAM is applied uniformly to all fills received from the trade maker pool.
+
+Sync Hedge Trade Maker Pool Should Apply Max Spread Rejection Controls whether max spread affected quotes should be considered when performing the simulated book walk to calculate the VWAM. If enabled, the price channel's max spread filtering rules are used to determine whether or not a quote in the book can participate in the simulated trade execution. If disabled, no max spread filtering rules are applied to the simulated trade execution. Notes: To use this setting, Synchronous Hedge Trade Maker Pool must be enabled. This is a licensed feature. To obtain a license, contact support at oneZero.
+
+Controls whether max spread affected quotes should be considered when performing the simulated book walk to calculate the VWAM. If enabled, the price channel's max spread filtering rules are used to determine whether or not a quote in the book can participate in the simulated trade execution. If disabled, no max spread filtering rules are applied to the simulated trade execution.
+
+Notes:
+
+To use this setting, Synchronous Hedge Trade Maker Pool must be enabled.
+
+This is a licensed feature. To obtain a license, contact support at oneZero.
+
+Sync Hedge Trade Executions Exclude Max Spread Controls whether or not max spread should be included in the VWAM calculation. If enabled, max spread affected quotes that are selected during the simulated trade execution do not apply their max spread to the calculated VWAM. If disabled, max spread affected quotes that are selected during the simulated trade execution apply their max spread to the calculated VWAM. Notes: This is a licensed feature. To obtain a license, contact support at oneZero. To use this setting, Synchronous Hedge Trade Maker Pool must be enabled.
+
+Controls whether or not max spread should be included in the VWAM calculation.
+
+If enabled, max spread affected quotes that are selected during the simulated trade execution do not apply their max spread to the calculated VWAM. If disabled, max spread affected quotes that are selected during the simulated trade execution apply their max spread to the calculated VWAM.
+
+Notes:
+
+This is a licensed feature. To obtain a license, contact support at oneZero.
+
+To use this setting, Synchronous Hedge Trade Maker Pool must be enabled.
+
+Taker Stream Routing (Asynchronous Hedge) For asynchronous hedge orders, this allows you to leverage Taker Streams and Settings Rules to better coordinate the orders. If no Taker stream is specified, then the order is placed on the Risk Management Taker Stream using only Makers from the original order's Taker stream. Example: Orders placed via asynchronous hedge are sent to the "Asynchronous Hedge" Taker Stream. In the Settings Rules that map to the Asynchronous Hedge Taker Stream, you can control whether the order is placed using Failover, Advanced Aggregation, or another Feed Type method. If you leave this field blank, the order is executed with the Asynchronous Hedge Routing ID found first in the Risk Management Taker Stream. Note: Internal Trades Only must be enabled for each Taker Stream.
+
+Taker Stream Routing (Asynchronous Hedge)
+
+For asynchronous hedge orders, this allows you to leverage Taker Streams and Settings Rules to better coordinate the orders. If no Taker stream is specified, then the order is placed on the Risk Management Taker Stream using only Makers from the original order's Taker stream.
+
+Example: Orders placed via asynchronous hedge are sent to the "Asynchronous Hedge" Taker Stream. In the Settings Rules that map to the Asynchronous Hedge Taker Stream, you can control whether the order is placed using Failover, Advanced Aggregation, or another Feed Type method. If you leave this field blank, the order is executed with the Asynchronous Hedge Routing ID found first in the Risk Management Taker Stream.
+
+Note: Internal Trades Only must be enabled for each Taker Stream.
+
+Warehouse Settings
+
+These settings only apply to orders routed to the Warehouse.
+
+Setting Description
+
+Setting
+
+Description
+
+Liquidity Type (Warehouse) Determines the price at which warehouse orders execute. Options: VWAP: Allows the order to sweep through the book as normal. The Hub uses each layer from the book to calculate the volume weighted average price. Best Price for Volume: Uses the price of the first layer that can completely fill the requested quantity. If no layer can fill the quantity, the order is filled using the price of the layer with the most quantity. Top of Book: Uses the Top of Book quote for pricing, ignoring quantity. Note: Does not apply to hedged orders.
+
+Liquidity Type (Warehouse)
+
+Determines the price at which warehouse orders execute.
+
+Options:
+
+VWAP: Allows the order to sweep through the book as normal. The Hub uses each layer from the book to calculate the volume weighted average price.
+
+Best Price for Volume: Uses the price of the first layer that can completely fill the requested quantity. If no layer can fill the quantity, the order is filled using the price of the layer with the most quantity.
+
+Top of Book: Uses the Top of Book quote for pricing, ignoring quantity.
+
+Note: Does not apply to hedged orders.
+
+Minimum Order Delay in MS (Warehouse) Specifies, in milliseconds, the minimum amount of time to wait after an order is received before allowing warehouse quantity to begin executing. The actual length of the delay is a randomly chosen value between Minimum Order Delay in MS and Maximum Order Delay in MS, inclusive. This setting only takes effect if: The Order Routing Mode is set to Warehouse, or The Order Routing Mode is set to Percentage Controlled Warehouse but the order has no hedged quantity (i.e. is effectively 100% warehoused) after adjustment of order parameters by the matching warehouse configuration. Notes: This value must be greater than or equal to 0. Valid Input Range: 0 to 2,147,483,647
+
+Minimum Order Delay in MS (Warehouse)
+
+Specifies, in milliseconds, the minimum amount of time to wait after an order is received before allowing warehouse quantity to begin executing. The actual length of the delay is a randomly chosen value between Minimum Order Delay in MS and Maximum Order Delay in MS, inclusive.
+
+This setting only takes effect if:
+
+The Order Routing Mode is set to Warehouse, or
+
+The Order Routing Mode is set to Percentage Controlled Warehouse but the order has no hedged quantity (i.e. is effectively 100% warehoused) after adjustment of order parameters by the matching warehouse configuration.
+
+Notes:
+
+This value must be greater than or equal to 0.
+
+Valid Input Range: 0 to 2,147,483,647
+
+Maximum Order Delay in MS (Warehouse) Specifies, in milliseconds, the maximum amount of time to wait after an order is received before allowing warehouse quantity to begin executing. The actual length of the delay is a randomly chosen value between Minimum Order Delay in MS and Maximum Order Delay in MS, inclusive. This setting only takes effect if: The Order Routing Mode is set to Warehouse, or The Order Routing Mode is set to Percentage Controlled Warehouse but the order has no hedged quantity (i.e. is effectively 100% warehoused) after adjustment of order parameters by the matching warehouse configuration. Notes: This value must be greater than or equal to 0. Valid Input Range: 0 to 2,147,483,647
+
+Maximum Order Delay in MS (Warehouse)
+
+Specifies, in milliseconds, the maximum amount of time to wait after an order is received before allowing warehouse quantity to begin executing. The actual length of the delay is a randomly chosen value between Minimum Order Delay in MS and Maximum Order Delay in MS, inclusive.
+
+This setting only takes effect if:
+
+The Order Routing Mode is set to Warehouse, or
+
+The Order Routing Mode is set to Percentage Controlled Warehouse but the order has no hedged quantity (i.e. is effectively 100% warehoused) after adjustment of order parameters by the matching warehouse configuration.
+
+Notes:
+
+This value must be greater than or equal to 0.
+
+Valid Input Range: 0 to 2,147,483,647
+
+Risk Decomposition Taker Login Sets a name that is assigned to risk transfer trades. The name entered here shows up in the Login field in the Order Log. Note: This setting is part of a licensed feature. Contact support@onezero.com to learn more.
+
+Sets a name that is assigned to risk transfer trades. The name entered here shows up in the Login field in the Order Log.
+
+Note: This setting is part of a licensed feature. Contact support@onezero.com to learn more.
+
+Full Amount Execution Settings
+
+These settings relate to the Hub's handling of orders that need to be executed as Full Amount when using Volume Bands.
+
+Setting Description
+
+Setting
+
+Description
+
+Quantity Threshold For Full Amount Execution If a hedged order's quantity is greater than this value, the Hub only executes on a quote that has enough available quantity to fill the entire requested quantity.
+
+Quantity Threshold For Full Amount Execution
+
+If a hedged order's quantity is greater than this value, the Hub only executes on a quote that has enough available quantity to fill the entire requested quantity.
+
+Enforce Liquidity Type If enabled, orders are forced to use quotes that are tagged with the correct liquidity type. Any orders below the Quantity Threshold are executed in a Sweepable manner using only quotes with a Liquidity Type of Sweepable. Orders at or above the Quantity Threshold are executed in a Full Amount manner.
+
+If enabled, orders are forced to use quotes that are tagged with the correct liquidity type.
+
+Any orders below the Quantity Threshold are executed in a Sweepable manner using only quotes with a Liquidity Type of Sweepable. Orders at or above the Quantity Threshold are executed in a Full Amount manner.
+
+Synchronous Hedge Trade for RFQ Orders
+
+These settings relate to the Hub's handling of Synchronous Hedge trades on RFQ Orders.
+
+Setting Description
+
+Setting
+
+Description
+
+Price Determines the price at which synchronous hedge orders execute. Options: Previously Quoted: Allows a hedged trade to execute on a previous quoted price from the taker's trade. Top of Book: Allows a hedged trade to execute on the top-of-book quote.
+
+Price
+
+Determines the price at which synchronous hedge orders execute.
+
+Options:
+
+Previously Quoted: Allows a hedged trade to execute on a previous quoted price from the taker's trade.
+
+Previously Quoted: Allows a hedged trade to execute on a previous quoted price from the taker's trade.
+
+Top of Book: Allows a hedged trade to execute on the top-of-book quote.
+
+Top of Book: Allows a hedged trade to execute on the top-of-book quote.

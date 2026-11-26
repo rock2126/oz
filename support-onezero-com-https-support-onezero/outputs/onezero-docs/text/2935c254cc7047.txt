@@ -1,0 +1,18 @@
+# Trades View
+Source: https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/TradesView/TradesView_Overview.htm
+
+Trades View
+
+The Trades view allows consistent and efficient external access to trade and order-related data. The name of the view in the database is trades_view. An example query to see all of the data in this view is “SELECT * FROM trades_view”. The Trades View supports an optional backing table via its settings.
+
+On the Hub’s settings page is a section for the “Orders View Settings”. Customers can use the version setting to change the orders view version at a time that is convenient. oneZero will make reasonable efforts to support older versions of the view for as long as is feasible.
+
+Row Contents May Change Until Finalized
+
+The data of any given column within a row may be updated several times over the lifetime of the corresponding trade. For that reason each row contains an is_trade_finalized and is_order_finalized value to indicate whether the trade and its containing order, respectively, are fully complete and no longer subject to change. Data in a given row should be consider subject to further change until both of these values are true.
+
+Related Topics:
+
+Trades View Example
+
+Trades View Schema

@@ -1,0 +1,2126 @@
+OmniPlugin and OmniGateway
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+OmniPluginandOmniGatewayFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+OmniPlugin and OmniGateway 1
+Legal Information 2
+Table of Contents 3
+OmniPlugin and OmniGateway 4
+MT4 OmniPlugin 5
+MT4 Final Router Plugin 6
+MT4 OmniPlugin Email Settings 12
+MT4 OmniPlugin Installation and Pre-Configuration 17
+MT4 OmniPlugin Parameters 23
+MT5 OmniGateway 39
+MT5 OmniGateway Email Settings 40
+MT5 OmniGateway Installation and Pre-Configuration 45
+MT5 OmniGateway Parameters 47
+OmniGateway Versions 60
+
+OmniPluginandOmniGatewayFeatureBooklet
+OmniPlugin and OmniGateway
+The oneZero OmniPlugin and Gateway are used to connect Meta Trader and the Hub. The 
+OmniPlugin is used for Meta Trader 4, and the OmniGateway is used for Meta Trader 5. The 
+installation and settings used to configure them are described in the related sections below. 
+-4-
+
+OmniPluginandOmniGatewayFeatureBooklet
+MT4 OmniPlugin
+The oneZero OmniPlugin uses MT41 Manager API to facilitate communication between 
+MetaTrader 4 and the Hub. You can configure the Omniplugin for specialized trade handling, as 
+well as configure email alerts. The parameters and available settings are covered below.
+1MetaTrader 4
+-5-
+
+OmniPluginandOmniGatewayFeatureBooklet
+MT4 Final Router Plugin
+The oneZero MT4 Final Router Plugin provides advanced handling for MT4 manual and auto-
+matic executions, which is common in a combined A / B-Book environment using multiple plu-
+gins. The Final Router Plugin checks all MT4 executions before sending them to the Hub or 
+allowing them to pass through other MT4 plugins (e.g. a virtual dealer).
+OmniPlugin and Final Router Workflow
+Order Handling at the OmniPlugin
+Before the Final Router handles an order, it is first processed by an instance of the MT4 OmniPlu-
+gin.
+ 1. An MT4 client places an order.
+ 2. The MT4 OmniPlugin receives the order, and verifies that the client is on manual execution.      
+Notes:
+ l Any MT4 Group or security set to automatic executions is not handled by the OmniPlu-
+gin or passed to the Hub. If an order is on automatic execution, it is passed to other MT4 
+plugins such as a virtual dealer, where it is usually processed within MT4. This process 
+is outlined in the section below. 
+ l See Configuring the Execution Type to learn how to set a security to Manual or Auto-
+matic. 
+ 3. If the client is on manual execution, the OmniPlugin verifies that the client group and security 
+are enabled in the OmniPlugin's corresponding MT4 Manager account.
+ 4. The Omni Plugin blocks further action by other plugins while the Hub is handling the order.
+Result: The order is handled by the Hub, and then released back to MT4. 
+Order Handling at Other MT4 Plugins
+If the group and security are not enabled in the OmniPlugin Manager, then the Final Router 
+passes the order  back to the Plugins list.
+ 1. If other OmniPlugins are configured, then each OmniPlugin checks that the order is manual 
+and that its  group and security are enabled. When an OmniPlugin is configured to process the 
+order, it is sent to the Hub and the OmniPlugin handling the order blocks further action by 
+other plugins while the Hub is handling the order. 
+-6-
+
+OmniPluginandOmniGatewayFeatureBooklet
+ 2. If no OmniPlugins are configured to process the order, other MT4 plugins (i.e. not oneZero 
+plugins) may process the order. For example, a virtual dealer may handle the order. 
+Result: The order is checked against OmniPlugins for an OmniPlugin configured to handle the 
+order, and if there are none configured to handle the order it is passed back to MT4 to be 
+handled by other plugins (e.g. a virtual dealer).
+Order Handling at the Final Router
+If an order is processed by a plugin other than an OmniPlugin, it is passed to the Final Router. 
+For those orders not handled by the OmniPlugins:
+ 1. The Final Router checks whether the order is on automatic or manual execution. 
+ l If the order is on automatic execution, the Final Router ensures that it is automatically 
+approved.
+ 2. If the order is on manual execution, the Final Router checks that the client group and security 
+are enabled in the Final Router's Manager account. 
+ l If the group and security are enabled, then the Final Router ensures that the order is 
+automatically approved. 
+ l If the group and security are not enabled, then the Final Router holds the order for 
+dealer intervention.
+Result: The Final Router allows all orders handled by plugins other than the OmniPlugin to be 
+automatically approved. 
+Notes: 
+ l If the order is set to manual but its group and security are not enabled for any OmniPlugin 
+Manager accounts or handled by another plugin, it is not processed and is instead held for 
+dealer intervention. l For more information on configuring the Final Router, see the Use Case.  l Any MT4 Group or security enabled for automatic executions is not handled by the 
+OmniPlugin. 
+-7-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Diagram
+Configuring the Execution Type
+To configure the execution type to manual for a security:
+ 1. Expand the MetaTrader 4 Server folder and click Groups in the left-hand panel of the MT4 
+Administrator application.
+ 2. Double click the group you want to edit. The Group window opens. 
+ 3. Click the Securities tab. 
+ 4. Double-click the securities you would like to edit. The Securities window opens. 
+ 5. Click the Executions dropdown and select Manual Only, No Automation.
+ 6. Click OK in the Securities window, and click OK in the Groups window. 
+Result: The Execution Type is saved as Manual. 
+Troubleshooting the Final Router
+You may find that some orders aren't processed either by the Hub or by other third party plugins 
+you use. If this occurs, it could be because the MT4 Final Router Plugin is not in the correct pos-
+ition in the Plugins list. The MT4 Final Router Plugin should always be last in the list. 
+-8-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Reordering Plugins
+ 1. Open the MetaTrader 4 Server folder and click on Plugins in the lefthand panel of the MT4 
+Administrator application.
+ 2. Select the plugin you wish to move.
+ 3. Click the green arrow on the top panel to move the plugin up or down.
+ 4. Arrange the plugins so that the MT4 Final Router is the last in the list. 
+ 5. Restart the MT4 server to activate the plugin list changes.
+Forcing Executions
+If problems persist for orders on a certain group or security, you can force executions by doing 
+the following.
+ 1. Set up a Manager with the security and group enabled and set to manual. 
+ 2. In Final Router settings, set ForceExecutionAutoManagerID to the new Manager's ID.
+Use Case
+This Use Case details a setup using a virtual dealer and the MT4 OmniPlugin. 
+Guideline: Mouse over the screenshots below to view them at full size.
+ 
+-9-
+
+OmniPluginandOmniGatewayFeatureBooklet
+You have a Virtual Dealer set up to handle all groups starting with 
+"BB" for all symbols. 
+Your MT4 OmniPlugin's VirtualManagerID is set to MT4 Manager 
+500. 
+This Manager is configured to handle all groups starting with "AB," 
+for forex symbols only. 
+Configuring the Final Router and Manager
+The Final Router plugin must be configured to recognize orders that have already been 
+handled by the Virtual Dealer.
+The groups, securities, and Min/Max volume  can be used to control what the Final Router 
+considers executed by the Virtual Dealer. This means the broker can not only handle group 
+and symbol-based routing, but also volume-based restrictions set in the Virtual Dealer.
+  
+The ForceExecutionAutoManagerID parameter is set to the iden-
+tifier of the Final Router's MT4 Manager, which is 501 in this 
+example.
+  
+Manager 501 has all groups starting with "BB" enabled. 
+This means that the following process occurs for an order coming 
+from client in a group beginning with BB: 
+ 1. The Virtual Dealer handles the order, and the OmniPlugin 
+does not.
+ 2. When the order reaches the Final Router, it is auto executed. 
+Result
+With this configuration, the following occurs:
+ l Automatic orders are passed by the Virtual Dealer.  l The OmniPlugin passes manual orders to the Hub if the client group and security are 
+enabled for the manager.  l Manual orders not passed to the Hub are held for manual dealing. 
+-10-
+
+OmniPluginandOmniGatewayFeatureBooklet
+ 
+ 
+-11-
+
+OmniPluginandOmniGatewayFeatureBooklet
+MT4 OmniPlugin Email Settings
+The MT4 OmniPlugin sends out email alerts related to risk, licenses, and operations.
+To edit the settings for email alerts:
+ 1. Open the X:\MetaTraderServer4\plugins\... folder on your machine. 
+ 2. Open MT4OmniPluginEmailConfig.xml.ini with a Notepad-style editor.
+ 3. Edit settings in the email configuration code block. Settings are described in Available Email 
+Settings. 
+ 4. Save MT4OmniPluginEmailConfig.xml.ini.
+ 5. Restart the MT4 server.
+Note: The OmniPlugin must be installed in order to create the MT4Om-
+niPluginEmailConfig.xml.ini file required for editing email settings.
+Email Configuration Code Block
+The code block containing editable settings for email alerts is as follows:
+<?xml version="1.0" encoding="utf-8"?>
+<PluginEmailSettings type="PluginEmailSettings" GlobalVersion="209">
+    <CommonEmailSettings type="OZFAppCoreEmailSettings">
+        <EmailHostAddress>o127.0.0.1</EmailHostAddress>
+        <EmailPort>25</EmailPort>
+        <EmailUserName>johnsmith@example.com</EmailUserName>
+        <EmailPassword>abcdef123</EmailPassword>
+        <EmailFromName>John Smith</EmailFromName>
+        <EmailSubject>Local Host MT4OmniPlugin Alert</EmailSubject>
+        <SecurityLevel>Unsecured</SecurityLevel>
+        <SendToHostRedirectAddress>0</SendToHostRedirectAddress>
+    </CommonEmailSettings>
+    <RiskEmailAlertSettings type="OZFAppCoreEmailListSettings">
+        <EmailEnabled>1</EmailEnabled>
+        <EmailNotificationList>
+            <entry>janesmith@example.com</entry>
+        </EmailNotificationList>
+        <SendIndependentEmailToEachUser>1</SendIndependentEmailToEachUser>
+        <IncludeDiagnosticFooter>1</IncludeDiagnosticFooter>
+    </RiskEmailAlertSettings>
+    <LicenseEmailAlertSettings type="OZFAppCoreEmailListSettings">
+        <EmailEnabled>1</EmailEnabled>
+        <EmailNotificationList>
+            <entry>justinesmith@example.com</entry>
+        </EmailNotificationList>
+        <SendIndependentEmailToEachUser>1</SendIndependentEmailToEachUser>
+        <IncludeDiagnosticFooter>1</IncludeDiagnosticFooter>
+    </LicenseEmailAlertSettings>
+    <OperationsEmailAlertSettings type="OZFAppCoreEmailListSettings">
+-12-
+
+OmniPluginandOmniGatewayFeatureBooklet
+        <EmailEnabled>1</EmailEnabled>
+        <EmailNotificationList>
+            <entry>jaredsmith@example.com</entry>
+        </EmailNotificationList>
+        <SendIndependentEmailToEachUser>1</SendIndependentEmailToEachUser>
+        <IncludeDiagnosticFooter>1</IncludeDiagnosticFooter>
+    </OperationsEmailAlertSettings>
+</PluginEmailSettings>
+ 
+Note: The above code block contains example values.
+Available Email Settings
+The table below summarizes the settings available to configure email alerts.
+-13-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Example / Value Range
+Common Email Settings
+Email Host 
+Address
+The SMTP1 address for the email 
+account.
+Example: smtp.google.com
+Email Port The port to which the SMTP server con-
+nects.
+Integer (port #)
+Email User 
+Name
+The user name of the email address to 
+be used.
+Example: user@example.com
+Email PasswordThe password for the email account. Alphanumeric
+Email From 
+Name
+The name that appears in the From: 
+field in email alerts.
+Alphanumeric
+Email Subject Subject of the email sent to users. Alphanumeric
+Security Level Select one of the following options to 
+determine how emails are encrypted:
+ l Unsecured = Emails are sent in 
+plain text. l SSL = Emails are sent using SSL 
+encryption. l SSL and Certificate Verification = 
+Emails are sent using 
+SSL encryption and require a 
+valid certificate on the SMTP side.
+Unsecured
+SSL
+SSL & Certification Verification
+Send To Host 
+Redirect 
+Address
+When enabled and the host server 
+address is a redirection via CNAME, 
+then emails are sent directly to the redir-
+ect address instead of the original 
+address. 
+Note: This only resolves one layer of 
+redirection.
+0 = Disabled (default)
+1 = Enabled
+1Simple Mail Transfer Protocol
+-14-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Example / Value Range
+Risk Email Alert Settings
+Email Enabled If enabled, plugin sends out alerts when 
+an email-triggering event occurs.
+0 = Disabled (default)
+1 = Enabled
+Email Noti-
+fication List
+If SendIndependentEmailToEachUser 
+is enabled, the alert is sent to the list of 
+recipients entered here. 
+Guideline: Each user must be enclosed 
+in <entry> tags.
+Example:  
+<entry>USERNAME</entry>
+Send Independ-
+ent Email to 
+Each User
+If enabled, plugin sends an alert to each 
+individual user in the email notification 
+list below rather than one email to all 
+users.
+ 
+Include Dia-
+gnostic Footer
+If set to 1, information such as the 
+machine name, process name, user 
+name, and application version are 
+included in alert emails.
+If set to 0, this information is not 
+included.
+0 = Disabled (default) 
+1 = Enabled
+License Email Alert Settings
+Email Enabled If enabled, plugin sends out alerts when 
+an email-triggering event occurs.
+0 = Disabled (default)
+1 = Enabled
+Email Noti-
+fication List
+If SendIndependentEmailToEachUser 
+is enabled, the alert is sent to the list of 
+recipients entered here. 
+Guideline: Each user must be enclosed 
+in <entry> tags.
+Example:  
+<entry>USERNAME</entry>
+Send Independ-
+ent Email To 
+Each User
+If enabled, plugin sends an alert to each 
+individual user in the email notification 
+list below rather than one email to all 
+users.
+0 = Disabled (default) 
+1 = Enabled
+-15-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Example / Value Range
+Include Dia-
+gnostic Footer
+If set to 1, information such as the 
+machine name, process name, user 
+name, and application version are 
+included in alert emails.
+If set to 0, this information is not 
+included.
+0 = Disabled (default) 
+1 = Enabled
+Operations Email Alert Settings
+Email Enabled If enabled, plugin sends out alerts when 
+an email-triggering event occurs.
+0 = Disabled (default)
+1 = Enabled
+Email Noti-
+fication List
+If SendIndependentEmailToEachUser 
+is enabled, the alert is sent to the list of 
+recipients entered here. 
+Guideline: Each user must be enclosed 
+in <entry> tags.
+Example:  
+<entry>USERNAME</entry>
+Send Independ-
+ent Email To 
+Each User
+If enabled, plugin sends an alert to each 
+individual user in the email notification 
+list below rather than one email to all 
+users.
+0 = Disabled (default) 
+1 = Enabled
+Include Dia-
+gnostic Footer
+If set to 1, information such as the 
+machine name, process name, user 
+name, and application version are 
+included in alert emails.
+If set to 0, this information is not 
+included.
+0 = Disabled (default) 
+1 = Enabled
+-16-
+
+OmniPluginandOmniGatewayFeatureBooklet
+MT4 OmniPlugin Installation and Pre-Con-
+figuration
+To begin installing the MT4 OmniPlugin, contact your oneZero representative for the install and 
+machine identifier files. 
+Related Topics
+ l Final Router l "MT4 OmniPlugin Email Settings" on page 12 l "MT4 OmniPlugin Parameters" on page 23
+Install the MetaTrader 4 OmniPlugin
+To install the MT4 OmniPlugin:
+ 1. Open the OZMT4OmniPluginSetup.exe installer file.
+ 2. Follow the installer's steps.
+ 3. When the Choose Components dialog box opens, select the boxes for both the MT4Om-
+niPlugin and MT4FinalRouterPlugin components. 
+            
+  
+Note: The MT4FinalRouterPlugin is required for the MT4 OmniPlugin to function. See 
+MetaTrader4 Final Router Plugin for installation and configuration details.
+ 4. Install the OmniPlugin and MT4FinalRouterPlugin in path X:\MetaTraderServer4\Plugins. 
+ 5. Add an install name. The default is MT4OmniPlugin
+ 6. Add the MT4 OmniPlugin license, outlined in "Add the MT4 OmniPlugin License" on page 21. 
+-17-
+
+OmniPluginandOmniGatewayFeatureBooklet
+ 7. Open the MT4 Administrator to start the plugin, and navigate to the Plugins tab.
+-18-
+
+OmniPluginandOmniGatewayFeatureBooklet
+ 8. Double click the MT4OmniPlugin and configure the following values:
+-19-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description
+Agent ID The value in the Taker IDs field on the Native Taker 
+Adapter Settings page.
+ManagerPort The MT4 server's port.
+VirtualManagerID A unique identifier for the manager.
+VirtualManagerPasswordThe password for the manager.
+HubIP The IP address of the Hub; defaults to 127.0.0.1 if the Hub 
+is on the same machine.
+TradesPort The trade port listed in the Taker ID field on the Native 
+Taker Adapter Settings page.
+QuotesPort The  quote port in the Taker IDs field on the Native Taker 
+Adapter Settings page.
+-20-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Add the MT4 OmniPlugin License
+ 1. Run the OZMachineIdentifierApp in path X:\MetaTrade4Server\Plugins.
+ 2. ClickCopy to Clipboard. Paste to a text file, then send the text file to oneZero 
+support@onezero.com. Your representative will send you a corresponding 
+license (.lic) file.
+ 3. Copy the license file to folder C:\MetaTrade4Server\Plugins\licenses.
+ 4. Restart MetaTrader 4.
+Configure an Available Setting
+You can configure settings for the MT4 OmniPlugin using the MT4 Administrator software. 
+To configure an available setting:
+ 1. Open the MT4 Administrator application. 
+ 2. Click the Plugins tab.
+ 3. Double click on MT4OmniPlugin to view a list of settings.
+    
+   
+      The available configurable settings in the MT4 OmniPlugin displays:
+      
+ 4. Click on a setting to edit its value. 
+Guideline: To view values and descriptions for each setting, go to the OmniPlugin Parameters 
+page.
+Note:    
+ l Some settings require a restart of the MetaTrader 4 server to function. l The MT4 OmniPlugin can be disabled directly from the MT4 Administrator application. l Quote Feeds and Trade Feeds are both controlled via a single plugin.
+Configure single and multiple instances of the MT4 OmniPlugin for an 
+MT4 server
+-21-
+
+OmniPluginandOmniGatewayFeatureBooklet
+You can configure multiple instances of the oneZero MT4 OmniPlugin to a single MT4 Server. To 
+do so, complete the following steps:
+ 1. Run the OZMT4OmniPluginSetup.exe installation file again.
+ 2. Choose a unique installation name for the MT4 OmniPlugin.
+Example:
+ l X:\MetaTraderServer4\plugins\MT4OmniPlugin1
+ l X:\MetaTraderServer4\plugins\MT4OmniPlugin2
+ 3. Repeat steps 1 and 2 to add additional instances of the OmniPlugin.
+Note: The MT4 Administrator software is required to configure MT4 plugins.
+-22-
+
+OmniPluginandOmniGatewayFeatureBooklet
+MT4 OmniPlugin Parameters
+This page contains all available settings in the Parameters section of the OmniPlugin. For 
+altered settings to be implemented, you must restart the MT4 server. 
+Note: Fields with an arrow next to them, (►), indicate settings that must be enabled, or are 
+dependent upon, a another setting to function.
+Note: Columns highlighted in gold indicate a dynamic setting that do not require a restart to func-
+tion.
+-23-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+AgentID The ID in the Hub used to identify 
+a specific incoming instance of 
+the MT4OmniPlugin. 
+Guidelines:
+ l AgentID should be unique 
+per plugin and per MT4 
+Server.  l The value entered here 
+must match the Taker ID 
+field on the Native Taker 
+Adapter Settings page.
+Alphanumeric
+ManagerPort The MT4 Server listens on this 
+port.
+Integer (port #)
+VirtualManagerID Identifier for a manager account 
+set up in MT4 that is linked to the 
+OmniPlugin. This account allows 
+OmniPlugin all access privileges.
+Integer (account ID)
+VirtualManagerPasswordThe password for the Manager 
+account specified by the Vir-
+tualManagerID.
+Alphanumeric
+Bridge IP The IP address used by the plu-
+gin to connect to the Hub.
+Valid IP
+Trades Port The port used by the plugin to 
+send trade requests and asso-
+ciated data to the Hub.
+Guideline: Must match the entry 
+in the Trades Port field of the Nat-
+ive Taker Adapter Settings page. 
+Integer (port #)
+Quotes Port The port used by the plugin to 
+send quote requests and asso-
+ciated data to the Hub.
+Guideline: Must match the entry 
+in the Quotes Port field of the Nat-
+Integer (port #)
+-24-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+ive Taker Adapter Settings page. 
+BridgeIPBackup Failover IP address for the 
+backup Hub.
+IP Address (secondary)
+TradesPortBackup Failover Trades Port in the Native 
+Taker Adapter Settings of the 
+backup Hub.
+Port # (secondary)
+QuotesPortBackup Failover Quotes Port in the Native 
+Taker Adapter Settings of the 
+backup Hub.
+Port # (secondary)
+UseMarginCheck If enabled, checks that the 
+account has enough available 
+margin before a trade is 
+executed. If disabled, all trades 
+are accepted. 
+Note: When enabled, this setting 
+adds some performance delay 
+when activating limit orders, but 
+prevents out trades from traders 
+who stack limit orders at the 
+same price.
+td.TableStyle-SimpleSquare-
+BodyE-Column1-Body1
+0 = Disable 
+1 = Enable 
+►MarginCheckFailLog-
+SuppressionS
+If enabled, determines how often 
+in seconds margin check failures 
+are logged.
+Note: This setting is only applic-
+able if "UseMarginCheck" above 
+is enabled.
+Integer (in seconds)
+PostOffsetBrokerTradesIf enabled, allows plugin to con-
+trol whether or not trades placed 
+in the MT4 Manager application 
+are sent out to a  liquidity provider 
+for execution.
+If disabled, trades originating in 
+0 = Disabled
+1 = Enabled 
+-25-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+the MT4 Manager application 
+remain in the MT4 server. 
+Warning:  All manager actions on 
+trader accounts route to the bank 
+or liquidity provider via the Hub. 
+Potential issues can occur when 
+trades originating in the MT4 Man-
+ager application determine a 
+price prior to sending the trade to 
+the Hub.
+►Cor-
+rectBrokerTradePrices
+If enabled, corrects trades from 
+the MT4 Manager application 
+made on the trader's behalf if the 
+executed price, returned by the 
+liquidity provider, differs from the 
+reported price.
+If disabled, does not correct 
+trades when the liquidity pro-
+vider's price differs from the repor-
+ted price. 
+Note: This setting is only applic-
+able if "PostOffsetBrokerTrades" 
+on the previous page is enabled.
+0 = Disabled
+1 = Enabled 
+Cor-
+rectBrokerTradeVolumes
+Adjusts the volume of a broker's 
+Open/Close to match the volume 
+from the liquidity provider that 
+filled the trade. 
+0 = Disabled
+1 = Enabled 
+►DeleteRejected-
+BrokerOpens
+If enabled, causes an open trade 
+executed by an MT4 Manager 
+made on the trader's behalf to be 
+deleted if the bank or liquidity pro-
+vider rejects the resulting exe-
+cution.
+Note: This setting is only applic-
+able if "PostOffsetBrokerTrades" 
+on the previous page is enabled.
+0 = Disabled 
+1 = Enabled 
+-26-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+►ReopenRejected-
+BrokerCloses
+If enabled, causes a closing trade 
+executed by an MT4 Manager 
+made on the trader's behalf to 
+reopen if the liquidity provider 
+rejects the resulting execution.
+Note: This setting is only applic-
+able if "PostOffsetBrokerTrades" 
+on page 25 is enabled.
+0 = Disabled 
+1 = Enabled
+DisablePostTradeCheckIf enabled, the Hub does not 
+check that trade actions reach cli-
+ent accounts after approval.
+If disabled, the Hub checks that 
+trade actions reach client 
+accounts after approval. The Hub 
+sends a warning if trade actions 
+do not reach client accounts. 
+Warning: Enabling this setting 
+removes a safe hold in the sys-
+tem and is not recommended.
+0 = Disabled
+1 = Enabled 
+DisablePostTrade-
+CheckErrorMsg
+If enabled, turns off errors gen-
+erated by the post-trade check. 
+If disabled, errors continue to gen-
+erate.
+0 = Disabled 
+1 = Enabled 
+►Al-
+lowClosesOnMarginFailure
+If enabled, allows trade to pro-
+cess if a supplemental Margin 
+check for a closed-activation 
+returns a failure.
+If disabled, trade does not pro-
+cess.
+Note: This setting is only applic-
+able if "UseMarginCheck" on 
+page 25 is enabled.
+0 = Disabled
+1 = Enabled
+ForceOpenActivationFailureIf enabled, forces trades back to 
+the trader's account in the event 
+that a trader's limit or stop entry 
+order was sent to a  liquidity pro-
+0 = Disabled
+1 = Enabled
+-27-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+vider and approved, but deleted 
+in MT4 during processing.
+If disabled, trades are not forced 
+back to the trader's account 
+under these circumstances. 
+QuoteWindowMS The length of time, in mil-
+liseconds, used for quote throt-
+tling.
+0 = Disabled
+Integer (in milliseconds) 
+= Enabled
+►QuotesPerWindow Maximum amount of quotes sent 
+through the Hub per "QuoteWin-
+dowMS" above
+0 = Disabled
+Integer (in number of 
+quotes) = Enabled
+RequestTimeoutCancelControls the amount of time 
+before the plugin issues a cancel 
+request for an outstanding instant 
+or market order request.
+Note: This setting applies to mar-
+ket and instant orders only.
+Integer (time in seconds)
+Default = 170
+RequestTimeoutRejectControls the amount of time 
+before the plugin auto-rejects an 
+instant or market order back to 
+the trader when there is no 
+response from the Hub. 
+Note: This setting applies to mar-
+ket and instant orders only.
+Integer (time in seconds)
+Default = 179 
+RequestTimeoutFlush Controls the amount of time MT4 
+waits for the result of an instant or 
+market order approval to appear 
+in MT4's quotebook, before 
+reporting an error back to the 
+Hub.
+Note: This setting applies to mar-
+ket and instant orders only.
+Integer (time in seconds)
+Default = 60
+ActivationTimeoutCancelControls the amount of time 
+before the plugin issues a cancel 
+Integer (time in seconds)
+Default = 170
+-28-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+request for an activated order.
+Guideline: This setting applies to 
+stop, stop loss, take profit, stop 
+out, and activated limit orders.
+ActivationTimeoutRejectControls the amount of time 
+before the plugin auto-rejects an 
+activation order back to the client, 
+when there is no response from 
+the Hub.
+Guideline: This setting applies to 
+stop, stop loss, take profit, stop 
+out, and activated limit orders.
+Integer (time in seconds) 
+Default = 179
+ActivationTimeoutFlushControls the amount of time MT4 
+waits for the result of a pending 
+approval to appear in MT4's 
+book, before reporting an error 
+back to the Hub.
+Guideline: This setting applies to 
+stop, stop loss, take profit, stop 
+out, and activated limit orders.
+Integer (time in seconds)
+Default = 60
+BrokerOrderTimeoutFlushControls the amount of time MT4 
+waits for the result of an order 
+from the MT4 Manager to be 
+returned as executed or rejected 
+from the Hub.
+Integer (time in seconds)
+Default = 60
+BrokerOrderTimeoutRejectControls the amount of time MT4 
+waits for the result of an order to 
+appear in MT4's book before 
+reporting a timeout error back to 
+the Hub.
+Integer (time in seconds)
+Default = 179
+CommentType Determines what value from MT4 
+is written in the Plat-
+formComment field for each trade 
+in the Hub database. 
+Guideline: This setting can be 
+0 = No comment is written 
+in the record.
+1 = The comment field 
+from the MT4 trade is writ-
+-29-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+configured so the Plat-
+formComment originates from dif-
+ferent sources (e.g. the MT4 User 
+or MT4 UserRecord), or it may be 
+omitted entirely.
+ten to the database.
+2 = The comment field 
+from the MT4 user 
+account is written to the 
+database.
+3 = The ID Number from 
+the MT4 user account is 
+written to the database.
+AlertPartialFillPrecisionLossIf enabled, an alert is sent if a 
+Maker partially fills an order with 
+an unexpectedly high decimal pre-
+cision. 
+0 = Disabled
+1 = Enabled 
+TruncatePartialFill-
+ToLotStep
+If enabled, for partial fills where 
+the volume does not divide 
+evenly by the symbol's step size 
+as defined in MT4, the fractional 
+amount is truncated.
+0 = Disabled
+1 = Enabled
+TakeRiskOnCancel-
+WithRemainder
+If enabled, and a cancel 
+with remainder order is received 
+by MT4, the requested amount 
+will fill back to the client. The 
+remainder (broker risk) books to 
+the ►CancelWithRe-
+mainderRiskAccount.
+0 = Disabled 
+1 = Enabled
+►CancelWithRemainder-
+RiskAccount
+The risk account that receives the 
+remainder of a cancel with 
+remainder order.
+MT4 account number
+►EntryOrderCancel-
+WithRemainder
+If enabled, and an entry order is 
+canceled with a remainder, a new 
+entry opens for the portion of the 
+original cancel order that was not 
+filled. 
+Note: If 
+TakeRiskOnCancelWithRe-
+mainder is enabled, this setting is 
+0 = Disabled 
+1 = Enabled
+-30-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+ignored.
+RoundExecPriceToDigitsIf enabled, on approval of an 
+order, the filled price given to the 
+client is rounded to the amount of 
+digits specified in the Symbol Set-
+tings for the specific instrument. 
+If disabled, the filled price is not 
+rounded to the number of digits 
+specified in the Symbol Settings.
+Warning:  Group spreading on 
+MetaTrader can widen spreads if 
+settings are not applied properly.
+Note: Rounding is done via a 
+"true round" with no truncation or 
+shifts.
+0 = Disabled
+1 = Enabled 
+CancelTPOnOpen-
+BreakThrough
+If enabled, an SL1 or TP2 order is 
+removed if gap between market 
+price and the SL or TP is greater 
+than this value. 
+0 = Disabled 
+1 = Enabled 
+AllowAnyIEDeviation If enabled, instant executions can 
+be configured with a max devi-
+ation.  If the Maker's quotes fall 
+outside the maximum deviation 
+due to market volatility, trades are 
+adjusted to execute inside the 
+range. 
+If disabled, instant executions are 
+executed at the price the Maker is 
+quoting, regardless of the con-
+figured maximum deviation. 
+Guidelines:
+ l The allowed range for an 
+0 = Disabled
+1 = Enabled
+1stop loss
+2take profit
+-31-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+instant execution is determ-
+ined by the base price plus 
+and minus the maximum 
+deviation. l The maximum deviation is 
+set in MT4 Admin >> Sym-
+bols>>> Desired Symbol >> 
+Symbol >> Execution >> 
+Instant.  l Fill "Enable maximum devi-
+ation from quoted price" 
+and set the maximum devi-
+ation in pips. 
+StopOutAllPositions If enabled, when the margin limit 
+is reached for an account, all pos-
+itions are liquidated.
+If disabled, when an account 
+reaches its margin limit, positions 
+are closed based off of profit and 
+loss evaluation until the account 
+is back under its margin. 
+0 = Disabled
+1 = Enabled
+►StopOutAllObeys-
+SessionTimes
+If enabled, when a StopOutAll 
+action triggers from MT4, the plu-
+gin only stops out trades on a 
+given symbol, and only if that sym-
+bol is enabled for trading based 
+on the MT4's symbol session 
+time.
+If disabled, no action is taken 
+after a StopOutAll action.
+0 = Disabled
+1 = Enabled
+StopOutSu-
+pressionAlertInterval
+Sets the frequency of how often 
+email alerts are created when a 
+new case of stop out suppression 
+has been triggered by either Sup-
+pressStopOutOnGroups or Sup-
+pressStopOutOnLogins.
+Default = every 30 
+minutes
+-32-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+Sup-
+pressStopOutOnGroups
+A comma or whitespace sep-
+arated values of groups that will 
+have their stop out orders pre-
+vented from being handled by the 
+Omni Plugin. 
+ 
+SuppressStopOutOnLoginsA comma or whitespace sep-
+arated values of logins that will 
+have their stop out orders pre-
+vented from being handled by the 
+Omni Plugin.  
+ 
+RobustActivationLoggingIf enabled, sets the usage of 
+extended MT4 log message  in 
+the server log itself.
+If disabled, messages are logged 
+in the MT4 Omni .log.
+0 = Disabled
+1 = Enabled
+VolumeRulesFile The location of the file used for 
+Volume Rules overrides.
+Note: This feature is specific only 
+to Hubs offering CBD symbols.
+Path string, relative to the 
+plugin directory
+Warning: The following settings should not be changed without contacting oneZero support1.
+  These settings are for advanced configuration only.
+UseNetNagleBuffering If enabled, uses Nagle Buffer set-
+tings on outgoing ports for com-
+munication to the Hub. 
+Note: This setting is used to optim-
+ize performance, and must match 
+the setting in the Hub for incom-
+ing platform communication.
+0 = Disabled 
+Integer = Enabled
+ReceiveBufferSize Warning: This setting is exper-
+imental and should not be altered 
+under ANY CIRCUMSTANCES 
+oneZero sup-
+ 
+1[[[Undefined variable Variables.oneZero Suppot]]]
+-33-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+port2.
+SendBufferSize Warning: This setting is exper-
+imental and should not be altered 
+under ANY CIRCUMSTANCES 
+without contacting oneZero sup-
+port2.
+ 
+TCPInactivityTimeout Warning: This setting is exper-
+imental and should not be altered 
+under ANY CIRCUMSTANCES 
+without contacting oneZero sup-
+port3.
+ 
+MaxQueueSizeBefore-
+Disconnect
+Warning: This setting is exper-
+imental and should not be altered 
+under ANY CIRCUMSTANCES 
+without contacting oneZero sup-
+port4.
+ 
+OSKernelThreadDelayMSControls the outgoing TCP com-
+munication thread delay on Hub 
+ports.
+Integer (in milliseconds)
+FastRejectsOnTrades-
+Disconnect
+If enabled, the plugin rejects all 
+trades when the Hub is dis-
+connected.
+If disabled, the plugin holds 
+trades until the Hub reconnects. 
+0 = Disabled 
+1 = Enabled
+LogUnknownTrade-
+Notifications
+If enabled, notifications and trade 
+status updates are logged as 
+unknown transactions when they 
+come from accounts that are not 
+0 = Disabled 
+1 = Enabled 
+2[[[Undefined variable Variables.oneZero Suppot]]]
+2[[[Undefined variable Variables.oneZero Suppot]]]
+3[[[Undefined variable Variables.oneZero Suppot]]]
+4[[[Undefined variable Variables.oneZero Suppot]]]
+-34-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+processed by the Hub. 
+If disabled, notifications are not 
+logged for trades that aren't 
+handled by the Hub.
+Note: Accounts are considered 
+unknown based on the Manager 
+settings within the Hub.
+Execution Types
+ExecutionMarket
+ExecutionLimit
+ExecutionInstant
+ExecutionStop
+The execution types listed on the 
+left are the original execution type 
+in MT4. The OmniPlugin can be 
+used to change original execution 
+types to any of the following 
+options when sent to the Hub. 
+Options:
+0 — Market GTC: Default
+Trade requests are sent to liquid-
+ity providers until the total volume 
+of the order fills, or the market 
+order times out.
+1 — Limit IOC
+A single trade request is sent at 
+the requested price or better. 
+After trade requests are filled by 
+liquidity providers, a partial or 
+filled order is returned to the cli-
+ent. When the order timeout 
+value is reached, the order is 
+reported back to the client in its 
+current order state.
+2 — Limit GTC
+A single trade request is sent at 
+the requested price or better. 
+Trade requests attempt to fill 
+indefinitely until the entire order 
+fills or the order timeout value is 
+reached.
+3 — Market IOC
+0, 1, 2, 3, 4, 5
+(described left)
+-35-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+A single trade request is sent to a 
+liquidity provider at the best avail-
+able price for the requested 
+volume. The order if the trade is 
+not filled immediately.
+4 — Market FOK
+A single trade request is sent to a 
+liquidity provider at the best avail-
+able price for the requested 
+volume. The order is canceled 
+when the timeout value is 
+reached.
+Note: A risk alert e-mail is sent if a 
+partial fill is returned.
+5 — Limit FOK
+A single trade request is sent at 
+the requested price or better. The 
+client receives either a filled order 
+or a canceled order. The order is 
+canceled when the timeout value 
+is reached.
+Note: A risk alert e-mail is sent if a 
+partial fill is returned.
+UnresponsiveThreads-
+TimeoutS
+Length of time, in seconds, that a 
+thread can be unresponsive 
+before sending an unresponsive 
+thread report.
+Integer (in seconds)
+WarnOnAPICallDurationMSLength of time, in milliseconds, 
+an MT4 API call can take without 
+being logged as unusually slow in 
+the MT4 plugin logs.
+Integer (in milliseconds)
+►WarnOnAPICallDuration-
+ToBridge
+If enabled, when the amount of 
+time specified in 
+WarnONAPICallDurationMS has 
+passed, a notification is sent to 
+the Hub.
+0 = Disabled
+1 = Enabled
+-36-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+FBLFileSplitSizeMB Size the FIX binary log (FBL) can 
+reach before creating the next 
+log.
+Integer (in MB)
+FBLDaysOfTrafficToRetainThe number of days to retain 
+FBL1s before deleting them from 
+the host file system.
+Integer (in number of 
+days)
+►FBLFileSplitTime The time to create a new FIX bin-
+ary log after reaching 
+FBLFileSplitSizeMB.
+Unix time format:
+00:00:00:0000
+HH:MM:SS:MILLISECO-
+NDS
+►FBLFileSplitTimeZoneIndicates the timezone used by 
+FBLFileSplitTime setting.
+Timezone
+Default: UTC/GMT
+FBLShouldIn-
+cludeAnnotations
+ 
+If enabled, FIX log events are 
+added with the OZAnnotation tag 
+to the FBL file.
+0 = Disabled
+1 = Enabled
+LogFileSplitSizeMB Size the plugin log can reach in 
+MB before creating the next log.
+Integer (in MB)
+►LogFileSplitSizeTimeTime used to create a new plugin 
+log after reaching LogFileSplitS-
+izeMB.
+Unix time format:
+00:00:00:0000
+HH:MM:SS:MILLISECO-
+NDS
+►LogFileSplitTimeZoneTimezone used by the 
+LogFileSplitSizeMB setting.
+Timezone
+Default: UTC/GMT
+SkipDividendsFor-
+DisabledGroups
+If enabled, indicates that 
+dividends should not be issued to 
+disabled groups.
+0 = Disabled
+1 = Enabled
+EnablePositionStream If enabled, allows the position 
+data for this MT4 instance to be 
+streamed into the Hub. 
+0 = Disabled
+1 = Enabled
+1FIX Binary Log
+-37-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Description Value Ranges
+Dis-
+ablePartialFillNotifications
+If enabled, MT4 does not send an 
+alert notification to the MT4 Client 
+Terminal, and will not switch the 
+MT4 Client Terminal tab from 
+"Trade" to "Mailbox" when an 
+order is partially filled. 
+0 = Disabled
+1 = Enabled
+PreventOneSidedPricingIf enabled, any quote received by 
+the OmniPlugin that doesn't have 
+both a bid value and an ask value 
+is ignored and not processed in 
+the MT4 quote book.
+0 = Disabled
+1 = Enabled
+IncludeUserStatusInOrderDisabled by default. If enabled, 
+the user account status is passed 
+to the oneZero Hub. The user 
+account status can then be used 
+in Order Routing Mapping con-
+figurations on the oneZero Hub.
+0 = Disabled
+1 = Enabled
+ 
+-38-
+
+OmniPluginandOmniGatewayFeatureBooklet
+MT5 OmniGateway
+The oneZero OmniGateway uses the MT5 Manager API to facilitate communication between 
+MetaTrader 5 and the Hub. You can configure the gateway for specialized trade handling, as 
+well as configure email alerts. The parameters and available settings are covered below.
+-39-
+
+OmniPluginandOmniGatewayFeatureBooklet
+MT5 OmniGateway Email Settings
+The MT5 OmniGateway sends out email alerts related to risk, licenses, and operations. 
+To edit the settings for email alerts:
+ 1. Go to filepath X:\MetaTrader 5 Platform\History\Gateway\MT5OmniGateway and locate the 
+MT5OmniGatewayEmailConfig.xml.ini file.
+ 2. Open MT5OmniGatewayEmailConfig.xml.ini with a Notepad-style text editor.
+ 3. Edit settings in the email configuration code block. Settings are described in Available Email 
+Setting.
+ 4. Save the file when you are finished editing the settings.
+ 5. Restart the MT5 Server.
+Note: The OmniGateway must be installed in order to create the MT5Om-
+niGatewayEmailConfig.xml.ini file required for editing email settings.
+Email Configuration Code-Block
+The code block containing editable settings for email alerts is as follows:
+<?xml version="1.0" encoding="utf-8"?>
+<PluginEmailSettings type="PluginEmailSettings" GlobalVersion="209">
+    <CommonEmailSettings type="OZFAppCoreEmailSettings">
+        <EmailHostAddress>ozhqnix1.oz.corp</EmailHostAddress>
+        <EmailPort>25</EmailPort>
+        <EmailUserName/>
+        <EmailPassword/>
+        <EmailFromName>johnsmith@email.com</EmailFromName>
+        <EmailSubject>Local Host MT4OmniPlugin Alert</EmailSubject>
+        <SecurityLevel>Unsecured</SecurityLevel>
+        <SendToHostRedirectAddress>0</SendToHostRedirectAddress>
+    </CommonEmailSettings>
+    <RiskEmailAlertSettings type="OZFAppCoreEmailListSettings">
+        <EmailEnabled>1</EmailEnabled>
+        <EmailNotificationList>
+            <entry>janesmith@email.com</entry>
+        </EmailNotificationList>
+        <SendIndependentEmailToEachUser>1</SendIndependentEmailToEachUser>
+        <IncludeDiagnosticFooter>1</IncludeDiagnosticFooter>
+    </RiskEmailAlertSettings>
+    <LicenseEmailAlertSettings type="OZFAppCoreEmailListSettings">
+        <EmailEnabled>1</EmailEnabled>
+        <EmailNotificationList>
+-40-
+
+OmniPluginandOmniGatewayFeatureBooklet
+            <entry>jaredsmith@email.com</entry>
+        </EmailNotificationList>
+        <SendIndependentEmailToEachUser>1</SendIndependentEmailToEachUser>
+        <IncludeDiagnosticFooter>1</IncludeDiagnosticFooter>
+    </LicenseEmailAlertSettings>
+    <OperationsEmailAlertSettings type="OZFAppCoreEmailListSettings">
+        <EmailEnabled>1</EmailEnabled>
+        <EmailNotificationList>
+            <entry>justinesmith@email.com</entry>
+        </EmailNotificationList>
+        <SendIndependentEmailToEachUser>1</SendIndependentEmailToEachUser>
+        <IncludeDiagnosticFooter>1</IncludeDiagnosticFooter>
+    </OperationsEmailAlertSettings>
+</PluginEmailSettings>
+ 
+Note: The above code block contains example values.
+Available Email Settings
+The table below summarizes the settings available to configure email alerts.
+-41-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Name Description Example / Value Range
+Common Email Settings
+Email Host 
+Address
+The SMTP1 address for the email 
+account.
+Example:smtp.google.com
+Email Port The port to which the SMTP server con-
+nects.
+Port #
+Email User 
+Name
+The user name for the email account. Alphanumeric
+Email PasswordThe password for the email account. Alphanumeric
+Email From 
+Name
+The name that appears in the From: field 
+in email alerts.
+Alphanumeric
+Email Subject The email subject line. Alphanumeric
+Security Level Select one of the following options to 
+determine how emails are encrypted:
+ l Unsecured = Emails are sent in 
+plain text. l SSL = Emails are sent using SSL 
+encryption. l SSL and Certificate Verification = 
+Emails are sent using 
+SSL encryption and require a valid 
+certificate on the SMTP side.
+Unsecured
+SSL
+SSL & Certification Verification
+Send to Host 
+Redirect 
+Address
+When enabled and the host server 
+address is a redirection via CNAME, 
+then emails are sent directly to the redir-
+ect address instead of the original 
+address.
+Note: This only resolves one layer of 
+redirection.
+0 = Disabled (default)
+1 = Enabled
+Risk Email Alert Settings
+Email Enabled If enabled, plugin sends out alerts when 0 = Disabled (default)
+1Simple Mail Transfer Protocol
+-42-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Name Description Example / Value Range
+Common Email Settings
+an email-triggering event occurs. 1 = Enabled
+Email Noti-
+fication List
+If SendIndependentEmailToEachUser is 
+enabled, the alert is sent to the list of 
+recipients entered here.
+Guideline: Each user must be enclosed 
+in <entry> tags.
+Example: 
+<entry>USERNAME</entry>
+Send Independ-
+ent Email to 
+Each User
+If enabled, plugin sends an alert to each 
+individual user in the email notification 
+list below rather than one email to all 
+users.
+0 = Disabled (default)
+1 = Enabled
+Include Dia-
+gnostic Footer
+If set to 1, information such as the 
+machine name, process name, user 
+name, and application version are 
+included in alert emails.
+If set to 0, this information is not 
+included.
+0 = Disabled (default)
+1 = Enabled
+License Email Alert Settings
+Email Enabled If enabled, plugin sends out alerts when 
+an email-triggering event occurs.
+0 = Disabled (default)
+1 = Enabled
+Email Noti-
+fication List
+If SendIndependentEmailToEachUser is 
+enabled, the alert is sent to the list of 
+recipients entered here.
+Guideline: Each user must be enclosed 
+in <entry> tags.
+Example: 
+<entry>USERNAME</entry>
+Send Independ-
+ent Email to 
+Each User
+If enabled, plugin sends an alert to each 
+individual user in the email notification 
+list below rather than one email to all 
+users.
+0 = Disabled (default)
+1 = Enabled
+Include Dia-
+gnostic Footer
+If set to 1, information such as the 
+machine name, process name, user 
+name, and application version are 
+included in alert emails.
+If set to 0, this information is not 
+0 = Disabled (default)
+1 = Enabled
+-43-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Setting Name Description Example / Value Range
+Common Email Settings
+included.
+Operation Email Alert Settings
+Email Enabled If enabled, plugin sends out alerts when 
+an email-triggering event occurs.
+0 = Disabled (default)
+1 = Enabled
+Email Noti-
+fication List
+If SendIndependentEmailToEachUser is 
+enabled, the alert is sent to the list of 
+recipients entered here.
+Guideline: Each user must be enclosed 
+in <entry> tags.
+Example: 
+<entry>USERNAME</entry>
+Send Independ-
+ent Email to 
+Each User
+If enabled, plugin sends an alert to each 
+individual user in the email notification 
+list below rather than one email to all 
+users.
+0 = Disabled (default)
+1 = Enabled
+Include Dia-
+gnostic Footer
+If set to 1, information such as the 
+machine name, process name, user 
+name, and application version are 
+included in alert emails.
+If set to 0, this information is not 
+included.
+0 = Disabled (default)
+1 = Enabled
+-44-
+
+OmniPluginandOmniGatewayFeatureBooklet
+MT5 OmniGateway Installation and Pre-Con-
+figuration
+To begin installing the MT5 OmniGateway, contact your oneZero representative for the install-
+ation and machine identifier files. 
+Related Topics
+ l "MT5 OmniGateway Email Settings" on page 40 l "MT5 OmniGateway Parameters" on page 47
+Install the MetaTrader 5 OmniGateway                     
+To install the MT5 OmniGateway:
+ 1. Open the OZMT5OmniGatewaySetup.exe installer file. 
+ 2. Follow the installer's steps.
+ 3. When the installer prompts you to choose a location, make sure the gateway is installed in 
+the following filepath:
+ l X:\MetaTrader5Platform\History\Gateway\MT5OmniGateway
+ 4. Click Install and Finish. 
+To configure the MT5 OmniGateway:
+ 1. Open the MT5 Administrator application and go to Servers >> Gateways in the panel on the 
+left.
+ 2. Click Add in the top panel of the Gateways list.
+ 3. From the Module dropdown, select the MT5OmniGateway
+ 4. Select Yes when prompted to use the default gateway settings.
+ 5. Add the MT5 OmniGateway license, outlined in Adding the OmniGateway License.
+ 6. In the MT5 Administrator application, return to the Gateways page and double click the 
+oneZero MT5 Gateway to open it. 
+ 7. Click the Parameters tab to add the following:
+ l Manager IP
+ l Manager Login
+ l Manager Password.
+ 8. Click OK when complete.
+The gateway restarts.
+-45-
+
+OmniPluginandOmniGatewayFeatureBooklet
+ 9. Reopen the Gateway and the Parameters tab. Enter the parameters for the following:
+ l Bridge (Hub) IP
+ l Trades Port
+ l Quotes Port
+ l AgentID
+ 10. Click OK.
+Result: The OmniGateway is configured to connect to the Hub web application. 
+Adding the OmniGateway License
+ 1. Run the OZMachineIdentifierApp in path C:\MetaTrader 5 Plat-
+form\History\Gateway\MT5OmniGateway.
+ 2. Click Copy to Clipboard. Paste to text file, then send to oneZero support. Your representative 
+will send you a corresponding license file.
+ 3. Copy the license file to folder X:\MetaTrader 5 Plat-
+form\History\Gateway|MT5OmniGateway\licenses.
+ 4. Restart MetaTrader 5.
+Configure a Parameter
+To configure a parameter:
+ 1. Open the OmniGateway in the Gateways page of the MT5 Administrator.
+ 2. Click on a parameter to edit its value. A list of parameters, values, and description can be 
+found on the OmniGateway Parameters page.
+ 3. Restart MT5 Administrator to apply the new parameter value.
+-46-
+
+OmniPluginandOmniGatewayFeatureBooklet
+MT5 OmniGateway Parameters
+The parameters tab contains all the available gateway settings. Settings require a restart to 
+implement.
+Note: A field with an arrow next to it (►), indicates settings that must be enabled, or are depend-
+ent upon, a another setting to function.
+-47-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Parameter Description Value
+Manager IP The IP Address of the MetaTrader 5 
+History server.
+IP Address
+Manager Port The MetaTrader 5 Manager port. Port #
+(default = 443)
+Manager Login The Manager identifier used to log 
+into the history server.
+Alphanumeric
+Manager Password The password used for the Manager 
+login.
+Alphanumeric
+ManagerTimeout Length of time in seconds that the 
+OmniGateway attempts to connect 
+with the Manager before timing out.
+Integer (time in 
+seconds)
+Default = 30
+NewsCategory
+QuotesDelay
+QuotesTickStatsSample
+Quotes Ticks Sample
+Quotes Books Sample
+MetaTrader 5 placeholder setting. 
+Do not use.
+Do not use
+AgentID The ID in the Hub database used to 
+identify a specific incoming instance 
+of the MT5 OmniGateway.  
+AgentID should be unique per gate-
+way, per MetaTrader 5 Server, and 
+must match the Taker ID field on the 
+Native Taker Adapter Settings page.
+Alphanumeric 
+BridgeIP The IP address used by the gateway 
+to connect to the Hub.
+IP Address
+TradesPort The port used by the gateway to 
+send trade requests and associated 
+data to the Hub. 
+ Guideline: Must match the entry in 
+the Trades Port field of the Native 
+Taker Adapter Settings page.
+Port #
+-48-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Parameter Description Value
+QuotesPort The port used by the gateway to 
+send quote requests and associated 
+data to the Hub.  
+Guideline: Must match the entry in 
+the Quotes Port field of the Native 
+Taker Adapter Settings page.
+Port #
+BridgeIPBackup Failover IP address for the backup 
+Hub.
+IP Address (sec-
+ondary)
+TradesPortBackup Failover Trades Port in the Native 
+Taker Adapter Settings of the 
+backup Hub.
+Port # (secondary)
+QuotesPortBackup Failover Quotes Port in the Native 
+Taker Adapter Settings of the 
+backup Hub.
+Port # (secondary)
+Warning: The following settings should not be changed without contacting oneZero support1.
+  These settings are for advanced configuration only.
+Advanced TCP Set-
+tings
+Receive  Buffer Size
+Internal Receive Buffer Size
+SendBufferSize
+InternalSendBufferSize
+InactivityTimeout
+MaxQueueS-
+izeBeforeForcedDisconnect
+MaxIndividualMessageSize
+MaxRe-
+ceiveMessageQueueSize
+TCPNoDelay
+UseSocketPushImmediate
+Warning: These settings are exper-
+imental and should not be altered 
+under any circumstances without 
+contacting oneZero support2.
+ 
+1[[[Undefined variable Variables.oneZero Suppot]]]
+2[[[Undefined variable Variables.oneZero Suppot]]]
+-49-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Parameter Description Value
+Execution Types
+ExecutionMarketFOK
+ExecutionMarketIOC
+ExecutionLimitFOK
+ExecutionLimitIOC
+ExecutionInstantFOK
+ExecutionInstantIOC
+ExecutionStopFOK
+ExecutionStopIOC
+ExecutionExchangeFOK
+ExecutionExchangeIOC
+The execution types listed on the left 
+refer to the original Taker-requested 
+execution type in MT5. The 
+OmniGateway can be used to 
+change original execution types to 
+any of the following options when 
+sent to the Hub.
+Options:
+0 — Market GTC: Default
+Trade requests are sent to liquidity 
+providers until the total volume of the 
+order fills, or the market order times 
+out.
+1 — Limit IOC
+A single trade request is sent at the 
+requested price or better. After trade 
+requests are filled by liquidity pro-
+viders, a partial or filled order is 
+returned to the client. When the 
+order timeout value is reached, the 
+order is reported back to the client in 
+its current order state.
+2 — Limit GTC
+A single trade request is sent at the 
+requested price or better. Trade 
+requests attempt to fill indefinitely 
+until the entire order fills or the order 
+timeout value is reached.
+3 — Market IOC
+A single trade request is sent to a 
+liquidity provider at the best avail-
+able price for the requested volume. 
+The order if the trade is not filled 
+immediately.
+4 — Market FOK
+A single trade request is sent to a 
+liquidity provider at the best avail-
+able price for the requested volume. 
+0, 1, 2, 3, 4, 5  
+(described left)
+-50-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Parameter Description Value
+The order is canceled when the 
+timeout value is reached.
+Note: A risk alert e-mail is sent if a 
+partial fill is returned.
+5 — Limit FOK
+A single trade request is sent at the 
+requested price or better. The client 
+receives either a filled order or a can-
+celed order. The order is canceled 
+when the timeout value is reached.
+Note: A risk alert e-mail is sent if a 
+partial fill is returned.
+RoundExecPriceToDigitsIf enabled, on approval of an order, 
+the filled price given to the client is 
+rounded to the amount of digits spe-
+cified in the Symbol Settings for the 
+specific instrument.  
+If disabled, the filled price is not roun-
+ded to the number of digits specified 
+in the Symbol Settings.  
+Warning: Group spreading on 
+MetaTrader can widen spreads if set-
+tings are not applied properly.  
+Note: Rounding is done via a "true 
+round" with no truncation or shifts.
+0 = Disabled 
+1 = Enabled
+AllowAnyIEDeviation If enabled, instant executions can be 
+configured with a max deviation.  If 
+the Maker's quotes fall outside the 
+maximum deviation due to market 
+volatility, trades are adjusted to 
+execute inside the range. 
+If disabled, instant executions are 
+executed at the price the Maker is 
+quoting, regardless of the configured 
+maximum deviation. 
+Guidelines:
+ l The allowed range for an 
+0 = Disabled 
+1 = Enabled 
+-51-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Parameter Description Value
+instant execution is determ-
+ined by the base price plus and 
+minus the maximum deviation. l The maximum deviation is set 
+in MT5 Admin >> Symbols>>> 
+Desired Symbol >> Symbol >> 
+Execution >> Instant.  l Fill "Enable maximum devi-
+ation from quoted price" and 
+set the maximum deviation in 
+pips.
+InvertedSpreadBehavior Sets the default behavior when inver-
+ted pricing occurs.
+Options:
+0 = Set bid and ask to midpoint price.
+1 = Set bid and ask to bid price.
+2 = Set bid and ask to ask price.
+3 = Leave bid and ask inverted.
+Note: Option 3 does not print inver-
+ted quotes on the MT5 Market 
+Watch and Client Terminals. Inver-
+ted pricing is not supported by MT5 
+natively. Using Option 3 allows you 
+to see the ticks captured as Raw, but 
+they will not be Accepted ticks. The 
+broker to not be forced in to choos-
+ing one of the other options to print a 
+price. The only exception is on 
+Exchange Symbols using Last Price 
+since the Bid and Ask are not used 
+for the charting, triggering orders or 
+revaluating accounts.
+0, 1, 2, 3
+(described left)
+CommentType Determines what value from MT5 is 
+written in the PlatformComment field 
+for each trade in the Hub's database.
+Guideline: This setting can be con-
+figured so the PlatformComment ori-
+ginates from different sources (e.g. 
+0 = No comment is 
+written in the record.
+1 = The comment 
+field from the MT5 
+trade is written to the 
+database.
+-52-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Parameter Description Value
+the MT5 User or MT5UserRecord), 
+or it may be omitted entirely.
+2 = The comment 
+field from the MT5 
+user account is writ-
+ten to the database.
+3 = The ID Number 
+from the MT5 user 
+account is written to 
+the database.
+RequestTimeoutCancel Controls the amount of time before 
+the plugin issues a cancel request 
+for an outstanding instant or market 
+order request.
+Note: This setting applies to market 
+and instant orders only.
+Integer (time in 
+seconds)
+Default = 170
+RequestTimeoutReject Controls the amount of time before 
+the plugin auto-rejects an instant or 
+market order back to the trader 
+when there is no response from the 
+Hub.  
+Note: This setting applies to market 
+and instant orders only.
+Integer (time in 
+seconds)
+Default = 179 
+RequestTimeoutFlush Controls the amount of time MT5 
+waits for the result of an instant or 
+market order approval to appear in 
+MT5's quotebook, before reporting 
+an error back to the Hub.  
+Note: This setting applies to market 
+and instant orders only.
+Integer (time in 
+seconds)
+Default = 60
+OffsetBrokerTrades If enabled, trades placed by the MT5 
+Manager application  are sent out to 
+the liquidity provider via the Hub.
+If disabled, trades placed by the 
+MT5 Manager application are not 
+sent to the liquidity provider via the 
+Hub.
+0 = Disabled
+1 = Enabled 
+-53-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Parameter Description Value
+Warning: Enabling this setting 
+means all manager action to client 
+accounts (e.g. open trades, closed 
+trades) route to the liquidity provider 
+via the Hub. This can lead to issues 
+since trades placed by the MT5 Man-
+ager application have their price 
+determined prior to sending the 
+trade to the Hub.
+► CorrectBrokerTradePricesIf enabled, corrects trades from the 
+MT5 Manager application on the 
+trader's behalf if the executed price 
+returned by the liquidity provider dif-
+fers from the reported price.
+If disabled, does not correct trades 
+when the liquidity provider price dif-
+fers from the reported price.
+Note: This setting is only applicable 
+if OffsetBrokerTrades is enabled.
+0 = Disabled 
+1 = Enabled
+►Al-
+lowBrokerOpenRejections
+If enabled, in the event an MT5 Man-
+ager application open execution 
+sent to the Hub is rejected, the 
+trader's MT5 trade is booked to the 
+trader anyway. An out trade notifies 
+the broker of potential risk.
+If disabled, the client's trade is can-
+celed. 
+Note: This setting is only applicable 
+if OffsetBrokerTrades is enabled.
+0 = Disabled
+1 = Enabled
+►Al-
+lowBrokerCloseRejections
+If enabled, in the event an MT5 Man-
+ager application close execution 
+sent to the Hub is rejected, the 
+trader's MT5 trade is booked to the 
+trader anyway. An out trade notifies 
+the broker of potential risk.
+If disabled, the client's trade is can-
+celed. 
+0 = Disabled
+1 = Enabled
+-54-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Parameter Description Value
+Note: This setting is only applicable 
+if OffsetBrokerTrades is enabled.
+KeepPartiallyFilledPending-
+OrdersOpen
+If enabled and a partial fill is 
+received from the Hub, then the 
+pending order continues attempting 
+to fill remaining volume. 
+If disabled, the remaining pending 
+order is canceled, and the trader 
+receives a partial fill.
+0 = Disabled
+1 = Enabled
+Aler-
+tOnPartialFillPrecisionLoss
+If enabled, an alert is sent to the Hub 
+if precision is lost during a partial fill. 
+When a mismatch in precision is 
+detected the following occurs:
+ l An out trade is sent to the Hub l An error is recorded in the 
+Status Log l An email may be sent if email 
+settings are configured
+If disabled, no action its taken if a 
+mismatch in precision is detected.
+Note: This setting can be used to 
+guard against unwanted volume loss 
+on executions, which can occur 
+when precision differences occur 
+between the Hub and the Taker.
+0 = Disabled
+1 = Enabled
+Trun-
+catePartialFilltoVolumeStep
+If enabled, the volume of partial fills 
+is rounded down to a multiple of the 
+volume step size configured in MT5 
+Administrator >> Symbols >>Rel-
+evant Symbol >> Trade >> Step. 
+If disabled, no rounding occurs. 
+Warning: This setting only rounds 
+down volume within MT5, causing 
+there to be a difference between the 
+Hub volume and MT5 volume. If Aler-
+0 = Disabled
+1 = Enabled
+-55-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Parameter Description Value
+tOnPartialFillPrecisionLoss is 
+enabled, out trades may occur due 
+to the volume mismatch.
+ 
+WarnOnAPICallDurationMSIf an MT5 API call exists for longer 
+than this duration in milliseconds, an 
+alert is reported in the MT5 
+OmniGateway log located at 
+C:|MetaTrader 5 Plat-
+form\His-
+tory\Gate-
+way\MT5OmniGateway\logs.  
+Integer (time in mil-
+liseconds)
+Default = 500
+For-
+ceShutdownPostGateway-
+StopSeconds
+If you attempt to shut down the gate-
+way (i.e. manual stop) and it does 
+not shut down, this setting determ-
+ines the amount of time in seconds 
+after the attempt at which point a 
+hard shutdown is initiated.
+Example: 
+If For-
+ceShut-
+downPostGatewayStopSeconds is 
+set to 45, then if a manual stop takes 
+more than 45 seconds, a hard shut-
+down is forced. 
+If the manual stop does not take 
+more than 45 seconds, no hard shut-
+down occurs because the gateway 
+is already stopped
+0 = Disabled 
+Integer (time in 
+seconds)
+LogLevel Determines the log-level saved in 
+the MT5 Gateway log.
+0 = Critical
+1 = Error
+2 = Warning
+3 = Info
+4 = Debug (not 
+recommended for 
+production)
+5 = Debug Verbose 
+-56-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Parameter Description Value
+(not recommended 
+for production)
+JournalLogLevel Determines the log-level saved in 
+the MT5 journal.
+0 = Critical
+1 = Error
+2 = Warning
+3 = Info
+4 = Debug (not 
+recommended for 
+production)
+5 = Debug Verbose 
+(not recommended 
+for production)
+SendToBridgeLogLevel Determines the log-level sent to the 
+Hub log.
+0 = Critical
+1 = Error
+2 = Warning
+3 = Info
+4 = Debug (not 
+recommended for 
+production)
+5 = Debug Verbose 
+(not recommended 
+for production)
+LogFileSplitSizeMB Size the Gateway log can reach in 
+MB before creating the next log.
+Integer (in MB)
+LogFileSplitTime Time used to create a new Gateway 
+log after reaching LogFileSplitS-
+izeMB.
+Unix time format:
+00:00:00:0000
+HH:MM:SS:MILLISE-
+CONDS
+LogFileSplitTimeZone Timezone used by the LogFileSplitS-
+izeMB  setting.
+Timezone
+Default: UTC/GMT
+TickLoggerSymbolFile Specifies the filter used to determine 
+which symbol ticks should be 
+logged.
+Symbol, *, <regex>
+-57-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Parameter Description Value
+TickLoggerLevel Log severity level used when log-
+ging symbol ticks.
+0 = Critical
+1 = Error
+2 = Warning
+3 = Info
+4 = Debug (not 
+recommended for 
+production)
+5 = Debug Verbose 
+(not recommended 
+for production)
+ 
+FBLFileSplitSizeMB
+Size the FIX binary log (FBL) can 
+reach before creating the next log.
+Integer (in MB)
+FBLDaysOfTrafficToRetainThe number of days to retain FBLs 
+before deleting them from the host 
+file system.
+Integer (in number of 
+days)
+►FBLFileSplitTime The time to create a new FIX binary 
+log after reaching  FBLFileSplitS-
+izeMB
+Unix time format:
+00:00:00:0000
+HH:MM:SS:MILLISE-
+CONDS
+►FBLFileSplitTimeZoneIndicates the timezone used by 
+FBLFileSplitTime setting.
+Timezone
+Default: UTC/GMT
+FBLShouldIn-
+cludeAnnotations
+ 
+If enabled, FIX log events are added 
+with the OZAnnotation tag to the 
+FBL file.
+0 = Disabled
+1 = Enabled
+PushQuotesWithLessThan-
+OneVolume
+If enabled, when a quote is received 
+with a volume of less than one, the 
+quote will push to the MetaTrader 5 
+server. 
+If disabled, the quote is ignored.
+0 = Disabled
+1 = Enabled
+DisplayMaxVolumeForPriceIf enabled, when a quote book is 
+received that has multiple layers 
+with the same price, only the layer 
+with the largest volume available at 
+0 = Disabled
+1 = Enabled
+-58-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Parameter Description Value
+the price is reflected in the depth of 
+market book on the MT5 application.
+PreventOneSidedPricingIf enabled, any quote received by 
+the OmniGateway that doesn't have 
+both a bid value and an ask value is 
+not added to the MT5 quote book.
+0 = Disabled
+1 = Enabled
+IncludeUserStatusInOrderDisabled by default. If enabled, the 
+user account status is passed to the 
+oneZero Hub. The user account 
+status can then be used in Order 
+Routing Mapping configurations on 
+the oneZero Hub.
+0 = Disabled
+1 = Enabled
+-59-
+
+OmniPluginandOmniGatewayFeatureBooklet
+OmniGateway Versions
+The following table documents changes made to the OmniGateway. All changes are doc-
+umented after version 7.0 of the plugin.
+-60-
+
+OmniPluginandOmniGatewayFeatureBooklet
+Change Number Version
+Date of 
+Change Revision
+1 7.1.2 11/01/18 Added failover support for OmniGateway. 
+See . 
+2 7.2.1 1/4/19 Added Setting Keep-
+PartiallyFilledPendingOrdersOpen
+See .
+3 7.2.2 6/07/19 Added ► CorrectBrokerTradePrices. 
+See Post OffSet Broker Trades (OmniGate-
+way).
+4 8.0.3 7/12/19 Updated for compatibility with the latest ver-
+sion of MetaTrader 5.
+5 8.5.0 5/22/2020  l API updated to Build 2361.  l RouteDeletestoBridge removed.
+-61-
+
+OmniPluginandOmniGatewayFeatureBooklet
+-62-

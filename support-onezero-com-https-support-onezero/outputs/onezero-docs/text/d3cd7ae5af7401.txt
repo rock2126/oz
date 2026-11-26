@@ -1,0 +1,210 @@
+# Use Case | Structured Quote Book
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/Volume%20Bands/PPS/UseCase_StructuredQuoteBook.htm
+
+Use Case | Structured Quote Book
+
+Quote books to your clients can sometimes be confusing with prices and volumes that aren’t neatly aligned in ascending order. Price-Per- Size Volume Bands allow you to present neat, structured quote books with prices and volumes shown in a more linear fashion based on the configured volume bands, while also allowing you to execute on Limit orders. This means that pricing is better aligned with what the client is expecting when the trade is placed.
+
+Example: You have clients requesting a more structured quote book to assist in their trading activities. To accommodate them, you configure Price-Per-Size Volume Bands that you can assign in the Settings Rules to the affected Taker Streams and corresponding symbols. You configure the following settings:
+
+Volume Band Profile Settings Values Settings Rules Values
+
+Volume Band Profile Settings
+
+Values
+
+Settings Rules
+
+Values
+
+Name PPS-Bands Symbol *
+
+Name
+
+PPS-Bands
+
+Symbol
+
+*
+
+Layers 250K 500K 1mio 5mio Symbol Group MAJORS
+
+Layers
+
+250K
+
+500K
+
+1mio
+
+5mio
+
+Symbol Group
+
+MAJORS
+
+Spreads 0/0 5/5 10/10 20/20 Taker Stream SixforSix
+
+Spreads
+
+0/0
+
+5/5
+
+10/10
+
+20/20
+
+Taker Stream
+
+SixforSix
+
+Explanation
+
+Taker places a Limit Sell (GTC) order for 2,500,000 at the requested price of 0.75103 on symbol AUD/USD against the following Volume-Banded quote book: Bid Volume Bid Ask Volume Ask 250,000 0.75127 250,000 0.75128 500,000 0.75122 500,000 0.75137 1,000,000 0.75108 1,000,000 0.75142 5,000,000 0.75090 5,000,000 0.75152
+
+Taker places a Limit Sell (GTC) order for 2,500,000 at the requested price of 0.75103 on symbol AUD/USD against the following Volume-Banded quote book:
+
+Bid Volume Bid Ask Volume Ask
+
+Bid Volume
+
+Bid
+
+Ask Volume
+
+Ask
+
+250,000 0.75127 250,000 0.75128
+
+250,000
+
+0.75127
+
+250,000
+
+0.75128
+
+500,000 0.75122 500,000 0.75137
+
+500,000
+
+0.75122
+
+500,000
+
+0.75137
+
+1,000,000 0.75108 1,000,000 0.75142
+
+1,000,000
+
+0.75108
+
+1,000,000
+
+0.75142
+
+5,000,000 0.75090 5,000,000 0.75152
+
+5,000,000
+
+0.75090
+
+5,000,000
+
+0.75152
+
+The Hub identifies the 5 mio layer to fill the requested 2.5 mio volume.
+
+The Hub identifies the 5 mio layer to fill the requested 2.5 mio volume.
+
+The Hub removes the Volume Band spread from the requested price: 0.75103 - (-0.00020) = 0.75123.
+
+The Hub removes the Volume Band spread from the requested price: 0.75103 - (-0.00020) = 0.75123.
+
+The Hub walks the underlying book in an attempt to fill the order as follows: Layer Requested Price Volume Status 0 0.75123 < 0.75127 750,000 Accepted 1 0.75123 < 0.75126 225,000 Accepted 2 0.75123 < 0.75126 250,000 Accepted 3 0.75123 < 0.75124 450,000 Accepted 4 0.75123 = 0.75123 500,000 Accepted 5 0.75123 > 0.75118 1,500,000 Rejected
+
+The Hub walks the underlying book in an attempt to fill the order as follows:
+
+Layer Requested Price Volume Status
+
+Layer
+
+Requested Price
+
+Volume
+
+Status
+
+0 0.75123 < 0.75127 750,000 Accepted
+
+0
+
+0.75123 < 0.75127
+
+750,000
+
+Accepted
+
+1 0.75123 < 0.75126 225,000 Accepted
+
+1
+
+0.75123 < 0.75126
+
+225,000
+
+Accepted
+
+2 0.75123 < 0.75126 250,000 Accepted
+
+2
+
+0.75123 < 0.75126
+
+250,000
+
+Accepted
+
+3 0.75123 < 0.75124 450,000 Accepted
+
+3
+
+0.75123 < 0.75124
+
+450,000
+
+Accepted
+
+4 0.75123 = 0.75123 500,000 Accepted
+
+4
+
+0.75123 = 0.75123
+
+500,000
+
+Accepted
+
+5 0.75123 > 0.75118 1,500,000 Rejected
+
+5
+
+0.75123 > 0.75118
+
+1,500,000
+
+Rejected
+
+The order is partially filled for 2,175,000.
+
+The order is partially filled for 2,175,000.
+
+The Taker decides to cancel the remainder of the order and receives partial fill.
+
+The Taker decides to cancel the remainder of the order and receives partial fill.
+
+Result
+
+The quote book presented to your clients is structured in an ascending order by volume based on your configured volume bands. The order placed against the banded quote for 5 mio is partially filled based on the underlying quotes. In this example, your client received a better price on the order: 0.75105 > 0.75103, while the requested price was maintained.

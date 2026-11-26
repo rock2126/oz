@@ -1,0 +1,54 @@
+# Configuring Maker Pools
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SymbolSettings_StartUp/SymbolSettingsStartUp_MakerPools.htm
+
+Configuring Maker Pools
+
+Maker Pools allow you to group maker entities (your liquidity providers) based on shared characteristics.
+
+The example below uses the Liquidity Type Filter setting to set up a Maker Pool that groups maker entities offering sweepable quotes only, and a Maker Pool that groups maker entities offering full amount quotes only.
+
+However, you could also set up your Maker Pools so that a certain Maker Pool only includes maker entities using a specific Aggregation Priority (e.g. failover, which defines the order in which makers are used).
+
+Configuring a Sweepable Maker Pool
+
+In Symbol Settings > Maker-Related Settings > Maker Pools, do the following:
+
+Click Add Row to create a new row.
+
+Name the Maker Pool. In this example, the name is "Sweepable Maker Pool".
+
+Set the Aggregation Priority. This setting determines how quotes are prioritized in an aggregation setup when multiple makers have quoted the same price. In this example, Aggregation Priority is set to Maker Priority, which means quotes are prioritized based on the order of the Maker Entities entered in step 7.
+
+Set the Type. This setting determines how quotes are fed to takers. Click here for a list of feed types. In this example, Type is set to Advanced Aggregation, which creates a blended feed of quotes that can be swept by a single order.
+
+Expand the row by clicking .
+
+Set the Liquidity Type Filter to Sweepable. This restricts the types of liquidity streams the maker pool accepts.
+
+Add Maker Entities offering sweepable liquidity to the pool. In this example, Maker Entities 1-3 offer sweepable streams with IDs appended with "S".
+
+Configuring a Full Amount Maker Pool
+
+In Symbol Settings > Maker-Related Settings > Maker Pools, do the following:
+
+Click Add Row to create a new row.
+
+Name the Maker Pool. In this example, it is named "Full Amount Maker Pool".
+
+Set the Aggregation Priority.
+
+Set the Type, which determines how quotes are fed to takers. Click here for a list of feed types.
+
+Expand the row by clicking .
+
+Set the Liquidity Type Filter to Full Amount.
+
+Add Maker Entities offering full amount liquidity to the pool. In this example, Maker Entities 1-3 offer full amount streams with IDs appended with "FA".
+
+Next Steps...
+
+After you've set up your Maker Pools, you will use them to determine:
+
+how the Hub valuates risk on its positions in the Risk Stream Price Channel Rules and Global Valuation Price Channel Rules (e.g. using a sweepable or full amount Maker Pool), and
+
+the Maker Pools that different Taker Streams receive quotes from.

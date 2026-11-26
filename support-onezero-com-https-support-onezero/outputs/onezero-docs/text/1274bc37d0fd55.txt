@@ -1,0 +1,92 @@
+# Spread Bet Trading Use Case: FX Spread Bets
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SpreadBets/SpreadBet_FXUseCase.htm
+
+Spread Bet Trading Use Case: FX Spread Bets
+
+You want to configure spread bets based on an FX instrument, in this case EUR/USD. You configure the following instruments:
+
+Name Asset Name Type Settlement Date Price Precision Volume Precision Contract Size Pay Currency
+
+Asset
+
+Name
+
+Settlement
+
+Date
+
+Price
+
+Precision
+
+Volume
+
+Precision
+
+Contract
+
+Size
+
+Pay
+
+Currency
+
+GBP/USD GBP/USD Outright 5 0
+
+EUR/USD EUR/USD Outright 5 0
+
+EUR/USD_SB EUR/USD Spread Bet N/A 5 0 10000 GBP
+
+Quoting
+
+Pricing: Spread Bets use the same prices as the underlying asset. In this case, the EUR/USD_SB instrument's prices are the same as the EUR/USD instrument.
+
+Notional: Spread Bet quantities need to be converted from the underlying asset using the following conversion formula:
+
+Spread Bet Notional = Underlying Notional x (Underlying Contract Size / Spread Bet Contract Size / Spot Rate).
+
+For the trade below, the conversion is:
+
+1,000,000 x (1 / 10,000 /1.12380) = 88.98.
+
+Rounding down, the notional is 88 EUR/USD_SB for 1,000,000 EUR/USD.
+
+Trading
+
+A taker places an order to buy 100 US30_SB at 0.9782. The trade goes through as follows:
+
+Instrument: EUR/USD_SB
+
+Trade Price: 0.9782
+
+Contract Size: 10,000
+
+Quantity: +100
+
+Current Price: 0.9914
+
+Pay CCY: GBP
+
+Pay CCY Conversion: GBP/USD
+
+Price at the time of the trade: 1.12380
+
+Current Price: 1.12380
+
+Market Value
+
+The market value of a spread bet is Quantity x Contract Size x Price.
+
+The market value at the time of this trade is 100 x 10,000 x 0.9782 = 978,200 GBP and USD.
+
+Because this is a spread bet, this amount is valid in both USD and GBP without conversion.
+
+Profit and Loss
+
+The spread bet profit and loss calculation is Quantity x Contract Size x (Current Price - Trade Price).
+
+The amount is paid in the Pay Currency, GBP, without conversion.
+
+For the above trade, 100 x 10,000 x (0.9914 - 0.9782) = 13,200 GBP taker profit.
+
+Result: The taker's spread bet profits 13,200 GBP.

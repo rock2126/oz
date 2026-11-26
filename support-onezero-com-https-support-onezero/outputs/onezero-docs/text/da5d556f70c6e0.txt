@@ -1,0 +1,116 @@
+# Example | Spot Rate Manager Configuration
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SpotRateManager/SRM_SetUp_Example.htm
+
+Example | Spot Rate Manager Configuration
+
+You want to set up the Spot Rate Manager so that you can manage three taker streams: Gold, Silver, and Bronze.
+
+Note: This use case assumes you have already set up the relevant instruments and symbols in your Hub.
+
+Create Taker Streams
+
+Go to Symbol Settings and create the following taker streams:
+
+Go to Symbol Settings and create the following taker streams:
+
+Taker Stream ID Taker Stream Name Internal Trades Only Institutional Trade
+
+CoreSpot CoreSpot Enabled Disabled
+
+GoldSpot GoldSpot Disabled Enabled
+
+SilverSpot SilverSpot Disabled Enabled
+
+BronzeSpot BronzeSpot Disabled Enabled
+
+Note: You can apply Spread Multiplier, and Max Amount to all currency pairs and symbols in the stream at this time, or do so later in the Spot Rate Manager tile, which surfaces these settings into a dashboard with real-time rates.
+
+Assign Maker Pools
+
+Next, go to Symbol Settings > Market Data Price Channel Rules and add each taker stream and assign it to the same Maker Pool:
+
+Next, go to Symbol Settings > Market Data Price Channel Rules and add each taker stream and assign it to the same Maker Pool:
+
+Taker Stream ID Feed to Taker Streams Maker Pool
+
+CoreSpot Enabled MainMakerPool
+
+GoldSpot Enabled Maker Pool
+
+SilverSpot Enabled Maker Pool
+
+BronzeSpot Enabled Maker Pool
+
+Configure Pricing
+
+Go to Symbol Settings > Volume Band Profiles and create a VWAP volume-band profile.
+
+Go to Symbol Settings > Volume Band Profiles and create a VWAP volume-band profile.
+
+Configure the Core Stream
+
+Now that your taker streams have been configured, you can set up the core stream:
+
+Go to the Spot Rate Manager Settings > Core Stream Settings.
+
+Configure the streams connected to your core stream in the Core Stream Settings section, as follows:
+
+Taker Stream ID Input Taker Stream ID Spread Multiplier ID Max Amount Enabled
+
+CoreSpot RawSpotRates -- -- True
+
+Notes:
+
+The Input Taker Stream ID only determines which stream is displayed on the left side of the Spot Rate Manager tile for comparison. It does not control the actual data flow, which is defined in Symbol Settings. As a result, the referenced stream must already exist before configuring the Input Taker Stream ID.
+
+The Input Taker Stream ID only determines which stream is displayed on the left side of the Spot Rate Manager tile for comparison. It does not control the actual data flow, which is defined in Symbol Settings. As a result, the referenced stream must already exist before configuring the Input Taker Stream ID.
+
+Enable Create Unique Pricing Views For Price Channels when separate channel-specific SRM views are required.
+
+Enable Create Unique Pricing Views For Price Channels when separate channel-specific SRM views are required.
+
+Result: Your core stream appears as the CORE tab in the Spot Rate Manager tile.
+
+Configure the Pricing Models
+
+Go to the Spot Rate Manager Settings > Core Stream Settings.
+
+Go to the Spot Rate Manager Settings > Core Stream Settings.
+
+Assign a pricing model with VWAP.
+
+Assign a pricing model with VWAP.
+
+Configure the Volume Tier Settings as follows:
+
+Configure the Volume Tier Settings as follows:
+
+Volume Spread Pips
+
+1,000,000 500
+
+2,000,000 500
+
+3,000,000 600
+
+4,000,000 600
+
+Configure Derivative Streams with the Taker Stream
+
+Go to the Spot Rate Manager Settings > Taker Stream Settings.
+
+Go to the Spot Rate Manager Settings > Taker Stream Settings.
+
+Configure the streams connected to your core stream in the Taker Stream Settings section, as follows:
+
+Configure the streams connected to your core stream in the Taker Stream Settings section, as follows:
+
+Taker Stream ID Input Taker Stream ID Spread Multiplier ID Max Amount Enabled
+
+GoldSpot CoreSpot -- -- True
+
+SilverSpot CoreSpot -- -- --
+
+BronzeSpot CoreSpot -- -- --
+
+Result: Go to a dashboard and add the Spot Rate Manager tile. The tile is now configured with four tabs: CORE, GOLD, SILVER, and BRONZE.

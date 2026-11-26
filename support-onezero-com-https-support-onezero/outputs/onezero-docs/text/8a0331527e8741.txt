@@ -1,0 +1,44 @@
+# Warehouse Order Behavior Preferences
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/OrderRoutingSettings/Order_Routing_WarehouseOrderBehaviorPref.htm
+
+Warehouse Order Behavior Preferences
+
+Setting Description
+
+Setting
+
+Description
+
+New or in-progress orders: when unable to calculate exposure Determines how the warehouse limit should be applied when executing a new order or filling quantity on an already-approved order. Options: Treat as Warehouse Limit Exceeded: Assume the order or execution would cause the warehouse limit to be exceeded and process based on the value of In-progress orders when limit is exceeded (below). Ignore Warehouse Limit and Continue Processing as Normal: Assume the order or execution would not cause the warehouse limit to be exceeded and proceed with processing according to Order Routing Mappings.
+
+New or in-progress orders: when unable to calculate exposure
+
+Determines how the warehouse limit should be applied when executing a new order or filling quantity on an already-approved order.
+
+Options:
+
+Treat as Warehouse Limit Exceeded: Assume the order or execution would cause the warehouse limit to be exceeded and process based on the value of In-progress orders when limit is exceeded (below).
+
+Ignore Warehouse Limit and Continue Processing as Normal: Assume the order or execution would not cause the warehouse limit to be exceeded and proceed with processing according to Order Routing Mappings.
+
+In-progress orders: when limit is exceeded For some in-progress orders, filling the quantity on an already-approved order would unexpectedly cause a warehouse limit to be exceeded. This setting determines what is done with the remaining portion of the quantity that exceeds the limit. Options: Hedge Remainder if Possible: The Hub attempts to execute as much as possible of the remaining warehouse quantity via hedging instead. Any portion that violates the Minimum Order Quantity or Order Step Size restrictions for hedging, as specified in the applicable warehouse rule (if any such rule matches the original order), is not executed. Ignore Limit and Warehouse Entire Quantity: The Hub ignores the warehouse limit, and the full order amount is warehoused. An alert is generated for the warehouse limit. Reject Remainder: Order is warehoused up to the total position allowed by the warehouse limit, and the remainder is rejected. Warnings: This setting only applies in situations where the warehouse limit is exceeded by an in-flight order and only applies to that order. All other orders are treated with the default behavior: any orders that would cause the warehouse limit to be exceeded are hedged; any orders that would reduce the limit are warehoused. This default behavior continues until enough orders are processed to reduce the warehouse limit.
+
+In-progress orders: when limit is exceeded
+
+For some in-progress orders, filling the quantity on an already-approved order would unexpectedly cause a warehouse limit to be exceeded. This setting determines what is done with the remaining portion of the quantity that exceeds the limit.
+
+Options:
+
+Hedge Remainder if Possible: The Hub attempts to execute as much as possible of the remaining warehouse quantity via hedging instead. Any portion that violates the Minimum Order Quantity or Order Step Size restrictions for hedging, as specified in the applicable warehouse rule (if any such rule matches the original order), is not executed.
+
+Ignore Limit and Warehouse Entire Quantity: The Hub ignores the warehouse limit, and the full order amount is warehoused. An alert is generated for the warehouse limit.
+
+Reject Remainder: Order is warehoused up to the total position allowed by the warehouse limit, and the remainder is rejected.
+
+Warnings:
+
+This setting only applies in situations where the warehouse limit is exceeded by an in-flight order and only applies to that order.
+
+All other orders are treated with the default behavior: any orders that would cause the warehouse limit to be exceeded are hedged; any orders that would reduce the limit are warehoused.
+
+This default behavior continues until enough orders are processed to reduce the warehouse limit.

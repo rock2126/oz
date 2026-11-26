@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-us" xml:lang="en-us" class="_Skins_HTML5___Side_Navigation" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-has-content-body="True" data-mc-toc-path="Universal Feature Booklets|Replication Trade Capture Adapter" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic;Default" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><title>Connecting the RTCA to the FIX&#160;PTR</title>
+        <link rel="icon" type="image/png" href="../../Resources/Images/favicon.png" />
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Print.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Fluid/Stylesheets/foundation.6.2.3.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Fluid/Stylesheets/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Fluid/Stylesheets/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Fluid/Stylesheets/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Fluid/Stylesheets/Print.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <link href="../../Resources/TableStyles/SimpleSquare.css" rel="stylesheet" data-mc-stylesheet-type="table" />
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/purify.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.6.2.3_custom.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+    </head>
+    <body>
+        <div class="foundation-wrap off-canvas-wrapper">
+            <div class="off-canvas-wrapper-inner" data-off-canvas-wrapper="">
+                <aside class="off-canvas position-right" role="navigation" id="offCanvas" data-off-canvas="" data-position="right" data-mc-ignore="true">
+                    <ul class="off-canvas-accordion vertical menu off-canvas-list" data-accordion-menu="" data-mc-back-link="Back" data-mc-css-tree-node-expanded="is-accordion-submenu-parent" data-mc-css-tree-node-collapsed="is-accordion-submenu-parent" data-mc-css-sub-menu="vertical menu is-accordion-submenu nested" data-mc-include-indicator="False" data-mc-include-icon="False" data-mc-include-parent-link="True" data-mc-include-back="False" data-mc-defer-expand-event="True" data-mc-expand-event="click.zf.accordionMenu" data-mc-toc="True">
+                    </ul>
+                </aside>
+                <div class="off-canvas-content inner-wrap" data-off-canvas-content="">
+                    <div data-sticky-container="" class="title-bar-container">
+                        <nav class="title-bar tab-bar sticky" role="banner" data-sticky="" data-options="marginTop:0" style="width:100%" data-sticky-on="only screen and (max-width: 1279px)" data-mc-ignore="true"><a class="skip-to-content fluid-skip showOnFocus" href="#">Skip To Main Content</a>
+                            <div class="middle title-bar-section outer-row clearfix">
+                                <div class="menu-icon-container relative clearfix">
+                                    <div class="central-account-wrapper">
+                                        <div class="central-dropdown"><a class="central-account-drop"><span class="central-account-image"></span><span class="central-account-text">Account</span></a>
+                                            <div class="central-dropdown-content"><a class="MCCentralLink central-dropdown-content-settings">Settings</a>
+                                                <hr class="central-separator" /><a class="MCCentralLink central-dropdown-content-logout">Logout</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="menu-icon" aria-label="Show Navigation Panel" data-toggle="offCanvas"><span></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="title-bar-layout outer-row">
+                                <div class="logo-wrapper"><a class="logo" href="../FeatureBooklets.htm" alt="Logo"></a>
+                                </div>
+                                <div class="navigation-wrapper nocontent">
+                                    <ul class="navigation clearfix" role="navigation" data-mc-css-tree-node-has-children="has-children" data-mc-css-sub-menu="sub-menu" data-mc-expand-event="mouseenter" data-mc-top-nav-menu="True" data-mc-max-depth="3" data-mc-include-icon="False" data-mc-include-indicator="False" data-mc-include-children="True" data-mc-include-siblings="True" data-mc-include-parent="True" data-mc-toc="True">
+                                        <li class="placeholder" style="visibility:hidden"><a>placeholder</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="central-account-wrapper">
+                                    <div class="central-dropdown"><a class="central-account-drop"><span class="central-account-image"></span><span class="central-account-text">Account</span></a>
+                                        <div class="central-dropdown-content"><a class="MCCentralLink central-dropdown-content-settings">Settings</a>
+                                            <hr class="central-separator" /><a class="MCCentralLink central-dropdown-content-logout">Logout</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="nav-search-wrapper">
+                                    <div class="nav-search row">
+                                        <form class="search" action="#">
+                                            <div class="search-bar search-bar-container needs-pie">
+                                                <input class="search-field needs-pie" type="search" aria-label="Search Field" placeholder="Search our help site..." />
+                                                <div class="search-filter-wrapper"><span class="invisible-label" id="search-filters-label">Filter: </span>
+                                                    <div class="search-filter" aria-haspopup="true" aria-controls="sf-content" aria-expanded="false" aria-label="Search Filter" title="All Files" role="button" tabindex="0">
+                                                    </div>
+                                                    <div class="search-filter-content" id="sf-content">
+                                                        <ul>
+                                                            <li>
+                                                                <button class="mc-dropdown-item" aria-labelledby="search-filters-label filterSelectorLabel-00001"><span id="filterSelectorLabel-00001">All Files</span>
+                                                                </button>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="search-submit-wrapper" dir="ltr">
+                                                    <div class="search-submit" title="Search" role="button" tabindex="0"><span class="invisible-label">Submit Search</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                    <div class="main-section">
+                        <div class="row outer-row sidenav-layout">
+                            <nav class="sidenav-wrapper">
+                                <div class="sidenav-container">
+                                    <ul class="off-canvas-accordion vertical menu sidenav" data-accordion-menu="" data-mc-css-tree-node-expanded="is-accordion-submenu-parent" data-mc-css-tree-node-collapsed="is-accordion-submenu-parent" data-mc-css-sub-menu="vertical menu accordion-menu is-accordion-submenu nested" data-mc-include-indicator="False" data-mc-include-icon="False" data-mc-include-parent-link="False" data-mc-include-back="False" data-mc-defer-expand-event="True" data-mc-expand-event="click.zf.accordionMenu" data-mc-toc="True" data-mc-side-nav-menu="True">
+                                    </ul>
+                                </div>
+                            </nav>
+                            <div class="body-container">
+                                <div data-mc-content-body="True">
+                                    <div class="nocontent">
+                                        <div class="MCBreadcrumbsBox_0 breadcrumbs" role="navigation" aria-label="Breadcrumbs" data-mc-breadcrumbs-divider=" &gt; " data-mc-breadcrumbs-count="3" data-mc-toc="True"><span class="MCBreadcrumbsPrefix">You are here: </span>
+                                        </div>
+                                    </div>
+                                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_SolanaToolbar mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                                        <div class="button-group-container-left">
+                                            <button class="button needs-pie previous-topic-button" title="Navigate previous" disabled="true">
+                                                <div>
+                                                    <div role="img" class="button-icon-wrapper" aria-label="Navigate previous">
+                                                        <div class="button-icon"> </div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            <button class="button needs-pie next-topic-button" title="Navigate next" disabled="true">
+                                                <div>
+                                                    <div role="img" class="button-icon-wrapper" aria-label="Navigate next">
+                                                        <div class="button-icon"> </div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            <div class="button-separator">
+                                            </div>
+                                            <button class="button needs-pie print-button" title="Print">
+                                                <div>
+                                                    <div role="img" class="button-icon-wrapper" aria-label="Print">
+                                                        <div class="button-icon"> </div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all" data-state1-title="Expand all">
+                                                <div>
+                                                    <div role="img" class="button-icon-wrapper" aria-label="Expand all">
+                                                        <div class="button-icon"> </div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor100"></a>Connecting the RTCA to the FIX&#160;PTR</h1>
+                                        <p>One way to set up the Replication Trade Capture Adapter (RTCA) is to the FIX&#160;Post Trade Reporter (FIX&#160;PTR). Rules for filtering captured trades and for creating the new trade are housed in the RTCA settings. Use the following instructions for configuring your PTR and RTCA.</p>
+                                        <p><b>Note:</b><a name="kanchor101"></a> For information on setting up a connection between the RTCA and the Risk Management Feed, click <a href="RTCA_ConnectionRiskManagement.htm">here</a>.</p>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open" />Managing the PTR Settings</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The PTR communicates with the RTCA by a (FIX) Trade Capture Report. The connection settings in the PTR are used in the adapter to form the connection between the two. There are also some additional settings to be managed.</p>
+                                                <p><b>Note:</b> The information passed to the RTCA comes from the SQL query in the PTR. You can add and edit your query in the provided box.</p>
+                                                <h5>To manage the PTR settings:</h5>
+                                                <ol>
+                                                    <li value="1">
+                                                        <p>Open the <span class="mc-variable Variables.ProductName variable">Hub</span> web-based application.</p>
+                                                    </li>
+                                                    <li value="2">
+                                                        <p>Click <b>Settings</b>.</p>
+                                                    </li>
+                                                    <li value="3">
+                                                        <p>Select the PTR to be connected to the ReplicationTCA from the main dropdown.</p>
+                                                    </li>
+                                                    <li value="4">
+                                                        <p>Scroll down to the bottom of the settings page to manage the following options:&#160;</p>
+                                                        <table style="width: 100%;margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleSquare.css');" class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <colgroup>
+                                                                <col class="TableStyle-SimpleSquare-Column-Column1" />
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2" />
+                                                            </colgroup>
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1" style="font-weight: normal;">
+                                                                        <p>Option</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1" style="font-weight: normal;">
+                                                                        <p>Description</p>
+                                                                    </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Include Replicated Trade Request Flag</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Select this checkbox to include the Trade Capture Request FIX tag in the replication trade capture report.</p>
+                                                                        <p><b>Required:</b> This option must be selected if you plan to use the Replication Trade Capture Adapter.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p><a name="kanchor102"></a>Skip Taker Side Reports</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <ul class="OZlist">
+                                                                            <li><a name="kanchor103"></a>The PTR sends two reports per trade: Taker and Maker.</li>
+                                                                            <li>Select this option if you do not want to act on the Taker report.</li>
+                                                                        </ul>
+                                                                        <p><b>Recommendation:</b> In most cases when using the Replication Trade Capture Adapter, you will want to act on the Taker Report; as such, leave this option blank.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                        <p>Skip Maker Side Reports</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                        <ul class="OZlist">
+                                                                            <li>The PTR sends two reports per trade: Taker and Maker.</li>
+                                                                            <li>Select this option if you do not want to act on the Maker report.</li>
+                                                                        </ul>
+                                                                        <p><b>Recommendation:</b> In most cases when using the Replication Trade Capture Adapter, you won’t want to act on the Maker Report; as such, select this option.</p>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open" />Adding Connection Settings</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The PTR and ReplicationTCA communicate whenever there is an incoming trade request that matches your SQL query. The connection settings in the PTR are duplicated in the adapter to form the connection between the two with a couple of exceptions. There are also some additional settings to be managed.</p>
+                                                <h5>To add connection settings to the Replication Trade Capture Adapter</h5>
+                                                <ol>
+                                                    <li value="1">
+                                                        <p>Open the <span class="mc-variable Variables.ProductName variable">Hub</span> web-based application.</p>
+                                                    </li>
+                                                    <li value="2">
+                                                        <p>Click <b>Settings</b>.</p>
+                                                    </li>
+                                                    <li value="3">
+                                                        <p>Select <b>ReplicationTradeCaptureAdapter</b> to open the settings page.</p>
+                                                    </li>
+                                                    <li value="4">
+                                                        <p>Click <span style="font-family: WebComponentsIcons;"></span><b>Add Row</b>.</p>
+                                                    </li>
+                                                    <li value="5">
+                                                        <p>Add Connections as follows:</p>
+                                                        <table style="width: 100%;margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleSquare.css');" class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column1" style="width: 208px;" />
+                                                            <col class="TableStyle-SimpleSquare-Column-Column2" />
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Field/Option</th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Enabled</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Select this option to enable the connection with the PTR.</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">HostPort</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Use the configuration IP&#160;and port number from the PTR.</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Trade Capture ID</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Type in a valid name for the trade capture.</p>
+                                                                        <p><b>Guideline:</b>&#160;Spaces not allowed.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Start Day/End Day</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Days of the week to run the adapter.&#160;Schedule generally coincides with your days of business.</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Heartbeat</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Defaults to 60 for one heartbeat every 60 seconds. </p>
+                                                                        <p><b>Recommendation:</b>&#160;Accept the default value.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Force Seq Reset</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Select this option to force the FIX&#160;connection sequence number to reset on login, logout, and disconnect. </p>
+                                                                        <p><b>Recommendation:</b>&#160;Select this option.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Sender Comp ID / Target Comp ID</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Use the configuration settings from the PTR in reverse.</p>
+                                                                        <p>Example:&#160;PTR&#160;Settings&gt;&gt;ReplicationTCA.&#160;<b>Sender Comp ID</b> = onezero&lt;==&gt;<b>Target&#160;Comp ID</b> = onezero. <b>Target Comp ID</b> = Group 1&lt;==&gt;&#160;<b>Sender Comp ID</b> = Group 1.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">FIX&#160;Logging Type</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Select an option for logging FIX&#160;messages from the dropdown menu:</p>
+                                                                        <ul class="OZlist">
+                                                                            <li><b>Binary</b>:&#160;Logs FIX&#160;messages in a more compact format.&#160;A&#160;FIX&#160;Log Viewer tool is required to open and view the file.</li>
+                                                                            <li><b>Text</b>:&#160;Logs FIX&#160;messages in text format taking up more disk space. Messages can be opening in any text editor.</li>
+                                                                            <li><b>Both</b>:&#160;Logs FIX&#160;messages in both formats.</li>
+                                                                            <li><b>With Annotations</b>:&#160;Additional information generated during FIX&#160;processing.</li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Message Storage Type</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Select an option for storing messages from the dropdown menu:</p>
+                                                                        <ul class="OZlist">
+                                                                            <li><b>FileStore</b>:&#160;Stores unconfirmed FIX&#160;messages.</li>
+                                                                            <li><b>NullStore</b>:&#160;Does not store unconfirmed FIX&#160;messages.</li>
+                                                                        </ul>
+                                                                        <p><b>Note</b>:&#160;See the tooltip for additional information.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Full FIX&#160;Logging</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Select this option to log full FIX&#160;messages.</td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Log FIX&#160;Events</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Select this option to log FIX&#160;event messages generated in the <span class="mc-variable Variables.ProductName variable">Hub</span> log.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">FIX&#160;Dictionary XML&#160;Filename</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Type the XML filename for the FIX&#160;data dictionary.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Use Maker/Taker Symbols for Maker/Taker Side Instead of Core Symbol</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>When selected, the symbol (FIX tag 55) received by the Trade Capture Report is interpreted as the Taker / Maker symbol instead of the Core Symbol.</p>
+                                                                        <p><b>Required</b>:&#160;These settings are required to have the same selections in the corresponding PTR&#160;to ensure the correct mapping of symbols on replicated trade requests.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Reverse Side for Taker Reports</td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                        <p>When selected this option reverses the side of the trade for a Taker report. </p>
+                                                                        <p><b>Strong Recommendation</b>:&#160;This option is selected by default. Accept the default.</p>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </li>
+                                                    <li value="6">
+                                                        <p>Click <b>Save and Apply Dynamic Settings</b> to save your changes.</p>
+                                                    </li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open" />Adding Order Matching Rules</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The Order Matching Rules on the Replication Trade Capture Adapter page are used to target a Party ID while further specifying the rules for generating the new trade.</p>
+                                                <h5>To add Order Matching Rules:</h5>
+                                                <ol>
+                                                    <li value="1">
+                                                        <p>Scroll to the <b>Order Matching Rules</b> section on the adapter settings page.</p>
+                                                    </li>
+                                                    <li value="2">
+                                                        <p>Click <span style="font-family: WebComponentsIcons;"></span><b>Add Row</b>. [image]</p>
+                                                    </li>
+                                                    <li value="3">
+                                                        <p>Add rules as follows:</p>
+                                                        <table style="width: 100%;margin-left: 0;margin-right: auto;mc-table-style: url('../../Resources/TableStyles/SimpleSquare.css');" class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <colgroup>
+                                                                <col class="TableStyle-SimpleSquare-Column-Column1" />
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2" />
+                                                            </colgroup>
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1" style="font-weight: normal;">
+                                                                        <p>Field / Option</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1" style="font-weight: normal;">
+                                                                        <p>Description</p>
+                                                                    </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Enabled</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Select this option to enable the rules for new trades to be generated.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Match Party ID</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <ul class="OZlist">
+                                                                            <li>Type the matching Party ID in the field.</li>
+                                                                            <li>When the Party ID (Maker Stream / Taker Connection ID) in the trade capture report matches this value, the rule is then applied to the generated order.</li>
+                                                                        </ul>
+                                                                        <p><b>Guideline:</b> regex (expression), value, or * supported.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Order as Taker Connection ID</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Type the valid Taker Connection ID to be used for the generated order.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Order Type</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Select an order type from the dropdown for the generated order:</p>
+                                                                        <ul class="OZlist">
+                                                                            <li>Market</li>
+                                                                            <li>Limit</li>
+                                                                            <li>Stop</li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Time In Force</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Select the Time in Force (TIF) for the generated order:</p>
+                                                                        <ul class="OZlist">
+                                                                            <li>GTC: Good till cancel</li>
+                                                                            <li>IOC: Immediate or cancel</li>
+                                                                            <li>FOK: Fill or kill</li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Trade Price Percent Multiplier</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Type in the percentage of the executed price of the original order to be used for the generated order.</p>
+                                                                        <h5>Example:&#160;</h5>
+                                                                        <ul class="OZlist">
+                                                                            <li>100% = Same price</li>
+                                                                            <li>50% = Half price</li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Trade Volume Percent Multiplier</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <ul class="OZlist">
+                                                                            <li>Type in the percentage of the volume of the original order to be used for the generated order.</li>
+                                                                            <li>A positive value takes the same side of the order, while a negative value takes the opposite side of the order.</li>
+                                                                        </ul>
+                                                                        <h5>Example positive value:</h5>
+                                                                        <ul class="OZlist">
+                                                                            <li>Original order = BUY 50,000</li>
+                                                                            <li>Percentage = 50</li>
+                                                                            <li>Generated order = BUY 25,000</li>
+                                                                        </ul>
+                                                                        <h5>Example negative value:&#160;</h5>
+                                                                        <ul class="OZlist">
+                                                                            <li>Original order = BUY 70,000</li>
+                                                                            <li>Percentage = -50</li>
+                                                                            <li>Generated order = SELL 35,000</li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                        <p>Order ID Prefix</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                        <p>Type the prefix to apply to the original Client Order ID (FIX tag 11) for orders placed by the adapter.</p>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </li>
+                                                    <li value="4">
+                                                        <p>Click <b>Save and Apply Dynamic Settings</b> to save your changes.</p>
+                                                    </li>
+                                                </ol>
+                                                <p><b>Best Practice:</b> Use your Virtual Taker Connection ID for generating new trades.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <hr width="100%" size="0" align="center" /><span style="font-size: 10pt;">© oneZero Financial Systems 2024. All Rights Reserved. Confidential and Proprietary.</span>
+                                    <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a style="font-size: 10pt;" href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open" />Documentation Disclaimer</a></span>
+                                        <div class="MCDropDownBody dropDownBody"><span style="font-size: 10pt;">Product enhancements and revisions are an integral part of what we do here at oneZero, and as a result, depending upon which version of our product you are currently using, the most up-to-date version of our documentation may not be aligned with your particular version of our product. Our documentation may reflect additional features and functionalities that are not available in the version of our product that you have chosen to use. oneZero cannot guarantee that all information in our documentation is accurate or that use of such information will ensure correct and faultless operation of our product.  </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><a data-close="true"></a>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

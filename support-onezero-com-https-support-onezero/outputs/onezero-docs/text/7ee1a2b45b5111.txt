@@ -1,0 +1,104 @@
+# MarginPlus Margin Swaps Profiles
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusSetUp/MarginPlusMarginSwapsProfiles.htm
+
+MarginPlus Margin Swaps Profiles
+
+Margin Swaps Profiles allow you to configure how swap charges are applied. MarginPlus processes swap charges at the Daily Swap Processing Time. Any open position at that moment has the applicable swap charge applied.
+
+In Points Mode, swap charges are calculated in the term/denomination currency of the traded symbol. If the term/denomination currency differs from the Account Currency, the charge is immediately converted to the Account Currency and added to the ticket's accrued swap amount, which is always displayed in the Account Currency.
+
+In Percentage mode, swap charges are calculated based on the position value of the open ticket in the Account Currency and added to the ticket's accrued swap amount.
+
+Click here to see an example of each swaps mode.
+
+Notes:
+
+Swap charges accrue as long as the ticket is open.
+
+Swap charges accrue as long as the ticket is open.
+
+Swap charges can be debits or credits, depending on your Margin Swaps Profiles settings configuration.
+
+Swap charges can be debits or credits, depending on your Margin Swaps Profiles settings configuration.
+
+You can see the total life-to-date swap charges accrued on a ticket in the ticket’s Swap Charge field.
+
+You can see the total life-to-date swap charges accrued on a ticket in the ticket’s Swap Charge field.
+
+Long and Short Values
+
+You can set Long and Short values for any core symbol to which you want to apply swap charges. These values factor into the swap charge formulas shown below.
+
+Long Position (Points Mode): Volume x Day Multiplier x (Long Points x price precision of symbol in decimals)
+
+Long Position (Points Mode): Volume x Day Multiplier x (Long Points x price precision of symbol in decimals)
+
+Short Position (Points Mode): Volume x Day Multiplier x (Short Points x price precision of symbol in decimals)
+
+Short Position (Points Mode): Volume x Day Multiplier x (Short Points x price precision of symbol in decimals)
+
+Percentage Mode: (Long or Short Percentage Value/100) x position amount of the ticket in account currency x number of days to charge swaps
+
+Percentage Mode: (Long or Short Percentage Value/100) x position amount of the ticket in account currency x number of days to charge swaps
+
+Profit and Loss Implications
+
+At the individual ticket level, Ticket Trade P&L does not include swap charges.
+
+At the individual ticket level, Ticket Trade P&L does not include swap charges.
+
+At the account level, unrealized P&L does include unrealized swap charges from all open tickets.
+
+At the account level, unrealized P&L does include unrealized swap charges from all open tickets.
+
+MarginPlus Settings > Margin Swaps Profile Settings
+
+Column Description
+
+Name The name of the Margin Swaps Profile to be used when configuring the Account Group.
+
+Core Symbol The core symbol to which this rule applies. Values in this field must exist in the Core Symbol column of the Symbols table.
+
+Symbol Group Path The Symbol Group Path to which this rule applies. Symbol Group Paths are configured in the core Symbol settings.
+
+Long Points or percentage used in the swap calculation at EOD on open long tickets. Point values are defined by Price Precision settings in the Hub. Note: Positive points create a positive swap, increasing the swap value on an open long ticket. Negative points create a negative swap.
+
+Points or percentage used in the swap calculation at EOD on open long tickets. Point values are defined by Price Precision settings in the Hub.
+
+Note: Positive points create a positive swap, increasing the swap value on an open long ticket. Negative points create a negative swap.
+
+Short Points or percentage used in the swap calculation at EOD on open short tickets. Point values are determined by Price Precision settings in the Hub. Note: Positive points create a positive swap, increasing the swap value on an open long ticket. Negative points create a negative swap.
+
+Points or percentage used in the swap calculation at EOD on open short tickets. Point values are determined by Price Precision settings in the Hub.
+
+Note: Positive points create a positive swap, increasing the swap value on an open long ticket. Negative points create a negative swap.
+
+Swaps Mode The method used by MarginPlus to apply swap charges to positions held at end of day. Both modes use the Long and Short values. Points: Applies the configured long and short values as points based swap charges to the ticket. Percentage: Applies the configured long and short values as percentages of the ticket value in the account currency as swap charges to the ticket.
+
+The method used by MarginPlus to apply swap charges to positions held at end of day. Both modes use the Long and Short values.
+
+Points: Applies the configured long and short values as points based swap charges to the ticket.
+
+Points: Applies the configured long and short values as points based swap charges to the ticket.
+
+Percentage: Applies the configured long and short values as percentages of the ticket value in the account currency as swap charges to the ticket.
+
+Percentage: Applies the configured long and short values as percentages of the ticket value in the account currency as swap charges to the ticket.
+
+Days to Charge and Multiplier The amount of the swap charge to post each day. If a day is left blank, MarginPlus does not apply swap charges for that day, as the values are multiplied by zero. If it’s set to 1, MarginPlus posts the values in the long and short points fields. If it’s set to greater than 1, MarginPlus multiplies the values in the long and short points fields by this field and then applies them. Note: This field is most commonly used to charge for a position over the weekend. You might set Wednesday’s multiplier to 3, so you can charge for weekend days when the value date moves from Friday to Monday.
+
+The amount of the swap charge to post each day.
+
+If a day is left blank, MarginPlus does not apply swap charges for that day, as the values are multiplied by zero.
+
+If a day is left blank, MarginPlus does not apply swap charges for that day, as the values are multiplied by zero.
+
+If it’s set to 1, MarginPlus posts the values in the long and short points fields.
+
+If it’s set to 1, MarginPlus posts the values in the long and short points fields.
+
+If it’s set to greater than 1, MarginPlus multiplies the values in the long and short points fields by this field and then applies them.
+
+If it’s set to greater than 1, MarginPlus multiplies the values in the long and short points fields by this field and then applies them.
+
+Note: This field is most commonly used to charge for a position over the weekend. You might set Wednesday’s multiplier to 3, so you can charge for weekend days when the value date moves from Friday to Monday.

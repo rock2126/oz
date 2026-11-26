@@ -1,0 +1,98 @@
+# MarginPlus Commission Profiles
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusSetUp/MarginPlusCommissionProfiles.htm
+
+MarginPlus Commission Profiles
+
+Commission Profiles allow you to configure commission behavior for your MarginPlus Account Groups. When a client opens a ticket, MarginPlus calculates a one-time commission charge based on your configured settings.
+
+Example: Commission Charges
+
+Settings: You configure your settings as follows:
+
+Commission Charge for EUR/USD = 10
+
+Commission Charge for EUR/USD = 10
+
+Charge Currency = USD
+
+Charge Currency = USD
+
+Commission Volume = 1,000,000
+
+Commission Volume = 1,000,000
+
+Commission Mode = Per Volume/Base.
+
+Commission Mode = Per Volume/Base.
+
+Client 1 places an order to buy 2,000,000 EUR/USD.
+
+Result: The one-time commission charge, which is calculated based on the formulas listed below, is 2,000,000 (Per Volume/Base) x 10 (Commission Charge) / 1,000,000 (Commission Volume) = 20 USD (Charge Currency).
+
+Profit and Loss: While the ticket is open, the Ticket Trade P&L does not reflect this commission charge, but the Unrealized P&L at the account level does reflect the charge. When the ticket is closed, both the ticket's P&L and the commission charge are realized in the client's cash balance.
+
+Note: Commission impacts the available remaining free margin.
+
+Commission Mode Formulas
+
+Per Volume / Base: (Trade Volume x Commission Charge) / Commission Volume = Commission in Charge Currency
+
+Per Volume / Base: (Trade Volume x Commission Charge) / Commission Volume = Commission in Charge Currency
+
+Per Volume / USD: (USD Volume x Commission Charge) / Commission Volume = Commission in Charge Currency
+
+Per Volume / USD: (USD Volume x Commission Charge) / Commission Volume = Commission in Charge Currency
+
+Note: USD Volume is the USD equivalent value of the trade volume.
+
+In both modes, if the Charge Currency is different than the Deposit Currency, the commission in charge currency is converted to the Deposit Currency of the account.
+
+Important:
+
+At the account level, Unrealized Profit and Loss values include the commission applied to open tickets.
+
+At the account level, Unrealized Profit and Loss values include the commission applied to open tickets.
+
+At the ticket level, Ticket Trade Profit and Loss values do not include commission.
+
+At the ticket level, Ticket Trade Profit and Loss values do not include commission.
+
+MarginPlus Settings > Commission Profile Settings
+
+Column Description
+
+Profile Name The name of the commission profile to be used when configuring the Account Group.
+
+Core Symbol The core symbol to which this rule applies. Values in this field must exist in the Core Symbol column of the Symbols table.
+
+Symbol Group Path The Symbol Group Path to which this rule applies. Symbol Group Paths are configured in the core Symbol settings.
+
+Commission Charge The amount charged per commission volume. Note: Positive points debit the account, and negative points credit the account.
+
+The amount charged per commission volume.
+
+Note: Positive points debit the account, and negative points credit the account.
+
+Commission Volume The volume used to charge commission. Example: If this field is set to 1,000,000 with a commission charge of 10, then a commission charge of 10 is applied to every 1,000,000 volume of a ticket.
+
+The volume used to charge commission.
+
+Example: If this field is set to 1,000,000 with a commission charge of 10, then a commission charge of 10 is applied to every 1,000,000 volume of a ticket.
+
+Charge Currency The currency in which commission is charged. This field can be set to either Deposit Currency or USD. Note: If the Charge Currency is set to USD,it is converted into the Deposit Currency immediately.
+
+The currency in which commission is charged. This field can be set to either Deposit Currency or USD.
+
+Note: If the Charge Currency is set to USD,it is converted into the Deposit Currency immediately.
+
+Commission Mode The method used by MarginPlus to handle commission charge calculations. Per Volume/Base: MarginPlus calculates commission purely on the trade volume, then directly charges it to the account in the Charge Currency. Per Volume/USD: MarginPlus converts the trade volume from the symbol's Base Currency into USD, then calculates commission on the converted volume and directly charges it to the account in the Charge Currency.
+
+The method used by MarginPlus to handle commission charge calculations.
+
+Per Volume/Base: MarginPlus calculates commission purely on the trade volume, then directly charges it to the account in the Charge Currency.
+
+Per Volume/Base: MarginPlus calculates commission purely on the trade volume, then directly charges it to the account in the Charge Currency.
+
+Per Volume/USD: MarginPlus converts the trade volume from the symbol's Base Currency into USD, then calculates commission on the converted volume and directly charges it to the account in the Charge Currency.
+
+Per Volume/USD: MarginPlus converts the trade volume from the symbol's Base Currency into USD, then calculates commission on the converted volume and directly charges it to the account in the Charge Currency.

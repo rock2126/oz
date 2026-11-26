@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Use Case: Hub Skew Calculations</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Use Case: Hub Skew Calculations</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/RiskBasedSkewPricing/RiskBaskedSkew_UseCase_1.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/RiskBasedSkewPricing/RiskBaskedSkew_UseCase_1.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Use Case: Hub Skew Calculations</h1>
+                                        <p>To understand how <span class="mc-variable Variables.ProductName variable">Hub</span> skew calculations work, let's take a look at the following business case.</p>
+                                        <p>Example:</p>
+                                        <p><a name="kanchor854"></a><a name="kanchor855"></a>For our purposes, you configure a profile to add skew to AUD/USD quotes as follows:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Profile Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor856"></a>Core Symbol</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Symbol Group Path</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Type</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Minimum Risk Position Range</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Maximum Risk Position Range</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor857"></a>Maximum Applied Spread</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Maximum Quantity to Apply Spread</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Spread Percentage Check</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">AUD/USD Skew</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">*</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">One-Sided</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">250,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">750,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">15</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">600,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">50</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h2>Configuring Order Routing Settings</h2>
+                                        <p>Skew Profiles must be associated with a Risk Portfolio in the Order Routings Settings to start applying spread to quotes. In our example, the AUD/USD Skew profile is associated with Default-Majors Portfolio.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Portfolio Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Systematic Hedge Profile</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Skew Profile</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Default</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Default-Majors</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">AUD/USD Skew</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1"> </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p> </p>
+                                        <h3>Portfolio and Quotes Tiles:</h3>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/Portfolios_and_Advanced/skew-example_960x342.png">
+                                        </p>
+                                        <p> </p>
+                                        <h3>Explanation | Skew Configuration</h3>
+                                        <h4>Which quotes are skewed?</h4>
+                                        <p>Skew is applied to quotes that are less than or equal to either the risk position that triggers skewing or the value of the Max Quantity to Apply Spread. The absolute value of the -500,000 AUD/USD risk position is less than the 600,000 Max Quantity to Apply Spread, so quotes less than or equal to 500,000 are selected to be skewed. If the risk position were 650,000, quotes less than the 600,000 Max Quantity to Apply Spread would be selected to be skewed.</p>
+                                        <h4>How are quotes skewed?</h4>
+                                        <p>Minimum Risk Position Range, Maximum Risk Position Range, and Maximum Applied Spread determine how quotes are skewed. The amount of spread applied increases linearly from 0 when the position is less than the Minimum Risk Position Range to the value set by Maximum Applied Spread when the position is equal to Maximum Risk Position Range. An optional Spread Percentage Check also prevents any unintentional skewing through mid.</p>
+                                    </div>
+                                    </article></html>

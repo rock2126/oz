@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Use Case | Using Systematic Hedge with an Internal TWAP Algo Trading Strategy</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Use Case | Using Systematic Hedge with an Internal TWAP Algo Trading Strategy</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SystematicHedge10.2/AlgoTrading/SysHedge_InternalAlgoUseCase.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SystematicHedge10.2/AlgoTrading/SysHedge_InternalAlgoUseCase.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor2115"></a>Use Case | Using Systematic Hedge with an Internal TWAP Algo Trading Strategy</h1>
+                                        <p>You want to use Systematic Hedge in tandem with an internal TWAP algo trading strategy so that when your position in AUD/CAD reaches 10,000,000, the Hub automatically hedges several smaller slices of the outstanding over a defined period of time.</p>
+                                        <h3>Configuring the Internal TWAP Trading  Strategy</h3>
+                                        <p>In the Algo Trading settings, you configure the TWAP trade strategy instance which you will later associate with a specific Hedge Trade Profile. You do the following:</p>
+                                        <ol>
+                                            <li value="1">Go to <a href="f63d7cb270f616.html">TWAP Trade Strategy Instances</a> in the <a href="e92163a5746154.html">Algo Trading</a> settings and add a row. </li>
+                                            <li value="2">You configure the row as follows:</li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Instance Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Behavior If Not Completed</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Timeout</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Num Slices</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Slice Size</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Duration</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">TWAP</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Fill Remainder</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0001:00.00.000000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">0000:30:00.000000</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>This creates an instance of the TWAP trading strategy that sends out hedge trades over 30 minutes. If an order created using the strategy is not completed by the 1 hour mark, then an order is submitted for the remainder which sweeps the book. Num Slice and Slice Size are left blank as one of these settings will be determined later in the Systematic Hedge settings.</p>
+                                        <h3>Configuring the Systematic Hedge Settings</h3>
+                                        <p>In the Systematic Hedge settings, you create a Hedge Trade Profile that uses the TWAP algo strategy, and then associate it with a profile that specifies limits for AUD/CAD.</p>
+                                        <h4>Creating the Hedge Trade Profile</h4>
+                                        <p>To create a Hedge Trade Profile that uses the TWAP algo strategy, you do the following: </p>
+                                        <ol>
+                                            <li value="1">Go to the <a href="f8863400c8e67c.html">Hedge Trade Profiles</a> section of the Systematic Hedge settings and add a row.</li>
+                                            <li value="2">Configure the row as follows:</li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Hedge Trade Method</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor2116"></a>Maker Routing</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Trade Strategy Instance Name</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">TWAP Strategy</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Hedge Bucket Size</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">TWAP</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <ol data-mc-continue="true">
+                                            <li value="3">Go to the <a href="f8863400c8e67c.html#Hedge">Hedge Trade Strategy Instance Parameters</a> by expanding the row.</li>
+                                            <li value="4">Configure a row as follows:</li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Parameter Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Parameter Value</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">NumSlices</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">5</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>This creates a Hedge Trade Profile that uses a TWAP strategy that splits a hedge into five smaller trades.</p>
+                                        <p><b>Note:</b> For TWAP algo strategies, only the NumSlices and SliceSize parameters are valid.</p>
+                                        <h4>Adding the Hedge Trade Profile to the Profile Rule for AUD/CAD</h4>
+                                        <p>To associate the Hedge Trade Profile with a Systematic Hedge rule for your position in AUD/CAD, you do the following:</p>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Go to the <a href="d659b292f905ba.html">Profiles</a> section of the <b>Systematic Hedge</b> settings and add a row. </p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Name the profile <b>Default Forex</b> and expand the row to open the <b>Position</b> settings. </p>
+                                            </li>
+                                            <li value="3">
+                                                <p>Add the following rule:</p>
+                                            </li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor2117"></a>Core Symbol</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Auto Tip Mode</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bucket Size</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Hedge Trade Profile Name</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">AUD/CAD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Hedge Trade</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">10,000,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">TWAP Strategy</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Notes:</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p><a name="kanchor2118"></a>In this Default Forex profile, you might add additional rows to handle hedging for various other currencies. </p>
+                                            </li>
+                                            <li>
+                                                <p>Various other settings which are not relevant to this use case have been excluded from the Position Buckets setting table above. </p>
+                                            </li>
+                                        </ul>
+                                        <h3>Associating the Systematic Hedge Profile with an Order Routing Portfolio</h3>
+                                        <p>Finally, you associate the "Default Forex" Systematic Hedge Profile with a portfolio in the Order Routing settings by doing the following:</p>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Go to the <a href="958676d1ddb6f4.html">Portfolio Settings</a> section of the <b>Order Routing</b> settings page and add a row. </p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Create the following rule: </p>
+                                            </li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Portfolio Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Systematic Hedge Profile</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Skew Profile</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Default</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Reference Currency</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Default</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Default Forex</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1"><a name="kanchor2119"></a>USD</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h3>Monitoring Hedge Trades Sent Using an Internal TWAP Trading Algo</h3>
+                                        <p>When your position in AUD/CAD reaches 10,000,000, a hedge trade is initiated using theTWAP algorithm. Because this algo takes 30 minutes to reduce the position, the Hub pauses submission of any new hedge orders for the AUD/CAD position until the order has completed.</p>
+                                        <p>You can monitor the progress of the hedge trade in the following tiles:</p>
+                                        <ul>
+                                            <li>
+                                                <p>In the <a href="b22bc782fad65a.html">Buckets</a> tile, which is available as part of the Systematic Hedge tiles, the <b>Position</b> column shows your AUD/CAD reaching 10,000,000. The TWAP trading strategy sends out five hedges for 2,000,000 AUD/CAD over the course of 30 minutes. The amount shown in the Position column decreases as these orders are filled.</p>
+                                            </li>
+                                        </ul>
+                                        <ul>
+                                            <li>
+                                                <p>You can also view the hedge trade in the <a href="fe8275fb96c350.html">Institutional Order Log</a>, which displays an order for the hedge trade. The Requested Quantity column displays 10,000,000,  and Trade Strategy displays "TWAP." You can expand the row to see the status of each slice of the hedge.</p>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                    </div>
+                                    </article></html>

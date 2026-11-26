@@ -1,0 +1,24 @@
+# Configuring Market Data Price Channel Rules
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SymbolSettings_StartUp/SymbolSettingsStartUp_MarketDataPriceChannelRules.htm
+
+Configuring Market Data Price Channel Rules
+
+Finally, to get liquidity flowing through the Hub, you use the Market Data Price Channel rules to route symbols from Maker Pools to Taker Streams.
+
+The following example routes quotes from the sweepable Maker Pool to the Taker Stream designated to receive sweepable quotes. The same is done for full amount quotes.
+
+In Symbol Settings > Taker-Related Settings > Market Data Price Channel Rules, do the following:
+
+Click Add Row to create a new row.
+
+Leave all the wildcards in place from Asset Name to Symbol Group Path, meaning that this rule handles all assets, instruments, and symbols in the Hub.
+
+Set the Taker Stream ID to SweepableForex, and the Maker Pool to Sweepable Maker Pool.
+
+Create another rule and follow steps 1-2.
+
+Set the Taker Stream ID to FullAmountForex, and the MakerPool to Full Amount Maker Pool.
+
+For both rules, you enable Feed to Taker Streams, sending quotes matching these rules to the takers in the Taker Streams.
+
+Quotes for the symbols you configured (in this example, all of them) are now sent from the Maker Pools you created to the takers in the Taker Stream.

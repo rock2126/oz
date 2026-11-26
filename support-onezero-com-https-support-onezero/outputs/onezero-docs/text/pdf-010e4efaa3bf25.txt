@@ -1,0 +1,523 @@
+Replication Trade Capture Adapter
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Replication Trade Capture Adapter 1
+Legal Information 2
+Table of Contents 3
+Replication Trade Capture Adapter 4
+Connecting the RTCA to the FIX PTR 6
+Connecting the RTCA to the Risk Management Feed 12
+Use Case | Same Side of the Trade 18
+Use Case | Opposite Side of the Trade 20
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+Replication Trade Capture Adapter
+The Replication Trade Capture Adapter (RTCA) is a powerful tool in your trading kit. Using the 
+adapter, you can use your research on trading activity to trigger additional trade requests in 
+response to a Taker’s completed executions, in either the same or opposite direction of the ori-
+ginal trade.
+The trade replication automation receives trade data either through the Risk Management Feed 
+or via the FIX Post Trade Reporter (FIX PTR) adapter. oneZero recommends you connect the 
+RTCA via the Risk Management Feed, though both options give you the flexibility to query any 
+field in the Hub database to isolate one trader, a group of traders, one or more symbols, or any of 
+a number of targets.
+Diagram Overview
+Transaction Overview
+ 1. Incoming trade request is...
+ l Made through an existing Taker
+ l Received in the Hub
+-4-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+ l Routed via hedge or warehouse
+ l Executed in the Hub
+ 2. Executed trade is...
+ l Sent back to the originating Taker
+ l Written to the database
+ l Picked up by the PTR based on match to the SQL query
+ 3. Trade Capture Report is sent via FIX session to the Replication Trade Capture Adapter.
+ 4. Replication Trade Capture Adapter...
+ l Maps a trade to a new Taker Connection ID
+ l Scales a volume and pricing per settings
+ l Sends a new trade request to the Hub
+ 5. The Hub...
+ l Executes the trade based on the new Taker Connection ID
+ l Notifies the adapter of the result of the trade or emails on rejection
+-5-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+Connecting the RTCA to the FIX PTR
+One way to set up the Replication Trade Capture Adapter (RTCA) is to the FIX Post Trade 
+Reporter (FIX PTR). Rules for filtering captured trades and for creating the new trade are housed 
+in the RTCA settings. Use the following instructions for configuring your PTR and RTCA.
+Note: For information on setting up a connection between the RTCA and the Risk Management 
+Feed, click here.
+Managing the PTR Settings
+The PTR communicates with the RTCA by a (FIX) Trade Capture Report. The connection set-
+tings in the PTR are used in the adapter to form the connection between the two. There are also 
+some additional settings to be managed.
+Note: The information passed to the RTCA comes from the SQL query in the PTR. You can add 
+and edit your query in the provided box.
+To manage the PTR settings:
+ 1. Open the Hub web-based application.
+ 2. Click Settings.
+ 3. Select the PTR to be connected to the ReplicationTCA from the main dropdown.
+ 4. Scroll down to the bottom of the settings page to manage the following options: 
+Option Description
+Include Rep-
+licated Trade 
+Request Flag
+Select this checkbox to include the Trade Capture Request FIX tag in 
+the replication trade capture report.
+Required: This option must be selected if you plan to use the Rep-
+lication Trade Capture Adapter.
+Skip Taker Side 
+Reports
+ l The PTR sends two reports per trade: Taker and Maker.
+ l Select this option if you do not want to act on the Taker report.
+Recommendation: In most cases when using the Replication Trade 
+Capture Adapter, you will want to act on the Taker Report; as such, 
+leave this option blank.
+-6-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+Option Description
+Skip Maker Side 
+Reports
+ l The PTR sends two reports per trade: Taker and Maker.
+ l Select this option if you do not want to act on the Maker report.
+Recommendation: In most cases when using the Replication Trade 
+Capture Adapter, you won’t want to act on the Maker Report; as such, 
+select this option.
+Adding Connection Settings
+The PTR and ReplicationTCA communicate whenever there is an incoming trade request that 
+matches your SQL query. The connection settings in the PTR are duplicated in the adapter to 
+form the connection between the two with a couple of exceptions. There are also some addi-
+tional settings to be managed.
+To add connection settings to the Replication Trade Capture Adapter
+ 1. Open the Hub web-based application.
+ 2. Click Settings.
+ 3. Select ReplicationTradeCaptureAdapter to open the settings page.
+ 4. Add Connections as follows:
+Field/Option Description
+Enabled Select this option to enable the connection with the PTR.
+HostPort Use the configuration IP and port number from the PTR.
+Trade Capture ID Type in a valid name for the trade capture.
+Guideline: Spaces not allowed.
+Start Day/End Day Days of the week to run the adapter. Schedule generally coin-
+cides with your days of business.
+Heartbeat Defaults to 60 for one heartbeat every 60 seconds. 
+Recommendation: Accept the default value.
+-7-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+Field/Option Description
+Force Seq Reset
+Select this option to force the FIX connection sequence num-
+ber to reset on login, logout, and disconnect. 
+Recommendation: Select this option.
+Sender Comp ID / Target 
+Comp ID
+Use the configuration settings from the PTR in reverse.
+Example: PTR Settings>>ReplicationTCA. Sender Comp ID 
+= onezero<==>Target Comp ID = onezero. Target Comp ID = 
+Group 1<==> Sender Comp ID = Group 1.
+FIX Logging Type
+Select an option for logging FIX messages from the drop-
+down menu:
+ l Binary: Logs FIX messages in a more compact 
+format. A FIX Log Viewer tool is required to open and 
+view the file.
+ l Text: Logs FIX messages in text format taking up more 
+disk space. Messages can be opening in any text editor.
+ l Both: Logs FIX messages in both formats.
+ l With Annotations: Additional information generated dur-
+ing FIX processing.
+Message Storage Type
+Select an option for storing messages from the dropdown 
+menu:
+ l FileStore: Stores unconfirmed FIX messages.
+ l NullStore: Does not store unconfirmed FIX messages.
+Note: See the tooltip for additional information.
+Full FIX Logging Select this option to log full FIX messages.
+Log FIX Events Select this option to log FIX event messages generated in 
+the Hub log.
+FIX Dictionary 
+XML Filename Type the XML filename for the FIX data dictionary.
+-8-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+Field/Option Description
+Use Maker/Taker Symbols 
+for Maker/Taker Side 
+Instead of Core Symbol
+When selected, the symbol (FIX tag 55) received by the 
+Trade Capture Report is interpreted as the Taker / Maker sym-
+bol instead of the Core Symbol.
+Required: These settings are required to have the same 
+selections in the corresponding PTR to ensure the correct 
+mapping of symbols on replicated trade requests.
+Reverse Side for Taker 
+Reports
+When selected this option reverses the side of the trade for a 
+Taker report. 
+Strong Recommendation: This option is selected by default. 
+Accept the default.
+ 5. Click Save and Apply Dynamic Settings to save your changes.
+Adding Order Matching Rules
+The Order Matching Rules on the Replication Trade Capture Adapter page are used to target a 
+Party ID while further specifying the rules for generating the new trade.
+To add Order Matching Rules:
+ 1. Scroll to the Order Matching Rules section on the adapter settings page.
+ 2. Add rules as follows:
+Field / OptionDescription
+Enabled Select this option to enable the rules for new trades to be generated.
+Match Party 
+ID
+ l Type the matching Party ID in the field.
+ l When the Party ID (Maker Stream / Taker Connection ID) in the 
+trade capture report matches this value, the rule is then applied to 
+the generated order.
+Guideline: regex (expression), value, or * supported.
+-9-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+Field / OptionDescription
+Order as 
+Taker Con-
+nection ID
+Type the valid Taker Connection ID to be used for the generated order.
+Order Type
+Select an order type from the dropdown for the generated order:
+ l Market
+ l Limit
+ l Stop
+Time In Force
+Select the Time in Force (TIF) for the generated order:
+ l GTC: Good till cancel
+ l IOC: Immediate or cancel
+ l FOK: Fill or kill
+Trade Price 
+Percent Mul-
+tiplier
+Type in the percentage of the executed price of the original order to be 
+used for the generated order.
+Example: 
+ l 100% = Same price
+ l 50% = Half price
+Trade Volume 
+Percent Mul-
+tiplier
+ l Type in the percentage of the volume of the original order to be 
+used for the generated order.
+ l A positive value takes the same side of the order, while a negative 
+value takes the opposite side of the order.
+Example positive value:
+ l Original order = BUY 50,000
+ l Percentage = 50
+ l Generated order = BUY 25,000
+Example negative value: 
+ l Original order = BUY 70,000
+ l Percentage = -50
+ l Generated order = SELL 35,000
+-10-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+Field / OptionDescription
+Order ID Pre-
+fix
+Type the prefix to apply to the original Client Order ID (FIX tag 11) for 
+orders placed by the adapter.
+ 3. Click Save and Apply Dynamic Settings to save your changes.
+Best Practice: Use your Virtual Taker Connection ID for generating new trades.
+-11-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+Connecting the RTCA to the Risk Management 
+Feed
+The recommended Replication Trade Capture Adapter (RTCA) connection method uses the 
+Risk Management Feed. This setup can be done entirely from the RTCA Settings page.
+Adding Connection Settings
+The Risk Management Feed is used to pass raw trading information to the RTCA. The Risk Man-
+agement Feed stores data in an outside server using Rabbit MQ, which is the middleware used 
+to capture outgoing messages from the Hub. To configure the RTCA and the Risk Management 
+Feed properly, a connection must be made to the RabbitMQ server.
+Guideline: Connection details for the Risk Management Feed can be found in Hub App Settings 
+>> Risk Management Feed Settings >>Message Queue Producer Settings.
+To connect the Risk Management Feed: 
+ 1. Open the Hub web-based application.
+ 2. Click Settings >> OZFIX Replication Trade Capture Adapter.
+-12-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+ 3. Scroll to the Risk Management Feed Connections section and configure the following fields:
+Setting Description
+Enabled Select to enable the connection to the Risk Management Feed.
+Hostname Type the hostname used for the RabbitMQ connection.
+Port Type the port number used for the RabbitMQ connection.
+Channel Select the channel through which the Rabbit MQ connection receives 
+trade messages. Defaults to 1.
+Username Enter the username for the RabbitMQ connection.
+Password Enter the password for the RabbitMQ connection.
+Heartbeat 
+Seconds
+Interval between sending heartbeats to test connection status.
+Recommendation: Accept the default value.
+AMQP 
+Exchange Name
+Enter the name of the AMQP exchange the RabbitMQ connection uses, 
+if applicable.
+Routing Key Enter the routing key for the exchange.
+Note: The Routing Key is ignored for fanout-type AMQP exchanges.
+Trade Capture 
+ID
+Name the trade capture. This name shows up in logging and on the 
+RTCA connection on the Status page.
+Guideline: Spaces not allowed.
+ 4. Click Save.
+Filtering the Risk Management Feed
+To narrow down the amount of trade data entering the RTCA from the Risk Management Feed, 
+you can set up Risk Management Feed Filters on the OZFIX RTCA Settings page.
+To filter the Risk Management Feed: 
+ 1. In the Hub web-based application, navigate to Settings >> OZFIX Replication Trade Capture 
+Adapter >> Risk Management Feed Filters.
+-13-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+ 2. Click (missing or bad snippet) to configure Allowed Request types.
+Options: 
+ l None
+ l Taker Adapter
+ l Adjustment
+ l Broker
+ l Auto Liquidation
+ l Swap
+ l Taker API
+ l Trade Capture Adjustment
+ 3. Create Acceptor Classifiers, which can be used in the Order Matching Rules to generate rep-
+licated trades. Acceptor classifiers filter trade data based on the following details:
+Setting Description
+Taker Name Add Takers to include in the Classifier ID.
+(missing or bad snippet)
+Taker Login Add Taker Logins to include in the Classifier ID.
+(missing or bad snippet)
+Taker 
+MetaTrader 
+Group
+Add Taker MetaTrader Groups to include in the Classifier ID.
+(missing or bad snippet)
+Core Symbol 
+or Taker Sym-
+bol
+Specify the symbols traded on to include in the Classifier ID.
+(missing or bad snippet)
+Note: Filters by either core symbol or taker symbol depending upon 
+whether Use Taker Symbol For Taker Side Instead of Core Symbol is 
+enabled.
+Core 
+Symbol Order 
+Side
+Determine if orders are included in the Classifier ID based on whether 
+the trade is buy or sell side.
+(missing or bad snippet)
+Classifier ID Type an alphanumeric identifier for the rule.
+-14-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+ 4. Click Save and Apply Dynamic Settings.
+Note: Acceptor Classifiers function similarly to Order Classification Settings.
+Additional Settings to Configure
+There are some additional settings relating to FIX logging for replicated trades and other details 
+that can be configured. The following settings are on the OZFIX Replication Trade Capture 
+Adapter settings page, but not contained in any particular expandable section, unless noted.
+Field / Option Description
+Message Storage Type
+Select an option for storing messages from the dropdown menu:
+ l FileStore = Stores unconfirmed FIX messages. l NullStore = Does not store unconfirmed FIX messages.
+Note: See the tooltip for additional information.
+Full FIX Logging Select this option to log full FIX messages.
+Log FIX Events Select this option to log FIX event messages generated in the Hub 
+log.
+FIX Dictionary XML File-
+name Type the XML filename for the FIX data dictionary.
+ l Use Taker Sym-
+bols for Taker 
+Side Instead of 
+Core Symbol l Use Maker Sym-
+bol for Maker 
+Side Instead of 
+Core Symbol
+When selected, the Symbol (FIX tag 55) received by the Trade Cap-
+ture Report is interpreted as the Taker / Maker symbol instead of 
+the Core Symbol.
+Required: These settings are required to have the same selections 
+in the corresponding PTR to ensure the correct mapping of sym-
+bols on replicated trade requests.
+Note: Located in the Miscellaneous section.
+Reverse Side for Taker 
+Reports
+When selected this option reverses the side of the trade for a Taker 
+report.
+Strong recommendation: This option is selected by default. Accept 
+the default.
+Note: Located in the Miscellaneous section.
+Adding Order Matching Rules
+The Order Matching Rules on the Replication Trade Capture Adapter page are used to target a 
+Classifier ID while further specifying the rules for generating the new trade.
+-15-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+To add Order Matching Rules:
+ 1. Scroll to the Order Matching Rules section on the adapter settings page.
+ 2. Click (missing or bad snippet). [image]
+ 3. Add rules as follows:
+Field / OptionDescription
+Enabled Select this option to enable the rules for new trades to be generated.
+Match Party 
+ID
+ l Type the matching Party ID in the field.
+ l When the Party ID (Maker Stream / Taker Connection ID) in the 
+trade capture report matches this value, the rule is then applied to 
+the generated order.
+Guideline: regex (expression), value, or * supported.
+Order as 
+Taker Con-
+nection ID
+Type the valid Taker Connection ID to be used for the generated order.
+Order Type
+Select an order type from the dropdown for the generated order:
+ l Market
+ l Limit
+ l Stop
+Time In Force
+Select the Time in Force (TIF) for the generated order:
+ l GTC: Good till cancel
+ l IOC: Immediate or cancel
+ l FOK: Fill or kill
+Trade Price 
+Percent Mul-
+tiplier
+Type in the percentage of the executed price of the original order to be 
+used for the generated order.
+Example: 
+ l 100% = Same price
+ l 50% = Half price
+-16-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+Field / OptionDescription
+Trade Volume 
+Percent Mul-
+tiplier
+ l Type in the percentage of the volume of the original order to be 
+used for the generated order.
+ l A positive value takes the same side of the order, while a negative 
+value takes the opposite side of the order.
+Example positive value:
+ l Original order = BUY 50,000
+ l Percentage = 50
+ l Generated order = BUY 25,000
+Example negative value: 
+ l Original order = BUY 70,000
+ l Percentage = -50
+ l Generated order = SELL 35,000
+Order ID Pre-
+fix
+Type the prefix to apply to the original Client Order ID (FIX tag 11) for 
+orders placed by the adapter.
+-17-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+Use Case | Same Side of the Trade
+To better understand the power of the Replication Trade Capture Adapter, let’s take a look at a 
+business case where your research leads you to want to replicate the trades of one trader for 
+your own proprietary benefit. In this case, you’ll want to devise a SQL query and corresponding 
+settings to place trades going in the same direction.
+Example: You want to mimic incoming trade requests to the Hub for Taker100 to symbol 
+XAUUSD with any Maker. In the adapter settings you want to set the volume for the trade at 
+200%. The incoming trade request, corresponding SQL query, and replicated trade request are 
+as follows:
+Incoming Trade Request SQL Query Replicated Trade Request
+Taker Con-
+nection ID Taker100Taker Con-
+nection ID Taker100Taker Con-
+nection ID VirtualTaker
+Side BUY
+Core Symbol XAUUSD
+Side BUY
+Core Symbol XAUUSD Core Symbol XAUUSD
+Volume 45,000 Volume 90,000
+Explanation: 
+When a completed trade is written to the database, your SQL query is run. When there is a 
+match, the PTR picks up the trade and sends a FIX message to the ReplicationTCA. The 
+adapter introduces a new trade with a new Taker Connection ID based on the query and cor-
+responding settings.
+Important: This is performed post-trade in an effort to ensure fairness to the originating trader 
+who is expecting a traditional trading experience. Further, this ensures the additional volume 
+does not cause slippage or a lack of fill for the client. We estimate your trade will occur <1s from 
+the originating trade.
+-18-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+-19-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+Use Case | Opposite Side of the Trade
+In some cases, you may have identified a trader taking excessive risk, so you decide to take the 
+opposite side of the trade as a hedge. Here, you’ll create a SQL query and subsequent settings 
+to place trades going in the opposite direction.
+Example: You want to take the opposite side of incoming trade requests to the Hub for Taker200 
+to buy symbol EURUSD. You set the volume for the trade at -50%. The incoming trade request, 
+corresponding SQL query, and replicated trade request are as follows:
+Incoming Trade Request SQL Query Replicated Trade Request
+Taker Con-
+nection ID Taker200Taker Con-
+nection ID Taker200Taker Con-
+nection ID VTLRTaker
+Side BUY
+Core Symbol
+Side SELL
+Core Symbol EURUSD Core Sym-
+bol EURUSD
+Volume 60,000 Volume 30,000
+Explanation: 
+When a completed trade request is written to the database, your SQL query is run. When there is 
+a match, the PTR picks up the trade and sends a FIX message to the ReplicationTCA. The 
+adapter introduces a new trade with a new Taker Connection ID based on the query and cor-
+responding settings.
+WARNING: Use caution when implementing opposite-side trading as trades are subject to 
+spreads, and can increase exposure on soft flow. This exposure can result in adverse behavior 
+during news events when spreads may have widened.
+-20-
+
+ReplicationTradeCaptureAdapterFeatureBooklet
+-21-

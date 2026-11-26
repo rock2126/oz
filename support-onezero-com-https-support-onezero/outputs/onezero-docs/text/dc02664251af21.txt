@@ -1,0 +1,1600 @@
+# Trades View Schema
+Source: https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/TradesView/TradesView_Schema.htm
+
+Trades View Schema
+
+The following table shows the database schema for the external Trades View:
+
+Field Type Description / Example Version
+
+Field
+
+Type
+
+Description / Example
+
+Version
+
+trade_id bigint B-tree indexed primary key. Example: 1 1.0+
+
+trade_id
+
+bigint
+
+B-tree indexed primary key. Example: 1
+
+1.0+
+
+is_trade_finalized boolean Indicates whether the trade is finalized. If false, both trade and order-related data in this row are still subject to change. If true, trade-related data in this row is final and no longer subject to change, although order-related data may still change, depending on the value of is_order_finalized. Example: True Note: This row can be one of several rows that are part of the same order. 1.0+
+
+is_trade_finalized
+
+boolean
+
+Indicates whether the trade is finalized.
+
+If false, both trade and order-related data in this row are still subject to change.
+
+If true, trade-related data in this row is final and no longer subject to change, although order-related data may still change, depending on the value of is_order_finalized.
+
+Example: True Note: This row can be one of several rows that are part of the same order.
+
+1.0+
+
+is_order_finalized boolean Indicates whether the order to which the trade belongs is completely finalized. If false, trade and order-related data in this row are still subject to change. If true, the value of all the columns in this row can be considered final and no longer subject to change. Example: True 1.0+
+
+is_order_finalized
+
+boolean
+
+Indicates whether the order to which the trade belongs is completely finalized.
+
+If false, trade and order-related data in this row are still subject to change.
+
+If true, the value of all the columns in this row can be considered final and no longer subject to change.
+
+Example: True
+
+1.0+
+
+order_id integer B-Tree indexed. Example: 1 1.0+
+
+order_id
+
+integer
+
+B-Tree indexed. Example: 1
+
+1.0+
+
+maker_trade_id character varying Example: Trusted Liquidity One 1.0+
+
+maker_trade_id
+
+character varying
+
+Example: Trusted Liquidity One
+
+1.0+
+
+trade_time timestamp(6) without time zone B-Tree indexed. Example: 2016-04-15 19:15:19.477246 1.0+
+
+trade_time
+
+timestamp(6) without time zone
+
+B-Tree indexed. Example: 2016-04-15 19:15:19.477246
+
+1.0+
+
+value_roll_time_utc timestamp(6) without time zone The UTC time at which this trade’s value date (i.e. settlement date) has been reached. Recommended: The date portion of this field is the most accurate representation of the value date for this trade. For example, this will contain a calculated valid value date even if the maker didn't supply one. Use this value instead of maker_value_date. Note: This can be 1970-1-1 00::00:00 if the trade did not execute successfully, e.g. if the trade was rejected with no volume filled, or if an internal error was encountered during processing. Example: 2016-04-19 21:00:00 1.0+
+
+value_roll_time_utc
+
+timestamp(6) without time zone
+
+The UTC time at which this trade’s value date (i.e. settlement date) has been reached.
+
+Recommended: The date portion of this field is the most accurate representation of the value date for this trade. For example, this will contain a calculated valid value date even if the maker didn't supply one. Use this value instead of maker_value_date.
+
+Note: This can be 1970-1-1 00::00:00 if the trade did not execute successfully, e.g. if the trade was rejected with no volume filled, or if an internal error was encountered during processing.
+
+Example: 2016-04-19 21:00:00
+
+1.0+
+
+maker_side integer Values 0 None 1 Buy 2 Sell 1.0+
+
+maker_side
+
+integer
+
+Values
+
+0 None
+
+0
+
+None
+
+1 Buy
+
+1
+
+Buy
+
+2 Sell
+
+2
+
+Sell
+
+1.0+
+
+taker_requested_volume numeric(24,8) The price initially requested by the Taker. Example: 1000.0000 1.0+
+
+taker_requested_volume
+
+numeric(24,8)
+
+The price initially requested by the Taker.
+
+Example: 1000.0000
+
+1.0+
+
+maker_filled_volume numeric(24,8) Example: 1000.0000 1.0+
+
+maker_filled_volume
+
+numeric(24,8)
+
+Example: 1000.0000
+
+1.0+
+
+core_symbol character varying Example: EUR/USD 1.0+
+
+core_symbol
+
+character varying
+
+Example: EUR/USD
+
+1.0+
+
+taker_requested_price numeric(24,8) Example: 1.12345 1.0+
+
+taker_requested_price
+
+numeric(24,8)
+
+Example: 1.12345
+
+1.0+
+
+maker_executed_price numeric(24,8) Example: 1.12345 1.0+
+
+maker_executed_price
+
+numeric(24,8)
+
+Example: 1.12345
+
+1.0+
+
+taker_executed_price numeric(24,8) Example: 1.12345 1.0+
+
+taker_executed_price
+
+numeric(24,8)
+
+Example: 1.12345
+
+1.0+
+
+maker_symbol character varying Example: EUR/USD 1.0+
+
+maker_symbol
+
+character varying
+
+Example: EUR/USD
+
+1.0+
+
+taker_order_id character varying Example: OZ-1 1.0+
+
+taker_order_id
+
+character varying
+
+Example: OZ-1
+
+1.0+
+
+taker_mt_order_type integer Values: Value Description 0 None 1 IE Open 2 Req Open 3 Mk Open 4 Pending Open 5 IE Close 6 Req Close 7 Mk Close 8 Modify 9 Delete 10 Close By 11 Close All 12 Entry Limit 13 Activate SL 14 Activate TP 15 Activate SO 16 Activate STOPLIMIT 17 Activate Close 18 Broker Open 19 Broker Close 20 Broker Modify 21 Broker Delete 22 Broker Activate 23 Entry Stop 24 Exchange Only (MT5 only) 25 Exchange Close (MT5 only) 1.0+
+
+taker_mt_order_type
+
+integer
+
+Values:
+
+Value Description
+
+Value
+
+Description
+
+0 None
+
+0
+
+None
+
+1 IE Open
+
+1
+
+IE Open
+
+2 Req Open
+
+2
+
+Req Open
+
+3 Mk Open
+
+3
+
+Mk Open
+
+4 Pending Open
+
+4
+
+Pending Open
+
+5 IE Close
+
+5
+
+IE Close
+
+6 Req Close
+
+6
+
+Req Close
+
+7 Mk Close
+
+7
+
+Mk Close
+
+8 Modify
+
+8
+
+Modify
+
+9 Delete
+
+9
+
+Delete
+
+10 Close By
+
+10
+
+Close By
+
+11 Close All
+
+11
+
+Close All
+
+12 Entry Limit
+
+12
+
+Entry Limit
+
+13 Activate SL
+
+13
+
+Activate SL
+
+14 Activate TP
+
+14
+
+Activate TP
+
+15 Activate SO
+
+15
+
+Activate SO
+
+16 Activate STOPLIMIT
+
+16
+
+Activate STOPLIMIT
+
+17 Activate Close
+
+17
+
+Activate Close
+
+18 Broker Open
+
+18
+
+Broker Open
+
+19 Broker Close
+
+19
+
+Broker Close
+
+20 Broker Modify
+
+20
+
+Broker Modify
+
+21 Broker Delete
+
+21
+
+Broker Delete
+
+22 Broker Activate
+
+22
+
+Broker Activate
+
+23 Entry Stop
+
+23
+
+Entry Stop
+
+24 Exchange Only (MT5 only)
+
+24
+
+Exchange Only (MT5 only)
+
+25 Exchange Close (MT5 only)
+
+25
+
+Exchange Close (MT5 only)
+
+1.0+
+
+taker_symbol character varying Example: EURUSD-fix 1.0+
+
+taker_symbol
+
+character varying
+
+Example: EURUSD-fix
+
+1.0+
+
+taker_avg_executed_price numeric(24,8) Example: 1.12345 Note: This average is not computed until all other executions in an order are completed, so it may not be available immediately. 1.0+
+
+taker_avg_executed_price
+
+numeric(24,8)
+
+Example: 1.12345 Note: This average is not computed until all other executions in an order are completed, so it may not be available immediately.
+
+1.0+
+
+core_order_side integer Value Description 0 None 1 Buy 2 Sell 1.0+
+
+core_order_side
+
+integer
+
+Value Description
+
+Value
+
+Description
+
+0 None
+
+0
+
+None
+
+1 Buy
+
+1
+
+Buy
+
+2 Sell
+
+2
+
+Sell
+
+1.0+
+
+core_order_type integer Value Description 0 None 1 Market 2 Limit 3 Stop 4 Previously Quoted 1.0+
+
+core_order_type
+
+integer
+
+Value Description
+
+Value
+
+Description
+
+0 None
+
+0
+
+None
+
+1 Market
+
+1
+
+Market
+
+2 Limit
+
+2
+
+Limit
+
+3 Stop
+
+3
+
+Stop
+
+4 Previously Quoted
+
+4
+
+Previously Quoted
+
+1.0+
+
+core_created_time timestamp(6) without time zone The time at which the Taker's trade was received by the Hub. Example: 2016-04-15 19:15:19.45323 1.0+
+
+core_created_time
+
+timestamp(6) without time zone
+
+The time at which the Taker's trade was received by the Hub.
+
+Example: 2016-04-15 19:15:19.45323
+
+1.0+
+
+order_result integer Value Description 0 None 1 Approve 2 Reject 3 Requote 4 Out Trade 5 Partial Fill Note: This value is not known until an order is completed, and may be None initially. 1.0+
+
+order_result
+
+integer
+
+Value Description
+
+Value
+
+Description
+
+0 None
+
+0
+
+None
+
+1 Approve
+
+1
+
+Approve
+
+2 Reject
+
+2
+
+Reject
+
+3 Requote
+
+3
+
+Requote
+
+4 Out Trade
+
+4
+
+Out Trade
+
+5 Partial Fill
+
+5
+
+Partial Fill
+
+Note: This value is not known until an order is completed, and may be None initially.
+
+1.0+
+
+taker_name character varying Example: Taker_12345 This field was renamed to taker_connection_name starting in Orders View Version 1.7 This field was renamed to maker_stream_name starting in Trades View Version 1.13. 1.0+
+
+taker_name
+
+character varying
+
+Example: Taker_12345
+
+This field was renamed to taker_connection_name starting in Orders View Version 1.7
+
+This field was renamed to maker_stream_name starting in Trades View Version 1.13.
+
+1.0+
+
+maker_name character varying Example: Maker1 This field was renamed to maker_stream_name starting in Maker Trades View Version 1.1 This field was renamed to maker_stream_name starting in Trades View Version 1.13. 1.0+
+
+maker_name
+
+character varying
+
+Example: Maker1
+
+This field was renamed to maker_stream_name starting in Maker Trades View Version 1.1
+
+This field was renamed to maker_stream_name starting in Trades View Version 1.13.
+
+1.0+
+
+trade_status integer Value Description 0 None 1 Pending 2 Filled 3 Partial Filled 4 Canceled 5 Error 6 Pending Cancel 7 Unexpectedly interrupted 1.0+
+
+trade_status
+
+integer
+
+Value Description
+
+Value
+
+Description
+
+0 None
+
+0
+
+None
+
+1 Pending
+
+1
+
+Pending
+
+2 Filled
+
+2
+
+Filled
+
+3 Partial Filled
+
+3
+
+Partial Filled
+
+4 Canceled
+
+4
+
+Canceled
+
+5 Error
+
+5
+
+Error
+
+6 Pending Cancel
+
+6
+
+Pending Cancel
+
+7 Unexpectedly interrupted
+
+7
+
+Unexpectedly interrupted
+
+1.0+
+
+taker_login character varying Example: TestUser 1.0+
+
+taker_login
+
+character varying
+
+Example: TestUser
+
+1.0+
+
+trade_date date Example: 2016-04-15 1.0+
+
+trade_date
+
+date
+
+Example: 2016-04-15
+
+1.0+
+
+taker_mt_group character varying Example: Group1 1.0+
+
+taker_mt_group
+
+character varying
+
+Example: Group1
+
+1.0+
+
+request_type integer Value Description 0 None 1 Taker Adapter 2 Adjustment 3 Broker 4 Auto Liquidation 5 Swap 6 Taker API 1.0+
+
+request_type
+
+integer
+
+Value Description
+
+Value
+
+Description
+
+0 None
+
+0
+
+None
+
+1 Taker Adapter
+
+1
+
+Taker Adapter
+
+2 Adjustment
+
+2
+
+Adjustment
+
+3 Broker
+
+3
+
+Broker
+
+4 Auto Liquidation
+
+4
+
+Auto Liquidation
+
+5 Swap
+
+5
+
+Swap
+
+6 Taker API
+
+6
+
+Taker API
+
+1.0+
+
+core_volume numeric(24,8) The internal volume of the Taker order after applying any Taker contract size adjustments (i.e. the volume the Taker requested after any rounding to accommodate volume precision differences between the core volume precision and the raw Taker requested volume). Example: 10000.0000 1.0+
+
+core_volume
+
+numeric(24,8)
+
+The internal volume of the Taker order after applying any Taker contract size adjustments (i.e. the volume the Taker requested after any rounding to accommodate volume precision differences between the core volume precision and the raw Taker requested volume).
+
+Example: 10000.0000
+
+1.0+
+
+matched_volume numeric(24,8) The amount of volume that the Hub requests the Maker fill when sending an execution to the Maker. This typically comes from the lessor the amount of volume left to fill on the order and the remaining tradable volume left on the quote in the quote book. Example: 10000.0000 1.0+
+
+matched_volume
+
+numeric(24,8)
+
+The amount of volume that the Hub requests the Maker fill when sending an execution to the Maker. This typically comes from the lessor the amount of volume left to fill on the order and the remaining tradable volume left on the quote in the quote book.
+
+Example: 10000.0000
+
+1.0+
+
+maker_provider character varying Examples: Provider1 Bank of Valhalla LokiMarkets; Bank of Valhalla; ThorBank Notes: May be empty. May contain one or more provider names. Can contain an arbitrary string, since its value usually comes directly from the Maker. In some aggregated liquidity scenarios, it might also contain a semicolon-delimited list of providers. 1.0+
+
+maker_provider
+
+character varying
+
+Examples:
+
+Provider1
+
+Bank of Valhalla
+
+LokiMarkets; Bank of Valhalla; ThorBank
+
+Notes:
+
+May be empty.
+
+May contain one or more provider names. Can contain an arbitrary string, since its value usually comes directly from the Maker. In some aggregated liquidity scenarios, it might also contain a semicolon-delimited list of providers.
+
+1.0+
+
+request_new_id bigint B-Tree indexed. Example: 1 1.0+
+
+request_new_id
+
+bigint
+
+B-Tree indexed. Example: 1
+
+1.0+
+
+taker_order_type integer Value Description 0 None 1 Market 2 Limit 3 Stop 4 Previously Quoted 1.0+
+
+taker_order_type
+
+integer
+
+Value Description
+
+Value
+
+Description
+
+0 None
+
+0
+
+None
+
+1 Market
+
+1
+
+Market
+
+2 Limit
+
+2
+
+Limit
+
+3 Stop
+
+3
+
+Stop
+
+4 Previously Quoted
+
+4
+
+Previously Quoted
+
+1.0+
+
+taker_spread numeric(24,8) Example: 0.00001 1.0+
+
+taker_spread
+
+numeric(24,8)
+
+Example: 0.00001
+
+1.0+
+
+core_spread numeric(24,8) Example: 0.00002 1.0+
+
+core_spread
+
+numeric(24,8)
+
+Example: 0.00002
+
+1.0+
+
+core_total_spread numeric(24,8) Example: 0.00003 Note: As of 1.6+, core_total_spread maps to the core_applied_total_spread column. 1.0+
+
+core_total_spread
+
+numeric(24,8)
+
+Example: 0.00003 Note: As of 1.6+, core_total_spread maps to the core_applied_total_spread column.
+
+1.0+
+
+reject_reason integer Renamed to execution_reject_reason in Version 1.3 1.0+
+
+reject_reason
+
+integer
+
+Renamed to execution_reject_reason in Version 1.3
+
+1.0+
+
+maker_comment character varying FIX tag 58 made by the Maker at the time of the execution. Example: Filled at the request of brokerA. 1.0+
+
+maker_comment
+
+character varying
+
+FIX tag 58 made by the Maker at the time of the execution.
+
+Example: Filled at the request of brokerA.
+
+1.0+
+
+maker_execution_duration interval(6) The amount of time between the trade leaving the Maker and receiving a response. Example: 00:00:00.018012 1.0+
+
+maker_execution_duration
+
+interval(6)
+
+The amount of time between the trade leaving the Maker and receiving a response.
+
+Example: 00:00:00.018012
+
+1.0+
+
+maker_value_date date The exact value date (even if incorrect) supplied by the maker. Will be 1970-1-1 if maker did not supply a value date. Note: The actual value date used for the trade can be found in the value_roll_time_utc field, which should be used instead for most practical purposes. Example: 2016-04-15 1.0+
+
+maker_value_date
+
+date
+
+The exact value date (even if incorrect) supplied by the maker. Will be 1970-1-1 if maker did not supply a value date.
+
+Note: The actual value date used for the trade can be found in the value_roll_time_utc field, which should be used instead for most practical purposes.
+
+Example: 2016-04-15
+
+1.0+
+
+usd_amount numeric(24,8) The value of the transaction after the conversion to US Dollars using the prevailing rate at the time of the transaction. More This is calculated by multiplying the execution's filled volume with the Maker executed price and then converting the result to US Dollars based on the TOB A communication protocol that allows third parties to interact with a given system. midpoint price for XXX/USD. In this case XXX = CCY1 if the symbol is a Spot FX instrument in CCY1/CCY2 format, e.g. AUD/JPY. Otherwise the symbol's term currency (or denomination) as configured in Symbols Settings for the Core Symbol. Example: AUD/JPY filled 100,000 @ 85.970 TOB on USD JPY = 109.170 Calculation: 100,000 * (85.970 * (1.0/109.70)) = 78,748.7404964734 Sample equation: volume * (AUDJPY * JPYUSD) == volume * (AUDJPY * (1/USDJPY)) 1.0+
+
+usd_amount
+
+numeric(24,8)
+
+The value of the transaction after the conversion to US Dollars using the prevailing rate at the time of the transaction.
+
+This is calculated by multiplying the execution's filled volume with the Maker executed price and then converting the result to US Dollars based on the TOB A communication protocol that allows third parties to interact with a given system. midpoint price for XXX/USD.
+
+In this case XXX = CCY1 if the symbol is a Spot FX instrument in CCY1/CCY2 format, e.g. AUD/JPY.
+
+In this case XXX = CCY1 if the symbol is a Spot FX instrument in CCY1/CCY2 format, e.g. AUD/JPY.
+
+Otherwise the symbol's term currency (or denomination) as configured in Symbols Settings for the Core Symbol.
+
+Otherwise the symbol's term currency (or denomination) as configured in Symbols Settings for the Core Symbol.
+
+Example:
+
+AUD/JPY filled 100,000 @ 85.970
+
+AUD/JPY filled 100,000 @ 85.970
+
+TOB on USD JPY = 109.170
+
+TOB on USD JPY = 109.170
+
+Calculation: 100,000 * (85.970 * (1.0/109.70)) = 78,748.7404964734
+
+Calculation: 100,000 * (85.970 * (1.0/109.70)) = 78,748.7404964734
+
+Sample equation: volume * (AUDJPY * JPYUSD) == volume * (AUDJPY * (1/USDJPY))
+
+1.0+
+
+annotation_flags integer Consists of one or more of the following values that have been combined using a bitwise-OR operation. Each value indicates whether or not the associated attribute applied to this execution. Values Description 1 Failover 2 Simple Aggregation 4 Advanced Aggregation 8 Risk Management 16 Associated with Margin Account 32 Warehoused 64 Maker was OZFIX 128 Exchange 256 Taker Executed Price Uses Taker Spread 512 Ticket 1024 Matching Aggregation 2048 Was Promoted to Order Book 4096 Trade Capture Request 1.0+
+
+annotation_flags
+
+integer
+
+Consists of one or more of the following values that have been combined using a bitwise-OR operation. Each value indicates whether or not the associated attribute applied to this execution.
+
+Values Description
+
+Values
+
+Description
+
+1 Failover
+
+1
+
+Failover
+
+2 Simple Aggregation
+
+2
+
+Simple Aggregation
+
+4 Advanced Aggregation
+
+4
+
+Advanced Aggregation
+
+8 Risk Management
+
+8
+
+Risk Management
+
+16 Associated with Margin Account
+
+16
+
+Associated with Margin Account
+
+32 Warehoused
+
+32
+
+Warehoused
+
+64 Maker was OZFIX
+
+64
+
+Maker was OZFIX
+
+128 Exchange
+
+128
+
+Exchange
+
+256 Taker Executed Price Uses Taker Spread
+
+256
+
+Taker Executed Price Uses Taker Spread
+
+512 Ticket
+
+512
+
+Ticket
+
+1024 Matching Aggregation
+
+1024
+
+Matching Aggregation
+
+2048 Was Promoted to Order Book
+
+2048
+
+Was Promoted to Order Book
+
+4096 Trade Capture Request
+
+4096
+
+Trade Capture Request
+
+1.0+
+
+core_maker_spread numeric(24,8) Example: 0.00004 1.0+
+
+core_maker_spread
+
+numeric(24,8)
+
+Example: 0.00004
+
+1.0+
+
+core_applied_min_spread numeric(24,8) Example: 0.00001 Note: Deprecated in Trades View version 1.11; will be removed in a future version. 1.0+
+
+core_applied_min_spread
+
+numeric(24,8)
+
+Example: 0.00001 Note: Deprecated in Trades View version 1.11; will be removed in a future version.
+
+1.0+
+
+core_applied_max_spread numeric(24,8) Example: -0.00002 Note: Deprecated in Trades View version 1.11; will be removed in a future version. 1.0+
+
+core_applied_max_spread
+
+numeric(24,8)
+
+Example: -0.00002 Note: Deprecated in Trades View version 1.11; will be removed in a future version.
+
+1.0+
+
+maker_ccy2_amount numeric(24,8) Example: 100000.00000 1.0+
+
+maker_ccy2_amount
+
+numeric(24,8)
+
+Example: 100000.00000
+
+1.0+
+
+taker_ccy2_amount numeric(24,8) Example: 100000.00000 1.0+
+
+taker_ccy2_amount
+
+numeric(24,8)
+
+Example: 100000.00000
+
+1.0+
+
+last_modified timestamp(6) without time zone Last time this row was modified. Example: 2016-04-15 19:15:19.878650 1.1+
+
+last_modified
+
+timestamp(6) without time zone
+
+Last time this row was modified. Example: 2016-04-15 19:15:19.878650
+
+1.1+
+
+quote_maker_name character varying Example: Maker1 Note: This is the Maker that added the quote we traded on into the books, which is usually the same as maker_name. This field was renamed to quote_maker_stream_name starting in Trades View Version 1.13 1.1 to 1.12
+
+quote_maker_name
+
+character varying
+
+Example: Maker1 Note: This is the Maker that added the quote we traded on into the books, which is usually the same as maker_name.
+
+This field was renamed to quote_maker_stream_name starting in Trades View Version 1.13
+
+1.1 to 1.12
+
+core_comment character varying Comment about the order written by the Taker. 1.3+
+
+core_comment
+
+character varying
+
+Comment about the order written by the Taker.
+
+1.3+
+
+execution_reject_reason integer See Reject Reason Values 1.3+
+
+execution_reject_reason
+
+integer
+
+See Reject Reason Values
+
+1.3+
+
+order_reject_reason integer See Reject Reason Values 1.3+
+
+order_reject_reason
+
+integer
+
+See Reject Reason Values
+
+1.3+
+
+base_ref_conversion_ratio numeric (24, 8) Example: 1.2345000 1.4+
+
+base_ref_conversion_ratio
+
+numeric (24, 8)
+
+Example: 1.2345000
+
+1.4+
+
+ref_currency character varying USD 1.4+
+
+ref_currency
+
+character varying
+
+USD
+
+1.4+
+
+term_ref_conversion_ratio numeric (24, 8) Example: 1.2345000 1.4+
+
+term_ref_conversion_ratio
+
+numeric (24, 8)
+
+Example: 1.2345000
+
+1.4+
+
+term_currency character varying Example: CAD 1.4+
+
+term_currency
+
+character varying
+
+Example: CAD
+
+1.4+
+
+matched_price numeric (24,8) The price of the quote that the Hub is attempting to trade on. Example: 1.2345000 1.5+
+
+matched_price
+
+numeric (24,8)
+
+The price of the quote that the Hub is attempting to trade on.
+
+Example: 1.2345000
+
+1.5+
+
+auto_hedge_bucket_id bigint ID of the bucket in the Systematic Hedge system to which this execution was added. Example: 32 or NULL. This field was renamed to systematic_hedge_bucket_id starting in Trades View Version 1.13 1.5 - 1.12
+
+auto_hedge_bucket_id
+
+bigint
+
+ID of the bucket in the Systematic Hedge system to which this execution was added. Example: 32 or NULL.
+
+This field was renamed to systematic_hedge_bucket_id starting in Trades View Version 1.13
+
+1.5 - 1.12
+
+auto_hedge_ccy2_bucket_id bigint ID of the bucket in the Systematic Hedge system the CCY2 component of this execution was added into. This field was renamed to systematic_hedge_ccy2_bucket_id starting in Trades View Version 1.13 1.5 - 1.12
+
+auto_hedge_ccy2_bucket_id
+
+bigint
+
+ID of the bucket in the Systematic Hedge system the CCY2 component of this execution was added into.
+
+This field was renamed to systematic_hedge_ccy2_bucket_id starting in Trades View Version 1.13
+
+1.5 - 1.12
+
+auto_hedge_ref_currency_amount numeric (24,8) If the execution was added to a bucket using a cross rate symbol mapping in Systematic Hedge, this value contains the amount of the reference currency used for the cross-rate mapping. Example: 100000.00000 or NULL. This field was renamed to systematic_hedge_ref_currency_amount starting in Trades View Version 1.13 1.5 -1.12
+
+auto_hedge_ref_currency_amount
+
+numeric (24,8)
+
+If the execution was added to a bucket using a cross rate symbol mapping in Systematic Hedge, this value contains the amount of the reference currency used for the cross-rate mapping. Example: 100000.00000 or NULL.
+
+This field was renamed to systematic_hedge_ref_currency_amount starting in Trades View Version 1.13
+
+1.5 -1.12
+
+core_volume_band_spread numeric (24,8) The total applied spread of the trade. Example: 0.00003 1.6
+
+core_volume_band_spread
+
+numeric (24,8)
+
+The total applied spread of the trade.
+
+Example: 0.00003
+
+1.6
+
+order_annotation_flags integer Annotation flags for the order. Value Description 0 None 1 Systematic Hedge Bucket Tip: Order created by an systematic hedge bucket tip. 2 Systematic Hedge Cross-Rate Route to Hedge: Order created by an systematic hedge cross-rate bucket being locked with "Rout to Hedge" routing. 4 Asynchronous Hedge: Order created as response to asynchronous hedge warehouse fill execution. 8 API REST: Order created from a direct REST trade request (i.e. authenticated by a REST access token) 16 API Web UI: Order created from a WebUI-originated trade request (i.e. authenticated by a Web UI cookie). 1.7+
+
+order_annotation_flags
+
+integer
+
+Annotation flags for the order.
+
+Value Description
+
+Value
+
+Description
+
+0 None
+
+0
+
+None
+
+1 Systematic Hedge Bucket Tip: Order created by an systematic hedge bucket tip.
+
+1
+
+Systematic Hedge Bucket Tip: Order created by an systematic hedge bucket tip.
+
+2 Systematic Hedge Cross-Rate Route to Hedge: Order created by an systematic hedge cross-rate bucket being locked with "Rout to Hedge" routing.
+
+2
+
+Systematic Hedge Cross-Rate Route to Hedge: Order created by an systematic hedge cross-rate bucket being locked with "Rout to Hedge" routing.
+
+4 Asynchronous Hedge: Order created as response to asynchronous hedge warehouse fill execution.
+
+4
+
+Asynchronous Hedge: Order created as response to asynchronous hedge warehouse fill execution.
+
+8 API REST: Order created from a direct REST trade request (i.e. authenticated by a REST access token)
+
+8
+
+API REST: Order created from a direct REST trade request (i.e. authenticated by a REST access token)
+
+16 API Web UI: Order created from a WebUI-originated trade request (i.e. authenticated by a Web UI cookie).
+
+16
+
+API Web UI: Order created from a WebUI-originated trade request (i.e. authenticated by a Web UI cookie).
+
+1.7+
+
+core_order_time_in_force integer The time in force detail for the order. Value Flag 0 None 1 Good 'til Canceled (GTC) 2 Immediate or Cancel (IOC) 3 Fill or Kill (FOK) 1.7+
+
+core_order_time_in_force
+
+integer
+
+The time in force detail for the order.
+
+Value Flag
+
+Value
+
+Flag
+
+0 None
+
+0
+
+None
+
+1 Good 'til Canceled (GTC)
+
+1
+
+Good 'til Canceled (GTC)
+
+2 Immediate or Cancel (IOC)
+
+2
+
+Immediate or Cancel (IOC)
+
+3 Fill or Kill (FOK)
+
+3
+
+Fill or Kill (FOK)
+
+1.7+
+
+linked_order_id integer Example: -1 (if no linked order) 1.8+
+
+linked_order_id
+
+integer
+
+Example: -1 (if no linked order)
+
+1.8+
+
+core_taker_type integer Value Flag 0 None 1 MetaTrader 4 2 FIX API 3 Warehouse 4 Native API 5 MetaTrader 5 6 Trade Capture 1.9+
+
+core_taker_type
+
+integer
+
+Value Flag
+
+Value
+
+Flag
+
+0 None
+
+0
+
+None
+
+1 MetaTrader 4
+
+1
+
+MetaTrader 4
+
+2 FIX API
+
+2
+
+FIX API
+
+3 Warehouse
+
+3
+
+Warehouse
+
+4 Native API
+
+4
+
+Native API
+
+5 MetaTrader 5
+
+5
+
+MetaTrader 5
+
+6 Trade Capture
+
+6
+
+Trade Capture
+
+1.9+
+
+order_reject_reason_details string Further details about why an order was rejected. Example: Market price: 1.123456, point gap between requested and market prices: 5, allowed point gap: 3 1.10+
+
+order_reject_reason_details
+
+string
+
+Further details about why an order was rejected. Example: Market price: 1.123456, point gap between requested and market prices: 5, allowed point gap: 3
+
+1.10+
+
+core_requested_price numeric(24,8) Example: 1.12345 1.10+
+
+core_requested_price
+
+numeric(24,8)
+
+Example: 1.12345
+
+1.10+
+
+requested_applied_min_spread numeric(24,8) Example: 0.00001: 1.10+
+
+requested_applied_min_spread
+
+numeric(24,8)
+
+Example:
+
+0.00001:
+
+1.10+
+
+requested_applied_max_spread numeric(24,8) Example: 0.00001 1.10+
+
+requested_applied_max_spread
+
+numeric(24,8)
+
+Example: 0.00001
+
+1.10+
+
+taker_reported_min_spread numeric(24,8) The min spread applied to the trade and reported to the taker in the taker executed price. In version 1.12 the behavior of this field was modified. When target spread is applied to a trade, this will be reported as zero. Example: 0.00001 1.10+ 1.12+
+
+taker_reported_min_spread
+
+numeric(24,8)
+
+The min spread applied to the trade and reported to the taker in the taker executed price.
+
+In version 1.12 the behavior of this field was modified. When target spread is applied to a trade, this will be reported as zero.
+
+Example: 0.00001
+
+1.10+
+
+1.12+
+
+taker_reported_max_spread numeric(24,8) The max spread applied to the trade and reported to the taker in the taker executed price. In version 1.12 the behavior of this field was modified. When target spread is applied to a trade, this will be reported as zero. Example: 0.00001 1.10+ 1.12+
+
+taker_reported_max_spread
+
+numeric(24,8)
+
+The max spread applied to the trade and reported to the taker in the taker executed price.
+
+In version 1.12 the behavior of this field was modified. When target spread is applied to a trade, this will be reported as zero.
+
+Example: 0.00001
+
+1.10+
+
+1.12+
+
+time_sent_to_maker timestamp(6)without time zone The UTC time at which the trade was sent to the maker. 1.12+
+
+taker_reported_target_spread numeric(24,8) The target spread applied to the trade. For trades affected by target spread that are reported in a trades view version pre 1.12: The target spread will be reported as a core_spread, taker_reported_min_spread, and/or taker_reported_max_spread. For trades affected by target spread that are reported in a trades view version 1.12 or greater: The core_spread, taker_reported_min_spread, and taker_reported_max_spread will be reported as zero and are replaced by the target spread. Example: 0.00001 1.12+
+
+The target spread applied to the trade. For trades affected by target spread that are reported in a trades view version pre 1.12:
+
+The target spread will be reported as a core_spread, taker_reported_min_spread, and/or taker_reported_max_spread.
+
+For trades affected by target spread that are reported in a trades view version 1.12 or greater:
+
+The core_spread, taker_reported_min_spread, and taker_reported_max_spread will be reported as zero and are replaced by the target spread.
+
+Example: 0.00001
+
+provider_trade_details Array of tradeproviderdetail objects, each of which contains: provider_id: character varying filledvolume: numeric(24,8) providerprice: numeric(24,8) providertradeid: character varying Details about the trade’s provider(s). Ex: { { provider_id: "ExampleProvider", filledvolume: 100000, providerprice: 1.12345, providertradeid: "ExampleProviderTradeId" } } 1.13+
+
+Array of tradeproviderdetail objects, each of which contains:
+
+provider_id: character varying
+
+filledvolume: numeric(24,8)
+
+providerprice: numeric(24,8)
+
+providertradeid: character varying
+
+Details about the trade’s provider(s).
+
+Ex:
+
+{
+
+{
+
+provider_id: "ExampleProvider",
+
+filledvolume: 100000,
+
+providerprice: 1.12345,
+
+providertradeid: "ExampleProviderTradeId"
+
+}
+
+}
+
+maker_stream_name character varying Ex: "Maker1" 1.13+
+
+1.13+
+
+quote_maker_stream_name character varying Ex: “Maker1” NOTE: This is the maker that added the quote we traded on into the books. Usually the same as maker_stream_name. 1.13+
+
+Ex: “Maker1”
+
+NOTE: This is the maker that added the quote we traded on into the books. Usually the same as maker_stream_name.
+
+systematic_hedge_bucket_id bigint Id of bucket in Systematic Hedge system this execution was added into. Ex. 32 or NULL This field was removed starting in Trades View version 1.16. 1.13+
+
+Id of bucket in Systematic Hedge system this execution was added into.
+
+Ex. 32 or NULL
+
+This field was removed starting in Trades View version 1.16.
+
+systematic_hedge_ccy2_bucket_id bigint Id of bucket in Systematic Hedge system the CCY2 component of this execution was added into. Ex. 32 or NULL This field was removed starting in Trades View version 1.16. 1.13+
+
+Id of bucket in Systematic Hedge system the CCY2 component of this execution was added into.
+
+Ex. 32 or NULL
+
+This field was removed starting in Trades View version 1.16.
+
+systematic_hedge_ref_currency_amount numeric(24,8) If execution was added to a bucket using a cross rate mapping in the Systematic Hedge system, contains the amount of reference currency used for the cross rate mapping. Ex: 100000.00000 or NULL This field was removed starting in Trades View version 1.16. 1.13+
+
+If execution was added to a bucket using a cross rate mapping in the Systematic Hedge system, contains the amount of reference currency used for the cross rate mapping.
+
+Ex: 100000.00000 or NULL
+
+This field was removed starting in Trades View version 1.16.
+
+applied_volume_band_target_spread numeric(24,8) The spread from the execution's applied volume band spread, if any. Ex: 5 or NULL 1.14+
+
+The spread from the execution's applied volume band spread, if any.
+
+Ex: 5 or NULL
+
+maker_entity_id uuid The maker entity identifier 1.15+
+
+taker_entity_id uuid The taker entity identifier 1.15+
+
+maker_portfolio_id bigint Portfolio Id of the maker Ex: 3 or NULL 1.16+
+
+Portfolio Id of the maker
+
+Ex: 3 or NULL
+
+taker_portfolio_id bigint Portfolio Id of the taker Ex: 12 or NULL 1.16+
+
+Portfolio Id of the taker
+
+Ex: 12 or NULL
+
+broker_portfolio_id bigint Portfolio Id of the broker 1.16+
+
+maker_credit_entity_id uuid The maker credit entity identifier 1.16+
+
+decouple_quote_and_trade_vwam_spread numeric(24,8) If the decoupled quote+trade feature applies to the trade, then dynamic per-layer spreads applied in the taker book are averaged by volume weighting and captured here. 1.17+
+
+instrument_type integer Value Flag 0 NA 1 Outright 2 NDF 3 Futures 1.18+
+
+Value Flag
+
+0 NA
+
+1 Outright
+
+2 NDF
+
+3 Futures
+
+fixing_roll_time_utc timestamp(6) without time zone UTC market end-of-day for the fixing date. 1.18+
+
+forward_price_delta numeric(24,8) The price delta from the spot price to the all-in price. 1.18+
+
+instrument_asset_base_currency character varying Ex: "AUD" 1.18+
+
+instrument_asset_term_currency character varying Ex: "CAD" 1.18+
+
+asset_class integer See Asset Classes 1.19+
+
+tenor_value integer See Tenor Values 1.19+
+
+core_applied_external_maker_spread numeric(24,8) Ex: 0.00001 1.20+
+
+core_requested_external_maker_spread numeric(24,8) Ex: 0.00002 1.20+

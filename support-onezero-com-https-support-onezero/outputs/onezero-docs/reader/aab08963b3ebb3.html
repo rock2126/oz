@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Use Case | Multiple Time In Force Mappings</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Use Case | Multiple Time In Force Mappings</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/OrderClassifierMappings/UseCase_MultipleTimeInForce.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/OrderClassifierMappings/UseCase_MultipleTimeInForce.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Use Case | Multiple Time In Force Mappings</h1>
+                                        <p>You’ll likely need more than one mapping for your Execution Output Method settings based on the diversity of your clients and their incoming trade requests. </p>
+                                        <p>See the sample settings below for a broader explanation on the way <b>Classification ID Settings</b> are mapped.</p>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/Booklets/Order%20Classifier%20Mappings/OCM_UseCase3_960x569.png">
+                                        </p>
+                                        <h5>Result:</h5>
+                                        <ol>
+                                            <li value="1"><a name="kanchor1979"></a>Market orders classified Taker1Gold, where the client is trading on a quote from Citi, are executed with the Matched Price and Limit FOK for the order type and TIF.</li>
+                                            <li value="2">All other Market orders are executed with the Matched Price and Previously Quoted as the order type and TIF.</li>
+                                            <li value="3">Limit orders classified Taker1Gold, where the client is trading on a quote from Citi, are executed with the Matched Price and Limit FOK for the order type and TIF.</li>
+                                            <li value="4">Limit orders trading on a quote from JPM are executed with the Requested Price and Limit IOC as the order type and TIF.</li>
+                                            <li value="5">Any Limit orders that do not match either 3 or 4 (above) are executed using Previously Quoted as the order type and TIF.</li>
+                                            <li value="6">Any other trade requests that do not map to any of 1 through 5 (above) are executed using the Default execution method of Matched Price and Market FOK as the order type and TIF.</li>
+                                        </ol>
+                                    </div>
+                                    </article></html>

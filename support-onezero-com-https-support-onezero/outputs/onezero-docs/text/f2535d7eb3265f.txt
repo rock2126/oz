@@ -1,0 +1,294 @@
+# Maker Trades View Schema
+Source: https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/MakerTradesView/MakerTradesView_Schema.htm
+
+Maker Trades View Schema
+
+The following table shows the database schema for the external Trades View:
+
+Field Type Description Version
+
+Type
+
+Description
+
+trade_id bigint B-tree indexed primary key. Ex: 1 1.0+
+
+execution_id integer B-Tree indexed. Ex: 1 1.0+
+
+order_id integer B-Tree indexed. Ex: 1 1.0+
+
+maker_trade_id character varying Ex: "Trusted Liquidity One" 1.0+
+
+trade_time timestamp(6) without time zone B-Tree indexed Ex: 2016-04-15 19:15:19.477 1.0+
+
+value_roll_time_utc timestamp(6) without time zone The UTC time at which this fill’s value date (i.e. settlement date) has been reached. The date portion of this field is most accurate representation of the “value date” for this fill. For example, this will contain a calculated valid value date even if the maker did not supply one. For this reason it is recommended that this be used instead of maker_value_date for most practical purposes. Note: this may be “1970-1-1 00::00:00” if the trade did not execute successfully; e.g. if the trade was rejected with no volume filled, or if an internal error was encountered during processing. Ex: 2016-04-19 21:00:00 1.0+
+
+maker_side integer Value Description 0 None 1 Buy 2 Sell 1.0+
+
+Value Description
+
+0 None
+
+1 Buy
+
+2 Sell
+
+maker_filled_volume numeric(24,8) Ex: 1000.0000 1.0+
+
+core_symbol character varying Ex: "EUR/USD" 1.0+
+
+maker_executed_price numeric(24,8) Ex: 1.12345 1.0+
+
+taker_executed_price numeric(24,8) Ex: 1.12345 1.0+
+
+maker_symbol character varying Ex: "EUR/USD" 1.0+
+
+taker_order_id character varying Ex: "OZ-1" 1.0+
+
+taker_mt_order_type integer Value Description 0 None 1 IE Open 2 Req Open 3 Mk Open 4 Pending Open 5 IE Close 6 Req Close 7 Mk Close 8 Modify 9 Delete 10 Close By 11 Close All 12 Entry Limit 13 Activate SL 14 Activate TP 15 Activate SO 16 Activate STOPLIMIT 17 Activate Close 18 Broker Open 19 Broker Close 20 Broker Modify 21 Broker Delete 22 Broker Activate 23 Entry Stop 24 (MT5 only) Exchange Open 25 (MT5 only) Exchange Close 1.0+
+
+Value Description
+
+0 None
+
+1 IE Open
+
+2 Req Open
+
+3 Mk Open
+
+4 Pending Open
+
+5 IE Close
+
+6 Req Close
+
+7 Mk Close
+
+8 Modify
+
+9 Delete
+
+10 Close By
+
+11 Close All
+
+12 Entry Limit
+
+13 Activate SL
+
+14 Activate TP
+
+15 Activate SO
+
+16 Activate STOPLIMIT
+
+17 Activate Close
+
+18 Broker Open
+
+19 Broker Close
+
+20 Broker Modify
+
+21 Broker Delete
+
+22 Broker Activate
+
+23 Entry Stop
+
+24 (MT5 only) Exchange Open
+
+25 (MT5 only) Exchange Close
+
+taker_symbol character varying Ex: "EURUSD-fix" 1.0+
+
+core_order_side integer Value Description 0 None 1 Buy 2 Sell 1.0+
+
+Value Description
+
+0 None
+
+1 Buy
+
+2 Sell
+
+core_order_type integer Value Description 0 None 1 Market 2 Limit 3 Stop 4 Previously Quoted 1.0+
+
+Value Description
+
+0 None
+
+1 Market
+
+2 Limit
+
+3 Stop
+
+4 Previously Quoted
+
+core_created_time timestamp(6) without time zone Ex: 2016-04-15 19:15:19.45323 1.0+
+
+taker_name character varying Ex: "Taker_12345" This field was renamed to taker_connection_name starting in Maker Trades View Version 1.1 1.0 - 1.6
+
+taker_name
+
+character varying
+
+Ex: "Taker_12345"
+
+This field was renamed to taker_connection_name starting in Maker Trades View Version 1.1
+
+1.0 - 1.6
+
+maker_name character varying Ex: "Maker1" This field was renamed to maker_stream_name starting in Maker Trades View Version 1.1 1.0 - 1.6
+
+maker_name
+
+character varying
+
+Ex: "Maker1"
+
+This field was renamed to maker_stream_name starting in Maker Trades View Version 1.1
+
+1.0 - 1.6
+
+taker_login character varying Ex: "TestUser" 1.0+
+
+trade_date date Ex: 2016-04-15 1.0+
+
+taker_mt_group character varying Ex: "Group1" 1.0+
+
+request_type integer Value Description 0 None 1 Taker Adapter 2 Adjustment 3 Broker 4 Auto Liquidation 5 Swap 6 Taker API 1.0+
+
+Value Description
+
+0 None
+
+1 Taker Adapter
+
+2 Adjustment
+
+3 Broker
+
+4 Auto Liquidation
+
+5 Swap
+
+6 Taker API
+
+annotation_flags integer A value consisting of the following bit flags are OR'd together: ValueDescription1Failover2Simple Aggregation4Advanced Aggregation8Risk Management16Associated with Margin Account32Warehoused 1.0+
+
+ValueDescription
+
+1Failover
+
+2Simple Aggregation
+
+4Advanced Aggregation
+
+8Risk Management
+
+16Associated with Margin Account
+
+32Warehoused
+
+term_currency character varying Ex: "Provider1" "Bank of Valhalla" "LokiMarkets;Bank of Valhalla;ThorBank" Notes: May be empty When used with makers that support intermediate fills, it is expected that this will contain a single provider. Otherwise, it may contain an arbitrary string, since its value usually comes directly from the maker. In some aggregated liquidity scenarios it could also contain a semicolon-delimited list of providers. 1.0+
+
+Ex:
+
+"Provider1"
+
+"Bank of Valhalla"
+
+"LokiMarkets;Bank of Valhalla;ThorBank"
+
+Notes:
+
+May be empty
+
+When used with makers that support intermediate fills, it is expected that this will contain a single provider. Otherwise, it may contain an arbitrary string, since its value usually comes directly from the maker. In some aggregated liquidity scenarios it could also contain a semicolon-delimited list of providers.
+
+provider_trade_id character varying The provider's trade ID for the fill as specified by the maker. Ex:"e4dc6228-2b1a-42a8-bed2-12d84c9cb2bd""12""12; 13; 14"Notes:May be emptyWhen used with makers that support intermediate fills, it is expected that this will contain a single provider trade ID. Otherwise, it may contain an arbitrary string, since its value usually comes directly from the maker. In some aggregated liquidity scenarios it could also contain a semicolon-delimited list of providers. 1.0+
+
+Ex:
+
+"e4dc6228-2b1a-42a8-bed2-12d84c9cb2bd"
+
+"12"
+
+"12; 13; 14"
+
+Notes:
+
+May be empty
+
+When used with makers that support intermediate fills, it is expected that this will contain a single provider trade ID. Otherwise, it may contain an arbitrary string, since its value usually comes directly from the maker. In some aggregated liquidity scenarios it could also contain a semicolon-delimited list of providers.
+
+provider_executed_price numeric(24,8) The provider executed price for the fill as specified by the maker.Ex: 1.12345Notes:May be nullWhen used with makers that support intermediate fills, it is expected that this will contain a single provider executed price. Otherwise, it may contain an arbitrary string, since its value usually comes directly from the maker. In some aggregated liquidity scenarios it could also contain a semicolon-delimited list of providers. 1.0+
+
+Ex: 1.12345
+
+Notes:
+
+May be null
+
+When used with makers that support intermediate fills, it is expected that this will contain a single provider executed price. Otherwise, it may contain an arbitrary string, since its value usually comes directly from the maker. In some aggregated liquidity scenarios it could also contain a semicolon-delimited list of providers.
+
+trade_request_id bigint B-Tree indexed. Ex: 9223372036854775807 1.0+
+
+B-Tree indexed.
+
+Ex: 9223372036854775807
+
+taker_connection_name character varying Ex: “Taker_12345” 1.1+
+
+maker_stream_name character varying Ex: “Maker1” 1.1+
+
+maker_entity_id uuid 01234567-8901-2345-6789-012345678901 1.2+
+
+taker_entity_id uuid 12345678-9012-3456-7890-123456789012 1.2+
+
+maker_portfolio_id bigint Portfolio Id of the maker Ex: 3 or NULL 1.3+
+
+Portfolio Id of the maker
+
+Ex: 3 or NULL
+
+taker_portfolio_id bigint Portfolio Id of the taker Ex: 12 or NULL 1.3+
+
+Portfolio Id of the taker
+
+Ex: 12 or NULL
+
+broker_portfolio_id bigint Portfolio Id of the broker Ex: 1 or NULL 1.3+
+
+Portfolio Id of the broker
+
+Ex: 1 or NULL
+
+instrument_type integer Value Flag 0 NA 1 Outright 2 NDF 3 Futures 1.4+
+
+Value Flag
+
+0 NA
+
+1 Outright
+
+2 NDF
+
+3 Futures
+
+fixing_roll_time_utc timestamp(6) without time zone UTC market end-of-day for the fixing date. 1.4+
+
+forward_price_delta numeric(24,8) The price delta from the spot price to the all-in price. 1.4+
+
+instrument_asset_base_currency character varying Ex. "AUD" 1.4+
+
+instrument_asset_term_currency character varying Ex. "CAD" 1.4+
+
+maker_credit_entity_id uuid The maker credit entity identifier. 1.5+
+
+asset_class integer See Asset Classes 1.6+
+
+tenor_value integer See Tenor Values 1.6+

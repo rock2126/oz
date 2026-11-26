@@ -1,0 +1,298 @@
+# Trades File
+Source: https://documentation-external.onezero.com:4434/Reg_Reporting/Content/Output%20Files/Trades%20File.htm
+
+Trades File
+
+The trades file outlines every individual trade that occurred in the given time period.
+
+It's important to remember the following points when configuring and reviewing trades files:
+
+The trades file only pulls data from the Hub connection, not from MT4 or MT5.
+
+The trades file only pulls data from the Hub connection, not from MT4 or MT5.
+
+Only trades that occur within the trade day, are not a swap or adjustment, and are approved and filled are included in the trades file.
+
+Only trades that occur within the trade day, are not a swap or adjustment, and are approved and filled are included in the trades file.
+
+If Maker Side Reporting is selected, the Taker side row is duplicated and modified using Maker LEI Overrides to represent the Maker side of the trade. The following changes are made: The Counterparty_side cell (cell U) is switched from buy to sell or sell to buy. Other_Counterparty_ID_Type (cell E) is populated with the Counterparty ID Type from the Maker LEI Overrides section. Other_Counterparty_ID (cell F) is populated with the Counterparty ID from the Maker LEI Overrides section. Trade_ID (cell AS) is populated with a unique reference with "Maker" in it, which also has the date, ID, prefix, and suffix of the execution ID. Message_ID (cell AT) is also populated with a unique reference hash, though different from the one created above. Country_Of_Other_Counterparty (cell DE) is populated with the Maker country from the Maker LEI Overrides section.
+
+If Maker Side Reporting is selected, the Taker side row is duplicated and modified using Maker LEI Overrides to represent the Maker side of the trade. The following changes are made:
+
+The Counterparty_side cell (cell U) is switched from buy to sell or sell to buy.
+
+The Counterparty_side cell (cell U) is switched from buy to sell or sell to buy.
+
+Other_Counterparty_ID_Type (cell E) is populated with the Counterparty ID Type from the Maker LEI Overrides section.
+
+Other_Counterparty_ID_Type (cell E) is populated with the Counterparty ID Type from the Maker LEI Overrides section.
+
+Other_Counterparty_ID (cell F) is populated with the Counterparty ID from the Maker LEI Overrides section.
+
+Other_Counterparty_ID (cell F) is populated with the Counterparty ID from the Maker LEI Overrides section.
+
+Trade_ID (cell AS) is populated with a unique reference with "Maker" in it, which also has the date, ID, prefix, and suffix of the execution ID.
+
+Trade_ID (cell AS) is populated with a unique reference with "Maker" in it, which also has the date, ID, prefix, and suffix of the execution ID.
+
+Message_ID (cell AT) is also populated with a unique reference hash, though different from the one created above.
+
+Message_ID (cell AT) is also populated with a unique reference hash, though different from the one created above.
+
+Country_Of_Other_Counterparty (cell DE) is populated with the Maker country from the Maker LEI Overrides section.
+
+Country_Of_Other_Counterparty (cell DE) is populated with the Maker country from the Maker LEI Overrides section.
+
+The following table outlines the CSV fields and mappings in your Trades files:
+
+Column Column Name Description Data Source Example
+
+1 Report_Type Required for repositories Hard-coded A
+
+2 Sequence_Number Not currently in use N/A
+
+3 Counterparty_ID_Type ARMS Input (normally "L" for LEI) See Regulatory Report Details L
+
+4 Counterparty_ID ARMS Input (LEI) See Regulatory Report Details 213800MJA1IYP2ASAN1234
+
+5 Other_Counterparty_ID_Type ARMS Input (normally "C" for Code) MT4 or Hub C
+
+6 Other_Counterparty_ID MT4 Login, Margin Account ID, or LEI of trader MT4, Hub, or LEI Override in ARMS 213800TUQ7N6STKG5555
+
+7 Name_Of_Counterparty Not currently in use N/A
+
+8 Domicile_Of_Counterparty Not currently in use N/A
+
+9 Country_Of_Counterparty ARMS Input See Regulatory Report Details GB
+
+10 Corporate_Sector_Of_Counterparty Not currently in use N/A
+
+11 Nature_Of_Counterparty ARMS Input - (F)inancial See Regulatory Report Details F
+
+12 Broker_ID_Type Not currently in use N/A
+
+13 Broker_ID Not currently in use N/A
+
+14 Reporting_Entity_ID_Type Not currently in use N/A
+
+15 Reporting_Entity_ID Not currently in use N/A
+
+16 Clearing_Member_ID_Type Not currently in use N/A
+
+17 Clearing_Member_ID Not currently in use N/A
+
+18 Beneficiary_ID_Type ARMS Input (normally "L" for LEI) See Regulatory Report Details L
+
+19 Beneficiary_ID ARMS Input (LEI) See Regulatory Report Details 213800MJA1IYP2123456
+
+20 Trading_Capacity ARMS Input - (P)rincipal See Regulatory Report Details P
+
+21 Counterparty_Side MT4 or Margin Account (Buy or Sell) MT4 or Hub S
+
+22 Contract_With_Non_EEA_Counterparty ARMS Input -not currently in use See Regulatory Report Details N
+
+23 Directly_Linked_To_Commercial_Activity Not currently in use N/A
+
+24 Clearing_Threshold Not currently in use N/A
+
+25 Mark_To_Market_Value_Of_Contract MT4 or Margin Account-Positions only MT4 or Hub 768.79
+
+26 Currency_Of_Mark_To_Market_Value_Of_Contract MT4 or Margin Account-Positions only MT4 or Hub USD
+
+27 Valuation_Date Not currently in use N/A
+
+28 Valuation_Time Not currently in use N/A
+
+29 Valuation_Type ARMS Input -"O" Mark to model See Regulatory Report Details O
+
+30 Collateralisation ARMS Input -"(U)"ncollateralised See Regulatory Report Details U
+
+31 Collateral_Portfolio ARMS Input -"N"o See Regulatory Report Details N
+
+32 Collateral_Portfolio_Code Not currently in use-using Collateral file N/A
+
+33 Value_Of_Collateral Not currently in use-using Collateral file N/A
+
+34 Currency_Of_Collateral_Value Not currently in use-using Collateral file N/A
+
+35 Taxonomy_Used ARMS Input -Interim Taxonomy See Regulatory Report Details E
+
+36 Product_ID_1 ARMS Input -Asset Class See Symbol Overrides CO
+
+37 Product_ID_2 ARMS Input -Contract Type See Symbol Overrides CD
+
+38 Underlying_ID_Type ARMS Input -"ISIN" for CFDs See Symbol Overrides ISIN
+
+39 Underlying ARMS Input -ISIN number See Symbol Overrides ES0113699999
+
+40 Country_Of_Underlying ARMS Input -Country Code See Symbol Overrides ES
+
+41 Notional_Currency_1 Far leg of trade See Symbol Overrides JPY
+
+42 Notional_Currency_2 Near leg of trade See Symbol Overrides AUD
+
+43 Deliverable_Currency Far leg of trade See Symbol Overrides JPY
+
+44 Deliverable_Currency2 Near leg of trade See Symbol Overrides AUD
+
+45 Trade_ID Unique ID generated at report compilation Note: The hash is generated using the PHP function called UNIQID, which gets a prefixed unique identifier based on a number of factors including the current time in microseconds. Trades File: YYYYMMDD + ExecutionID + 13-digit random hash 20190508130358445cd3533da302a
+
+Unique ID generated at report compilation
+
+Note: The hash is generated using the PHP function called UNIQID, which gets a prefixed unique identifier based on a number of factors including the current time in microseconds.
+
+Trades File:
+
+YYYYMMDD + ExecutionID + 13-digit random hash
+
+46 Message_ID Unique ID generated at report compilation Positions File: OtherCounterPartyID (aka Taker Login) + x + Symbol 33xEURUSD
+
+Positions File:
+
+OtherCounterPartyID (aka Taker Login) + x + Symbol
+
+47 Record_ID Not currently in use N/A
+
+48 Venue_Of_Execution ARMS Input (coded XXXX) See Regulatory Report Details XXXX
+
+49 Compression Used for positions. Y if a position consists of more than one trade. MT4 or Hub C
+
+50 Price_Rate Taker Reported Price MT4 or Hub 1275.6
+
+51 Price_Notation Far leg of trade MT4 or Hub USD
+
+52 Notional_Amount Price_Rate * Quantity MT4 or Hub 6377.9
+
+53 Price_Multiplier ARMS Input See Symbol Overrides 1
+
+54 Quantity Filled Volume MT4 or Hub 5
+
+55 Upfront_Payment Not currently in use N/A
+
+56 Delivery_Type (C)ash Hardcoded C
+
+57 Execution_Date Date of trade execution, for Positions equals date of oldest open trade MT4 or Hub 12/22/2017
+
+58 Execution_Time Time of trade execution, for Positions equals time of oldest open trade MT4 or Hub 21:57:28Z
+
+59 Effective_Date Date of trade execution, for Positions equals date of oldest open trade MT4 or Hub 12/22/2017
+
+60 Maturity_Date Value Date Roll Time MT4 or Hub 12/28/2017
+
+61 Termination_Date Not currently in use N/A
+
+62 Date_Of_Settlement Not currently in use N/A
+
+63 Master_Agreement_Type Not currently in use N/A
+
+64 Master_Agreement_Version Not currently in use N/A
+
+65 Confirmation_Date Date of trade execution, for Positions equals date of oldest open trade MT4 or Hub 12/22/2017
+
+66 Confirmation_Time Time of trade execution, for Positions equals time of oldest open trade MT4 or Hub 21:57:28Z
+
+67 Confirmation_Means (E)lectronic Hardcoded E
+
+68 Clearing_Obligation (N)o Hardcoded N
+
+69 Cleared ARMS Input See Symbol Overrides N
+
+70 Clearing_Date Not currently in use N/A
+
+71 Clearing_Time Not currently in use N/A
+
+72 CCP_ID_Type Not currently in use N/A
+
+73 CCP Not currently in use N/A
+
+74 Intragroup (N)o Hardcoded N
+
+75 Fixed_Rate_of_leg1 Not currently in use N/A
+
+76 Fixed_Rate_of_leg2 Not currently in use N/A
+
+77 Fixed_Rate_Day_Count Not currently in use N/A
+
+78 Fixed_Rate_Day_Count2 Not currently in use N/A
+
+79 Fixed_Leg_payment_Frequency Not currently in use N/A
+
+80 Fixed_Leg_Payment_Frequency2 Not currently in use N/A
+
+81 Floating_Rate_Payment_Frequency Not currently in use N/A
+
+82 Floating_Rate_Payment_Frequency2 Not currently in use N/A
+
+83 Floating_Rate_Reset_Frequency Not currently in use N/A
+
+84 Floating_Rate_Reset_Frequency2 Not currently in use N/A
+
+85 Floating_Rate_Day_Count Not currently in use N/A
+
+86 Floating_Rate_Day_Count2 Not currently in use N/A
+
+87 Floating_Rate_Of_Leg1 Not currently in use N/A
+
+88 Floating_Rate_Of_Leg2 Not currently in use N/A
+
+89 Currency_2 Far leg of trade MT4 or Hub CAD
+
+90 Exchange_Rate1 Taker Reported Price MT4 or Hub 0.9859
+
+91 Forward_Exchange_Rate Not currently in use N/A
+
+92 Exchange_Rate_Basis Inverse CCY of symbol being traded MT4 or Hub CAD/AUD
+
+93 Commodity_Base ARMS Input -Commodity Code See Symbol Overrides ME
+
+94 Commodity_Details ARMS Input -Commodity Code See Symbol Overrides PR
+
+95 Delivery_Point_Or_Zone Not currently in use N/A
+
+96 Interconnection_Point Not currently in use N/A
+
+97 Load_Type Not currently in use N/A
+
+98 Delivery_Start_Date_Time Not currently in use N/A
+
+99 Delivery_End_Date_Time Not currently in use N/A
+
+100 Contract_Capacity Not currently in use N/A
+
+101 Quantity_Unit Not currently in use N/A
+
+102 Price_Time_Interval_Quantities Not currently in use N/A
+
+103 Option_Type Not currently in use N/A
+
+104 Option_Style_Exercise Not currently in use N/A
+
+105 Strike_Price_CapFloorRate Not currently in use N/A
+
+106 Action_Type (N)ew for Trade, (P)osition for Position Generated at compilation N
+
+107 Details_Of_Action_Type Not currently in use N/A
+
+108 Reporting_Timestamp Report time Generated at compilation 2017-12-22T23:34:04+00:00
+
+109 Country_Of_Other_Counterparty ARMS Input See Symbol Overrides SC
+
+110 Product_Classification_Type ARMS Input See Symbol Overrides C
+
+111 Product_Classification ARMS Input See Symbol Overrides JTIXCC
+
+112 Price_Notation_Type U for Units Hardcoded U
+
+113 Level (T)rade or (P)osition Generated at compilation T
+
+114 OZ_TRADE_ID oneZero Trade ID Hub
+
+oneZero Trade ID
+
+115 OZ_MAKER_TRADE_ID Maker Trade ID Hub
+
+116 OZ_ORDER_ID oneZero Order ID Hub
+
+117 OZ_TAKER_ORDER_ID Taker Order ID Hub
+
+118 Symbol The core symbol of the given trade. Hub

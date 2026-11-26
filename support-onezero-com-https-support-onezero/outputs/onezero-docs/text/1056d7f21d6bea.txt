@@ -1,0 +1,188 @@
+# Layered Hedge Trade Method Profiles
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SystematicHedgeSettings/LayeredHedgeTradeMethodProfiles.htm
+
+Layered Hedge Trade Method Profiles
+
+Layered Hedge Trade Method Profiles determine how layered hedge trades are routed and submitted.
+
+For Layered Position Hedging, this is where you configure the following:
+
+Maker Routing: The makers that layered hedge trades are sent to. If this setting is empty, the Hub uses default top-of-book routing.
+
+Maker Routing: The makers that layered hedge trades are sent to. If this setting is empty, the Hub uses default top-of-book routing.
+
+Trade Strategy Instance Name: The algo trade strategy the Hub uses for layered hedge trades.
+
+Trade Strategy Instance Name: The algo trade strategy the Hub uses for layered hedge trades.
+
+Order Type: The order type the Hub uses for layered hedge trades.
+
+Order Type: The order type the Hub uses for layered hedge trades.
+
+Time In Force: The Time In Force value the Hub uses for layered hedge trades.
+
+Time In Force: The Time In Force value the Hub uses for layered hedge trades.
+
+Hedge Trade Strategy Instance Parameters: Parameter values for the selected trade strategy instance.
+
+Hedge Trade Strategy Instance Parameters: Parameter values for the selected trade strategy instance.
+
+Step Size Rules: Rules that round layered hedge trade volume down towards zero to the nearest matching step size before the hedge trade is submitted.
+
+Step Size Rules: Rules that round layered hedge trade volume down towards zero to the nearest matching step size before the hedge trade is submitted.
+
+Broker Trader Name: The automated trader that places layered hedge trades.
+
+Broker Trader Name: The automated trader that places layered hedge trades.
+
+Note: Layered Systematic Hedging is available only when the Layered Systematic Hedging license is enabled.
+
+Setting Description
+
+Name The name of the Layered Hedge Trade Method Profile. This name is selected in Layered Position Hedging > Layered Hedging Trade Method and Layered Currency Hedging > Layered Hedging Trade Method when configuring a rule in a profile.
+
+The name of the Layered Hedge Trade Method Profile.
+
+This name is selected in Layered Position Hedging > Layered Hedging Trade Method and Layered Currency Hedging > Layered Hedging Trade Method when configuring a rule in a profile.
+
+Maker Routing The makers that layered hedge trades are sent to. Note: If this setting is empty, the Hub uses default top-of-book routing.
+
+The makers that layered hedge trades are sent to.
+
+Note: If this setting is empty, the Hub uses default top-of-book routing.
+
+Trade Strategy Instance Name The algo trade strategy the Hub uses for layered hedge trades. Note: Trade strategy instances are configured in the Algo Trading settings.
+
+The algo trade strategy the Hub uses for layered hedge trades.
+
+Note: Trade strategy instances are configured in the Algo Trading settings.
+
+Order Type The order type the Hub uses for layered hedge trades. Options: Market Limit Previously Quoted Stop Limit Peg Limit
+
+The order type the Hub uses for layered hedge trades.
+
+Options:
+
+Market
+
+Market
+
+Limit
+
+Limit
+
+Previously Quoted
+
+Previously Quoted
+
+Stop Limit
+
+Stop Limit
+
+Peg Limit
+
+Peg Limit
+
+Time In Force The Time In Force value the Hub uses for layered hedge trades. Options: GTC: The order remains active until it is filled or cancelled. IOC: The order executes immediately for any available quantity and cancels any remaining quantity. FOK: The order must be filled immediately and completely, or it is cancelled. DAY: The order remains active for the trading day.
+
+The Time In Force value the Hub uses for layered hedge trades.
+
+Options:
+
+GTC: The order remains active until it is filled or cancelled.
+
+IOC: The order executes immediately for any available quantity and cancels any remaining quantity.
+
+FOK: The order must be filled immediately and completely, or it is cancelled.
+
+DAY: The order remains active for the trading day.
+
+Row-level settings
+
+The following settings are configured within each row of a Layered Hedge Trade Method Profile. Use these settings to define strategy parameters and step size behavior for the hedge trades created by the profile.
+
+Hedge Trade Strategy Instance Parameters
+
+Use Hedge Trade Strategy Instance Parameters to set parameter name and value pairs for the selected Trade Strategy Instance Name. Parameter names must exactly match the parameter names used by the selected algo. If the selected trade strategy instance has a known strategy definition, the Hub validates parameter names and parameter values against that strategy definition.
+
+Setting Description
+
+Parameter Name The parameter name as defined by the selected trade strategy configuration in Algo Trading Settings. Note: The name must exactly match the parameter name used by the selected algo.
+
+The parameter name as defined by the selected trade strategy configuration in Algo Trading Settings.
+
+Note: The name must exactly match the parameter name used by the selected algo.
+
+Value The parameter value to send with the layered hedge trade. Note: This value overrides the selected trade strategy instance's default parameter value, or it acts as an offset when Offset From and Offset Type are configured.
+
+The parameter value to send with the layered hedge trade.
+
+Note: This value overrides the selected trade strategy instance's default parameter value, or it acts as an offset when Offset From and Offset Type are configured.
+
+Offset From Determines the value that the parameter offset is based on. Options: Current Time: Uses the current time as the offset source. Notional: Uses the trade notional as the offset source. Mid Rate: Uses the mid rate as the offset source. Side Rate: Uses the ask rate for buy orders and the bid rate for sell orders. Notes: If Offset From is configured, Offset Type must also be configured. If this setting is empty, the parameter value is used as a fixed value.
+
+Determines the value that the parameter offset is based on.
+
+Options:
+
+Current Time: Uses the current time as the offset source.
+
+Notional: Uses the trade notional as the offset source.
+
+Mid Rate: Uses the mid rate as the offset source.
+
+Side Rate: Uses the ask rate for buy orders and the bid rate for sell orders.
+
+Notes:
+
+If Offset From is configured, Offset Type must also be configured.
+
+If Offset From is configured, Offset Type must also be configured.
+
+If this setting is empty, the parameter value is used as a fixed value.
+
+If this setting is empty, the parameter value is used as a fixed value.
+
+Offset Type Determines how the offset is applied. Options: Shift: Adds a constant amount to the parameter's default value. Scale: Multiplies the parameter's default value. Notes: If Offset Type is configured, Offset From must also be configured. Scale cannot be used when Offset From is Current Time. If this setting is empty, the parameter value is used as a fixed value.
+
+Determines how the offset is applied.
+
+Options:
+
+Shift: Adds a constant amount to the parameter's default value.
+
+Scale: Multiplies the parameter's default value.
+
+Notes:
+
+If Offset Type is configured, Offset From must also be configured. Scale cannot be used when Offset From is Current Time.
+
+If Offset Type is configured, Offset From must also be configured. Scale cannot be used when Offset From is Current Time.
+
+If this setting is empty, the parameter value is used as a fixed value.
+
+If this setting is empty, the parameter value is used as a fixed value.
+
+Step Size Rules
+
+Use Step Size Rules to configure the step size for hedge trades on a per-symbol basis. If a hedge trade symbol matches a step size rule, the Hub rounds the hedge trade volume down towards zero to the nearest multiple of that rule's step size before submitting the hedge trade.
+
+Setting Description
+
+Core Symbol The core symbol that the step size rule applies to. Note: Use * to match all core symbols.
+
+The core symbol that the step size rule applies to.
+
+Note: Use * to match all core symbols.
+
+Symbol Group Path The symbol group path that the step size rule applies to. Note: This setting is optional.
+
+The symbol group path that the step size rule applies to.
+
+Note: This setting is optional.
+
+Step Size The step size amount. Hedge trades on matching symbols are rounded down towards zero to the nearest multiple of this value. Note: This value must be greater than zero.
+
+The step size amount. Hedge trades on matching symbols are rounded down towards zero to the nearest multiple of this value.
+
+Note: This value must be greater than zero.

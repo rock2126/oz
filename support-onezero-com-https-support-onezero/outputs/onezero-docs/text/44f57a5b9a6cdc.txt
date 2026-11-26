@@ -1,0 +1,250 @@
+# Currency Pair Exposure
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Dashboards/Exposure/Exposure_CurrencyPairExposure.htm
+
+Currency Pair Exposure
+
+Use the Currency Pair Exposure tile to monitor exposure on individual currency pairs. On this tile, profit and loss (PnL) is unrealized, so when a position settles, it ceases to contribute to PnL for a currency pair.
+
+Note: When Enable Position Tracking by Instrument is enabled, symbols are displayed in the tile based on instrument instance instead of core symbols.
+
+Example: Your Hub has two positions in EUR/USD: one position has a spot tenor and the other has a one week tenor. When Enable Position Tracking By Instrument is enabled, these positions are aggregated into one row. When Enable Position Tracking by Instrument is disabled, the positions are displayed on separate rows.
+
+Element Description
+
+Element
+
+Description
+
+Symbol The currency pair.
+
+Symbol
+
+The currency pair.
+
+Position Sum of all positions held in the Hubfor this currency pair.
+
+Position
+
+Sum of all positions held in the Hubfor this currency pair.
+
+Market Price The mid-point price of the currency pair, as shown in the Risk Management feed, which can be viewed on theQuote Monitortile.
+
+Market Price
+
+The mid-point price of the currency pair, as shown in the Risk Management feed, which can be viewed on theQuote Monitortile.
+
+Position with Taker Entity The sum of the volume for all open positions held against takers on the currency pair.
+
+Position with Taker Entity
+
+The sum of the volume for all open positions held against takers on the currency pair.
+
+P/L with Taker Entity (USD) The unrealized profit and loss associated with all positions held against takers on the currency pair.
+
+P/L with Taker Entity (USD)
+
+The unrealized profit and loss associated with all positions held against takers on the currency pair.
+
+Position with Maker Entity Sum of all open positions held against makers on the currency pair.
+
+Position with Maker Entity
+
+Sum of all open positions held against makers on the currency pair.
+
+P/L with Maker Entity (USD) The unrealized profit and loss associated with positions held against makers on the currency pair.
+
+P/L with Maker Entity (USD)
+
+The unrealized profit and loss associated with positions held against makers on the currency pair.
+
+Position Level View
+
+For every currency pair displayed, you can access detailed information about the individual positions held by clicking the arrow⯈. The four columns outlined in the table below repeat for three possible trade participants:
+
+Warehouse (labeled Broker Entity)
+
+Makers (Maker Entity)
+
+Takers (Taker Entity)
+
+This totals to twelve columns.
+
+For every row, the columns for Entity, Position, VWAP, and PnL (USD) populate for two of the three possible trade participants.
+
+For hedged trades between the warehouse and a maker, the columns populate for the Broker Entity and Maker Entity.
+
+For warehoused trades between a taker and the warehouse, the columns populate for the Taker Entity and Broker Entity.
+
+For hedge trades between a taker and a maker, the columns populate for the Taker Entity and Maker Entity.
+
+Settings Description
+
+Settings
+
+Description
+
+Entity Identifies the Taker Entity, Maker Entity, or Broker Entity that the relevant position is held against.
+
+Entity
+
+Identifies the Taker Entity, Maker Entity, or Broker Entity that the relevant position is held against.
+
+Position The volume of the instrument traded.
+
+Position
+
+The volume of the instrument traded.
+
+VWAP Volume weighted average price for the position.
+
+VWAP
+
+Volume weighted average price for the position.
+
+PnL (USD) Unrealized profit and loss for the position.
+
+PnL (USD)
+
+Unrealized profit and loss for the position.
+
+Warning: Adjustment trades have the potential to trigger auto-liquidation. Please review the trade details carefully before submitting.
+
+Click Add Adjustment.
+
+Submit the following fields:
+
+Settings Description
+
+Settings
+
+Description
+
+Trade Adjustment Determines whether the adjustment is a trade adjustment or a transfer between portfolios. Options: Trade Adjustment: Adjusts positions in a portfolio by removing or adding a position. Portfolio Transfer: Transfers a position from one portfolio to another. This results in the two portfolios holding opposite sides of the same position.
+
+Determines whether the adjustment is a trade adjustment or a transfer between portfolios.
+
+Options:
+
+Trade Adjustment: Adjusts positions in a portfolio by removing or adding a position.
+
+Portfolio Transfer: Transfers a position from one portfolio to another. This results in the two portfolios holding opposite sides of the same position.
+
+Entity From The Taker or Broker Entity from which the adjustment is made.
+
+Entity From
+
+The Taker or Broker Entity from which the adjustment is made.
+
+Entity To The Maker or Broker Entity to which the adjustment is made.
+
+Entity To
+
+The Maker or Broker Entity to which the adjustment is made.
+
+Taker Credit Entity The Taker Credit Entity that credit generated by this adjustment is booked to. Note: Available entities are based on the selected taker's relationships.
+
+The Taker Credit Entity that credit generated by this adjustment is booked to.
+
+Note: Available entities are based on the selected taker's relationships.
+
+Maker Credit Entity The Maker Credit Entity that credit generated by the adjustment is removed from. Note: Available entities are based on the selected maker's relationships.
+
+The Maker Credit Entity that credit generated by the adjustment is removed from.
+
+Note: Available entities are based on the selected maker's relationships.
+
+Taker Login The login of the taker. The Hub attempts to apply the adjustment trade to a Margin Account that matches both the taker and the Taker Login. If no such account exists, the Hub applies the adjustment trade to a Margin Account that only matches the taker. Note: This field is optional.
+
+The login of the taker. The Hub attempts to apply the adjustment trade to a Margin Account that matches both the taker and the Taker Login. If no such account exists, the Hub applies the adjustment trade to a Margin Account that only matches the taker.
+
+Note: This field is optional.
+
+Taker Group The group to which the taker belongs. Use this field if further categorization is necessary for the adjustment trade. Note: This field is optional.
+
+The group to which the taker belongs. Use this field if further categorization is necessary for the adjustment trade.
+
+Note: This field is optional.
+
+Credit Entity The Credit Entity managing credit for the adjustment.
+
+Portfolio The portfolio to be used for the adjustment.
+
+Symbol Symbol to make adjustment to. Select  to filter symbols.
+
+Symbol
+
+Symbol to make adjustment to. Select  to filter symbols.
+
+Rate Price for the Symbol. This field auto fills based upon entries in the Symbol and To fields.
+
+Rate
+
+Price for the Symbol. This field auto fills based upon entries in the Symbol and To fields.
+
+Volume Raw volume for the symbol in instrument-specific lot sizes.
+
+Volume
+
+Raw volume for the symbol in instrument-specific lot sizes.
+
+Executed Date Execution date for the order in YYYY-MM-DD.
+
+Executed Date
+
+Execution date for the order in YYYY-MM-DD.
+
+Executed Time Execution time of the order in HH:MM:SS.
+
+Executed Time
+
+Execution time of the order in HH:MM:SS.
+
+Value Date Value date for the order in YYYY-MM-DD time.
+
+Value Date
+
+Value date for the order in YYYY-MM-DD time.
+
+Trade Direction Indicates whether the order is a Buy or a Sell.
+
+Trade Direction
+
+Indicates whether the order is a Buy or a Sell.
+
+Comment Additional documentation for the order if needed. Note:This field is optional.
+
+Comment
+
+Additional documentation for the order if needed.
+
+Note:This field is optional.
+
+Regulatory Data Click Edit Regulatory Data to open the Edit Regulatory Data window, where you can manually enter optional regulatory reporting data for the adjustment. All fields are optional and include free-text fields (e.g., ISIN, requesterLEI), dropdown selections (e.g., Execution Venue Type, requester Trade Capacity Type), and True/False toggles for regulatory flags (e.g., Is Reporting Entity, Is US Person). Notes: This data is described by the backend as "optional regulatory reporting data relating to the adjustment" and is submitted alongside the trade adjustment request. Free-text field values are not validated.
+
+Click Edit Regulatory Data to open the Edit Regulatory Data window, where you can manually enter optional regulatory reporting data for the adjustment. All fields are optional and include free-text fields (e.g., ISIN, requesterLEI), dropdown selections (e.g., Execution Venue Type, requester Trade Capacity Type), and True/False toggles for regulatory flags (e.g., Is Reporting Entity, Is US Person).
+
+Notes:
+
+This data is described by the backend as "optional regulatory reporting data relating to the adjustment" and is submitted alongside the trade adjustment request.
+
+This data is described by the backend as "optional regulatory reporting data relating to the adjustment" and is submitted alongside the trade adjustment request.
+
+Free-text field values are not validated.
+
+Free-text field values are not validated.
+
+Bulk Adjustment Click to open the Bulk Adjustment window.
+
+Bulk Adjustment
+
+Click to open the Bulk Adjustment window.
+
+Note:If you do not see Add Adjustmenton the tile, click.
+
+Bulk Trade Adjustment UI
+
+Select Choose File to select a CSV file that contains the Bulk Trade Adjustment data.
+
+Click Submit to upload the file.
+
+Tip: Click the Download Adjustment Templatelink to download a CSV template for bulk adjustment.

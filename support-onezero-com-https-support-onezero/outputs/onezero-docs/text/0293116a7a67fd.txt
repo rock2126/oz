@@ -1,0 +1,48 @@
+# Setting Up Layered Systematic Hedge
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Layered%20Systematic%20Hedge/LayeredSysHedge_SettingsProcedure.htm
+
+Setting Up Layered Systematic Hedge
+
+To automatically hedge exposure across different notional ranges, you must configure a number of settings and rules to regulate how and when trading is triggered. First, confirm that the Hub is licensed for Layered Systematic Hedge and that the required instruments, currencies, core hedge symbols, and makers are configured. Layered Currency Hedging also requires the Currency Systematic Hedge and currency risk-measure licenses. If your hedge methods will use algo strategies, the Algo Trading Framework must also be available.
+
+To set up Layered Systematic Hedge:
+
+Configure Algo Trading settingsAlgo Trading settings, when applicable. Your algo strategies might include internal TWAP strategies and external algo strategies, as needed. To configure these settings: Under External Trade Strategy Instances or TWAP Trade Strategy InstancesTWAP Trade Strategy Instances, create each algo instance that will be used for layered hedge trades. Configure the instance name, display name, maker, maker strategy, timeout behavior, and timeout. These instances are then available for selection later in the Layered Hedge Trade Method Profile.
+
+Configure Algo Trading settingsAlgo Trading settings, when applicable. Your algo strategies might include internal TWAP strategies and external algo strategies, as needed. To configure these settings:
+
+Under External Trade Strategy Instances or TWAP Trade Strategy InstancesTWAP Trade Strategy Instances, create each algo instance that will be used for layered hedge trades.
+
+Under External Trade Strategy Instances or TWAP Trade Strategy InstancesTWAP Trade Strategy Instances, create each algo instance that will be used for layered hedge trades.
+
+Configure the instance name, display name, maker, maker strategy, timeout behavior, and timeout. These instances are then available for selection later in the Layered Hedge Trade Method Profile.
+
+Configure the instance name, display name, maker, maker strategy, timeout behavior, and timeout. These instances are then available for selection later in the Layered Hedge Trade Method Profile.
+
+Go to Systematic Hedge Settings > Layered Hedge Trade Method Profiles and configure a profile. Each notional layer in your layered hedge rules configured in step 3b references one of these profiles to determine how its hedge orders are executed. To configure these settings: Create a profile for each hedge execution method you want to use. Configure the maker routing, optional trade strategy instance and parameters, order type, time in force, and step-size rules.
+
+Go to Systematic Hedge Settings > Layered Hedge Trade Method Profiles and configure a profile. Each notional layer in your layered hedge rules configured in step 3b references one of these profiles to determine how its hedge orders are executed. To configure these settings:
+
+Create a profile for each hedge execution method you want to use.
+
+Create a profile for each hedge execution method you want to use.
+
+Configure the maker routing, optional trade strategy instance and parameters, order type, time in force, and step-size rules.
+
+Configure the maker routing, optional trade strategy instance and parameters, order type, time in force, and step-size rules.
+
+Go to Systematic Hedge Settings > Profiles > Layered Position Hedging or Layered Currency Hedging and configure the layered hedge rules as follows: For position hedging, select the instrument, tenor, and hedge symbol. For currency hedging, select the position currency, limit currency, and hedge symbol. Expand the row and define each rule’s Layered Hedge Trade Method and the notional range, by configuring Start Value, optional End Value, Order Size, Target Value, and Cancel Outstanding behavior.
+
+Go to Systematic Hedge Settings > Profiles > Layered Position Hedging or Layered Currency Hedging and configure the layered hedge rules as follows:
+
+For position hedging, select the instrument, tenor, and hedge symbol. For currency hedging, select the position currency, limit currency, and hedge symbol.
+
+For position hedging, select the instrument, tenor, and hedge symbol. For currency hedging, select the position currency, limit currency, and hedge symbol.
+
+Expand the row and define each rule’s Layered Hedge Trade Method and the notional range, by configuring Start Value, optional End Value, Order Size, Target Value, and Cancel Outstanding behavior.
+
+Expand the row and define each rule’s Layered Hedge Trade Method and the notional range, by configuring Start Value, optional End Value, Order Size, Target Value, and Cancel Outstanding behavior.
+
+Go to Order Routing Settings >Portfolio Settings, associate the Systematic Hedge Profile with the portfolio that will hold the exposure. Configure the applicable Order Routing Profile and mappings so that the intended trades are assigned to that portfolio.
+
+Go to Order Routing Settings >Portfolio Settings, associate the Systematic Hedge Profile with the portfolio that will hold the exposure. Configure the applicable Order Routing Profile and mappings so that the intended trades are assigned to that portfolio.

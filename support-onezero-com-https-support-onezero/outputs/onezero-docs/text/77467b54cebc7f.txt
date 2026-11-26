@@ -1,0 +1,60 @@
+# Quote Filters
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/QuoteFilters/QuoteFilters_Overview.htm
+
+Quote Filters
+
+Quote Filtering gives you several powerful methods for protecting your Hub quote feed from off-market Maker quote pricing. The Quote Filtering settings allows you to fine-tune your feeds to prevent bad quotes from entering Risk Management and the Taker quote books.
+
+Your quote filter settings are configured based on your assessment of an instrument’s price behavior and a good understanding of the active markets pricing into the Hub.
+
+There are two four quote filter settings:
+
+Option Description
+
+Option
+
+Description
+
+Single Maker Stream Filter Quotes from a single Maker can be checked against a defined moving average of previously received quotes from the same Maker. No other Makers or quotes in the system are used to check against the Bid and Ask prices. Filter settings determine the rules for calculating the moving average. Additional filtering options can be applied to quotes that pass the primary filter settings. Bid and Ask quotes that are deactivated (or filtered out), based on the settings, are calculated into the moving average, but are rejected from Risk Management pricing and Taker price feeds.
+
+Single Maker Stream Filter
+
+Quotes from a single Maker can be checked against a defined moving average of previously received quotes from the same Maker.
+
+No other Makers or quotes in the system are used to check against the Bid and Ask prices.
+
+Filter settings determine the rules for calculating the moving average.
+
+Additional filtering options can be applied to quotes that pass the primary filter settings.
+
+Bid and Ask quotes that are deactivated (or filtered out), based on the settings, are calculated into the moving average, but are rejected from Risk Management pricing and Taker price feeds.
+
+Benchmark Filter Uses a benchmark of one or more Makers for comparing the active top-of-book (TOB) quote to either an average or per quote within a defined sample size. A quote is deactivated when it falls outside of the benchmark parameters. Best practice uses the benchmark filters in combination with the Single Maker Stream filters, as this ensures that any off-market quotes have already been deactivated prior to being included in the benchmark calculations. Filter settings determine the sample size and method for checking quotes, among others.
+
+Benchmark Filter
+
+Uses a benchmark of one or more Makers for comparing the active top-of-book (TOB) quote to either an average or per quote within a defined sample size.
+
+A quote is deactivated when it falls outside of the benchmark parameters.
+
+Best practice uses the benchmark filters in combination with the Single Maker Stream filters, as this ensures that any off-market quotes have already been deactivated prior to being included in the benchmark calculations.
+
+Filter settings determine the sample size and method for checking quotes, among others.
+
+Inverted Filter Filter settings runs the inverted quotes filter first or after single maker filters and latent filter. Quotes removed from the inverted quote filter, push the the next best quote to the top-of-book until the spread is no longer inverted. Filter settings determine the quote behavior, strip quote, use last quote, use closest quote, or none, when an inversion is detected.
+
+Filter settings runs the inverted quotes filter first or after single maker filters and latent filter.
+
+Quotes removed from the inverted quote filter, push the the next best quote to the top-of-book until the spread is no longer inverted.
+
+Filter settings determine the quote behavior, strip quote, use last quote, use closest quote, or none, when an inversion is detected.
+
+Latent Filter Compares the sent time from the Maker to the received time of the Hub. The maker book is disabled if the difference between the two values is greater than the maximum latency value of the filter.
+
+Compares the sent time from the Maker to the received time of the Hub.
+
+The maker book is disabled if the difference between the two values is greater than the maximum latency value of the filter.
+
+Definition: The moving price average, in this case, is calculated using the quotes in the Quote Window; that is, the average of a specified number of historical quotes.
+
+Important: Quote Filtering on the Hub only checks TOB quotes. When a quote is deactivated (filtered), the full book is filtered out for those Makers providing depth.

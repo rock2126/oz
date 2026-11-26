@@ -1,0 +1,216 @@
+# Setting Up Dealer Intervention
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/DealerIntervention/DealerInterventionSettings.htm
+
+Setting Up Dealer Intervention
+
+To set up Dealer Intervention, you create rules that match RFQs based on attributes such as:
+
+Taker Entity
+
+Taker Entity
+
+Asset Name
+
+Asset Name
+
+Trade Type
+
+Trade Type
+
+Venue
+
+Venue
+
+Spot or leg notional ranges
+
+Spot or leg notional ranges
+
+Settlement date ranges
+
+Settlement date ranges
+
+Each rule specifies what should happen when an RFQ matches its conditions—for example, sending the RFQ to a dealer for review or automatically rejecting it. When an RFQ is received, the Hub checks the Dealer Intervention Rules from top to bottom, in the order they appear in the settings table. It applies the first rule that matches the RFQ and stops checking any further rules. If none of the rules match, the RFQ is processed normally without any dealer intervention.
+
+You can also configure Dealer Intervention for RFQs that fail Broker Credit Limit checks.
+
+Setting Up Dealer Intervention
+
+To set up Dealer Intervention:
+
+Go to Order Routing Settings > Dealer Intervention Rules.
+
+Go to Order Routing Settings > Dealer Intervention Rules.
+
+Click Add Row to create a new rule.
+
+Click Add Row to create a new rule.
+
+Name the rule and determine what types of RFQs the rule should apply to: Setting Description Taker Entity Select one or more taker entities, use * so that the rule applies to all, or enter a named Taker Entities Group. Group names are configured in the Taker Entities Groups list in the Hub App Order Classification Settings. Asset Name Select one or more asset names (e.g., EUR/USD), use * so that the rule applies to all, or enter a named Asset Name Group. Group names are configured in the Asset Name Groups list in the Hub App Order Classification Settings. Trade Type Select one or more trade types, use * so that the rule applies to all, or enter a named Trade Types Group. Group names are configured in the Trade Types Groups list in the Hub App Order Classification Settings. Options: NA - Applies to symbols without a trade type assigned. Outright NDF Futures CFD Perpetual Futures Perpetual CFD Swap NDSwap FwdPoints Venue Select one or more venues, or use * so that the rule applies to all venues. Options: Off Venue: The trade is executed directly between counterparties outside of a regulated trading facility. Swaps Execution Facility: The trade is executed via a US-regulated trading platform for swaps (requiring a venue LEI and often a MIC code). Multilateral Trading Facility: The trade is executed via a European-regulated trading platform (requires an MIC code).
+
+Name the rule and determine what types of RFQs the rule should apply to:
+
+Setting Description
+
+Taker Entity Select one or more taker entities, use * so that the rule applies to all, or enter a named Taker Entities Group. Group names are configured in the Taker Entities Groups list in the Hub App Order Classification Settings.
+
+Asset Name Select one or more asset names (e.g., EUR/USD), use * so that the rule applies to all, or enter a named Asset Name Group. Group names are configured in the Asset Name Groups list in the Hub App Order Classification Settings.
+
+Trade Type Select one or more trade types, use * so that the rule applies to all, or enter a named Trade Types Group. Group names are configured in the Trade Types Groups list in the Hub App Order Classification Settings. Options: NA - Applies to symbols without a trade type assigned. Outright NDF Futures CFD Perpetual Futures Perpetual CFD Swap NDSwap FwdPoints
+
+Select one or more trade types, use * so that the rule applies to all, or enter a named Trade Types Group. Group names are configured in the Trade Types Groups list in the Hub App Order Classification Settings.
+
+Options:
+
+NA - Applies to symbols without a trade type assigned.
+
+NA - Applies to symbols without a trade type assigned.
+
+Outright
+
+Outright
+
+NDF
+
+NDF
+
+Futures
+
+Futures
+
+CFD
+
+CFD
+
+Perpetual Futures
+
+Perpetual Futures
+
+Perpetual CFD
+
+Perpetual CFD
+
+Swap
+
+Swap
+
+NDSwap
+
+NDSwap
+
+FwdPoints
+
+FwdPoints
+
+Venue Select one or more venues, or use * so that the rule applies to all venues. Options: Off Venue: The trade is executed directly between counterparties outside of a regulated trading facility. Swaps Execution Facility: The trade is executed via a US-regulated trading platform for swaps (requiring a venue LEI and often a MIC code). Multilateral Trading Facility: The trade is executed via a European-regulated trading platform (requires an MIC code).
+
+Select one or more venues, or use * so that the rule applies to all venues.
+
+Options:
+
+Off Venue: The trade is executed directly between counterparties outside of a regulated trading facility.
+
+Off Venue: The trade is executed directly between counterparties outside of a regulated trading facility.
+
+Swaps Execution Facility: The trade is executed via a US-regulated trading platform for swaps (requiring a venue LEI and often a MIC code).
+
+Swaps Execution Facility: The trade is executed via a US-regulated trading platform for swaps (requiring a venue LEI and often a MIC code).
+
+Multilateral Trading Facility: The trade is executed via a European-regulated trading platform (requires an MIC code).
+
+Multilateral Trading Facility: The trade is executed via a European-regulated trading platform (requires an MIC code).
+
+(Optional) Add minimum and maximum values for spot notional and leg notional values. Note: For these settings, check (Value) is Inclusive if the boundary value itself should trigger the rule. For example, if you set a Maximum Leg Notional of 5,000,000 and set it to inclusive, then the rule applies to RFQs with a leg notional of exactly 5,000,000. If you do not set the value to inclusive, the rule applies only to RFQs with a leg notional below 5,000,000.
+
+(Optional) Add minimum and maximum values for spot notional and leg notional values. Note: For these settings, check (Value) is Inclusive if the boundary value itself should trigger the rule. For example, if you set a Maximum Leg Notional of 5,000,000 and set it to inclusive, then the rule applies to RFQs with a leg notional of exactly 5,000,000. If you do not set the value to inclusive, the rule applies only to RFQs with a leg notional below 5,000,000.
+
+(Optional) Add minimum and maximum values for the settlement date. Note: For these settings, check (Value) is Inclusive if the boundary value itself should trigger the rule.
+
+(Optional) Add minimum and maximum values for the settlement date.
+
+Note: For these settings, check (Value) is Inclusive if the boundary value itself should trigger the rule.
+
+Set the Status to one of the following: Dealer Intervention: Pauses the RFQ for manual dealer review.Automatic Processing: Processes the RFQ automatically without dealer involvement.Rejection: Automatically rejects the RFQ.
+
+Dealer Intervention: Pauses the RFQ for manual dealer review.
+
+Automatic Processing: Processes the RFQ automatically without dealer involvement.
+
+Rejection: Automatically rejects the RFQ.
+
+Select Enabled to enable the rule. Note: Disabled rules are ignored when processing RFQs, but their configuration is retained in case they are re-enabled in the future.
+
+(Optional) Expand the row and enter a Description, which is a free-text reason recorded when this rule matches an RFQ. This field does not affect rule matching behavior.
+
+Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.
+
+Example: Off Venue RFQs Require Manual Review
+
+In this example, two rules are configured so that Off Venue RFQs are paused for dealer review while SEF and MTF RFQs are processed automatically.
+
+Rule Taker Entities Asset Names Trade Types Venue Status
+
+1 * * * Off Venue Dealer Intervention
+
+2 * * * Swaps Execution Facility, Multilateral Trading Facility Automatic Processing
+
+Explanation:
+
+An Off Venue RFQ matches Rule 1 and is paused for manual dealer review.
+
+A SEF or MTF RFQ does not match Rule 1, falls through to Rule 2, and is processed automatically.
+
+If an RFQ's venue type does not match any rule, no Dealer Intervention action is applied.
+
+Example: Tiered Spot Notional Handling
+
+In this example, three rules create a tiered approach based on spot notional size. Small RFQs are auto-approved, medium-sized RFQs require manual dealer review, and very large RFQs are automatically rejected.
+
+Rule Taker Entities Asset Names Trade Types Venue Spot Notional Status
+
+1 * * * * 0 to 100,000 (exclusive) Automatic Processing
+
+2 * * * * 100,000 (inclusive) to 5,000,000 (exclusive) Dealer Intervention
+
+3 * * * * 5,000,000 (inclusive) and above Rejection
+
+Explanation:
+
+An RFQ with a spot notional of 50,000 matches Rule 1 and is processed automatically.
+
+An RFQ with a spot notional of 1,000,000 matches Rule 2 and is paused for manual dealer review.
+
+An RFQ with a spot notional of 5,000,000 or more matches Rule 3 and is automatically rejected.
+
+Note: Spot notional is the sum of net notional across all legs. For a swap, this is the absolute value of the difference of the two leg notionals. Leave both boundaries empty to match any spot notional.
+
+Sending RFQs that Fail Credit Check to Dealer Intervention
+
+You can also trigger Dealer Intervention when an RFQ would exceed a broker credit limit.
+
+To set this up:
+
+Go to Credit Limits > Broker Credit Limits.
+
+Go to Credit Limits > Broker Credit Limits.
+
+Click Add Row to create a new credit limit.
+
+Click Add Row to create a new credit limit.
+
+Name the credit limit and determine what symbols or symbol group path it should apply to.
+
+Name the credit limit and determine what symbols or symbol group path it should apply to.
+
+Set an NOP (net open position) Limit by clicking Enable NOP Limit and entering a value, or set a DSL (daily settlement limit) by clicking Enable DSL Limit and entering a value. Note: NOP limits set limits on your exposure to financial products or currencies across all settlement dates and DSL sets a limit on your exposure to a currency or financial product for a specific settlement date.
+
+Set an NOP (net open position) Limit by clicking Enable NOP Limit and entering a value, or set a DSL (daily settlement limit) by clicking Enable DSL Limit and entering a value. Note: NOP limits set limits on your exposure to financial products or currencies across all settlement dates and DSL sets a limit on your exposure to a currency or financial product for a specific settlement date.
+
+Configure which Taker Entities, Maker Entities, Organizations, and/or Broker Entities the limit should apply to.
+
+Configure which Taker Entities, Maker Entities, Organizations, and/or Broker Entities the limit should apply to.
+
+Expand the row, and enable Send RFQ Rejection to Dealer Intervention.
+
+Expand the row, and enable Send RFQ Rejection to Dealer Intervention.
+
+Any RFQ that would cause the limit to be reached is sent to Dealer Intervention for dealer review.

@@ -1,0 +1,34 @@
+# Use Case 1: Moving from Peg Orders to TWAP as Exposure Increases
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Layered%20Systematic%20Hedge/LayeredSysHedge_UseCase1.htm
+
+Use Case 1: Moving from Peg Orders to TWAP as Exposure Increases
+
+You want to hedge EUR/USD position risk by using different hedge strategies as the position moves through larger notional bands.
+
+Configuring Settings
+
+You configure a layered hedge strategy profile for EUR/USD with three rule bands:
+
+Position Range Strategy Step Size Target
+
+3M - 6M Peg to the bid/ask 1M 3M
+
+6M - 10M Peg to mid 1M 6M
+
+Greater than 10M TWAP algo 1M 10M
+
+Note: The highest band is configured so that, when the TWAP strategy starts, the Hub cancels the lower-band child algorithms.
+
+Monitoring Hedge Trades
+
+When a taker buys 5m EUR/USD, the Hub evaluates the layered hedge rules and submits two 1m peg orders at the bid rate.
+
+Monitoring: In the Portfolio tile’s Layered Position tab, the user sees the EUR/USD position and is able to drill into the position row to view the configured hedge rules. The lower-band rule shows the outstanding hedge orders created from that rule.
+
+When the taker buys 4m more, the net position increases to 9m. The Hub submits one additional 1m peg order at the bid rate and three 1m peg orders pegged to the mid rate.
+
+Monitoring: In the Portfolio tile’s Layered Position tab, the user sees the position move through the configured rule bands. The user can drill into the active rules and see which outstanding orders came from each rule.
+
+When the taker buys another 5m, the net position increases to 14m. The highest band becomes active. The Hub cancels the peg orders and submits a 4m TWAP order.
+
+Monitoring: In the Portfolio tile’s Layered Position tab, the user sees the highest rule active, the lower-band hedge orders cancelled, and the TWAP order shown as the hedge order associated with the highest band.

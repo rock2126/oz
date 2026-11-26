@@ -1,0 +1,686 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Orders View Example</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Orders View Example</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/OrdersView/OrdersView_Example.htm">https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/OrdersView/OrdersView_Example.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Orders View Example</h1>
+                                        <p>The following example shows the lifecycle of an incoming order as it's managed through the <span class="mc-variable Variables.ProductName variable">Hub</span><a name="kanchor78"></a>. The FIX messages involved in the order transaction are described below, followed by <madcap:conditionaltext data-mc-conditions="Default.ScreenOnly">links to</madcap:conditionaltext> the values in each of the Trades View and Orders View tables.</p>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Database/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Example</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p><a name="kanchor79"></a>An AUD/CAD order from Taker FIX_001 is received by the <span class="mc-variable Variables.ProductName variable">Hub</span>. The <span class="mc-variable Variables.ProductName variable">Hub</span><a name="kanchor80"></a> then sends the order to Maker FD1, who is able to fill the order completely. The <span class="mc-variable Variables.ProductName variable">Hub</span> receives the response from the Maker; and in turn, sends a response back to the FIX_001 Taker.</p>
+                                                <h4>Taker Sends Order Request to Hub</h4>
+                                                <p>8=FIX.4.4 9=160 35=D 34=3 49=FIX_001_T 52=20160926-19:09:33.767 56=oneZero_T 1=TestUser 11=OZ-0 21=1 38=100000 40=1 44=1.12357 54=1 55=AUDCAD-fix 59=1 60=20160926-19:09:33.766 10=117</p>
+                                                <p><b>Corresponding Summary from Hub Log:</b><a name="kanchor81"></a> OZOrderID: 0 TakerOrderID: OZ-0; New order from originating taker: FIX_001 using executing taker [ID: FIX_001, Login: TestUser, Group: ""], BUY Market (Taker OrderType: Market, Taker TimeInForce: GTC) 100000 AUDCAD-fix @ 1.12357 (core symbol: AUD/CAD). Requested maker stream routing: &lt;any&gt;; order received on 2016-09-26 19:09:33.769361UTC</p>
+                                                <h4>Hub Sends Acknowledgment to Taker</h4>
+                                                <p>8=FIX.4.4 9=149 35=8 34=3 49=oneZero_T 52=20160926-19:09:33.770 56=FIX_001_T 6=0 11=OZ-0 14=0 17=1 37=0 38=100000 39=A 40=1 54=1 55=AUDCAD-fix 59=1 150=A 151=100000 10=022</p>
+                                                <p><b>Corresponding Summary from Hub Log:</b> OZOrderID: 0 OZExecutionID: 0 sent FD1 a BUY [Market Execution Method] 100000 AUD/CAD @ 1.12351 for quote ID 6185590 (core symbol: AUD/CAD). Order sent to maker at 2016-09-26 19:09:33.774345UTC</p>
+                                                <h4>Hub Sends Request to Maker</h4>
+                                                <p>8=FIX.4.4 9=195 35=D 34=2 49=TestDeals 50=OZSender 52=20160926-19:09:33.776 56=OZDealsFeed 11=OZ-0 15=AUD 38=100000 40=1 54=1 55=AUD/CAD 60=20160926-19:09:33.775 99=1.12351 117=6185590 7493=0.00006 7494=0.00006 10=149</p>
+                                                <h4>Maker Sends Response to Hub</h4>
+                                                <p>8=FIX.4.4 9=189 35=8 34=2 49=OZDealsFeed 52=20160926-19:09:33.782 56=TestDeals 6=1.12351 11=OZ-0 14=100000 17=1 31=1.12351 32=100000 37=0 38=100000 39=2 54=1 55=AUD/CAD 64=20160928 75=20160926 150=F 151=0 10=001</p>
+                                                <p><b>Corresponding Summary from Hub Log:</b> OZOrderID: 0 OZExecutionID: OZ-0 completely filled 100,000.0 AUD/CAD out of requested 100,000.0; </p>
+                                                <h4>Hub Sends Response to Taker</h4>
+                                                <p>8=FIX.4.4 9=243 35=8 34=4 49=oneZero_T 52=20160926-19:09:33.793 56=FIX_001_T 1=TestUser 6=1.12357 11=OZ-0 14=100000 17=2 31=1.12357 32=100000 37=0 38=100000 39=2 40=1 44=1.12357 54=1 55=AUDCAD-fix 59=1 60=20160926-19:09:33 64=20160928 75=20160926 150=F 151=0 10=091</p>
+                                                <p><b>Corresponding Summary from Hub Log:</b> OZOrderID: 0 OZExecutionID: 0 MakerTradeID: 1 was approved by Maker FD1 with reported price: 1.12357 and executed price: 1.12351 and filled volume of 100,000.0; maker approval received at 2016-09-26 19:09:33.787398UTC</p>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Database/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">New Trades View Row Values</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                <p><span>Row</span>
+                                                                </p>
+                                                            </th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                <p><span>Value</span>
+                                                                </p>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">trade_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">is_trade_finalized</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">TRUE </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">is_order_finalized</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">TRUE</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">order_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_trade_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">trade_time</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2016-09-26 19:09:33.787398</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">value_roll_time_utc</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2016-09-28 21:00:00</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_side</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_requested_volume</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">100000.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_filled_volume</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">100000.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_symbol</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">AUD/CAD</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_requested_price</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.12357000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_executed_price</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.12351000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_executed_price</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.12357000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_symbol</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">AUD/CAD</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_order_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">OZ-0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_mt_order_type</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_symbol</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">AUDCAD-FIX</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_avg_executed_price</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.12357000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_order_side</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_order_type</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_created_time</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2016-09-26 19:09:33.769361</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">order_result</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_connection_name</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">FIX_001</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_name</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">FD1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">trade_status</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_login</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">TestUser</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">trade_date</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2016-09-26</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_mt_group</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">""</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">request_type</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_volume</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">100000.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">matched_volume</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">100000.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_provider</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">""</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">request_new_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_order_type</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><a name="kanchor82"></a>taker_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00001000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_total_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00006000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">reject_reason</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_comment</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Filled</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_execution_duration</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">00:00:00.013053</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_value_date</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2016-09-26</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">usd_amount</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">93161.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">annotation_flags</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_maker_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00005000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_applied_min_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_applied_max_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_ccy2_amount</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">112351.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_ccy2_amount</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">112357.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">last_modfied</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2016-09-26 19:09:33.821673</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">quote_maker_name</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">FD1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_comment</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Your comments here</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">execution_reject_reason</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">order_reject_reason</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">base_ref_conversion_ratio</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.2345000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">ref_currency</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"><a name="kanchor83"></a>USD</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">term_ref_conversion_ratio</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.2345000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">term_currency</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">CAD</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">matched_price</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.12351000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">auto_hedge_bucket_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">NULL</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">auto_hedge_ccy2_bucket_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">NULL</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">auto_hedge_ref_currency_amount</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">NULL</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_volume_band_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00002000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">order_annotation_flags</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_order_time_in_force</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">linked_order_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">-1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_taker_type</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">order_reject_reason_details</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">""</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="General.Unused">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_requested_price</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.12351000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="General.Unused">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">requested_applied_min_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="General.Unused">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">requested_applied_max_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="General.Unused">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_reported_min_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="General.Unused">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_reported_max_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">trade_request_id	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">time_sent_to_maker	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">"2016-09-26 19:09:33.600000"</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_reported_target_spread	
+</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0
+</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">provider_trade_details</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">{}
+</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">applied_volume_band_target_spread	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">NULL
+</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_entity_id
+</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">01234567-8901-2345-6789-012345678901</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_entity_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">12345678-9012-3456-7890-123456789012</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+maker_portfolio_id
+</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">5</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_portfolio_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">12</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">broker_portfolio_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_credit_entity_id
+</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">23456789-0123-4567-8901-234567890123</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">decouple_quote_and_trade_vwam_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00001000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><a name="kanchor84"></a>instrument_type</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">fixing_roll_time_utc</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">"2016-09-26 21:00:00"</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">forward_price_delta</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">instrument_asset_base_currency</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">"AUD"</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">instrument_asset_term_currency</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">"CAD"</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">asset_class
+tenor_value
+</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">asset_class
+tenor_value
+</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_applied_external_maker_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00001000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">core_requested_external_maker_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">0.00001000</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Database/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">New Orders View Row Values</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                <p>Row</p>
+                                                            </th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                <p>Value</p>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">order_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0 </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">is_order_finalized</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">TRUE</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_requested_volume</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">100000.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_symbol</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">AUD/CAD</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_requested_price</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.12357000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_order_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">OZ-0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_mt_order_type</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_symbol</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">AUDCAD-fix</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_filled_volume</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">100000.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_avg_executed_price</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.12357000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_order_side</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_order_type</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_created_time</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2016-09-26 19:09:33.769361</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">order_result</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_name</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">FIX_001</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_login</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">TestUser</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_mt_group</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">""</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">request_type</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_volume</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">100000.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">request_new_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_order_type</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00001000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">last_modfied</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2016-09-26 19:09:33.821673</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_comment</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Comments here</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">order_reject_reason</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_taker_type</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">matched_systematic_hedge_group_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">-1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><a name="kanchor85"></a>taker_margin_account_id</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">-1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_comment</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Comments here</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_volume_band_spread</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00000000</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">order_annotation_flags	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">	0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">core_order_time_in_force	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">linked_order_id	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">-1</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">order_reject_reason_details</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">""</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_portfolio_id	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">5</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+taker_portfolio_id	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">12</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_requested_secondary_price	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">NULL</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+order_secondary_status	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_entity_id	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">12345678-9012-3456-7890-123456789012</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_entity_id	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">23456789-0123-4567-8901-234567890121
+</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">trade_date</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2016-09-26
+</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">value_roll_time_utc	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2016-09-28 21:00:00
+</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">fixing_roll_time_utc	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2016-09-28 21:00:00
+</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">resulting_mt_taker_order_id	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">“”
+</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_name	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">“MakerStream1”
+</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">order_status	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">5</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">instrument_asset_base_currency	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">AUD</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+instrument_asset_term_currency	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">CAD
+</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+term_currency	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">CAD</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">peg_distance	
+</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.00000000
+</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+peg_type	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">specific_trade_makers_to_use	</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">[]
+</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <p>
+                                            </p><h4>Related Topics:</h4>
+                                            <p><a href="https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/OrdersView/OrdersView_SchemaOLD.htm" class="MCXref xref">Orders View Schema</a>
+                                            </p>
+                                        
+                                    </div>
+                                </article></html>

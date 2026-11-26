@@ -1,0 +1,600 @@
+Margin Trading
+Feature Booklet 
+ 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+MarginTradingFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Margin Trading 1
+Legal Information 2
+Table of Contents 3
+Margin Trading Overview 4
+Margin Dashboard 6
+Margin Accounts 7
+Account Details 11
+Ledger 16
+Margin Trade Montage 20
+Margin Trade Pending Orders 22
+Margin Account Order Log 23
+
+MarginTradingFeatureBooklet
+Margin Trading Overview
+When you have a margin account set up with your broker on the Hub, you receive access to mon-
+itoring, trading, and logging functions on the application. Access to these functions means that 
+you can make and track your trades in real-time. 
+Note: Obtain your login credentials from your broker.
+Margin Dashboards
+Initially you are given access to a pre-configured Hub set-up for your Margin account. There are 
+two Dashboards included with the following tiles:
+Dashboard Tile Description
+Margin Margin Accounts
+Provides you with a detailed view of your 
+account and the corresponding balance, 
+unrealized profit and loss, margin per-
+centages, and other important details.
+Margin Account Details
+Provides you with two different views of your
+ margin account. On the top, there is a high-
+lighted summary of the balances and usage 
+percentages for the selected account. In the 
+Instruments panel on the bottom panel, you 
+can review details on net open positions by 
+symbol and individual adapter.
+-4-
+
+MarginTradingFeatureBooklet
+Dashboard Tile Description
+Trade Account Details Same as above
+Trade Margin Trade Provides direct trading functionality against 
+your Margin account.
+Trade Margin Trade Pending 
+Orders
+Shows a detailed log of your pending orders, 
+along with functions to both modify and can-
+cel an order.
+Trade Margin Account Order 
+Log Shows a detailed log of placed orders.
+-5-
+
+MarginTradingFeatureBooklet
+Margin Dashboard
+Once your margin account is configured, you can view and monitor trade executions on your Mar-
+gin dashboard on the Hub. A detailed view of your margin account shows the current summary 
+for the accounts, account details including net open positions by symbol, and a ledger by trans-
+action and currency balance.
+-6-
+
+MarginTradingFeatureBooklet
+Margin Accounts
+The Margin Accounts tile provides a summary of your account and the corresponding balances, 
+unrealized profit and loss, margin percentages and other important details. 
+To access and view the Margin Accounts Summary:
+ 1. Open the Hub web-based application.
+ 2. Select the Margin dashboard from the sidebar. 
+The summary overview is provided in the following table.
+Column Name Description
+ID Automatically assigned numeric identifier for the account.
+Name Name assigned to the margin account in the settings.
+Cash Balance
+Balance of cash in the margin account in the deposit currency.
+Cash Balance = Initial margin deposit + Settled P&L - Cash with-
+drawals
+ 
+Note: Denomination is based on the Deposit Currency configured for 
+the account.
+Credit
+Amount of credit extended to the account. This amount can be based 
+on funds in transit to the account (pending).
+ 
+Note: Denomination is based on the Deposit Currency configured for 
+the account.
+Unrealized P&L
+The sum of profit and loss (P&L) for all positions that have yet to set-
+ting across all future value dates.
+This value includes closed positions for value dates where P&L is 
+locked in but has yet to settle, and P&L on open positions for future 
+value. The P&L remains unrealized until the value date is reached 
+and all executions for that value date are settled.
+ 
+Unrealized P&L = SUM (Floating P&L of all open positions) + SUM 
+(UnrealizedP&L by Value Date)
+ 
+Example open positions:
+-7-
+
+MarginTradingFeatureBooklet
+Column Name Description
+EURUSD
+Floating: 1.00
+Value date X: 2.50
+Value date Y: -1.00
+SUM: 2.50
+ 
+CADUSD
+Floating: 5.10
+Value date X: 7.00
+SUM: 12.10
+ 
+Total Unrealized P&L: 14.60
+Equity
+The sum of all the cash and credit balances plus the sum of all the 
+unrealized P&L. 
+Note: The equity balance fluctuates as the unrealized P&L moves in 
+concert with the market. 
+ 
+Equity = Cash + Credit + SUM(All CCY Unrealized P&L) 
+ 
+Example negative P&L: 110,000.00 + (-7,787.76) = 102,212.24 
+Example positive P&L: 110,000.00 + 3,000.45 = 113,000.45
+Margin
+The amount of funds required to support open positions. This 
+amount is the sum of the margin requirement for each open position 
+held on the margin account.
+Note: The margin requirements fluctuate as each open position is 
+revalued against the current market price.
+Free Margin
+The amount of equity available which can be used as future margin 
+for opening new positions or increasing existing exposures on 
+opened positions. 
+ 
+Free Margin = Equity - Margin 
+ 
+Note: Free margin fluctuates as each open position is revalued 
+against the current market price.
+Margin Call
+The benchmark for the percentage of margin requirement against 
+available equity in use before triggering a margin call on the account.
+ 
+ l A margin call is a notification that an account has reached the 
+designated margin call threshold. Regardless of the margin call
+ level, new positions that increase the margin requirement can-
+not be opened once the margin level reaches 100%. 
+-8-
+
+MarginTradingFeatureBooklet
+Column Name Description
+ l Reducing the margin level below 100% requires that the 
+account holder either close some open positions to return 
+funds to the account, makes a cash deposit, or adds a credit 
+entry to bring the margin requirement as a percentage of equity 
+down to a level that is less than 100%. 
+Note: The Margin Call Pct is configured in Margin Account settings.
+Auto Liquidation
+The benchmark percentage of the margin requirement against avail-
+able equity before automatically liquidating all of the open positions 
+on the margin account. 
+ 
+Auto Liquidation occurs when Margin Utilization % > = Auto Liquid-
+ation % 
+ 
+Example: 
+Margin: 200,000
+Equity: 125,000
+Margin Utilization: 160%
+Auto Liquidation: 150%
+ 
+Result: Once the Auto Liquidation level is reached, the Hub auto-
+matically liquidates all open positions in the margin account. 
+Notes:
+ l The Auto Liquidation Level Pct is configured in the Margin 
+Account settings. l The Auto Liquidation process cannot be terminated once it’s 
+started.
+Margin Utilization
+The percentage of the margin balance in use.
+ 
+Note: The percentage of utilization fluctuates as each open position 
+is revalued against the current market price.
+ 
+Margin Utilization = Margin / Equity
+ 
+Example:
+Margin: 2,500
+Equity: 125,000
+Margin Utilization: 2%
+-9-
+
+MarginTradingFeatureBooklet
+What happens when the auto liquidation percentage threshold is met?
+The Hub:
+ l Prevents further trading on the account and attempts to cancel any in-flight trades.
+ l Places an opposite trade to clear all open positions.
+ l Notifies the email designees on the Account Status Notification List of the liquidation event.
+-10-
+
+MarginTradingFeatureBooklet
+Account Details
+The Account Details tile provides you with two different views of each of your margin accounts. 
+On the top, there is a highlighted summary of the balances and usage percentages for the selec-
+ted account. In the Instruments panel on the bottom-right, you can review details on net open 
+positions by symbol. 
+Summary
+See Margin Accounts  for detailed information on each of the summary fields. 
+To view the Summary
+ 1. Select the Margin dashboard from the sidebar.
+ 2. Select the margin account to be viewed from the drop-down (optional when there are mul-
+tiple accounts). 
+Instruments
+In-depth information on net open positions by instrument, for the selected account, is available 
+on the Account Details tile.
+To view Instruments
+ 1. Select the margin account to be viewed from the drop-down on the Account Details tile 
+(optional when there are multiple accounts).
+-11-
+
+MarginTradingFeatureBooklet
+ 2. Click the Instruments tab (if not already selected). The details for the Instruments traded on 
+the account are shown.
+ 3. Click the arrow to expand the details for the instrument.
+Column Name Description
+Symbol The symbol for the net open position.
+Margin %
+The margin requirement for this symbol expressed as a per-
+centage.
+ l The percentage is defined by the Margin Pct con-
+figured for the relevant Margin Profile in the Margin 
+Accounts settings. l If the instrument uses multi-tier margin, this field dis-
+plays Tiered. Click the Multi Tier Margin tab to see 
+margin details for that instrument.
+Position The net open position held on the instrument.
+VWAP
+The volume weighted average price. 
+VWAP defaults to the net value mode. The net value of a 
+symbol position is the sum of the amount paid for all 
+unsettled Buys (- value) and Sells (+ value) in that symbol. 
+VWAP is then calculated using the net value as the total 
+price paid for the current net position. 
+ 
+Example:
+Buy: 100,000 @ 1.21977 : 100,000 x 1.21977 = -121,977
+ 
+Sell: 100,000 @ 1.21953 : 100,000 x 1.21953 = 121,953
+ 
+SUM: -121,977 + 121,953 = -24.
+ 
+Buy: 100,000 @ 1.21977 : 100,000 x 1.21977 = -121.977
+ 
+SUM: -121,977 + 121,953 -121,977 = -122,001
+ 
+VWAP: 1.22001 (-122,001 / 100,000)
+ 
+Note: It’s not unusual to have VWAP that is far from the cur-
+rent market rates. This is because the VWAP represents the 
+rate for which the open position is either long or short.
+Floating P&L
+Profit and Loss associated with an open position. Displays 
+the P&L in both the account and symbol (CCY2) currency.
+ 
+-12-
+
+MarginTradingFeatureBooklet
+Column Name Description
+Example:
+Original Position: GBP/USD 100,000 @ 1.6240
+ 
+The price moves up 10 pips to 1.6250
+ 
+Floating P&L: 100,000 x .0010 = $100
+Unrealized P&L (Position Level)
+The floating profit and loss (P&L) plus the unrealized 
+P&L for each unsettled value date. Displays the P&L in both 
+the account and symbol (CCY2) currency.
+ 
+Unrealized P&L (Position Level) = Floating P&L + SUM
+(Unrealized P&L by Value Date)
+ 
+Example open position:
+ 
+AUDUSD
+Floating: 8.56
+Value date X: 7.30
+Value date Y: -5.00
+Total Unrealized P&L: 10.86
+Expanded Details
+Column Name Description
+Adapter
+The taker or maker with 
+the net open position. 
+ 
+Notes:
+ l A margin account 
+can be configured 
+with multiple 
+takers or makers.  l An individual 
+taker or maker 
+can only be 
+attached to a 
+single margin 
+account. l If a taker or maker 
+is removed from 
+the account, all of 
+their previous 
+trades remain on 
+-13-
+
+MarginTradingFeatureBooklet
+Column Name Description
+the account and 
+accessible in the 
+reports.
+Position (Value Date Level)
+The net open position 
+for an instrument for a 
+specific value date.
+Market Price
+The price at which the 
+instrument is currently 
+trading.
+Settlement
+The settlement date for 
+the associated net open 
+position.
+ 
+Notes:
+ l The value date 
+continues to roll 
+over until there is 
+a flat position at 
+the end of the day 
+(EOD). l Value date 
+changes take 
+place during 
+EOD swaps pro-
+cessing.
+Unrealized P&L (Value Date Level)
+Profit and loss broken 
+down by value dates. 
+Displays the P&L in 
+both the account and 
+symbol 
+(CCY2) currency.
+ 
+Notes:
+ l If there is no pos-
+ition associated 
+with a value date, 
+the Unrealized 
+P&L is what can 
+be expected to be 
+realized on that 
+-14-
+
+MarginTradingFeatureBooklet
+Column Name Description
+value date. l The symbol cur-
+rency 
+(CCY2) P&L does 
+not change once 
+the roll has 
+moved the open 
+position forward. l The P&L in the 
+account currency 
+may change as 
+the term's cur-
+rency amount is 
+revalued at cur-
+rent market rates 
+from the Hub risk 
+management pri-
+cing. l If there is an open 
+position asso-
+ciated with a 
+value date, the 
+Unrealized P&L = 
+Floating P&L.
+-15-
+
+MarginTradingFeatureBooklet
+Ledger
+The Ledger provides you with two different views of recorded entries for your account: Trans-
+actions and Currency Balances. You can further drill down using the Type filters to view trans-
+actions by time period and type. 
+Transactions 
+The Transactions ledger displays recorded transactions on the selected account. Use the filters 
+to view transactions by type. 
+To view the Transactions ledger
+ 1. Select the margin account to be reviewed from the drop-down on the Account Details tile.
+ 2. Click the Transactions tab. Transactions for the selected account are displayed. 
+Note: Historical data in the ledger is maintained until the Hub is restarted.
+Column Name Description
+Timestamp Date and time of the transaction in UTC.
+Type
+The type of ledger entry for the trans-
+action, as follows:
+ l Cash  l Deposits and withdrawals to 
+and from the account.
+  l Cash Sweep l All non-account currency P&L 
+converted to the account cur-
+rency during the cash sweep 
+process.
+-16-
+
+MarginTradingFeatureBooklet
+Column Name Description
+ l The conversion rate is based 
+on the Risk Management price 
+feed at the time the cash 
+sweep takes place, plus any 
+conversion rate profile adjust-
+ments to the cash sweep rate. 
+ 
+Notes on Cash Sweeps: l The default time for cash 
+sweeps is 5:00 PM ET. l Conversion Rate Profiles are 
+configured in the Margin 
+Account settings. l The account currency is des-
+ignated in the Margin 
+Accounts settings. l The time to perform cash 
+sweeps can be configured in 
+the Margin Accounts settings. 
+  l Commission l Fee charged per transaction. l Commission Rate Profiles are 
+configured in the Margin 
+Accounts settings. 
+  l Credit l Amount of credit either exten-
+ded to, or withdrawn from the 
+account in the account cur-
+rency. 
+  l Settled P&L l Settled profit or loss in the sym-
+bol currency (CCY2).
+  l Swap Charge l Charge to the account for 
+open positions held at the 
+daily cash sweep time. l Swap charges take place 
+when swap mode is set to 
+-17-
+
+MarginTradingFeatureBooklet
+Column Name Description
+ledger. l Swap charges can be con-
+figured in the Margin Accounts
+ settings. 
+Note: Use the drop-down to Filter ledger 
+entries. 
+ 
+Recommendation: Historical data in the 
+ledger is maintained until the Hub is restar-
+ted. Use the Margin Account Ledger 
+Grid report  in ARMS to view historical 
+data on your Margin Accounts as needed.
+Amount The amount of the transaction.
+Conversion Rate
+The rate used to convert the value to the 
+account currency. Only set if the trans-
+action involved a currency conversion.
+Comment Details for the transaction.
+Currency Balances
+The Currency Balances tab on the Ledger shows collateral by currency and the value of those 
+balances when converted to the account currency.
+To review the Currency Balances ledger, click the Currency Balances tab. The balances for the 
+selected account by currency are displayed and described in the following table.
+Column Name Description
+Currency The currency in which there is a balance.
+Cash Balance The cash balance held in the currency listed under Currency.
+Cash Balance (Account Cur-
+rency)
+The cash balance converted to the account currency. The FX 
+conversion rate is based on the current Risk Management 
+price feed.
+Multi Tier Margin
+The Multi Tier Margin tab on the Ledger shows margin details for symbols that are configured to 
+use multi tier margin.
+To review the Multi Tier Margin ledger, click the Multi Tier Margin tab. The symbols that use multi 
+tier margin are displayed. Columns and dropdowns are described in the following table.
+Column Name Description
+Symbol The underlying symbol for the instrument.
+-18-
+
+MarginTradingFeatureBooklet
+Column Name Description
+Position The volume of the net open position for this instrument.
+Position (Account Currency) The balance held in the symbol, converted to the account 
+deposit currency.
+Margin The margin amount taken up by the instrument, converted 
+to the account deposit currency.
+Symbol Dropdown
+Column Name Description
+Margin % The margin required to hold this position at the given tier per-
+centage requirement.
+Position Within Tier (Account Cur-
+rency)
+The position of the symbol broken down by tier.
+Note: Tiers apply to the amount within each tier. 
+ l In the screenshot, the total position is 350,000, with 
+tiers set up at USD 0-200,000 (1% margin) and 
+USD 200,001 - 500,000 (2% margin). l Only the amount above USD 200,000, in this case 
+150,000, required 2% margin.
+Margin The margin amount taken up by the given tier for the instru-
+ment, converted to the account deposit currency.
+-19-
+
+MarginTradingFeatureBooklet
+Margin Trade Montage
+The Margin Trade montage provides you with direct trading access against your margin account. 
+To access and learn about the Margin Trade controls 
+ 1. Open the Hub web-based application.
+ 2. Select a dashboard from the sidebar.
+ 3. Click Add Montage and select Margin Montage.
+ 
+Trading Against Your Margin Account
+Use the per-symbol trading montages to submit trades against your Margin account. Add as 
+many trading montages as needed to the Margin Trade tile.
+To trade against your Margin Account
+ 1. Add or locate the trading montage for the symbol on which you want to submit a trade 
+request.
+ 2. Do the following:
+Label/Type Description
+Instrument Select the instrument to trade on from the dropdown (if 
+not already selected).
+Taker Entity Select the taker from the dropdown list.
+Type Select the order type.
+Expiry Type
+Select the time in force.
+ l Good Til Cancelled (GTC) l Immediate or Cancel (IOC) l Fill or Kill (FOK)
+Volume Type in or select the volume fro the trade from the drop-
+down.
+ 3. Click either the Sell or Buy price.
+ 4. Review the trade details in the Confirm Trade Request box.
+ 5. Click Submit.
+-20-
+
+MarginTradingFeatureBooklet
+Result: The trade request is submitted. The order displays in the Margin Trade Pending Orders 
+log until completed.
+-21-
+
+MarginTradingFeatureBooklet
+Margin Trade Pending Orders
+The Margin Pending Order log records the orders that you have submitted, but have not yet been 
+completed. Once an order is completed, whether that is filled, partially filled, rejected, or can-
+celed, the order is removed from the Pending Orders log. The completed trade is recorded in the 
+Margin Account Order Log.
+Using the Controls
+While an order is in a pending state, you can make modifications or cancel the order as needed.
+To use controls
+ 1. Locate the Margin Trade Pending Orders tile on the dashboard.
+ 2. Use the following controls on the tile as needed:
+Label Description
+Modify
+ 1. Click to open the Modify Order box.
+ 2. Make changes to the Price or Volume fields, as allowed.
+ 3. Click Modify.
+ 4. Click Submit in the Confirm Modify Request box.
+Cancel
+ 1. Click to open the Confirm Cancel Request box.
+ 2. Click Cancel.
+ 3. Click OK in the Confirm Cancel Request box.
+-22-
+
+MarginTradingFeatureBooklet
+Margin Account Order Log
+The Margin Account Order Log records the orders that you have submitted against your margin 
+account—up to and including your pending orders. The order log maintains a history of trans-
+actions until the Hub is restarted up to approximately 500 rows of data. 
+Orders can be filtered on the log by: 
+ l Type 
+ l Taker ID 
+ l Origination
+-23-

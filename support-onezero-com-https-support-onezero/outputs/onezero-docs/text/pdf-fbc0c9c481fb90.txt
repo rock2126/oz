@@ -1,0 +1,1817 @@
+ 
+ 
+  
+oneZero FIX 4.4 Taker API (ESP) 
+Confidential and Proprietary  
+All information contained in this document is proprietary information of oneZero  Financial Systems 
+LLC and should only be distributed, shared, or otherwise made available to customers and partners 
+of oneZero Financial Systems under an existing NDA agreement.  
+Versio n 1. 16 .4 – February  20, 202 6 revision  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+1 
+Contents 
+Version History .................................................................................................................................................. 3 
+Introduction ....................................................................................................................................................... 7 
+Connectivity ....................................................................................................................................................... 8 
+System Overview Diagram ............................................................................................................................ 8 
+Initial Connection Sequence ......................................................................................................................... 8 
+Credentials ..................................................................................................................................................... 8 
+Verification ..................................................................................................................................................... 8 
+Usage Notes ....................................................................................................................................................... 9 
+FIX Version ..................................................................................................................................................... 9 
+Non-standard Fields ...................................................................................................................................... 9 
+“Required” Column in Message Definitions  ................................................................................................ 9 
+FIX Field Order ............................................................................................................................................... 9 
+Connection Keep-Alive Requirements ......................................................................................................... 9 
+UTCTimestamp .............................................................................................................................................. 9 
+FIX Messaging .................................................................................................................................................. 10 
+Standard Header ......................................................................................................................................... 10 
+Logon ............................................................................................................................................................ 10 
+Heartbeat ..................................................................................................................................................... 11 
+Test Request................................................................................................................................................. 11 
+Resend Request ........................................................................................................................................... 11 
+Reject ........................................................................................................................................................... 11 
+Logout .......................................................................................................................................................... 12 
+Quoting ............................................................................................................................................................ 13 
+Overview ...................................................................................................................................................... 13 
+Full Refresh .............................................................................................................................................. 13 
+Incremental Refresh ................................................................................................................................ 14 
+Market Data Request .................................................................................................................................. 15 
+Market Data Request Reject ....................................................................................................................... 16 
+Market Data Snapshot Full Refresh............................................................................................................ 16 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+2 
+Market Data Incremental Refresh .............................................................................................................. 18 
+Quote Cancel ............................................................................................................................................... 19 
+Trading ............................................................................................................................................................. 21 
+Overview ...................................................................................................................................................... 21 
+Order Type and Time-In-Force Behavior Matrix .................................................................................... 21 
+New Order Single ........................................................................................................................................ 22 
+Execution Report ......................................................................................................................................... 25 
+Order Cancel Request ................................................................................................................................. 29 
+Order Cancel Reject..................................................................................................................................... 29 
+Product Inquiries ............................................................................................................................................. 31 
+Security List Request ................................................................................................................................... 31 
+Security List .................................................................................................................................................. 31 
+Corporate Actions ........................................................................................................................................... 32 
+Security Status ............................................................................................................................................. 32 
+Account Inquiries ............................................................................................................................................ 34 
+Querying Positions ...................................................................................................................................... 34 
+Request For Positions .................................................................................................................................. 34 
+Request For Positions Ack ........................................................................................................................... 34 
+Position Report ............................................................................................................................................ 35 
+Notes on Symbols in Position Reports ................................................................................................... 36 
+Querying Collateral and Margin Utilization ............................................................................................... 37 
+Collateral Inquiry ......................................................................................................................................... 37 
+Collateral Inquiry Ack .................................................................................................................................. 38 
+Collateral Report ......................................................................................................................................... 38 
+Addendum 1: Algorithmic Trading Strategies ............................................................................................... 39 
+ 
+  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+3 
+Version History 
+This document has been altered as detailed below:  
+ 
+Date API 
+Version 
+Synopsis of Change  Hub 
+Version 
+ <= 1.13.0 Changes for legacy API versions available upon request. <= 8.6.0 
+2021-02-08 1.14.0 Support for legacy oneZero XML Administrative API commands has been removed, 
+necessitating the following changes: 
+ 
+New Order Single (35=D): 
+• Removed fields XMLDataLen <212> and XMLData <213> 
+ 
+XMLnonFIX (35=N): 
+• This message type is no longer supported 
+9.0.0 
+2021-04-16 1.14.0 Security Status (35=f): 
+• Added LastPx <31> to convey post-split price 
+9.0.0 
+2022-04-14 1.14.1 Added support for Market Data Incremental Refresh (35=X). 9.5.0 
+2022-05-03 1.14.1 Market Data Snapshot Full Refresh (35=W): 
+• Enhanced description of tag QuoteEntryID <299> 
+9.5.0 
+2022-09-06 1.14.1 Fixed HandlInst <21> being incorrectly marked as required in this document’s field table for 
+New Order Single (35=D).  
+ 
+This was treated as non-required in builds 4.1.0 through 9.0.0. Then builds 9.0.0 through 
+[9.1.40, 9.5.16, 9.6.3] incorrectly treated it as required in the FIX dictionary. In builds [9.1.41, 
+9.5.17, 9.6.4] this has been corrected. 
+9.1.41, 
+9.5.17, 
+9.6.4 
+2023-03-30 1.14.1 Market Data Request (35=V): 
+• Updated documentation to note that value of 1 is supported for MDUpdateType 
+<265>.  
+9.5.0 
+2024-02-28 1.15.0 Order Cancel Reject (35=9): 
+• Updated documentation for CxlRejReason <102> to include values of 3 and 99. These 
+have always been sent under appropriate circumstances but were missing from the 
+documentation. 
+ 
+Execution Report (35=8): 
+New Order Single (35=D): 
+Order Cancel Request (35=F): 
+Order Cancel Reject (35=9): 
+Market Data Request (35=V): 
+Market Data Request Reject (35=Y): 
+Market Data – Snapshot / Full Refresh (35=W): 
+Market Data - Incremental Refresh (35=X): 
+Request For Positions Ack (35=AO): 
+Position Report (35=AP): 
+4.4.0 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+4 
+• Corrected type of Side <54>, OrdType <40>, TimeInForce <59>, OrdStatus <39>, 
+ExecType <150>, MDEntryType <269>, MDUpdateAction <279>, MDReqRejReason 
+<281>, CxlRejReason <102>, PosReqResult <728>, PosReqStatus <729>, and 
+HandlInst <21>, SubscriptionRequestType <263>. These have always been treated as 
+type ‘char’ in production but were incorrectly documented as ‘int’. 
+ 
+<Standard Header>: 
+• Corrected type of Timestamp <52>. This has always been treated as type 
+‘UTCTimestamp’ in production but was incorrectly documented as ‘String. 
+ 
+Reject (35=3): 
+• Corrected type of RefMsgType <372>. This has always been treated as type ‘String’ in 
+production but was incorrectly documented as ‘int’. 
+ 
+Logout (35=5): 
+• Corrected type of Text <58>. This has always been treated as type ‘String’ in 
+production but was incorrectly documented as ‘Text’. 
+ 
+Market Data - Snapshot Full Refresh (35=W): 
+Quote Cancel (35=Z): 
+• Corrected type of NoMDEntries <268> and NoQuoteEntries <295>. These have 
+always been treated as type ‘NumInGroup’ in production but were incorrectly 
+documented as ‘int’. 
+ 
+Request For Positions Ack (35=AO): 
+• Corrected type of PosReqResult <728>. This has always been treated as type ‘int’ in 
+production but was incorrectly documented as ‘char’. 
+2024-02-28 1.15.0 Added support for broker Risk Management Trading  
+ 
+NewOrderSingle (35=D): 
+• Added OZTakerPortfolioID <33010> 
+• Changed Account <1> to be conditionally required 
+ 
+Various changes to this document for style, clarity, readability, and grammar . 
+9.9.32 
+2024-05-14 1.15.1 Added support for algorithmic trade strategies in New Order Single (35=D): 
+• Added new value for OrdType <40> of ‘Z’ = OZ Algo Order 
+• Added new fields to support algorithmic order parameterization: 
+o OZStrategyIdentifier <27000> 
+o OZStrategyVersion <27001> 
+o Added StrategyParametersGrp component block 
+▪ NoStrategyParameters <957> 
+▪ StrategyParameterName <958> 
+▪ StrategyParameterType <959> 
+▪ StrategyParameterValue <960> 
+9.9.40 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+5 
+o Added RoutingGrp component block 
+▪ NoRoutingIDs <215> 
+▪ RoutingType <216> 
+▪ RoutingID <217> 
+• Added support for Peg Limit algorithmic order strategies 
+2024-06-17 1.15.1 Added clarification on Incremental Refresh behavior: 
+• When subscribed to incremental market data via Market Data Request (35=V) with 
+an MDUpdateType <265> = 1 (Incremental Refresh), oneZero may send occasional 
+Market Data - Snapshot / Full Refresh (35=W) messages to reset the full state of the 
+price book, prior to sending subsequent updates via Market Data - Incremental 
+Refresh (35=X) messages. This behavior was previously undocumented. 
+9.5.0 
+2024-06-26 1.16.0 Added support for Product Inquiries: 
+• Added Security List Request (35=x)  
+• Added Security List (35=y) 
+10.2.0 
+2024-09-02 1.16.0 Corrected erroneous reference to “Drop Copy Session” in Connectivity > Credentials. This has 
+been corrected to reference the quote and trade sessions. 
+ 
+Logon (35=A): 
+• Corrected name of SendingTime <52> field 
+ 
+Execution Report (35=8): 
+• Added missing field Account <1>. This was sent in prior versions but was accidentally 
+omitted from the spec. 
+10.2.0 
+2024-09-03 1.16.1 Execution Report (35=8): 
+• Fixed a runtime issue where Execution Reports sent to takers contained OrdType 
+<40> = P instead of Z when the New Order Single (35=D) specified OrdType <40> = Z 
+with OZStrategyIdentifier <27000> = “peg_limit”. 
+10.0.70, 
+10.1.40, 
+10.2.10 
+2024-09-20 1.16.1 NewOrderSingle (35=D): 
+• Removed SenderSubID <50>. The spec incorrectly listed this as being a field in the 
+body of the message, when in fact it has always been expected to be in the header . 
+ 
+Standard Header: 
+• Added SenderSubID <50>. This optional field was previously incorrectly listed in the 
+spec as a body field in the New Order Single (35=D) message, when in fact it has 
+always been expected to be in the standard message header section. 
+No 
+behavior 
+change 
+2024-10-28 1.16.1 Added clarification regarding the behavior of Market Data – Incremental Refresh (35=X) with 
+respect to deletion of quotes when the upstream liquidity provider has constrained outgoing 
+quotes for performance or other reasons. 
+No 
+behavior 
+change 
+2024-12-13 1.16.1 Moved documentation of specific algorithmic trade strategy parameters (including Peg Limit) 
+to a separate document. Please contact support for more information. 
+No 
+behavior 
+change 
+2025-04-29 1.16.1 Logon (35=A): 
+• Corrected documentation for HeartBtInt <108> to specify the minimum value as 30, 
+instead of 60. It now matches the value that was previously documented in the 
+No 
+behavior 
+change 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+6 
+Keep-Alive Requirements section of this specification, which was also the value 
+required in practice. 
+2025-07-15 1.16.1 MarketData-Snapshot/FullRefresh (W): 
+• Added OZQuoteOrigSendingTime(8898) 
+• Added OZQuoteIsImmediatelySent(8899) 
+ 
+MarketData-IncrementalRefresh (X): 
+• Added OZQuoteOrigSendingTime(8898) 
+• Added OZQuoteIsImmediatelySent(8899) 
+10.8.0 
+2025-07-21 1.16.1 ExecutionReport (8): 
+• Added AggressorIndicator (1057) field 
+ 
+MarketData-Snapshot/FullRefresh (W): 
+• Added AggressorSide (2446) field to NoMDEntries (268) with MDEntryType (269) 
+equal to Trade (2).  
+ 
+MarketData-IncrementalRefresh (X): 
+• Added AggressorSide (2446) field to NoMDEntries (268) with MDEntryType (269) 
+equal to Trade (2). 
+10.9.0 
+2025-07-30 1.16.1 Improved description for the following: 
+• MarketData-Snapshot/FullRefresh (W): 
+o OZQuoteOrigSendingTime(8898) 
+o OZQuoteIsImmediatelySent(8899) 
+• MarketData-IncrementalRefresh (X): 
+o OZQuoteOrigSendingTime(8898) 
+o OZQuoteIsImmediatelySent(8899) 
+No 
+behavior 
+change 
+2025-08-29 1.16.2 MarketData-Snapshot/FullRefresh (W): 
+• Added SettlDate <64> 
+• Added MaturityDate <541> 
+ 
+MarketData-IncrementalRefresh (X): 
+• Added SettlDate <64> 
+• Added MaturityDate <541> 
+ 
+ExecutionReport (8): 
+• Added MaturityDate <541> 
+10.8.4, 
+10.9.0 
+2025-11-25 1.16.3 ExecutionReport (8): 
+• Added WorkingIndicator (636) field 
+• Added AggressorIndicator (1057) field 
+• Added the following as valid values to OrdStatus (39): 
+10.11.0 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+7 
+o 0 = New 
+• Added the following as valid values to ExecType (150): 
+o I = Order Status 
+o 0 = New 
+• Added Regulatory fields 
+o Added Party identification fields 
+▪ NoPartyIDs (453) 
+▪ PartyID (448) 
+▪ PartyIDSource (447) 
+▪ PartyRole(452) 
+▪ NoPartySubIDs (802)  
+▪ PartySubID (523) 
+▪ PartySubIDType (803) 
+o Added RegulatoryTradeID (1903) 
+o Added RegulatoryTradeIDSource (1905) 
+o Added RegulatoryTradeIDType (1906) 
+ 
+MarketData-Snapshot/FullRefresh (W): 
+• Clarified conditions under which QuoteID <299> is required to be present. 
+ 
+The Trading Overview documentation has been expanded to document the role of 
+WorkingIndicator (636) in Execution reports. 
+2026-02-20 1.16.4 MarketData-Snapshot/FullRefresh (W): 
+• Added OZLastTradeTimestamp <33020> 
+• Added OZPlatform<33040> 
+ 
+MarketData-IncrementalRefresh (X): 
+• Added OZLastTradeTimestamp <33020 
+• Added OZPlatform<33040> 
+ 
+ExecutionReport (8): 
+• Added OZLastContraBrokerAlias(33030) 
+• Added OZLastContraMakerAlias(33031) 
+• Added OZPlatform(33040) 
+ 
+10.13.0 
+Introduction 
+This document outlines the rules of engagement for interfacing with oneZero Financial Systems via the 
+Financial Information eXchange (FIX) protocol.  
+More information on oneZero Financial Systems, LLC and the oneZero Financial Systems Gateway can 
+be found at our website: www.onezero.com 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+8 
+Documentation and standards for the FIX Protocol are available from the FIX Protocol Limited 
+organization via their website: www.fixprotocol.org 
+Connectivity 
+System Overview Diagram 
+ 
+Initial Connection Sequence 
+Prior to connecting to oneZero, permission must be made to adjust the oneZero  Firewall to permit the 
+IP from which the client will be connecting.  
+Connecting to the oneZero FIX 4.4 API:  
+1. Client opens socket connection to oneZero FIX Server on pre -defined port. 
+2. Client sends FIX Logon message (35=A)  
+3. oneZero sends FIX Logon response (35=A)  
+4. oneZero / Client exchange Heartbeat message (35=0)  
+Credentials 
+Customers connecting to the oneZero FIX API will receive the following information from oneZero 
+which should remain configurable within their FIX Engine:  
+FIX Session (separately configurable for the Quote session and Trade session) 
+IP Address  
+Port  
+SenderCompID  
+TargetCompID  
+Password  
+ 
+Verification 
+Prior to testing FIX API conformance all clients connecting to oneZero via FIX should run a network 
+connectivity test using TELNET, as shown: 
+ 
+telnet <IP Address> <Port>  
+A blank screen indicates success. For any error, please contact oneZero Support.  
+
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+9 
+Usage Notes 
+FIX Version 
+This specification is based primarily on the FIX 4.4 standard. However, to accommodate newer 
+regulatory and other requirements in a standards-conforming manner, some additional fields have 
+been taken from FIX 5.0 SP2 including extension packs up to FIX 5.0  SP2 EP284.  
+Unless otherwise indicated, field numbers, names, and data types are as published by the FIX Trading 
+Community. Customers should refer to the FIX Trading Community for a full understanding of the 
+protocol prior to and while reading this specification.  
+Non-standard Fields 
+Some custom fields and field values have been added by oneZero to accommodate additional reporting 
+needs. Where possible these will be indicated by a field or value name that begins with the characters 
+“OZ”. 
+“Required” Column in Message Definitions 
+Message specifications contain a column titled “Req”, which indicates if the associated field is required 
+to be present (“Y” for required, “N” for non-required). If the presence of the field is conditional, this 
+will be denoted as “C” and the Notes column will detail the conditions under which the tag is expected 
+to be present.  
+FIX Field Order 
+Fields will always be in the specified message section (header, body, or trailer). 
+Unless otherwise specified, fields in messages sent by oneZero may appear in an order that differs from 
+the order shown in the specification. The exception to this is the first field specified in the definition of 
+a repeating group, which will always appear first in each group entry within a transmitted message.  
+Connection Keep-Alive Requirements 
+Clients connected to oneZero are required to send a Heartbeat (35=0) message to oneZero, on each  
+connected FIX session, at least once every 30 seconds. Sessions that do not fulfill this requirement may  
+be disconnected for lack of communication.  
+UTCTimestamp 
+UTCTimestamp may be in UTCTimestamp milliseconds format (YYYYMMDD -HH:MM:SS.sss) or 
+microseconds format (YYYYMMDD-HH:MM:SS.ssssss). 
+  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+10 
+FIX Messaging 
+Standard Header 
+The standard header included on all FIX Messages sent/received by oneZero.  
+Tag Name Req Type Notes 
+8 BeginString Y String Always first field in message. Must be “FIX.4.4”. 
+ 
+Valid values: 
+• “FIX.4.4” 
+9 BodyLength Y int Always second field in message. 
+35 MessageType Y String Always third field in message. 
+34 MsgSeqNum Y int The sequence number of the message, can be embedded 
+outside of header. 
+49 SenderCompID Y String The SenderCompID supplied to the client by oneZero. 
+52 SendingTime Y UTCTimestamp UTC time message was sent. 
+56 TargetCompID Y String The TargetCompID supplied to the client by oneZero. 
+115 OnBehalfOfCompID N String Broker / User coordinated client id. This can be used to 
+assign specific trades to different accounts on the bridge. 
+50 SenderSubID N String Broker / User coordinated client group identifier .  
+ 
+For retail systems, should be a unique identifier for the 
+underlying trade group. For individual traders, should be 
+set to a value coordinated with the broker . 
+ 
+Logon 
+A logon message is sent by the client to initiate a FIX session.  The oneZero FIX implementation includes 
+the Password for authentication purposes in the original Logon message.  
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = A 
+98 EncryptMethod Y int Indicates method of message encryption. 
+ 
+Valid values: 
+• 0 = None 
+108 HeartBtInt Y int How often the client would like to receive a periodic 
+heartbeat from oneZero, in seconds.  
+ 
+This value should be 30 or less. 
+141 ResetSeqNumFlag C Boolean Forces automatic reset of sequence # for both sides. 
+ 
+Must be set to Y for quoting sessions 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+11 
+554 Password Y String The password supplied to the client by the broker . 
+ 
+Heartbeat 
+A Heartbeat message is sent by oneZero to the client, or the client to oneZero as a keep-alive and 
+means of verifying FIX connectivity. A Heartbeat is sent in response to a Test Request.  
+NOTE: see Connection Keepalive Requirements section above for additional heartbeat requirements 
+oneZero places on client sessions. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 0 
+112 TestReqID N String If responding to a Test Request, will contain the value of 
+TestReqID <112> from the associated Test Request. 
+ 
+Test Request 
+A Test Request message is sent by oneZero to the client, or the client to oneZero as a means of verifying 
+two-way FIX connectivity. A Heartbeat is sent in response to a Test Request. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 1 
+112 TestReqID N String The identifier to be returned in the TestReqID <112> field of 
+the resulting HeartBeat message. 
+ 
+Resend Request 
+The resend request is sent by the receiving application to initiate the retransmission of messages. This 
+function is utilized if a sequence number gap is detected, if the receiving application lost a message, or 
+as a function of the initialization process. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 2 
+7 BeginSeqNo Y int The first sequence number from this session to resend. 
+16 EndSeqNo Y int The last sequence number from this session to resend.  
+ 
+Set to 0 to resend all message following the BeginSeqNo 
+<7>. 
+ 
+Reject 
+A Reject message is sent in response to an unsupported , misconfigured, or badly formed FIX message 
+from the client to oneZero. When possible, a reason and explanation for the rejection is supplied.  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+12 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 3 
+371 RefTagID N int The FIX tag of the field which caused the FIX reject. 
+372 RefMsgType N String The MsgType <35> of the message that caused the FIX 
+Reject. 
+373 SessionRejectReason N int An enumerated reason for the FIX Reject.  
+45 RefSeqNum Y int The MsgSeqNum <34> of the message causing the reject. 
+58 Text N String Text explaining the FIX Reject. 
+ 
+Logout 
+A logout message is sent by oneZero to the client, or the client to oneZero, to terminate a FIX session. 
+Most FIX engines will automatically generate the Logout message and response. When applicable, the 
+oneZero FIX engine will provide a reason for the Logout in the Text (58) field. 
+ 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 5 
+58 Text N String Reason for the logout, if available 
+ 
+  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+13 
+Quoting 
+Overview 
+Once connected to the oneZero FIX API Quote Session, the client can subscribe to streaming quote 
+updates from oneZero using a Market Data Request (35=V) message. The oneZero FIX engine will 
+respond with a Market Data Request Reject (35=Y) for a request containing any invalid symbols. It is 
+recommended to use a single Market Data Request (35=V) per symbol.  
+For a valid Market Data Request (35=V), the oneZero FIX API will respond with a Market Data - 
+Snapshot / Full Refresh (35=W) or Market Data - Incremental Refresh (35=X) for each symbol and 
+continue streaming quote updates for the duration of the FIX session. The client can cancel streaming 
+for a specific symbol, or a group of symbols, using a Market Data Request (35=V) with 
+SubscriptionRequestType <263> = 2 (Disable Previous Snapshot Plus Updates).  
+oneZero supports two methods for streaming quotes, Full  Refresh and Incremental Refresh. The 
+method to use for the session will be sent in the first Market Data Request (35=V) in the 
+MDUpdateType <265> field. The method will remain the same for subsequent requests within the 
+session. 
+Full Refresh 
+For any valid Market Data Request (35=V) with an MDUpdateType <265> = 0 (Full Refresh) oneZero will 
+respond with a Market Data - Snapshot / Full Refresh (35=W) for each symbol and continue streaming 
+quote updates for the duration of the FIX session.  
+Messaging Sequence 
+1. Client sends Market Data Request (35=V) Message(s) 
+2. oneZero responds with  
+o Market Data Request Reject (35=Y) if the request was invalid 
+o or streaming Market Data - Snapshot / Full Refresh (35=W) messages (if <263> = 1) 
+3. Client optionally sends Market Data Request (35=V) with 2 to cancel streaming (if <263> = 2) 
+4. All streaming stops upon Client Logout 
+Market Data Request Reject (35=Y) 
+OR 
+Market Data - Snapshot / Full Refresh 
+(35=W) 
+oneZero Gateway 
+Client FIX Engine 
+Market Data Request (35=V) Subscribe 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+14 
+ 
+Incremental Refresh 
+For a valid Market Data Request (35=V) with an MDUpdateType <265> = 1 (Incremental Refresh) 
+oneZero will respond with a Market Data - Incremental Refresh (35=X) with MDUpdateAction <279> = 0 
+(New). oneZero will send any changes regarding a subscribed symbol to the client via a Market Data - 
+Incremental Refresh (35=X) with MDUpdateAction <279> = 1 (Change). If oneZero deletes the symbol, 
+then a Market Data - Incremental Refresh (35=X) with MDUpdateAction <279> = 2 (Delete) will be sent 
+to the client. 
+NOTE: When subscribing to Incremental Refresh, the subscriber may occasionally receive a Market Data 
+- Snapshot / Full Refresh (35=W) in scenarios where it is necessary to update the full book efficiently. 
+When a Market Data - Incremental Refresh (35=X) message follows a Market Data - Snapshot / Full 
+Refresh (35=W) message, and MDUpdateAction <279> = 1 (Change) or 2 (Delete) , the value of 
+MDEntryID <278> in the incremental message will correspond to a QuoteEntryID <299> from the full 
+refresh message. 
+NOTE: Some liquidity providers may throttle or otherwise constrain outgoing quote updates for 
+performance optimization or other purposes, which could result in some quote updates not being 
+transmitted to the FIX Taker in incremental refresh scenarios . As a result, FIX Takers might receive quote 
+deletion updates for quotes that are not recognized on the taker's end. It is therefore recommended 
+that FIX Takers ignore MDUpdateAction <279> = 2 (Delete) in a Market Data – Incremental Refresh 
+(35=X) message when MDEntryID <278> does not correspond to a quote that their system has 
+previously received. 
+Messaging Sequence 
+1. Client sends a Market Data Request (35=V) with <263> = 1 (Snapshot Plus Updates) and <265> = 
+1 (Incremental Refresh) for each desired Symbol <55>.  
+2. For each Market Data Request (35=V), oneZero responds with: 
+a. Market Data Request Reject (35=Y) if the symbol is invalid. 
+b. Market Data - Incremental Refresh (35=X) with <279> = 0 (New) for each valid symbol. 
+3. For subscribed symbols, oneZero sends: 
+a. Market Data - Incremental Refresh (35=X) with <279> = 1 (Change) for changes to 
+symbols. 
+b. Market Data - Incremental Refresh (35=X) with <279> = 2 (Delete) for rescinded prices. 
+c. (Periodically, if the full book update required) Market Data - Full Refresh (35=W)  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+15 
+4. All streaming stops upon Client Logout. 
+ 
+Market Data Request 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = V 
+262 MDReqID Y String A unique (per session) ID for the Market Data Request. 
+It’s recommended a timestamp is included in this field to 
+ensure uniqueness per request.  
+263 SubscriptionRequestType Y char Request type enumeration.  
+ 
+Valid values: 
+• 1= Snapshot Plus Updates (Subscribe) 
+• 2 = Disable previous Snapshot + Update 
+Request (Unsubscribe) 
+264 MarketDepth Y int The depth of market (number of price layers) requested. 
+265 MDUpdateType Y int Type of update requested. 
+ 
+Valid values: 
+• 0 = Full Refresh 
+• 1 = Incremental Refresh 
+267 NoMDEntryTypes Y int Number of MDEntryTypes (269) requested.  
+ 
+Valid values: 
+• Must be 2 
+>269 MDEntryType Y char Side of quote requested. 
+ 
+Valid values: 
+• 0 = Bid 
+• 1 = Offer 
+146 NoRelatedSym Y int Number of Symbols <55> requested. 
+Market Data - Full Refresh (35=W) if full book change 
+occurs 
+Market Data - Incremental Refresh (35=X), <279> = 2 
+(Delete) 
+Market Data Request Reject (35=Y) 
+Market Data Request (35=V) Subscribe 
+Market Data - Incremental Refresh (35=X), <279> = 0 (New)  
+Client FIX Engine 
+ oneZero 
+Gateway 
+OR 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+16 
+>55 Symbol Y String Instrument symbol to be quoted 
+ 
+Market Data Request Reject 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = Y 
+262 MDReqID Y String The MDReqID of the Market Data Request (35=V) being 
+rejected. 
+281 MDReqRejReason N char An enumerated reason for the rejection of the Market Data 
+Request (35=V).  
+58 Text N String Additional reason for the rejection, if available. 
+ 
+Market Data Snapshot Full Refresh 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = W 
+262 MDReqID Y String Must contain the MDReqID <262> of the originating 
+Market Data Request message. 
+55 Symbol Y String The symbol of the instrument being updated. 
+268 NoMDEntries Y NumInGroup Number of MDEntries following. 
+>269 MDEntryType Y char Type of quote. 
+ 
+Valid values: 
+• 0 = Bid 
+• 1 = Offer 
+• 2 = Trade 
+ 
+ Value of 2 indicates the last price that was traded on the 
+Symbol <55>, typically on an exchange. 
+>270 MDEntryPx Y Price The price for the market data entry. 
+>271 MDEntrySize N Qty The quantity of the market data entry. 
+>276 QuoteCondition N MultipleValueString Conditions describing the quote. 
+ 
+Valid values: 
+• A = Tradeable Quote 
+• I = Indicative Quote  
+>282 MDEntryOriginator N String Originator of the market data entry 
+>299 QuoteEntryID C String Unique ID for the market data entry.  
+ 
+Required when MDEntryType <269> is 0 or 1. 
+For a given symbol, QuoteEntryID <299> values for 
+messages representing different quotes will be unique for 
+the duration of a session. A new ID will be sent only if the 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+17 
+message is describing a completely new quote. If a 
+message is canceling a pre-existing quote, or merely 
+relaying a change to one or more of the quote's 
+components that were communicated via an earlier 
+message (example: a change in quote price, but not 
+volume), then the same QuoteEntryID <299> will be used 
+in the associated subsequent messages so that the receiver 
+can identify the quote that is being updated. 
+>8898 OZQuoteOrigSendingTime N UTCTimestamp The time that the quote was sent by the LP . 
+ 
+For quotes that originated externally from the oneZero 
+Pricing Engine, will contain the provider-supplied sending 
+time at the point of origination. 
+ 
+Note: a value equivalent to January 1, 1970 indicates that 
+the sending time at the point of origination was not made 
+available by the provider . 
+>8899 OZQuoteIsImmediatelySent N Boolean For quotes that originated externally from the oneZero 
+Pricing Engine, indicates whether the data is being 
+published without artificial delay. 
+ 
+Note: Examples of artificial delay sources include visibility 
+limits on book depth, quote rate limiting, pricing algorithm 
+constraints, and other configuration-driven behaviors. 
+ 
+Valid Values: 
+• Y = indicates that this quote is being published as 
+quickly as possible, without artificial delay 
+• N = indicates that the quote is being published or 
+re-published after a delay 
+>2446 AggressorSide N char Side of aggressive order or quote resulting in match event.  
+• 1 = Buy / Ask 
+• 2 = Sell / Bid 
+ 
+This will only be provided when MDEntryType (269) = 
+Trade (2) and aggressor side information for the trade was 
+available. 
+>64 SettlDate N LocalMktDate If present, will contain the Settlement Date for the quote. 
+>541 MaturityDate N LocalMktDate If present, will contain the Fixing Date for the quote. 
+>33020 OZLastTradeTimestamp N UTCTimestamp The time and date of the last trade from the LP. 
+ 
+This will only be provided when MDEntryType (269) = 
+Trade (2) and Last Trade Date & Time information is 
+available. 
+>33040 OZPlatform N String Identifies the platform within which the trade was 
+executed. For example, the name of the venue or ECN.  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+18 
+ 
+Market Data Incremental Refresh  
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = X 
+262 MDReqID Y String Must contain the MDReqID <262> of the originating 
+Market Data Request message. 
+268 NoMDEntries Y int Number of MDEntries following. 
+ 
+Valid values: 
+• Must be greater than zero. 
+>279 MDUpdateAction Y char The type of change to the market data entry: 
+ 
+Valid values: 
+• 0 = New 
+• 1 = Change 
+• 2 = Delete 
+ 
+>269 MDEntryType Y char Type of the market data entry: 
+ 
+Valid values: 
+• 0 = Bid 
+• 1 = Offer 
+• 2 = Trade 
+ 
+Value of 2 indicates the last price that was traded on the 
+Symbol <55>, typically on an exchange. 
+>55 Symbol Y String The symbol of the instrument being updated. 
+>278 MDEntryID C String Unique ID for this market data entry.  
+ 
+Required when MDEntryType <269> is 0 or 1. 
+>270 MDEntryPx N Price The price for the MDEntry. 
+>271 MDEntrySize N Qty The quantity of the market data entry. 
+>276 QuoteCondition N MultipleValueString Conditions describing the quote. 
+ 
+Valid values: 
+• A = Tradeable Quote 
+• I = Indicative Quote  
+>282 MDEntryOriginator N String The originator of the quote. 
+>8898 OZQuoteOrigSendingTime N UTCTimestamp The time that the quote was sent by the LP . 
+ 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+19 
+For quotes that originated externally from the oneZero 
+Pricing Engine, will contain the provider-supplied sending 
+time at the point of origination. 
+ 
+Note: a value equivalent to January 1, 1970 indicates that 
+the sending time at the point of origination was not made 
+available by the provider . 
+>8899 OZQuoteIsImmediatelySent N Boolean For quotes that originated externally from the oneZero 
+Pricing Engine, indicates whether the data is being 
+published without artificial delay. 
+ 
+Note: Examples of artificial delay sources include visibility 
+limits on book depth, quote rate limiting, pricing 
+algorithm constraints, and other configuration-driven 
+behaviors. 
+ 
+Valid Values: 
+• Y = indicates that this quote is being published 
+as quickly as possible, without artificial delay 
+• N = indicates that the quote is being published 
+or re-published after a delay 
+>2446 AggressorSide N char Side of aggressive order or quote resulting in match event.  
+• 1 = Buy / Ask 
+• 2 = Sell / Bid 
+ 
+This will only be provided when MDEntryType (269) = 
+Trade (2) and aggressor side information for the trade was 
+available. 
+>64 SettlDate N LocalMktDate If present, will contain the Settlement Date for the quote. 
+>541 MaturityDate N LocalMktDate If present, will contain the Fixing Date for the quote. 
+>33020 OZLastTradeTimestamp N UTCTimestamp The time and date of the last trade from the LP 
+ 
+This will only be provided when MDEntryType (269) = 
+Trade (2) and Last Trade Date & Time information is 
+available. 
+>33040 OZPlatform N String Identifies the platform within which the trade was 
+executed. For example, the name of the venue or ECN.  
+ 
+Quote Cancel 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = Z 
+117 QuoteID Y String Unique Quote ID in ref to the Cancel msg 
+298 QuoteCancelType Y int Valid values: 
+• 4 = Cancel All Quotes 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+20 
+• 1 = Cancel Symbol 
+295 NoQuoteEntries C NumInGroup Required if QuoteCancelType <298> = 1 (Cancel Symbol). 
+>55 Symbol C String Symbol to cancel. 
+ 
+Required if NoQuoteEntries <295> is > 0 
+ 
+  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+21 
+Trading 
+Overview 
+Once connected to the oneZero FIX API Trade Session, the client can request a trade by sending a New 
+Order Single (35=D) message. The oneZero FIX API will respond immediately with an Exe cution Report 
+(35=8) with ExecType <150> = A (PendingNew).  
+An order that was never transitioned to a working state due to credit or other failures will result in an 
+Execution Report (35=8) with ExecType <150> = 8 (Rejected). 
+If configured to do so, when the order is accepted by the oneZero FIX API  an Execution Report (35=8) 
+with ExecType <150> = 0 (New) will be sent with the Working Indicator < 636> = N. When the order is 
+being actively worked in the system, a second Execution Report (35=8) with ExecType <150> = I (Order 
+Status) will be sent with the Working Indicator <636> = Y. A transition from ExecType <150> = 0 (New) 
+to ExecType <150> = 8 (Rejected) is valid. 
+If an in-progress order is partially filled, individual Execution  Reports will be sent for each partial fill 
+with OrdStatus <39> = 1 (Partially Filled).  Once the order is completely filled, an Execution  Report 
+(35=8) with ExecType <150> = 2 (Fill) will be sent.  
+In a case where the order times out, or is canceled by the user, an Execution Report (35=8) with 
+ExecType <150> = 4 (Canceled) will be sent; the CumQty <14> field in that report will reflect any partial 
+fills that occurred for the canceled order. 
+If a client wishes to cancel the processing of a trade, a n Order Cancel Request <35>= F message can be 
+sent. If the order cannot be canceled, an Order  Cancel Reject (35=9) message will be sent in response. 
+If the order was able to be canceled, the oneZero FIX API will return an Execution Report (35=8) with 
+ExecType <150> = 4 (Canceled) once the order completes, with any filled quantity indicated as 
+described above. 
+Order Type and Time-In-Force Behavior Matrix 
+ 
+ IOC GTC FOK 
+Market Only makes 1 pass to fill the order . 
+ 
+Will use best price for volume 
+requested. 
+Will attempt to fill the order until the 
+Bridge market timeout value is 
+reached. 
+ 
+Will use best price for volume 
+requested. 
+Only makes 1 pass to fill the order . 
+ 
+Must match a quote whose volume 
+that meets or exceeds the requested 
+volume; will not sweep the book. 
+Limit Only makes 1 pass to fill the order . 
+ 
+Will attempt to fill the order until the 
+Bridge market timeout value is 
+reached. 
+Only makes 1 pass to fill the order . 
+ 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+22 
+Must match a quote whose price is as 
+good or better than requested price. 
+ 
+Must match a quote whose price is as 
+good or better than requested price. 
+Must match a volume that meets or 
+exceeds the requested volume; will 
+not sweep the book. 
+ 
+Must match a quote whose price is as 
+good or better than requested price. 
+Previously 
+Quoted 
+Only makes 1 pass to fill the order . 
+ 
+Order must specify a specific quote 
+that was previously received from the 
+maker; if that quote is unknown or no 
+longer valid the order will be 
+canceled. 
+<not supported> Only makes 1 pass to fill the order . 
+ 
+Must match a quote whose volume 
+that meets or exceeds the requested 
+volume; will not sweep the book. 
+ 
+Order must specify a specific quote 
+that was previously received from the 
+maker; if that quote is unknown or no 
+longer valid the order will be 
+canceled. 
+OZ Algo 
+Order 
+May or may not be applicable. See Addendum 1: Algorithmic Trading Strategies for details on algorithm-specific 
+configuration options. 
+ 
+ 
+New Order Single 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = D 
+1 Account C String Client-defined account name.  
+ 
+Required when issuing orders over a designated Risk 
+Management Trading session. 
+ 
+For retail systems, should be a unique identifier for the 
+underlying trader. For individual traders, can be set to any 
+value or omitted. 
+11 ClOrdID Y String Client-provided identifier for the trade.  
+ 
+Must be universally unique across all prior trading sessions. 
+21 HandlInst N char Allowed values: 
+• 1 = Automated execution order, private, no 
+Broker intervention 
+55 Symbol Y String Instrument symbol 
+54 Side Y char The side of the request. 
+ 
+Valid values: 
+• 1 = Buy 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+23 
+• 2 = Sell 
+38 OrderQty Y Qty Order amount (for FX orders, this is the CCY1 amount) 
+40 OrdType Y char Type of order.  
+ 
+Valid values: 
+• 1 = Market 
+• 2 = Limit 
+• D = Previously Quoted 
+• Z = OZ Algo Order  
+44 Price C Price Price for the order . 
+ 
+Required if OrdType <40> = 2 (to set the limit price) or D 
+(must match the price from the quote specified in QuoteID 
+<117>).   
+58 Text N String Taker-supplied optional comment field.  
+59 TimeInForce Y char Enumeration of order duration. 
+• 1 = Good Till Cancel (GTC) 
+• 3 = Immediate Or Cancel (IOC) 
+• 4 = Fill Or Kill (FOK) 
+ 
+Value of 1 (GTC) is not supported when OrdType <40> = D 
+(Previously Quoted). 
+60 TransactTime Y UTCTimestamp Time of order creation in UTC format. 
+117 QuoteID C String Unique Quote ID for the specific quote being traded on.  
+ 
+Required only for PREVIOUSLY QUOTED (40=D) orders. 
+Ignored for all other order types. 
+8887 OZTakerRequestedSpread N Qty Proprietary field. Contact oneZero support for more 
+information. 
+ 
+Use of this field is disabled by default. Messages containing 
+non-zero values for this field will be rejected until it is 
+enabled.  
+8888 OZTakerOrderType N int Proprietary field. Contact oneZero support for more 
+information. 
+33010 OZTakerPortfolioID C int Broker Portfolio ID. 
+ 
+Required when issuing orders over a designated Risk 
+Management Trading session. 
+215 NoRoutingIDs C NumInGroup Number of RoutingID entries to follow. 
+ 
+Required for some order types. See See Addendum 1: 
+Algorithmic Trading Strategies for more details. 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+24 
+>216 RoutingType C int Indicates the type of RoutingID <217> specified. 
+ 
+Valid values: 
+• 1 = Target Firm 
+ 
+Required if any NoRoutingIDs <215> is > 0. 
+>217 RoutingID C String Identifies the destination to which the order should be 
+routed.  
+ 
+Valid values: 
+• If RoutingType <1> = Target Firm, must be a valid 
+trade maker ID as configured in the product 
+ 
+Required if any NoRoutingIDs <215> is > 0. 
+27000 OZStrategyIdentifier C String Name of order algo strategy to be used when OrdType <40> 
+= Z. 
+ 
+See Addendum 1: Algorithmic Trading Strategies for details 
+on valid values and configuration. 
+ 
+Required when OrdType <40> = Z (OZ Algo Order). 
+27001 OZStrategyVersion C int Version of order algo strategy in OZStrategyIdentifier. 
+ 
+See Addendum 1: Algorithmic Trading Strategies for details 
+on valid values and configuration. 
+ 
+Required when OrdType <40> = Z (OZ Algo Order). 
+957 NoStrategyParameters C NumInGroup Number of Strategy Parameters to follow. 
+ 
+See Addendum 1: Algorithmic Trading Strategies for details 
+on valid values and configuration. 
+ 
+Required when OrdType <40> = Z (OZ Algo Order). 
+>958 StrategyParameterName C String Name of parameter. 
+ 
+See Addendum 1: Algorithmic Trading Strategies for details 
+on valid values and configuration. 
+ 
+Required when NoStrategyParameters <957> is > 0 
+>959 StrategyParameterType C int Data type of parameter. 
+ 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+25 
+See Addendum 1: Algorithmic Trading Strategies for details 
+on valid values and configuration. 
+ 
+Required when NoStrategyParameters <957> is > 0 
+>960 StrategyParameterValue C String Value of parameter. 
+ 
+See Addendum 1: Algorithmic Trading Strategies for details 
+on valid values and configuration. 
+ 
+Required when NoStrategyParameters <957> is > 0 
+ 
+Execution Report 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 8 
+1 Account N String Client-defined account name.  
+11 ClOrdID Y String The unique ID sent by the client in ClOrdID <11> of the 
+corresponding order message. 
+37 OrderID Y String A unique order ID assigned to the original order by the 
+maker-side FIX Engine. 
+17 ExecID Y String A unique ID assigned to the specific Execution Report by 
+the maker-side FIX engine. 
+ 
+ExecIDs are only guaranteed to be unique within a single 
+session, and only for the duration of that session’s 
+connection. IDs may repeat after a session reconnects, and 
+IDs are not guaranteed to be unique across multiple 
+simultaneously connected sessions.  
+39 OrdStatus Y char Describes the current state of the order corresponding to 
+this execution report. 
+ 
+Valid values: 
+• A = Pending New (Received) 
+• 0 = New (Accepted by the oneZero Trading 
+system) 
+• 1 = Partially Filled (Open, with some fills but is 
+not completely filled) 
+• 2 = Fill (Completely Filled) 
+• 4 = Canceled (Cancelled, can have fills but is not a 
+complete fill.) 
+• 8 = Rejected (Rejected, no fills) 
+150 ExecType Y char The enumerated type of this ExecutionReport: 
+ 
+Valid values: 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+26 
+• A = Pending New (Received) 
+• I = Order Status (this report is an informational 
+status update only, no new execution or fill) 
+• 0 = New (Accepted by the oneZero Trading 
+system) 
+• 4 = Canceled (Cancelled, can have fills but is not a 
+complete fill.) 
+• 8 = Rejected (Rejected, no fills) 
+• F = Trade (this report indicates a full or 
+notification of partial filled volume) 
+55 Symbol Y String The instrument symbol from the original order request. 
+54 Side Y char The side (buy or sell) of the original request. 
+ 
+Valid values: 
+• 1 = Buy 
+• 2 = Sell 
+38 OrderQty Y Qty Original order quantity. Does not indicate a filled amount, 
+only for reference. 
+40 OrdType Y char OrdType <40> from the original order .  
+ 
+Valid values: 
+• 1 = Market 
+• 2 = Limit 
+• D = Previously Quoted 
+• Z = OZ Algo Order 
+44 Price N Price The original requested price for the order . 
+59 TimeInForce Y char Enumeration of order duration for the original request. 
+ 
+Valid values: 
+• 1 = Good Till Cancel (GTC) 
+• 3 = Immediate Or Cancel (IOC) 
+• 4 = Fill Or Kill (FOK) 
+31 LastPx N Price If ExecType <150> = F (Trade), this will be set to the price of 
+the fill being reported. 
+32 LastQty N Qty If ExecType <150> = F (Trade), this will be set to the 
+quantity that was bought or sold in the fill being reported. 
+151 LeavesQty Y Qty The remaining quantity to fill from the original requested 
+amount.  
+14 CumQty Y Qty The total quantity filled so far for the corresponding order . 
+6 AvgPx Y Price The average price of all fills for the corresponding order.  
+ 
+This will be 0 if ExecType <150> = A (Pending New). 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+27 
+64 SettlDate N LocalMktDate If ExecType <150> = F (Trade), this will be set to the UTC 
+Settlement Date for the fill. 
+541 MaturityDate N LocalMktDate If present, will contain the Fixing Date for the fill. 
+75 TradeDate N LocalMktDate If ExecType <150> = F (Trade), this will be set to the UTC 
+Trade Date for the fill.  
+103 OrdRejReason N int The reason the order was rejected, if ExecType <150> = 8 
+(Rejected). 
+58 Text N String If present, and if ExecType <150> is 8 (Rejected) or 4 
+(Canceled), will contain an explanation if one is available. 
+60 TransactTime N UTCTimestamp Time of the original order creation in UTC Format.  
+ 
+Not sent when ExecType <150> = A (Pending New) 
+382 NoContraBrokers N NumInGroup Number of ContraBroker repeating instances to follow. 
+ 
+If specified, must be > 0. 
+>375 ContraBroker C String Name of the underlying trade counterparty.  
+ 
+Required if NoContraBrokers <382> > 0, in which case it 
+must be first field in the repeating group. 
+>437 ContraTradeQty N Qty Quantity of the trade attributable to ContraBroker <375>. 
+>655 ContraLegRefID N String The trade ID of the trade attributable to ContraBroker 
+<375>. 
+>8890 OZContraTradePrice N Price Price of the trade attributable to ContraBroker <375>. 
+8891 OZLastContraBroker N C Name of the underlying trade counterparty for the fill being 
+reported.  
+8892 OZLastContraTradePrice N Price Price for the underlying trade counterparty for the fill being 
+reported. 
+8893 OZLastContraLegRefID N Price Trade ID for the underlying trade counterparty for the fill in 
+this ER.  
+1057 AggressorIndicator N Boolean Y = Order initiator is aggressor 
+N = Order initiator is passive 
+636 WorkingIndicator N Boolean Y = Order is currently being worked  
+N = Order has been accepted but not yet in a working state 
+33030 OZLastContraBrokerAlias N String The user defined alias of the trade Provider .  
+33031 OZLastContraMakerAlias N String The user defined alias of the trade Maker. 
+ 
+Note: this may or may not be the same value as 
+OZLastContraBrokerAlias <33030>. For example, they will 
+typically differ when trades are executed on a venue or 
+ECN. 
+33040 OZPlatform N String Identifies the platform within which the trade was 
+executed. For example, the name of the venue or ECN.  
+453 NoPartyIDs N NumInGroup  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+28 
+>448 PartyID C String Party identifier or code. 
+ 
+May contain any value representable as a string (e.g. 
+arbitrary character string, LEI, MIC Code, “XOFF”, etc). 
+>447 PartyIDSource C String Identifies class or source of the PartyID value. 
+ 
+Valid Values: 
+• D = Custom Code 
+• G = MIC 
+• N = LEI 
+>452 PartyRole C String Identifies the type or role of the PartyID <448> specified. 
+ 
+Valid values: 
+• 63 = Systematic internaliser (SI) 
+• 64 = Multilateral Trading Facility (MTF) 
+• 126 = Contra Customer Account 
+>802 NoPartySubIDs N NumInGroup  
+>>523 PartySubID C String Party Sub-identifier or code 
+>>803 PartySubIDType C int Type of PartySubID <523> value 
+ 
+Required if NoPartySubIDs <802> is greater than 0. 
+ 
+Valid values: 
+• 84 = LEI 
+1907 NoRegulatoryTradeIDs N NumInGroup  
+>1903 RegulatoryTradeID C String Trade identifier required by government regulators or other 
+regulatory organizations for regulatory reporting purposes. 
+For example, a Unique Transaction Identifier (UTI), Unique 
+Swap Identifier (USI), Trading Venue Transaction Identifier 
+(TVTIC), or Report Tracking Number (RTN). 
+ 
+Required if NoRegulatoryTradeIDs <1907> is greater than 0. 
+>1905 RegulatoryTradeIDSource C String Identifies the reporting entity that originated the value in 
+RegulatoryTradeID <1903>.  
+ 
+Required if RegulatoryTradeID <1903> is present. 
+ 
+This field may contain the string “1” (without quotes) if the 
+value in RegulatoryTradeID <1903> encodes both the 
+transaction identifier and the entity that originated the 
+identifier .  
+• Example: a UTI is defined as a single string where 
+the entity creating the identifier is itself part of 
+the UTI in the form of the entity’s Legal Entity 
+Identifier (LEI). Therefore, separately identifying 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+29 
+the originator’s namespace in this field is not 
+necessary. 
+ 
+Otherwise, if it is necessary or desirable to separately 
+identify the entity that originated the value in 
+RegulatoryTradeID <1903>, then that identifier may be 
+encoded in this field.  
+• Example: for swaps reporting the CFTC’s Unique 
+Swap Identifier (USI) Data Standard uses a 2-field 
+approach in which RegulatoryTradeID <1903> 
+contains the trade identifier and this field 
+contains the namespace identifying the 
+registered entity that created that identifier .  
+>1906 RegulatoryTradeIDType C int Specifies the type of trade identifier provided in 
+RegulatoryTradeID <1903>. 
+ 
+Required if RegulatoryTradeID <1903> is present. 
+ 
+Valid values: 
+• 0 = Current 
+ 
+ 
+ 
+Order Cancel Request 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = F 
+41 OrigClOrdID Y String The value of ClOrdID <11> from the order that the taker 
+wishes to cancel. 
+11 ClOrdID Y String A client-specified unique ID identifying this cancel request. 
+54 Side Y char The value of Side <55> from the order request that the 
+taker wishes to cancel. 
+ 
+Valid values: 
+• 1 = Buy 
+• 2 = Sell 
+60 TransactTime Y UTCTimestamp Time this order request was initiated/released by the 
+trader or trading system. 
+ 
+Order Cancel Reject 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 9 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+30 
+37 OrderID Y String A unique order ID assigned to the original accepted order 
+by the FIX Engine. Will be a generic identifier (e.g. ‘NONE’) 
+if CxlRejReason <102> = 1 (Unknown Order). 
+41 OrigClOrdID Y String Value of OrigClOrdID <41> from the Order Cancel Request 
+<35=F> being rejected. 
+11 ClOrdID Y String The value of ClOrdID <11> from the Order Cancel Request 
+<35=F> being rejected. 
+39 OrdStatus Y char Enumeration indicating the status of the order that was 
+unable to be canceled. 
+ 
+Valid values:  
+• See OrdStatus <39> in an Execution Report 
+<35=8> for valid values.  
+102 CxlRejReason Y char Enumeration indicating the reason why the cancel was 
+rejected. 
+ 
+Valid values: 
+• 0 = Too Late To Cancel  
+• 1 = Unknown Order 
+• 3 = Order Already in Pending Cancel or Pending 
+Replace Status 
+• 99 = Other 
+434 CxlRejResponseTo Y char Indicates the type of request this reject is in response to. 
+ 
+Valid values: 
+• 1 = Order Cancel Request 
+60 TransactTime Y UTCTimestamp The time the last action on the order was transacted. 
+  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+31 
+Product Inquiries 
+Security List Request 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = x 
+320 SecurityReqID Y String Taker-provided unique (per session) identifier for this 
+request.  
+ 
+Will be echoed back in the resulting Security List (35=y) 
+message. 
+559 SecurityListRequestType Y int Type of request being made. 
+ 
+Valid values: 
+• 4 = All Securities 
+ 
+Security List 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = y 
+146 NoRelatedSym N NumInGroup Number of repeating Symbol instances to follow. 
+ 
+If specified, must be > 0. 
+>55 Symbol C String The symbol of the product. 
+ 
+Required if NoRelatedSym <146> > 0, in which case it 
+must be first field in the repeating group. 
+320 SecurityReqID Y String Echoes the value of SecurityReqID <320> from the 
+corresponding Security List Request (35=x) message. 
+322 SecurityResponseID Y String Unique (per session) identifier for this response. 
+560 SecurityRequestResult Y int Result of the corresponding request, identified in 
+SecurityReqID <320>, to which this message is in 
+response. 
+ 
+Valid values: 
+• 0 = Valid Request 
+  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+32 
+ 
+Corporate Actions 
+Security Status 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = f 
+55 Symbol Y String The instrument for the corporate action. 
+292 CorporateAction Y MultipleValueString Identifies the type of corporate action. 
+ 
+Valid values: 
+• A = Dividend 
+• J = Split 
+15 Currency C Currency Currency of the dividend. 
+ 
+Required for CorporateAction <292>= A 
+332 HighPx C Price Long dividend. 
+ 
+Required for CorporateAction <292>= A 
+333 LowPx C Price Short dividend. 
+ 
+Required for CorporateAction <292>= A 
+31 LastPx C Price Post-split price for the symbol. 
+ 
+Required for CorporateAction <292>= J 
+330 BuyVolume C Qty Resulting shares for a split. 
+ 
+Required for CorporateAction <292>= J 
+331 SellVolume C Qty Initial shares for a split. 
+ 
+Required for CorporateAction <292>= J 
+10001 Liquidate Fractional Shares C Boolean Indicates how fractional shares were handled for a split. 
+ 
+Valid values: 
+• 0 = Rounded (i.e. 1.4 -> 1.0, 1.5 -> 2.0) 
+• 1 = Liquidated (i.e. 1.6 -> 1.0 and 0.6 was paid 
+out at top of book prices from the side the client 
+executed on). 
+ 
+Required for CorporateAction <292>= J 
+58 Text N String Comment about the corporate action 
+ 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+33 
+  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+34 
+Account Inquiries 
+Querying Positions 
+Querying of aggregate per-symbol positions for one or more Margin accounts is achieved through the 
+use of the Request For Positions message and the related Request For Positions Ack and Position 
+Report messages. The expected interaction for requesting positions is as follows: 
+1. Client sends a Request For Positions message requesting one or more Margin accounts to query  
+2. Client will always receive back a Request For Positions Ack acknowledgement of the request, 
+which will indicate whether or not the request was successful and the number of Position 
+Report messages to follow. Please note that the number of position reports may be zero, such 
+as if the request failed or there were no non-zero positions in the queried Margin account(s).  
+3. Client receives zero or more Position Report messages, as indicated in th e Request For Positions 
+Ack message. Each of these reports contains information about the aggregate position of a 
+single symbol in a specific Margin account; symbols with a position of 0 will not generate a 
+report. Therefore, as an example, if three margin accounts were specified in the initial request 
+wherein the first account had 2 non-zero positions, the second had 7 non-zero positions, and 
+the third had no non-zero positions, then 9 separate position reports would be received.  
+ 
+Request For Positions 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = AN 
+60 TransactTime Y UTCTimestamp Time of request in UTC format. 
+710 PosReqID Y String Unique identifier for this request, chosen by the sender 
+724 PosReqType Y int Type of report being requested. Value must be: 
+0 = Positions 
+453 NoPartyIDs Y NumInGroup Valid values: 
+• Must be >= 1  
+>448 PartyID Y String Must be the Margin Account ID for the account whose 
+positions are being requested.  
+ 
+Alternately, the special value “*” (without quotes) may be 
+specified, which requests positions from all Margin 
+Accounts that the requesting connection is authorized to 
+access. 
+ 
+Request For Positions Ack 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = AO 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+35 
+710 PosReqID Y String Contains the value of field PosReqID <710> provided in the 
+associated Request For Positions message. 
+721 PosMaintRptID Y String Unique identifier for this message, chosen by the sender. 
+727 TotalNumPosReports Y int Total number of Position Report messages that will be 
+forthcoming after this message.  
+ 
+Valid values: 
+• Must be 0 or greater . 
+728 PosReqResult Y int Result of the request. 
+ 
+Valid values: 
+• 0=Valid Request 
+• 1=Invalid or Unsupported Request 
+• 2=No positions found that match criteria 
+729 PosReqStatus Y char Status of the request. 
+ 
+Valid values: 
+• 0=Completed 
+• 2=Rejected 
+58 Text N String If present, contains additional information related to the 
+contents of this report (e.g., if PosReqResult <728> = 1 then 
+this field may explain why)  
+ 
+Position Report 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = AP 
+710 PosReqID Y String Contains the value of field 710= PosReqID provided in the 
+associated 35=AN message. 
+715 ClearingBusinessDate Y LocalMktDate Always set to the UTC date at the time the report was 
+generated. 
+721 PosMaintRptID Y String Unique identifier for this message, chosen by the sender 
+728 PosReqResult Y char Result of the request. 
+ 
+Value will always be: 
+• 0=Valid Request 
+453 NoPartyIDs Y NumInGroup Number of PartyIDs (448) being supplied.  
+ 
+Valid values: 
+• Must be 1.  
+>448 PartyID Y String Will be set to the Margin Account ID for the account 
+corresponding to the position in this report.  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+36 
+55 Symbol Y String The symbol for the position being reported. 
+ 
+Please see “Notes on Symbols in Position Reports” below 
+for important information about this field. 
+702 NoPositions Y NumInGroup Number of Positions being specified in fields 703 and 704.  
+ 
+Will always be 1. 
+>703 PosType Y String Type of the position.  
+ 
+Valid values: 
+• TOT = total transaction quantity  
+>704 LongQty Y Qty Size of the net long (i.e. “buy”) position in the Symbol.  
+ 
+Will always be 0 or greater . 
+>705 ShortQty Y Qty Size of the net short (i.e. “sell”) position in the Symbol.  
+ 
+Will always be 0 or greater . 
+>8883 OZUsedMargin N Qty The amount of margin currently in use by this position, 
+specified in the account deposit currency. 
+ 
+Will not be present if unavailable (e.g. if lack of pricing 
+prevents conversion of used margin to account currency)  
+>8885 OZUnrealizedProfitOrLoss N Qty The current unrealized profit (if positive) or loss (if 
+negative) for this position, specified in the account deposit 
+currency.  
+ 
+Will not be present if unavailable (e.g. if lack of pricing 
+prevents conversion of used margin to account currency) 
+8880 OZAccountCurrency Y Currency The Margin account deposit currency.  
+ 
+Notes on Symbols in Position Reports 
+The Symbol <55> in a Position Report message will be the common root taker symbol if multiple price 
+feeds correspond to the same symbol. For example, consider a scenario wherein the product is 
+configured to quote EUR/USD on two different feeds accessible to the same Margin account, where 
+one feed quotes it as “|EURUSD.inst” and the other as “|EURUSD.mkt”.  When querying positions on 
+the account the resulting Position Report would contain the sum of the positions executed on both 
+“|EURUSD.inst” and “|EURUSD.mkt”, and the Symbol field in that report would be set to the root 
+symbol of “|EURUSD”.  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+37 
+ 
+Querying Collateral and Margin Utilization 
+Querying of collateral and margin information for one or more Margin accounts is achieved through the 
+use of the “Collateral Inquiry” message and the related “Collateral Inquiry Ack” and “Collateral Report” 
+messages. The information that can be retrieved includes per -currency account sub-balances, account 
+deposit currency, total account balance in the deposit currency, and the current account margin 
+utilization percentage. 
+The expected interaction for requesting positions is as follows: 
+1. Client sends a Collateral Inquiry (35=BB) message requesting one or more Margin accounts to 
+query 
+2. Client will always receive back a Collateral Inquiry Ack (35=BG) acknowledgement of the 
+request, which will indicate whether the request was successful and the number of Collateral 
+Report (35=BA) messages to follow. Please note that the number of position reports may be 
+zero, such as if the request failed or there were no non-zero positions in the queried Margin 
+account(s). 
+3. Client receives zero or more Collateral Report (35=BA) messages, as indicated in the Collateral 
+Inquiry Ack (35=BG) message. Each of these reports contains information about (A) a sub-
+balance in a specific currency in a specific Margin account, and (B) information about the 
+Margin account itself (margin utilization percentage, deposit currency, total account balance in 
+deposit currency, current used and free margin amounts specified in the deposit currency, and 
+the current unrealized profit or loss in the account, specified in the deposit currency ). The 
+information in (A) will be unique for each Collateral Report, but the information in (B) will be the 
+same for all Collateral Reports sharing the same CollInquiryID  <909>  and PartyID<448> (margin 
+account). Accounts with no sub-balances in any currency will not generate a report.  
+As an example, if three margin accounts were specified in the initial request wherein the first 
+account had balances in USD and EUR, the second had balances in CNY, and the third had no 
+balances, then 3 separate position reports would be received and all three would contain the 
+same values in tags CollInquiryID <909>, OZAccountCurrency <8880>, OZAccountBalance 
+<8881>, OZMarginUtilizationPercentage<8882>, OZUsedMargin <8883>, OZFreeMargin <8884>, 
+OZUnrealizedProfitOrLoss<8885>, and OZEquity<8886>. 
+ 
+Collateral Inquiry 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = BB 
+909 CollInquiryId Y String Unique identifier for this request, chosen by the sender 
+453 NoPartyIDs Y NumInGroup Number of PartyIDs (448) being supplied. Must be 1 or 
+greater .  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+38 
+>448 PartyID Y String Must be the Margin Account ID for the account whose 
+information is being requested.  
+ 
+Alternately, the special value “*” (without quotes) may be 
+specified, which requests information from all Margin 
+Accounts that the requesting connection is authorized to 
+access. 
+ 
+Collateral Inquiry Ack 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = BG 
+909 CollInquiryId Y String Contains the value of field 909=CollInquiryId provided in 
+the associated 35=BB message. 
+911 TotNumReports Y int Total number of Collateral Report messages that will be 
+forthcoming after this message.  
+ 
+This will be a value of 0 or greater . 
+946 CollInquiryResult Y int Result of the request. 
+ 
+Valid values: 
+• 0=Successful 
+• 99=Other  
+945 CollInquiryStatus Y int Status of the request. 
+ 
+Valid values: 
+• 2=Completed 
+• 4=Rejected 
+58 Text N String If present, contains additional information related to the 
+contents of this report (e.g., if CollInquiryResult <946> = 99 
+then this field may explain why)  
+ 
+Collateral Report 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = BA 
+909 CollInquiryId Y String Contains the value of field CollInquiryId <909> provided in 
+the associated Collateral Inquiry (35=BB) message. 
+908 CollRptID Y String Unique identifier for this message, chosen by the sender 
+453 NoPartyIDs Y NumInGroup Number of PartyIDs <448> being supplied.  
+ 
+Valid values: 
+• Will always be 1.  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+39 
+>448 PartyID Y String Will be set to the Margin Account ID for the account 
+corresponding to the information in this report.  
+15 Currency Y Currency The currency corresponding to the account sub-balance 
+specified in Quantity <53> 
+53 Quantity Y Qty Quantity of this account sub-balance, in the currency 
+specified in Currency <15> 
+8880 OZAccountCurrency Y Currency The Margin account deposit currency.  
+8881 OZAccountBalance Y Qty The total account balance, in the account deposit currency 
+specified in field OZAccountCurrency <8880>. 
+ 
+This represents the sum of all sub-balances in the account 
+after conversion to the OZAccountCurrency <8880>. 
+8882 OZMarginUtilizationPercentage Y Percentage The current account margin utilization percentage, 
+represented as a fraction (i.e. 0.5 represents 50% 
+utilization). 
+8883 OZUsedMargin Y Qty The amount of margin currently in use, specified in the 
+OZAccountCurrency <8880>. 
+8884 OZFreeMargin Y Qty The amount of margin still available for use, specified in the 
+OZAccountCurrency <8880>. 
+8885 OZUnrealizedProfitOrLoss Y Qty The current unrealized profit (if positive) or loss (if 
+negative) for the account, specified OZAccountCurrency 
+<8880>. 
+8886 OZEquity Y Qty The current equity available in the account, specified in the 
+OZAccountCurrency <8880>. 
+8889 OZAccountCredit Y Qty The amount of credit extended to the account, in the 
+OZAccountCurrency <8880>. 
+ 
+Addendum 1: Algorithmic Trading Strategies 
+The presence of OrdType <40> = Z (OZ Algo Order) in a New Order Single (35=D) indicates a request for 
+order execution via an algorithmic trading strategy. 
+Algorithmic trading strategies are complex execution mechanisms that are often proprietary to a 
+specific maker counterparty. Even when a particular strategy is supported by more than one maker, 
+each maker may execute that strategy in a different way or require different parameters.  
+The desired strategy must be set in OZStrategyIdentifier <27000>, and the version of the strategy to use 
+(which can affect the required and/or available parameters) must be specified in OZStrategyVersion 
+<27001>.  
+Following the recommended convention for transport of strategy parameters in the FIXatdl® standard, 
+The FIX 5.0SP2 EP284 StrategyParametersGrp component  is used to convey the name, data type, and 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+40 
+value of strategy parameters (see field NoStrategyParameters <957>, StrategyParameterName <958>, 
+StrategyParameterType <959>, and StrategyParameterValue <960>). 
+For detailed information on the availability of specific strategies and their parameters, please contact 
+your liquidity provider(s). For assistance with enabling Algorithmic Trade Strategies and executing them 
+via New Order Single (35=D), please contact oneZero Support. 

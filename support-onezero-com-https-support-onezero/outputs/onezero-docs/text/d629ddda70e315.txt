@@ -1,0 +1,42 @@
+# Use Case | Last Quote
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/QuoteFilters/InvertedFilters/UseCase_Last_Quote.htm
+
+Use Case | Last Quote
+
+When an Inverted quote is determined, the Hub can bring the quote back into a state where the top-of-book is no longer inverted. One option is to use Last Quote. Last Quote disables the quote with the oldest time stamp, helping remove quotes that become inverted.
+
+Example:To filter inverted quotes with a minimum spread check value of 0 using Last Quote behavior, configure the following settings:
+
+Combined Book
+
+Bid Maker ID Bid Time Bid Volume Bid Symbol Spread Layer Ask Ask Volume Ask Time Ask Maker ID
+
+BAML 14:45:51 750,000 0.75127 AUD/USD 1.0 0 0.75128 250,000 14:45:54 CITI
+
+MS 14:45:53 225,000 0.75126 AUD/USD 3.0 1 0.75129 450,000 12:45:51 BAML
+
+CITI 14:45:54 250,000 0.75125 AUD/USD 5.0 2 0.75130 300,000 12:45:52 MS
+
+Combined Book
+
+Bid Maker ID Bid Time Bid Volume Bid Symbol Spread Layer Ask Ask Volume Ask Time Ask Maker ID
+
+BAML 14:45:55 750,000 0.75131 AUD/USD -2.0 0 0.75129 250,000 14:45:56 CITI
+
+MS 14:45:55 225,000 0.75127 AUD/USD 9.0 1 0.75136 450,000 12:45:55 BAML
+
+CITI 14:45:56 250,000 0.75124 AUD/USD 14.0 2 0.75138 300,000 12:45:56 MS
+
+Combined Book
+
+Bid Maker ID Bid Time Bid Volume Bid Symbol Spread Layer Ask Ask Volume Ask Time Ask Maker ID
+
+MS 14:45:55 225,000 0.75127 AUD/USD 2.0 0 0.75129 250,000 14:45:56 CITI
+
+CITI 14:45:56 250,000 0.75124 AUD/USD 12.0 1 0.75136 450,000 12:45:55 BAML
+
+AUD/USD --- 2 0.75133 300,000 14:45:56 MS
+
+Explanation:
+
+BAML sends in a new quote: 0.75131 / 0.75136. This causes the top-of-book of the combined book quotes to become inverted to -2.0 and trigger the inversion filter. CITI has a Received Time of 14:55:56 and BAML has 14:45:55. BAML is the oldest Received Time so it is removed from the combined book. This results in a new top-of-book spread of 2.0 and is no longer inverted.

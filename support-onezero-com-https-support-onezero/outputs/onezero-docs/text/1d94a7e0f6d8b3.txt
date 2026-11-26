@@ -1,0 +1,248 @@
+# Volume Band Profiles
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Taker%20Related%20Settings/VolumeBandProfiles.htm
+
+Volume Band Profiles
+
+Using Volume Bands, you can configure custom layers of depth and spreads to create quotes at the volume weighted average price (VWAP), or using the Price-per-Size method. VWAP changes the way quotes are presented to Takers by consolidating them into a manageable number, and fixes a problem arising when securities trade at small volumes, where the depth of book becomes thousands of quotes deep. Price-per-size bands allow you to create bands for a certain volume; the Hub finds and uses the best quotes that completely fill each band.
+
+Note: Contact oneZero Support support@onezero.com to obtain a license for this service.
+
+You can create multiple Volume Band Profiles with different layer configurations for each. Begin by naming the profiles and setting a Maker and Provider for each.
+
+Setting Description
+
+Setting
+
+Description
+
+Name A unique name for the profile.
+
+Name
+
+A unique name for the profile.
+
+Consolidation Type The consolidation method to use to build the volume banded quotes. Options: VWAP: For each band, underlying quotes are accumulated starting from ToB until the band is filled. The final banded quote price is a Volume Weighted Average Price (VWAP) of the prices of those underlying quotes. Price-per-Size: For each band, the single best quote that completely fills the band is selected and used as the banded quote. Worst Price: For each band, quotes are identified starting from the ToB, and quote quantity is summed up until the band is filled. The price displayed for the band represents the worst price of the accumulated quotes.
+
+Consolidation Type
+
+The consolidation method to use to build the volume banded quotes.
+
+Options:
+
+VWAP: For each band, underlying quotes are accumulated starting from ToB until the band is filled. The final banded quote price is a Volume Weighted Average Price (VWAP) of the prices of those underlying quotes.
+
+Price-per-Size: For each band, the single best quote that completely fills the band is selected and used as the banded quote.
+
+Worst Price: For each band, quotes are identified starting from the ToB, and quote quantity is summed up until the band is filled. The price displayed for the band represents the worst price of the accumulated quotes.
+
+Notional Term CCY Band Notional Term CCY Band uses the value of a quote’s notional currency to aggregate quotes into Volume Bands. Volume aggregates as normal from top-of-book, but uses the term currency of the underlying quotes.
+
+Notional Term CCY Band uses the value of a quote’s notional currency to aggregate quotes into Volume Bands. Volume aggregates as normal from top-of-book, but uses the term currency of the underlying quotes.
+
+Maker To Set For Resulting Quotes A unique Maker Stream ID offering the consolidated quote. This can be used by Taker Adapters and other connections to identify quotes coming from this consolidated price channel.
+
+Maker To Set For Resulting Quotes
+
+A unique Maker Stream ID offering the consolidated quote. This can be used by Taker Adapters and other connections to identify quotes coming from this consolidated price channel.
+
+Price Scale Factor Price Scale Factor controls the upper and lower bounds of quotes that are selected to be consolidated. This is accomplished by rounding the quotes to nearest whole number based on the scale factor.
+
+Price Scale Factor
+
+Price Scale Factor controls the upper and lower bounds of quotes that are selected to be consolidated. This is accomplished by rounding the quotes to nearest whole number based on the scale factor.
+
+Provider To Set For Resulting Quotes Upstream provider name offering the consolidated quote. This can be used by Taker Adapters and other connections to identify quotes coming from this consolidated Taker Stream.
+
+Provider To Set For Resulting Quotes
+
+Upstream provider name offering the consolidated quote. This can be used by Taker Adapters and other connections to identify quotes coming from this consolidated Taker Stream.
+
+Instant Order Duration Only If enabled, profile accepts Market IOC orders only. Notes: This option is enabled default for VWAP. If VWAP is enabled, an error message is shown when saving. Leave this option unchecked for Price-Per-Size if all order types are to be accepted.
+
+Instant Order Duration Only
+
+If enabled, profile accepts Market IOC orders only.
+
+Notes:
+
+This option is enabled default for VWAP. If VWAP is enabled, an error message is shown when saving.
+
+Leave this option unchecked for Price-Per-Size if all order types are to be accepted.
+
+Allow Limit Orders for Wrap Consolidation Select if you’re using a VWAP volume band and want to place a limit order.
+
+Allow FOK Orders for Wrap Consolidation Select if you’re using a VWAP volume band and want to place an FOK order.
+
+Select if you’re using a VWAP volume band and want to place an FOK order.
+
+Allow VB Match Price Type Override If enabled, orders that match a quote with maximum spread applied, are filled by the taker at the price shown. Notes: When Volume Band Profile is attached to a Price Channel, the Market Order and Instant Price Reporting type for all orders will be changed to Volume Band Matched with All Spreads. This setting overrides the existing rules for price reporting.
+
+If enabled, orders that match a quote with maximum spread applied, are filled by the taker at the price shown.
+
+Notes:
+
+When Volume Band Profile is attached to a Price Channel, the Market Order and Instant Price Reporting type for all orders will be changed to Volume Band Matched with All Spreads.
+
+This setting overrides the existing rules for price reporting.
+
+Enable Fallback Order Volume Matching If enabled, change how orders are matched to quotes for a volume banded taker stream. A match will only occur if a taker quote has enough quantity to fill the entire requested quantity of an order. If a quote cannot be found, then the order is canceled or enqueued based on time-in-force. If disabled, the order will be allowed to fall back to a smaller band to fill the order. Note: This column is part of a licensed feature. Contact oneZero Support to obtain a license for this service.
+
+If enabled, change how orders are matched to quotes for a volume banded taker stream. A match will only occur if a taker quote has enough quantity to fill the entire requested quantity of an order. If a quote cannot be found, then the order is canceled or enqueued based on time-in-force.
+
+If disabled, the order will be allowed to fall back to a smaller band to fill the order.
+
+Note: This column is part of a licensed feature. Contact oneZero Support to obtain a license for this service.
+
+Enable Volume Band Matching Based on Taker Requested Price Determines how limit orders matching against volume band quotes are evaluated. If enabled, orders matching an extrapolated band are price matched in the Volume Band book. If disabled, orders matching an extrapolated volume band are not price matched in the Volume Band book. Instead, they can match against the underlying quotes used to build the volume band when those quotes satisfy the requested limit price. For extrapolated volume bands, this behavior is always applied regardless of the Symbol Setting configuration. Orders matching an extrapolated volume band are price matched in the Volume Band book, executed at the matched Volume Band price, and warehoused. Note: This column is part of a licensed feature. Contact oneZero Support to obtain a license for this service.
+
+Determines how limit orders matching against volume band quotes are evaluated.
+
+If enabled, orders matching an extrapolated band are price matched in the Volume Band book.
+
+If disabled, orders matching an extrapolated volume band are not price matched in the Volume Band book. Instead, they can match against the underlying quotes used to build the volume band when those quotes satisfy the requested limit price.
+
+For extrapolated volume bands, this behavior is always applied regardless of the Symbol Setting configuration. Orders matching an extrapolated volume band are price matched in the Volume Band book, executed at the matched Volume Band price, and warehoused.
+
+Note: This column is part of a licensed feature. Contact oneZero Support to obtain a license for this service.
+
+Each row in the table represents a Volume Band profile. For each profile, you may configure layers, for which the settings are outlined below. Quotes are modified and aggregated according to the configuration of these layers.
+
+Notes:
+
+Volume Band spreads are applied to the underlying quotes before the Min/Max spread for the Taker Stream is applied.
+
+Quotes are aggregated by volume starting from the top of the book (volume per price) for each layer.
+
+The final band price is a VWAP of the underlying quotes and their volume contribution to the layer.
+
+Viewing and Editing Row-Level Settings
+
+To view row-level settings, click the arrow on the left.
+
+To move a row, click  and drag and drop the row.
+
+To delete a row, double click .
+
+To duplicate a row, click .
+
+Layers
+
+Setting Description
+
+Setting
+
+Description
+
+Bid Spread Points Spread applied to the bid for the quotes that make up this volume band layer.
+
+Bid Spread Points
+
+Spread applied to the bid for the quotes that make up this volume band layer.
+
+Ask Spread Points Spread applied to the ask for the quotes that make up this volume band layer.
+
+Ask Spread Points
+
+Spread applied to the ask for the quotes that make up this volume band layer.
+
+Target Spread Points The spread applied to quotes that make up this volume band layer if the market spread is less than or equal to Target Spread Threshold Points. Note: Volume band target spread, unlike normal target spread, examines just this layer of the volume-banded book to compute a fixed offset spread that is applied to the entire underlying book for execution. This is a single, fixed price shift applied to the underlying book when executing orders against it, and does not provide protection against executing on depths of the book where the market spread might be extreme.
+
+The spread applied to quotes that make up this volume band layer if the market spread is less than or equal to Target Spread Threshold Points.
+
+Note: Volume band target spread, unlike normal target spread, examines just this layer of the volume-banded book to compute a fixed offset spread that is applied to the entire underlying book for execution. This is a single, fixed price shift applied to the underlying book when executing orders against it, and does not provide protection against executing on depths of the book where the market spread might be extreme.
+
+Target Spread Threshold Points Determines the market spread threshold at which the value in Target Spread Points should be applied to this layer of the volume banded quote book. If this band's price spread is less than or equal to the value entered here, then Target Spread Points is applied. If this band's price spread is greater than the value entered here, then Target Spread Points is not applied.
+
+Determines the market spread threshold at which the value in Target Spread Points should be applied to this layer of the volume banded quote book.
+
+If this band's price spread is less than or equal to the value entered here, then Target Spread Points is applied.
+
+If this band's price spread is greater than the value entered here, then Target Spread Points is not applied.
+
+Liquidity Stream Filter Type The liquidity stream type to use as a filter for aggregating incoming quotes for this layer. Options: None — All quotes are considered regardless of their Maker stream's liquidity type. Sweepable — Only quotes from Makers with a Sweepable liquidity stream type are considered. FullAmount — Only quotes from Makers with a Full Amount liquidity stream type are considered.
+
+The liquidity stream type to use as a filter for aggregating incoming quotes for this layer.
+
+Options:
+
+None — All quotes are considered regardless of their Maker stream's liquidity type.
+
+Sweepable — Only quotes from Makers with a Sweepable liquidity stream type are considered.
+
+FullAmount — Only quotes from Makers with a Full Amount liquidity stream type are considered.
+
+Volume Volume used to determine the underlying quotes to build this volume band layer.
+
+Volume
+
+Volume used to determine the underlying quotes to build this volume band layer.
+
+Allow Partial Volume If enabled, when any volume accumulates into this band, a quote for this layer is constructed and sent to Takers. If disabled, a quote for this band is only be constructed and sent to Takers if there is enough underlying volume to completely fill the band.
+
+Allow Partial Volume
+
+If enabled, when any volume accumulates into this band, a quote for this layer is constructed and sent to Takers.
+
+If disabled, a quote for this band is only be constructed and sent to Takers if there is enough underlying volume to completely fill the band.
+
+Overflow Layer
+
+Setting Description
+
+Overflow Layer Bid Spread Points Bid spread applied to the implicit final volume band layer, which captures all volume not used to build the explicitly configured layers. This field does not have a volume limit. Note: This setting can only used for bands using the VWAP Consolidation Type.
+
+Overflow Layer Bid Spread Points
+
+Bid spread applied to the implicit final volume band layer, which captures all volume not used to build the explicitly configured layers. This field does not have a volume limit.
+
+Note: This setting can only used for bands using the VWAP Consolidation Type.
+
+Overflow Layer Ask Spread Points Ask spread applied to the implicit final volume band layer, which captures all volume not used to build the explicitly configured layers. This field does not have a volume limit. Note: This setting can only used for bands using the VWAP Consolidation Type.
+
+Overflow Layer Ask Spread Points
+
+Ask spread applied to the implicit final volume band layer, which captures all volume not used to build the explicitly configured layers. This field does not have a volume limit.
+
+Note: This setting can only used for bands using the VWAP Consolidation Type.
+
+Target Spread Points The spread applied to quotes that make up the overflow layer if the market spread is less than or equal to Target Spread Threshold Points. Note: Volume band target spread, unlike normal target spread, examines just this layer of the volume-banded book to compute a fixed offset spread that is applied to the entire underlying book for execution. This is a single, fixed price shift applied to the underlying book when executing orders against it, and does not provide protection against executing on depths of the book where the market spread might be extreme.
+
+The spread applied to quotes that make up the overflow layer if the market spread is less than or equal to Target Spread Threshold Points.
+
+Target Spread Threshold Points.
+
+Note: Volume band target spread, unlike normal target spread, examines just this layer of the volume-banded book to compute a fixed offset spread that is applied to the entire underlying book for execution. This is a single, fixed price shift applied to the underlying book when executing orders against it, and does not provide protection against executing on depths of the book where the market spread might be extreme.
+
+Target Spread Threshold Points Determines the market spread threshold at which the value in Target Spread Points should be applied to the overflow layer. If this band's price spread is less than or equal to the value entered here, then Target Spread Points is applied. If this band's price spread is greater than the value entered here, then Target Spread Points is not applied.
+
+Determines the market spread threshold at which the value in Target Spread Points should be applied to the overflow layer.
+
+If this band's price spread is less than or equal to the value entered here, then Target Spread Points is applied.
+
+If this band's price spread is greater than the value entered here, then Target Spread Points is not applied.
+
+Liquidity Stream Type The liquidity stream type to use as a filter for aggregating incoming quotes for the overflow layer. Options: None — All quotes are considered regardless of their Maker stream's liquidity type. Sweepable — Only quotes from Makers with a Sweepable liquidity stream type are considered. FullAmount — Only quotes from Makers with a Full Amount liquidity stream type are considered.
+
+The liquidity stream type to use as a filter for aggregating incoming quotes for the overflow layer.
+
+Options:
+
+None — All quotes are considered regardless of their Maker stream's liquidity type.
+
+Sweepable — Only quotes from Makers with a Sweepable liquidity stream type are considered.
+
+FullAmount — Only quotes from Makers with a Full Amount liquidity stream type are considered.
+
+Overflow Layer Enabled If enabled, enables overflow layer, which captures all of the remaining volume from the quote book to build the final volume band. If disabled, does not allow overflow layer to be built. Notes: Overflow layers do not have a volume limit. This setting can only be enabled when using the VWAP Consolidation Type.
+
+Overflow Layer Enabled
+
+If enabled, enables overflow layer, which captures all of the remaining volume from the quote book to build the final volume band.
+
+If disabled, does not allow overflow layer to be built.
+
+Notes:
+
+Overflow layers do not have a volume limit.
+
+This setting can only be enabled when using the VWAP Consolidation Type.

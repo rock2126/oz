@@ -1,0 +1,74 @@
+# Use Case | Time in Force
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/OrderClassifierMappings/UseCase_TimeInForce.htm
+
+Use Case | Time in Force
+
+To better understand how Order Classifier Mappings work in the Hub, let’s examine a common business case: A client requires a specific Time In Force (TIF) execution method for one symbol for a specific Maker.
+
+Example: You want to define the output behavior for a client who trades XAU/USD with the Maker Citi. The client does not want any partial fills on his orders. The settings are assigned as follows:
+
+Order Classification Settings Execution Method Settings
+
+Order Classification Settings
+
+Execution Method Settings
+
+Taker Connection ID Taker 1 Classification ID Taker1Gold
+
+Taker Connection ID
+
+Taker 1
+
+Classification ID
+
+Taker1Gold
+
+Taker Login * Requested Execution Method Market
+
+Taker Login
+
+*
+
+Requested Execution Method
+
+Market
+
+Taker Group * Quote Provider Citi
+
+Taker Group
+
+*
+
+Quote Provider
+
+Citi
+
+Maker Symbol XAUUSD Price Type MatchedPrice
+
+Maker Symbol
+
+XAUUSD
+
+Price Type
+
+MatchedPrice
+
+Classification ID Taker1Gold Limit Slippage Point Data 0
+
+Classification ID
+
+Taker1Gold
+
+Limit Slippage Point Data
+
+0
+
+Output Execution Method & TIF Limit_FOK
+
+Output Execution Method & TIF
+
+Limit_FOK
+
+Explanation: When a trade request from your client comes into the Hub, it’s matched against the Order Classification Settings and then against the output settings, like Execution Method.
+
+When there is a match, the output method is translated to the values in your settings, in this case: TIF = Limit_FOK.

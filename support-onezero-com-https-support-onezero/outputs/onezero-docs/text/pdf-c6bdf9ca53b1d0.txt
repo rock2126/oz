@@ -1,0 +1,535 @@
+Swaps
+Feature Booklet
+ 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+SwapsFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2024 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Swaps 1
+Legal Information 2
+Table of Contents 3
+Swaps 4
+Use Case | Even Swaps 5
+Use Case | Uneven Swaps (Spot-Fwds) 9
+Use Case | Uneven Swaps (Fwd-Fwd) 13
+Use Case | Swaps - Tenor Range Lookup 17
+
+SwapsFeatureBooklet
+Swaps
+In the Hub, Swaps are multi-leg instruments (FX swaps) and Non-Delieverable swaps (NDFs). 
+Both follow RFQ stream rules and must be configured as such.
+Notes:
+ l Swaps are available as an add-on to the Hub in versions 10.2.0 and later. l Swaps  are currently only available with the Hub's RFQ workflow. l Swaps are a licensed feature. They must be purchased as an individual utility or add-on 
+service.
+Contact oneZero Support to obtain a license for this service.
+-4-
+
+SwapsFeatureBooklet
+Use Case | Even Swaps
+Even swaps are swaps where the quantity of both legs is equal. 
+To understand how even swaps work, let's take a look at two different business cases.
+Use Case 1: Even swap from spot (apply points markup only)
+The table below shows how the Hub looks up the correct Notional Range for the near leg and far 
+leg and then shows how each of the markups are applied to get the correct price.
+Spot Notional Range Profile
+Spot Markup 0.00004
+Forward Notional Range Profile 
+Points Markup 3M 0.00002
+Points Markup 6M 0.00006
+Points Markup TN 0.00001
+Spot Rate from Maker   
+Bid Spot Rate 1.24070Ask Spot Rate 1.24074
+Forward Points from Maker   
+Bid 3M Points 0.000121Ask 3M Points 0.000129
+Bid 6M Points 0.000328Ask 6M Points 0.000342
+Bid TN Points 0.00003Ask TN Points 0.000036
+Leg Notional
+1 1,000,000
+2 1,000,000
+-5-
+
+SwapsFeatureBooklet
+The following example is based on the Spot Rate + points.
+Note: Spot Rate in points is traded on in the All-In rate.
+Tenor Raw Bid 
+Spot
+Raw Bid 
+Points
+Raw Bid 
+All-In
+Raw Ask 
+Spot
+Raw Ask 
+Points
+Raw Ask 
+All-In
+Raw Leg 
+Spread
+Spot 1.24072 0 1.240721.24072 0 1.24072 0
+6M 1.240720.000328 1.2410481.240720.000342 1.2410620.000014
+In this example, markup is applied to the far leg based on the tenor (6M) and the Bid/Ask points. 
+Note: Because this is an even swap, markup is not applied to the Spot leg.
+Tenor Taker 
+Bid Spot
+Taker Bid 
+Points
+Taker Bid
+All-In
+Taker 
+Ask 
+Spot
+Taker Ask 
+Points
+Taker Ask
+ All-In
+Taker Leg 
+Spread
+Spot 1.24072 0 1.240721.24072 0 1.24072 0
+6M 1.240720.000268 1.2409881.240720.000402 1.2411220.000134
+ Taker Swap 
+Bid
+Taker Swap
+ Ask  
+Taker Buys 1.24072 1.24072Taker Sells
+Taker Sells 1.240988 1.241122Taker Buys
+Net Taker Bid Points 0.000268 0.000402Net Taker Ask Points
+Explanation
+In the example of an even swap with a Spot Leg where the Forward Notional Amount equals the 
+notional amount of far leg: 
+ l there is no spot markup on the near leg,
+ l Forward markup is applied to the far leg from the Forward Range Profile using far leg tenor 
+and the Forward Notional amount, and
+ l markup is applied to Forward points and is reflected in All-In rate.
+-6-
+
+SwapsFeatureBooklet
+Use Case 2: Forward-forward swap where far leg is greater than 
+spot (apply far leg points markup only)
+The table below shows how the Hub looks up the correct Notional Range for the near leg and far 
+leg and then shows how each of the markups are applied to get the correct price for each tenor.
+Spot Notional Range Profile
+Spot Markup 0.00004
+Forward Notional Range Profile 
+Points Markup 3M 0.00002
+Points Markup 6M 0.00006
+Points Markup TN 0.00001
+Spot Rate from Maker   
+Bid Spot Rate 1.24070Ask Spot Rate 1.24074
+Forward Points From Maker   
+Bid 3M Points 0.000121Ask 3M Points 0.000129
+Bid 6M Points 0.000328Ask 6M Points 0.000342
+Bid TN Points 0.00003Ask TN Points 0.000036
+Leg Tenor Notional
+1 3M 1,000,000
+2 6M 1,000,000
+-7-
+
+SwapsFeatureBooklet
+Note:  The near leg of a Forward-Forward Swap does not have to be the Spot date. It can be any 
+date in the future as long as it's before the far date.
+Tenor Raw Bid 
+Spot
+Raw Bid 
+Points
+Raw Bid 
+All-In
+Raw Ask 
+Spot
+Raw Ask 
+Points
+Raw Ask 
+All-In
+Raw Leg 
+Spread
+3M 1.240720.000125 1.2408451.240720.000125 1.2408450.000008
+6M 1.240720.000328 1.2410481.240720.000342 1.2410620.000014
+Markup is not applied to the near leg (3M). Markup is applied to the far leg (6M) to bid / ask for-
+ward points and the All-In rate is calculated as Spot + points.
+Tenor Taker 
+Bid Spot
+Taker Bid 
+Points
+Taker Bid
+All-In
+Taker 
+Ask
+ Spot
+Taker Ask 
+Points
+Taker Ask
+ All-In
+Taker Leg 
+Spread
+3M 1.240720.000125 1.2408451.240720.000125 1.2408450.000008
+6M 1.240720.000268 1.2409881.240720.000402 1.2411220.000134
+ Taker Swap 
+Bid
+Taker Swap
+ Ask  
+Taker Buys 1.240845 1.240845Taker Sells
+Taker Sells 1.240988 1.241122Taker Buys
+Net Taker Bid Points 0.000143 0.000277Net Taker Ask Points
+Explanation
+In this example, where the Forward Notional amount equals the notional amount of far leg:
+ l there is no forward markup on the near leg,
+ l forward markup is applied on the Far leg from the Forward Range Profile using far leg tenor 
+and the Forward Notional amount, and
+ l markup is applied to forward points and is reflected in All-In rate.
+-8-
+
+SwapsFeatureBooklet
+Use Case | Uneven Swaps (Spot-Fwds)
+Uneven swaps are swaps where the amounts on each leg are not the same.
+To understand how uneven swaps work, a buy swap is where you buy the far leg and sell the 
+near leg. A sell swap is the opposite. You sell the far leg buy the near leg. Depending on the 
+amount of each leg, pricing can be impacted.
+Notes: 
+ l Uneven swap with near leg at Spot and far leg greater than Spot, use Spot and Forward 
+Notional Range Profile.
+ l When Spot position is long, the bid/ask rates will be flipped. On the near leg, markup is 
+added to the bid and subtracted from the ask. On the far leg, both Spot and Forward 
+markup are added to the ask and subtracted from bid.
+ l When Spot position is short, the bid/ask rates remain unchanged. On the near leg, markup 
+is subtract from the bid and added to ask. On the far leg, Spot markup is subtracted from 
+the ask and the Forward markup is added to the ask points. For the bid, Spot markup is 
+added to the bid and the Forward Points are subtracted from the bid.
+Let's take a look at the two different business cases.
+Use Case 1: Uneven swap - far leg notional is greater than the 
+near leg notional with spot
+The example below explains how the Hub looks up the correct Notional Range for the near leg 
+and far leg and then shows how the markups are applied to determine the correct price.
+Note: Depending on the leg and tenor combination, the correct price may vary based on the 
+markups applied, may vary.
+Spot Notional Range Profile
+Spot Markup 0.00004
+Forward Notional Range from Maker
+Points Markup 3M 0.00002
+Points Markup 6M 0.00006
+Points Markup TN 0.000005
+-9-
+
+SwapsFeatureBooklet
+Spot Rate from Maker   
+Bid Spot Rate 1.2407Ask Spot Rate 1.24074
+Forward Points from Maker   
+Bid 3M Points 0.000121Ask 3M Points 0.000129
+Bid 6M Points 0.000328Ask 6M Points 0.000342
+Bid TN Points 0.00003Ask TN Points 0.000036
+Leg Tenor Notional
+1 3M 1,000,000
+2 6M 2,000,000
+The following example is based on an uneven swap where the near leg amount is greater than 
+the far leg amount.
+Tenor Raw Bid 
+Spot
+Raw Bid 
+Points
+Raw Bid 
+All-In
+Raw Ask 
+Spot
+Raw Ask 
+Points
+Raw Ask 
+All-In
+Raw Leg 
+Spread
+Spot 1.240740.000129 1.240869 1.24070.000121 1.240821-0.000048
+6M 1.24070.000328 1.2410281.240740.000342 1.2410820.000054
+In this case where far leg notional is greater than near leg notional, the bid/ask spot rates are 
+flipped. 
+ l On the near leg, markup is added to the bid and subtracted from the ask. 
+ l On the far leg, both Spot and Forward markup are added to the ask and subtracted from 
+bid.
+Tenor Taker 
+Bid Spot
+Taker Bid 
+Points
+Taker Bid
+All-In
+Taker 
+Ask
+ Spot
+Taker Ask 
+Points
+Taker Ask
+ All-In
+Taker Leg 
+Spread
+Spot 1.240760.000129 1.2408891.240680.000121 1.240801-0.000008
+6M 1.240680.000268 1.2409481.240760.000402 1.2411620.000134
+-10-
+
+SwapsFeatureBooklet
+ Taker Swap 
+Bid
+Taker Swap
+ Ask  
+Taker Buys 1.240801 1.240889Taker Sells
+Taker Sells 1.240948 1.241162Taker Buys
+Net Taker Bid Points 0.000147 0.000273Net Taker Ask Points
+Use Case 2: Uneven swap - far leg notional is less than near leg 
+notional with spot
+The example below explains how the Hub looks up the correct Notional Range for the near leg 
+and far leg and then shows how the markups are applied to determine the correct price.
+Spot Notional Range Profile
+Spot Markup 0.00004
+Forward Notional Range from Maker
+Points Markup 3M 0.00002
+Points Markup 6M 0.00006
+Points Markup TN 0.000005
+Spot Rate from Maker   
+Bid Spot Rate 1.24070Ask Spot Rate 1.24074
+Forward Points from Maker   
+Bid 3M Points 0.000121Ask 3M Points 0.000129
+Bid 6M Points 0.000328Ask 6M Points 0.000342
+Bid TN Points 0.00003Ask TN Points 0.000036
+-11-
+
+SwapsFeatureBooklet
+Leg Tenor Notional
+1 Spot 2,000,000
+2 6M 1,000,000
+Tenor Raw Bid 
+Spot
+Raw Bid 
+Points
+Raw Bid 
+All-In
+Raw Ask 
+Spot
+Raw Ask 
+Points
+Raw Ask 
+All-In
+Raw Leg 
+Spread
+Spot 1.2407 0 1.2407 1.24074 0 1.24074 0.00004
+6M 1.240740.000328 1.241068 1.24070.000342 1.241042-0.000026
+In this case where far leg notional is less  than near leg notional, the bid/ask spot rates are not 
+flipped. 
+ l On the near leg, markup is subtracted from the bid and added to the ask. 
+ l On the far leg, Spot markup is subtracted from the ask and the Forward markup is added to 
+the ask points. 
+ l For the bid, Spot markup is added to the bid and the Forward points are subtracted from 
+the bid.
+Tenor Taker 
+Bid Spot
+Taker Bid 
+Points
+Taker Bid
+All-In
+Taker 
+Ask
+ Spot
+Taker Ask 
+Points
+Taker Ask
+ All-In
+Taker Leg 
+Spread
+Spot 1.24066 0 1.240661.24078 0 1.24078 0.00012
+6M 1.240780.000268 1.2410481.240660.000402 1.2410620.0000140
+ Taker Swap 
+Bid
+Taker Swap
+ Ask  
+Taker Buys 1.24078 1.24066Taker Sells
+Taker Sells 1.241048 1.241062Taker Buys
+Net Taker Bid Points 0.000268 0.000402Net Taker Ask Points
+-12-
+
+SwapsFeatureBooklet
+Use Case | Uneven Swaps (Fwd-Fwd)
+ 
+Uneven swaps are swaps where the amounts on each leg are not the same.
+To understand how uneven swaps work, a buy swap is where you buy the far leg and sell the 
+near leg. A sell swap is the opposite. You sell the far leg buy the near leg. Depending on the 
+amount of each leg, pricing can be impacted.
+Notes: 
+Uneven swap with near leg at Spot and far leg greater than Spot, use Spot and Forward Notional 
+Range Profile.
+Let's take a look at the two different business cases.
+Use Case 1: Uneven swap - near leg date is greater than spot 
+and far leg notional is greater than near leg (long position)
+The example below explains how the Hub looks up the correct Notional Range for the near leg 
+and far leg and then shows how the markups are applied to determine the correct price.
+Note: Depending on the leg and tenor combination, the correct price may vary based on the 
+markups applied, may vary.
+Spot Notional Range Profile  
+Spot Markup 0.00004
+Forward Notional Range from Maker  
+Points Markup 3M 0.00002
+Points Markup 6M 0.00006
+Points Markup TN 0.000005
+Spot Rate from Maker   
+Bid Spot Rate 1.2407Ask Spot Rate 1.24074
+-13-
+
+SwapsFeatureBooklet
+Forward Points from Maker   
+Bid 3M Points 0.000121Ask 3M Points 0.000129
+Bid 6M Points 0.000328Ask 6M Points 0.000342
+Bid TN Points 0.00003Ask TN Points 0.000036
+Leg Tenor Notional
+1 3M 1,000,000
+2 6M 2,000,000
+In this case, where far leg notional is greater than near leg, the bid/ask rates are flipped.
+ l On the near leg, Spot markup is added to the bid and subtracted from the ask. 
+ l On the far leg, both Spot and Forward markup are added to the ask and subtracted from 
+bid.
+Tenor Raw Bid 
+Spot
+Raw Bid 
+Points
+Raw Bid 
+All-In
+Raw Ask 
+Spot
+Raw Ask 
+Points
+Raw Ask 
+All-In
+Raw Leg 
+Spread
+3M 1.240740.000129 1.240869 1.2407 0.000121 1.240821-0.000048
+6M 1.2407 0.000328 1.2410281.240740.000342 1.2410820.000054
+Tenor Taker 
+Bid Spot
+Taker Bid 
+Points
+Taker Bid
+All-In
+Taker 
+Ask
+ Spot
+Taker Ask 
+Points
+Taker Ask
+ All-In
+Taker Leg 
+Spread
+3M 1.240760.000129 1.2408891.240680.000121 1.240801-0.000088
+6M 1.240680.000268 1.2409481.240760.000402 1.2411620.000214
+-14-
+
+SwapsFeatureBooklet
+ Taker Swap 
+Bid
+Taker Swap
+ Ask  
+Taker Buys 1.240801 1.240889Taker Sells
+Taker Sells 1.240948 1.241162Taker Buys
+Net Taker Bid Points 0.000147 0.000273Net Taker Ask Points
+Use Case 2: Uneven swap - near leg date is greater than 
+spot and near leg is greater than far leg notional (short position)
+The example below explains how the Hub looks up the correct Notional Range for the near leg 
+and far leg and then shows how the markups are applied to determine the correct price.
+Spot Notional Range Profile  
+Spot Markup 0.00007
+Forward Notional Range from Maker
+Points Markup 3M 0.00002
+Points Markup 6M 0.00006
+Points Markup TN 0.000005
+Spot Rate from Maker   
+Bid Spot Rate 1.24070Ask Spot Rate 1.24074
+Forward Points from Maker   
+Bid 3M Points 0.000121Ask 3M Points 0.000129
+Bid 6M Points 0.000328Ask 6M Points 0.000342
+Bid TN Points 0.00003Ask TN Points 0.000036
+-15-
+
+SwapsFeatureBooklet
+Leg Tenor Notional
+1 3M 2,000,000
+2 6M 1,000,000
+The following example is based on an uneven swap where the near leg notional is greater than 
+the far leg notional.
+Tenor Raw Bid 
+Spot
+Raw Bid 
+Points
+Raw Bid 
+All-In
+Raw Ask 
+Spot
+Raw Ask 
+Points
+Raw Ask 
+All-In
+Raw Leg 
+Spread
+3M 1.2407 0.000121 1.2408211.240740.000129 1.240869 0.00004
+6M 1.240740.000328 1.241068 1.2407 0.000342 1.241042-0.000026
+In this case, where far leg notional is less  than near leg notional, the bid/ask spot rates are not 
+flipped.
+ l On the near leg, markup is subtracted from the bid and added to the ask and forward 
+markup is added to the ask and subtracted from the bid.
+ l On the far leg, Spot markup is added to the bid and subtracted from  the ask.
+Tenor Taker 
+Bid Spot
+Taker Bid 
+Points
+Taker Bid
+All-In
+Taker 
+Ask
+ Spot
+Taker Ask 
+Points
+Taker Ask
+ All-In
+Taker Leg 
+Spread
+3M 1.240660.000101 1.2407611.240780.000149 1.240929 0.00012
+6M 1.240780.000328 1.2411081.240660.000342 1.2410020.0000140
+ Taker Swap 
+Bid
+Taker Swap
+ Ask  
+Taker Buys 1.240929 1.240761Taker Sells
+Taker Sells 1.241108 1.241002Taker Buys
+Net Taker Bid Points 0.000179 0.000241Net Taker Ask Points
+-16-
+
+SwapsFeatureBooklet
+Use Case | Swaps - Tenor Range Lookup 
+A Tenor range lookup is based on the significant leg, or the leg farthest from the Spot date. If a 
+Tenor Range Lookup is a short dated swap, when the far leg is less than or equal to the Spot 
+date, then the Tenor Range Lookup is based on the near leg. 
+Example: Price Channel Rules with tenor values
+ l #1 Minimum Tenor = Today, Maximum Tenor = Spots
+Three Swap Deals
+Near Leg: Today / Far Leg: Spot
+ l Short Dated use Near Leg → Matches Rule #1
+Near Leg: Spot  / Far Leg: 6M
+ l Normal Dates use Far Leg → Matches Rule #3
+Near Leg: 1W / Far Leg 1M
+ l Normal Dates use Far Leg → Matches Rule #2
+-17-

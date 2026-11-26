@@ -1,0 +1,94 @@
+# Prime Broker Controls
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/Prime_Broker_Controls.htm
+
+Prime Broker Controls
+
+Prime Broker Controls allow you to use Order Classification Settings to override FIX tags for orders that match a particular Order Classification rule set.
+
+These settings contain an ordered list of rules which define a set of order characteristics. A Classification ID for each rule set is assigned to every order that matches the rule set. The Classification IDs that you assign to trades here can be used later on this page to apply Tag Group Settings and overrides. These settings are applied prior to further sorting and trade routing determined in the Symbol Settings.
+
+Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.
+
+Setting Description
+
+Taker Connection ID Taker identifier selected from the dropdown. Examples: regex[<expr>] * <value>
+
+Taker identifier selected from the dropdown.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Login The Login of the end user to which the rule applies Examples: regex[<expr>] * <value>
+
+The Login of the end user to which the rule applies
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Group The Taker group to which the rule applies. Examples: regex[<expr>] * <value>
+
+The Taker group to which the rule applies.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Core Symbol The Core Symbol to which the rule applies.Examples:regex[<expr>]*<value>
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Classification ID Identifier used to apply Tag Group Settings and Prime Broker Overrides below to the trades that match this rule.
+
+Default
+
+Classification ID Anything that does not match a specific rule uses this configuration.
+
+Use these settings to define which tags should be used in overrides and the corresponding values for those tags.
+
+Setting Description
+
+Name The name given to the configured tag override.
+
+Tag Values The tag and value combination to be used in the override. This is a model that has two values that can be configured: Tag and Value. Guideline: A tag must have an associated value and vice versa. One cannot be defined without the other.
+
+The tag and value combination to be used in the override. This is a model that has two values that can be configured: Tag and Value.
+
+Guideline: A tag must have an associated value and vice versa. One cannot be defined without the other.
+
+Tag The target tag in a NewOrderSingle that is to be overridden.
+
+Value The value associated with the tag. This value is used in the NewOrderSingle.
+
+This setting defines how the override is applied. Based on the matching Classification ID, Maker Stream ID, and provider, the overrides in the tag group settings are applied to the NewOrderSingle.
+
+Setting Description
+
+Classification ID The Classification ID to which the following override rule set applies.
+
+The Classification ID to which the following override rule set applies.
+
+Maker Stream ID The Maker to which the override should be applied.
+
+Provider Specified in Quote Determines which provider the override should be applied to.
+
+Group Tag Set The Group Tag Set to which this override applies. Multiple group tag sets can be applied to each override rule.

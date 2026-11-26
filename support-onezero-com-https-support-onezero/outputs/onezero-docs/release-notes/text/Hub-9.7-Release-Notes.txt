@@ -1,0 +1,238 @@
+Hub 9.7 Release Notes
+November 2022
+Release Summary
+
+The oneZero Hub 9.7 release is one of our larger releases with several new options, updates and upgrades to provide you with a better user experience on the Hub. Brand-new User Permissions Settings give you better control over Hub access, along with new Hub Location Settings for continuity of business and much more!
+Release Details
+
+
+ALL-NEW | User Permissions
+
+Permissions for the Hub have gotten a complete overhaul. Moved from the Admin sidebar to a new User Permissions Settings page, you now have better control over the functionality that users and groups have access to in the Hub.
+
+User Permissions Settings
+
+Download your copy of the new oneZero Permissions User Guide for more information on the new settings.
+
+NEW | Hub COB
+
+Hub Continuity of Business (COB) allows for primary and secondary Hub locations in order to minimize downtime on your trading activities. Primary and Secondary Hub designations are displayed in read-only fields in the HubApp settings. A number of related settings can be assigned to either your primary or secondary Hub. Tabs in the settings allow you to configure the settings and make changes as needed based on your business needs during a failover event.
+
+Limited settings for primary and secondary Hubs are available as follows:
+
+Maker Adapters
+Taker Adapters
+Symbol Settings
+Scheduled Settings
+Order Routing Settings
+
+GO TO: HubApp >> Hub Data Output Settings >> Output Location
+Note: Your primary Hub is shown as the default in the settings.
+Contact Support for more information on Hub Location settings.
+
+NEW | Rate Limits
+New Rate Limits have been added which allow you to configure limits on the number of quote updates being sent to a Taker over a given time period. You can configure limits by symbol and by session (i.e. Taker Connection ID). Rate Limits are replacing Rate Throttling in previous versions of the Hub, which provide better control over the quantity of updates being pushed through to Takers.
+GO TO: Settings >> Symbol Settings >> Taker Related Settings >> Rate Limit Per Symbol Settings / Rate Limit Per Session Settings
+
+ENHANCED | Instruments
+A number of enhancements have been made to the Instrument Definitions in the settings. Forward contracts are now supported. Combine the Outright type with either a non-spot tenor or a specific settlement date to configure the Forward contract in your Instruments table. In addition two new columns have been added:
+
+Contract ID: Identify the contract as needed.
+Settlement Type: Select the settlement type based on the instrument you have configured in the table. For example, Futures require a settlement type of either physical or cash. Other instruments do not require a settlement type like Perpetual Futures.
+
+GO TO: Settings >> Instruments Settings
+
+Download your copy of the oneZero Instruments User Guide for more information on the enhancements.
+
+ENHANCED | Order Routing
+
+The Order Routing settings page has been reorganized to free up space for better visibility of the tables and fields. In addition, the reorganization provides you with a better overall workflow when configuring your settings.
+
+GO TO: Settings >> Order Routing
+
+ENHANCED | Portfolio Tile Currency Tab
+
+The Portfolio tile’s Currency view now includes a Hedge to Execute column. This column displays the notional amount of the hedge trade that will flatten the position.
+
+Note: This is a licensed feature. Contact oneZero support for more information.
+
+GO TO: Risk Management dashboard >> Portfolio >> Currency
+
+ENHANCEMENTS | Credit Hub
+
+In this release are two enhancements to the Credit Hub for both visibility into trades that are not filled in a timely manner and the ability to edit the Credit Entity on trades that have closed.
+
+A new setting has been added to the Credit Entity Credit Limits section. The Pre Deal Risk Check Timeout field allows you to enter a time for when an FOK or IOC trade must be followed by a fill or cancel. If the time expires and there is no fill or cancel, an alert is generated giving you the opportunity to make adjustments.
+GO TO: Settings >> Credit Limits >> Credit Entity Credit Limits
+An new Credit Entity column and corresponding Edit button have been added to the Order Blotter. Clicking Edit allows you to change the Credit Entity on an order that is now closed (filled or partially filled).
+
+GO TO: Add Tile >> Risk >> Order Log
+
+Download your copies of the following guides for more information:
+
++ oneZero Credit Hub User Guide
+
++ oneZero Credit Entities User Guide
+
+NEW | Standardization for Currency Pricing
+
+A new Currency Display Settings table enables you to configure precision points for display in the Hub User Interface. This ensures that wherever the indicated base and term currencies appear in the Hub, the pricing is standardized throughout for consistency and a better overall user experience.
+
+GO TO: Settings >> Symbol Settings >> Currency Display Settings
+
+ENHANCED | New Order
+
+The Trade Montage continues to be enhanced with each new release. In
+
+The New Order pop-out has been reorganized for a more recognizable flow of information when placing an order. Additionally, the Market order type has been added for more flexibility in the types of orders you can place using the New Order ticket.
+
+Download your copy of the new oneZero Trade Dashboard User Guide for more information on the Trade Montages and Dashboard.
+
+UPDATED | REST API
+The REST API for version 1.18 has been updated with the following changes:
+
+Endpoint	Notes
+GET /core-symbol	Renamed the assetType into assetClass and added subAssetClass for Instrument
+GET /pending-risk-checks	New
+POST /pending-risk-cheks/{id}/action/finalize	New
+PATCH /pricing-algo-settings	New
+GET /pricing-algo-settings	New
+
+
+UPDATED | Miscellaneous
+
+The Hub has been upgraded to Postgresql 14 which supports several improvements.
+A new option to Import CSV for changes only has been added to the Symbols table in the Symbol Settings. This ensures that your
+entire symbol file is not overwritten, but simply added to with your new entries.
+
+Pass-through Takers now support Quote ID (FIX tag 117) on new limit orders.
+
+FIXED | Miscellaneous
+
+The Hub now performs a Quote ID lookup for all passthrough order types.
+Fixed an issue that caused FIX tag 117 not to be included on outgoing pass-through orders of type Previously Quoted.
+An issue has been fixed that caused some filled order statuses to incorrectly display as “canceled” in the Risk Management Order Log.
+Fixed an issue that caused a warehoused best-price-for-volume order to execute against a quote that has insufficient volume.
+Fixed an isolated issue preventing some Margin users from trading via the Hub user interface.
+Fixed an isolated issue causing the Trade Dashboard not to show symbols for On Behalf Of Takers assigned to a Margin account.
+Fixed an isolated issue causing the OZFIX Adjustment Trade Capture Adapter to incorrectly filter for core symbol and symbol group path.
+Fixed an isolated issue causing the Hub to count unfilled orders as positions in P&L calculations for Margin accounts.
+Fixed an isolated issue that caused a Post Trade Reporter not to send one side of a trade when two separate sides were expected.
+Fixed an issue causing a quote subscription error for the State Street Maker adapter.
+Support added for FIX tag 110 (minimum quote quantity) in the Lume FX Maker adapter.
+Fixed an issue that caused the Lume FX Maker adapter to disconnect after a sequence number reset.
+
+New and Updated Documents
+Download your copies of our latest documentation from the oneZero Client Portal.
+
+oneZero Credit Taker Montage QRC
+oneZero Margin Taker Trade Montage QRC
+oneZero Risk Taker Montage QRC
+oneZero Credit Hub User Guide
+oneZero Hub Exposure Calculations QRG
+oneZero Instruments User Guide
+oneZero Hub Permissions User Guide
+oneZero Credit Entities User Guide
+
+
+
+9.7.1 Release | December 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+IMPROVED | Several updates were made to improve the efficiency and handling of pass-through Previously Quoted orders.
+IMPROVED | Improved handling of incoming Stop Limit orders to prevent unexpected behavior caused by missing required parameters.
+UPDATED | User Permission Settings for Groups now show related portfolios for specific Broker entities.
+FIXED | Fixed an issue with the Hub cancelling orders from Takers with the same entity as a disconnected Taker.
+FIXED | Fixed an isolated issue that caused the Quote Volume button to be disabled on the Risk Montage when switching from a symbol that has a “Notional Max” limit less than the maximum quote volume back to a symbol that does not have this limit.
+FIXED | Fixed an isolated issue causing Pass-through Takers from sending orders with tag 117.
+FIXED | Fixed an issue that caused the Quanthouse Maker adapter from properly updating trading symbols.
+FIXED | An issue has been fixed that caused the Margin montage to fail to load when importing a dashboard configuration.
+
+9.7.2 Release | January 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue with HKEX Trading Status that caused Continuous Trading to be marked as undefined.
+FIXED | Fixed an issue that could cause delays in reporting trades to Traiana under certain conditions.
+FIXED | An isolated issue has been fixed that caused Margin Dashboard export to omit dashboard properties required for a successful import.
+FIXED | Fixed an isolated issue with Systematic Hedge buckets that caused the Hub to crash during a 9.1 to
+9.5 upgrade.
+UPDATED | The oneZero OmniGateway has been upgraded to MT5 API version 3550.
+
+9.7.3 Release | February 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+9.7.4 Release | February 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+9.7.5 Release | February 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+9.7.6 Release | March 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue in the MT4 Gen1 Trade Capture Plugin that could prevent netting of positions if a configured account had been removed from the MT4 server.
+FIXED | Fixed an issue with Risk Stream Configuration that caused the portfolio setting from showing a specific broker when the Broker entity was set to a wildcard.
+FIXED | Fixed an isolated issue with Previously Quoted orders sending the incorrect price and Quote ID for Passthrough orders.
+FIXED | Fixed an isolated issue with passthrough orders that could cause persistent partial quotes to be added to the maker book.
+
+9.7.7 Release | March 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue in the Hub that caused the ASX Symbol to show as indicative.
+FIXED | Fixed an issue causing the Hub to crash after upgrading when Symbols use lowercase denominations.
+UPDATED | The REST API for version 1.17 has been updated. The REST API documentation can be accessed from the Client Portal.
+
+9.7.8 Release | March 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed a stability issue in the Quanthouse Maker Adapter that caused the Hub to crash.
+FIXED | Fixed an issue in the MT4 Omni Plugin that prevented partially filled orders with fractional remainders from being booked correctly to the Cancel With Remainder Risk Account when Take Risk On Cancel With Remainder was enabled.
+FIXED | Fixed an isolated issue with queued emails causing delayed shutdown of the Hub under certain conditions.
+
+9.7.9 Release | March 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+IMPROVED | Reduced time required to save-and-apply of settings for complex configurations.
+FIXED | Fixed an isolated issue with the Credit Taker Montage that caused trades to be rejected when Limit Level Controls were enabled.
+
+9.7.10 Release | March 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+IMPROVED | The Hub has been updated to now log details on which Volume Band is selected for an order or trade.
+UPDATED | The CBOE FX Maker adapter has been updated to now include Market and Limit Day orders.
+UPDATED | User Permissions Settings for NDF Term Structure View have been relabeled OUT-NDFs.
+
+9.7.11 Release | April 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+9.7.12 Release | April 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | A new Max Price Layers Per Symbol setting has been added to WebUISettings that limits the number of layers in a book.
+
+9.7.13 Release | April 2023
+
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+
+UPDATED | Updates have been made to the Maker Quote Tile that now limits the query depth to 1 when any dropdown filter in the Quote Monitor is set to a wildcard.
+
+UPDATED | Two new fields, OZMTTakerTradeOpenCloseCategorization (33012) and OZMTResultingMTTakerOrderId (33013), have been added to the FIX 4.4 Drop Copy Specification.
+
+FIXED | Fixed an isolated issue causing margin position to drop when the symbol price expires on a Margin account.
+
+FIXED | Fixed an isolated issue that caused quotes with Bid/AskTimeReceived to be skipped and filtered incorrectly.
+
+9 7.14 Release | April 2023
+
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+
+FIXED | Fixed an isolated issue with Market Watch that prevented the Taker from receiving streaming quotes when the Quote source setting was disabled.
+
+FIXED | Fixed an issue in the Hub that prevented a manual roll from occurring when the leg value was not specified.
+
+What's new in this release?
+
+ALL-NEW | Detailed User Permissions settings let you drill down so that your groups and users have the access you prescribe.
+NEW | New tabs have been added to a number of critical settings in order to make assignments based on your primary and secondary Hubs. These additions support your continuity
+of business in the event there
+is a failover event.
+UPDATED | New reporting modes along with the ability to add comments are now supported in the Trade Capture Plugin.
+ENHANCED | The ability to add Forwards to your Instrument settings for additional trading flexibility.
+NEW | Rate Limiting measures the number of quote updates during a specified time period. Once the number is met, no further updates are made until the time is expired.
+ENHANCED | The Order Routing settings have been reorganized for better visibility and a better overall workflow.
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

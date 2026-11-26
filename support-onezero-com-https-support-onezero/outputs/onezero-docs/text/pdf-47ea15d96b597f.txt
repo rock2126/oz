@@ -1,0 +1,1043 @@
+Swap Curve Manager
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to 
+customers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+SwapCurveManagerFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever 
+resulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this 
+document by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and 
+organization thereof, and documentation are protected by national copyright and other 
+intellectual property laws and international treaty provisions. This document is subject to U.S. 
+and other national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2026 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Swap Curve Manager 1
+Legal Information 2
+Table of Contents 3
+Swap Curve Manager 5
+Setting Up Swap Curve Manager 6
+Pricing Models 6
+Volume Tier Settings 7
+Events 7
+Core Stream Settings 8
+Symbol Settings 9
+Taker Stream Settings 12
+Symbol Settings 14
+Swap Curve UI Settings 16
+Using the Swap Curve Manager Tile 17
+Swap Curve Manager Grid 17
+Global Row Settings 18
+Currency Pair Settings 18
+Tenor Settings 19
+Monitoring and Adjusting Forward Pricing 21
+Active Events 21
+Utilities 22
+Forward Points Chart 23
+Chart Toolbar 23
+Chart Interactions 23
+Event Log 24
+
+Example: Setting Up the Swap Curve Manager 25
+Creating a Pricing Model 25
+Configuring Taker Streams 25
+Add Symbols and Tenors 28
+Configuring Additional Taker Streams 30
+Configuring Instruments 30
+Use Case | Setting Up the Swap Curve Manager for Multiple Client Tiers 33
+Configuring Taker Streams 33
+Configuring Taker Connections 34
+Configuring Market Data Price Channel Rules 34
+Associating Taker Streams in the Swap Curve Manager 35
+Add Symbols and Tenors 35
+Result 35
+Adding the SCM Tile 35
+
+Swap Curve Manager 
+Note: Swap Curve Manager is a licensed feature. To obtain a license, contact oneZero Support.
+Swap Curve Manager provides a consolidated view of the forward pricing that the Hub receives, 
+evaluates, and publishes for configured currency pairs. It organizes pricing by core stream, taker 
+stream, tenor, and settlement date so pricing operators can compare input and output forward 
+points and understand the parameters currently affecting each row.
+The tile displays the resolved pricing state that the Hub is using. It does not display or save a 
+direct copy of Swap Curve Manager Settings. Authorized users can make temporary pricing 
+adjustments directly in the grid without opening settings or saving the complete settings 
+document.
+Use the Swap Curve Manager tile to:
+ l Directly manage the spreads and quoting status on FX swap curves offered to your takers. 
+ l Adjust pricing in real time across multiple taker streams (for example, in response to 
+changing market conditions) and preview outgoing rates before publishing them.
+
+Setting Up Swap Curve Manager  
+You can define settings at the core stream, taker stream, symbol, and tenor/date levels. For 
+taker streams, the effective value can also depend on the related core stream and is determined 
+by the settings.
+The Hub resolves each pricing control according to its applicable rule:
+ l Spread Multiplier: Within a stream, a more specific symbol- or tenor-level value overrides 
+the corresponding stream-level value. For taker pricing, the applicable taker adjustment is 
+applied on top of the effective core-stream adjustment. l Max Amount: When Max Amount is configured at multiple applicable levels, the lowest 
+configured value applies. l Max Tenor: The effective core limit is the earlier of the core-stream and core-symbol limits. 
+The effective taker limit is the earliest of the effective core limit, taker-stream limit, and 
+taker-symbol limit. l Enabled: Pricing remains active only when all applicable core and taker settings are 
+enabled. l Pricing Model: Each core tenor or settlement date uses its Default Rule unless an Event 
+Rule matches. When multiple Event Rules match, the first matching rule applies.
+To set up Swap Curve Manager:
+ 1. Configure Instruments and follow the steps in Configuring Taker Streams to create the 
+required Market Data Price Channel Rules and associate symbols with Taker Stream IDs.
+ 2. Configure the following Swap Curve Manager Settings:
+ l Pricing Models
+ l Events
+Note: The Event Schedule feature is a licensed feature. 
+ l Core Stream Settings
+ l Taker Stream Settings
+ 3. Configure the Swap Curve UI Settings for the tile. 
+Note: You must have User Permission Settings > Tile and Settings Permissions > Swap 
+Curve Manager enabled to view and edit the tile.
+Pricing Models  
+A pricing model defines the notional spread tiers that the Hub uses when producing forward 
+prices. Core tenor Default and Event Rules settings refer to pricing models by name. 
+ 1. Navigate to Settings.
+ 2. Select Swap Curve Manager Settings > Pricing Models. 
+
+Create all pricing models before selecting them in a tenor rule.
+Settings Description
+Name Specifies the unique name of the pricing model. This name appears in pricing-rule 
+selectors and in the tile’s Model Details column when the model applies.
+Volume 
+Tier 
+Settings 
+Defines the notional volumes and spread values used by this pricing model. 
+Notes:
+ l Use names that identify the pricing purpose clearly, such as a normal-market model and 
+one or more event-specific models.
+ l When the pricing state changes, Model Details refreshes automatically. The value is 
+informational and cannot be edited in the tile.
+Volume Tier Settings
+Each pricing model contains one or more volume tiers.
+Settings Description
+Volume Specifies the notional amount represented by this tier. The value must be greater 
+than zero.
+Spread 
+Pips Specifies the spread, in pips, for the volume tier.
+The Hub evaluates the pricing model and uses the applicable tier when building the published 
+price. The resolved pricing state supplied to the tile contains the resulting notional spread 
+information.
+Note: Keep each volume value unique within a pricing model. Arrange tiers so the intended 
+relationship between notional amount and spread is clear to reviewers.
+Events 
+The Events group is available when the Event Schedule feature is licensed. 
+ 1. Navigate to Settings.
+ 2. Select Swap Rate Manager Settings > Events. 
+ 3. Select the following:
+
+Settings Description
+Exclusive Event 
+Group
+Selects the Event Schedule exclusive group associated with Swap Curve 
+Manager event workflows.
+Note: Swap Curve Manager and Spot Rate Manager cannot use the same exclusive event 
+group.
+Event configuration appears in two distinct places: 
+Event Rules in settings  
+ l Event Rules determine which pricing model and rule-level values the Hub uses when an 
+expression evaluates to true. They are configured in the core stream’s Tenor Settings.  
+Active Events in the tile  
+ l Active Events reports the event names currently supplied for the currency pair. The value 
+appears only in the currency-pair row. Global, tenor, and fixed-date rows are blank.  
+ l If no active event is returned, the cell is blank. When multiple events are active, the tile 
+separates their names with commas. However, if the workflow is associated with an 
+Exclusive Event Group, the cell displays a dropdown instead. Selecting an event from the 
+dropdown overrides the workflow’s currently active event.
+Note: Do not confuse these fields:  Event Rules configures how the Hub evaluates event-driven 
+pricing. Active Events reports runtime event state in the tile.  
+Core Stream Settings 
+Core Stream Settings define the SCM-managed core stream used by the Swap Curve Manager 
+tile. The Hub applies core stream settings before applying taker stream settings.
+These settings determine the core stream’s enabled state, Max Tenor, Spread Multiplier, Max 
+Amount, and tenor-level pricing-model selection. Core stream pricing also affects related taker-
+stream pricing because taker pricing is derived from the effective core configuration before taker-
+specific settings are applied.
+Configure the following Core Stream Settings:
+Field Description
+Taker Stream ID The Taker Stream ID of the output Taker Stream. 
+
+Field Description
+Spot Taker Stream ID
+The spot taker stream used by this taker stream.       
+Note: This must reference Taker Stream IDs 
+associated through Market Data Price Channel 
+Rules. Symbol Settings do not create Taker Stream 
+IDs.
+Input Taker Stream ID
+The  ID of the input Taker Stream whose prices are 
+displayed as the input reference alongside the 
+output stream's prices.  
+Note: This is not the actual input stream and does 
+not affect pricing. This setting only controls what 
+appears on the left side of the Swap Curve 
+Manager tile. This must reference Taker Stream 
+IDs associated through Market Data Price Channel 
+Rules. Symbol Settings do not create Taker Stream 
+IDs.
+Enabled Enables the taker stream definition for the core 
+stream. If disabled, entries are ignored in pricing.
+Symbol Settings 
+Symbol Settings are located in the Core Stream Settings when you expand a row.
+Symbol Settings allow you to define symbol-level pricing controls for the core stream. These 
+settings are combined with stream-level and core-stream settings to determine the effective 
+taker stream output.
+Configure the following Symbol Settings:
+Field Description
+Symbol Symbol or currency pair to which the core stream 
+pricing rule applies.
+Enabled Enables or disables the SCM pricing definition for 
+the symbol settings.
+Note: Removing a symbol from Swap Curve Manager Settings disables pricing for the affected 
+core-symbol and SCM-stream combination. Takers on the affected SCM stream no longer 
+receive prices for that symbol. Other taker streams for the same symbol that are not managed by 
+this SCM configuration continue pricing normally.
+
+How the Hub Evaluates Core Max Tenor
+The effective core Max Tenor is the earlier of:
+ l The Max Tenor configured for the core stream. l The Max Tenor configured for the core symbol.
+Only configured caps participate in the calculation. The Hub converts each configured Max 
+Tenor to its date equivalent and compares it with the settlement date of each tenor or fixed-date 
+row.
+A row whose settlement date is later than the effective core Max Tenor is not used for active 
+pricing. The row can therefore be inactive because of Max Tenor even when its Enabled setting 
+remains selected.
+This calculation applies to standard tenors, fixed settlement dates, and broken or odd dates.
+Example: If the core-stream Max Tenor is 2Y and the core-symbol Max Tenor is 1Y, the effective 
+core Max Tenor is 1Y.
+Tenor Settings
+Expand a Symbol Settings row to configure per-tenor overrides. Each tenor/settlement date 
+combination must be unique within a symbol. Tenor Settings configured here override the 
+corresponding symbol-level values.
+Setting Description
+Tenor
+The standard tenor this row applies to (for example, 
+1W, 1M, 1Y).       
+Notes:
+ l IMM tenors are excluded from the available 
+options. l Either Tenor or Settlement Date must be set, but 
+not both.
+
+Setting Description
+Settlement Date
+A specific settlement date this row applies to. Use this 
+instead of Tenor when configuring a broken (non-
+standard) date.       
+Notes:
+ l Either Tenor or Settlement Date must be set, but 
+not both. 
+ l The settlement date must not be earlier than 
+today.
+Spread Multiplier Multiplier applied to the spread for this tenor. 
+Overrides the symbol-level Spread Multiplier.
+Max Amount
+The maximum notional amount (in base currency) for 
+this tenor.       
+Note: If set at multiple levels (stream, symbol, tenor), 
+the smallest applicable value is used.
+Enabled
+If selected, this tenor is active. If cleared, no prices are 
+published for this tenor.       
+Note: Selected by default.
+Default
+The default settings (pricing model, spread multiplier, and max amount) applied when there is no 
+matching event rule.
+Configure the Default settings for the specific tenor or settlement-date row:
+Setting Description
+Default The pricing model used when there isn't a match for an event rule.
+Spread 
+Multiplier
+The spread multiplier override for the default rule. 1.0 leaves spread unchanged. 
+Values below 1 tighten spread, above 1 widen it. 
+Max 
+Amount The maximum notional amount override for the default rule. 
+Event Rules
+Event Rules are a list of event-based overrides. The first rule that matches the active events is 
+used instead of the default.
+
+Note: When no event rule applies, the tenor or settlement-date row uses its Default Rule.
+Configure the following Event Rules for the specific tenor or settlement-date row:
+Setting Description
+Rule 
+Expression
+A Boolean expression over event-schedule event names. The first matching 
+rule wins.
+Model NameThe pricing model name used when this event rule matches. 
+Spread 
+Multiplier
+The spread multiplier override for this event rule. 
+Note: A value of 1.0 leaves the spread unchanged. Values below 1 tighten the 
+spread. Values above 1 widen the spread. 
+Max AmountThe maximum notional amount override for this event rule. 
+Taker Stream Settings
+Taker Stream Settings define additional outbound streams managed by the Swap Curve 
+Manager. Each taker stream derives its pricing from the core stream, then applies its own spread 
+multiplier, max amount, and enabled state. You can add multiple taker stream entries to publish 
+tailored pricing to different taker entities from the same core stream. Each entry must have a 
+unique Taker Stream ID.
+Setting Description
+Stream Display Name
+The name shown in the Swap Curve Manager tile to 
+identify this taker stream.       
+Note: Must not be empty.
+Taker Stream ID
+The output taker stream that this entry publishes 
+prices to.       
+Notes:
+ l Taker Stream IDs are associated with symbols 
+through Market Data Price Channel Rules. 
+Symbol Settings define the 
+symbols/instruments. They do not create Taker 
+Stream IDs.   l Each Taker Stream ID must be unique across 
+all taker stream entries.
+
+Setting Description
+Spot Taker Stream ID
+The spot taker stream used by this taker stream.       
+Note: This must reference Taker Stream IDs 
+associated through Market Data Price Channel 
+Rules. Symbol Settings do not create Taker Stream 
+IDs.
+Input Taker Stream ID
+The input taker stream used by this taker stream.       
+Note: This must reference Taker Stream IDs 
+associated through Market Data Price Channel 
+Rules. Symbol Settings do not create Taker Stream 
+IDs.
+Max Tenor
+The longest tenor that this taker stream will quote. 
+The value participates in the effective minimum 
+calculation.       
+Note: IMM tenors are excluded from the available 
+options.
+Spread Multiplier
+Multiplier applied to the spread before publishing 
+prices on this taker stream. A value of 1.0 leaves the 
+spread unchanged. Values below 1 tighten the 
+spread; values above 1 widen it.       
+Notes:
+ l This is applied on top of any spread already set 
+by the core stream. l Can be overridden at the symbol or tenor level.
+Max Amount
+The maximum notional amount (in base currency) 
+that this taker stream will quote.       
+Notes:
+ l If set at multiple levels (global, symbol, tenor), 
+the smallest applicable value is used. l A value of 0 disables quoting.
+Enabled
+If selected, this taker stream is active and publishes 
+prices. If cleared, the taker stream is disabled and no 
+prices are published on it.       
+Note: Selected by default.
+
+Symbol Settings
+Expand a Taker Stream Settings row to configure per-symbol overrides. Each symbol entry must 
+be unique. Settings configured here override the corresponding stream-level values for the 
+specified symbol.
+Setting Description
+Symbol
+The symbol (currency pair) this configuration applies 
+to.       
+Notes:
+ l Each symbol must be unique within the taker 
+stream. l Must also exist in the Core Stream Symbol 
+Settings. l Must not be empty.
+Max Tenor
+The longest tenor that this taker stream will quote for 
+this symbol  and is part of the minimum calculation.        
+Note: IMM tenors are excluded from the available 
+options.
+Spread Multiplier
+Multiplier applied to the spread for this symbol before 
+publishing prices on this taker stream. Overrides the 
+stream-level Spread Multiplier. A value of 1.0 leaves 
+the spread unchanged.       
+Note: Can be further overridden at the tenor level.
+Max Amount
+The maximum notional amount (in base currency) 
+that this taker stream will quote for this symbol.       
+Note: If set at multiple levels (stream, symbol, tenor), 
+the smallest applicable value is used.
+Enabled
+If selected, the symbol is active on this taker stream. 
+If cleared, no prices are published for this symbol.       
+Note: Selected by default.
+How the Hub evaluates taker Max Tenor
+Effective taker Max Tenor is the earliest of the effective core Max Tenor, taker-stream Max 
+Tenor, and taker-symbol Max Tenor. Only configured caps participate, and all caps are 
+converted to dates before comparison.
+
+For example, when the effective core cap is 1Y, the taker-stream cap is 9M, and the taker-
+symbol cap is 2Y, the effective taker cap is 9M.
+The Hub performs the comparison using dates. A fixed settlement date later than the effective 
+cap is treated in the same way as a standard tenor later than the cap.
+Tenor Settings
+Expand a Symbol Settings row to configure per-tenor overrides. Each tenor/settlement date 
+combination must be unique within a symbol. Tenor Settings configured here override the 
+corresponding symbol-level values.
+Setting Description
+Tenor
+The standard tenor this row applies to (for example, 
+1W, 1M, 1Y).       
+Notes:
+ l IMM tenors are excluded from the available 
+options. l Either Tenor or Settlement Date must be set, 
+but not both.
+Settlement Date
+A specific settlement date this row applies to. Use this 
+instead of Tenor when configuring a broken (non-
+standard) date.       
+Notes: 
+ l Either Tenor or Settlement Date must be set, 
+but not both.  l The settlement date must not be earlier than 
+today.
+Spread Multiplier
+Multiplier applied to the spread for this tenor on this 
+taker stream. Overrides the symbol-level Spread 
+Multiplier.
+Max Amount
+The maximum notional amount (in base currency) for 
+this tenor on this taker stream.       
+Note: If set at multiple levels (stream, symbol, tenor), 
+the smallest applicable value is used.
+Enabled
+If selected, this tenor is active on the taker stream. If 
+cleared, no prices are published for this tenor.       
+Note: Selected by default.
+
+Swap Curve UI Settings
+Swap Curve UI Settings define the step increments used when adjusting spread multiplier in the 
+Swap Curve Manager tile.
+Note: The Web UI settings do not determine the actual market data routing. That's configured 
+through Market Data Price Channel Rules.
+Configure the Swap Curve UI Settings:
+Settings Description
+Spread Multiplier Step
+Sets the increment used when increasing or 
+decreasing spread multiplier values in the Swap 
+Curve Manager tile. The default step is 0.1. 
+
+Using the Swap Curve Manager Tile
+Note: Swap Curve Manager is a licensed feature. To obtain a license, contact oneZero Support.
+Use this tile to organize pricing into one or more tabs. Each tab manages the pricing for a single 
+taker stream.
+ l Core tab: The first tab in the tile. The core tab exposes the available pricing controls and 
+displays the resolved volume bands for each tenor. l Taker-stream tabs: One tab per additional taker stream (for example, "Silver"). Taker-
+stream tabs share their notional spreads with the core tab and expose a reduced set of 
+pricing controls.
+Swap Curve Manager Grid
+The Swap Curve Manager grid displays streams of FX swaps, RFQs denominated in either base 
+or term currency, and forward products, and lets you adjust their pricing.
+You can dynamically compare raw incoming pricing with the adjusted outgoing pricing:
+ l Incoming market rates appear in the Bid and Ask columns. l Outgoing rates with your pricing adjustments appear in the Bid (Out) and Ask (Out) 
+columns and update in real time as you make changes.
+The grid has three row types where you can make pricing adjustments:
+ l Currency Pair: The second (pinned) row. Settings apply to the currently selected currency 
+pair and override the tenor-level rows for it. l Tenor: One row per tenor or fixed-date settlement. Settings apply only to that tenor.
+
+Global Row Settings
+The Global row settings apply to all currency pairs and tenors in the tab. Global settings override 
+more specific (Currency Pair and Tenor) settings.
+Setting Description
+Multiplier
+Applies a multiplier to all spreads in the tab, widening or 
+tightening the difference between the bid and ask 
+published to the taker stream.
+Max Amount
+Applies a maximum quantity to outgoing quotes. 
+Quotes greater than this value are clamped to the Max 
+amount before being sent to takers.
+Status
+If enabled, quotes are published for all currency pairs in 
+the tab.
+If disabled, quoting is paused for the entire tab.
+Currency Pair Settings
+Currency Pair settings apply to the selected currency pair and all of its tenors. They are 
+overridden by Global row settings and override Tenor row settings.
+
+Setting Description
+Date Displays the  spot settlement date for the currency pair.
+Bid Displays the raw incoming Bid price for the currency 
+pair, without spread applied.
+Ask Displays the raw incoming Ask price for the currency 
+pair, without spread applied.
+Bid (Out) Displays the outgoing Bid price published to the taker 
+stream after Multiplier adjustments.
+Ask (Out) Displays the outgoing Ask price published to the taker 
+stream after Multiplier adjustments.
+Active Events Displays the name(s) of the listing events in the 
+SCM Exclusive Event Group setting. 
+Status If enabled, quotes are published for the currency pair.
+If disabled, quoting is paused for the currency pair.
+Tenor Settings
+Tenor rows surface each tenor (or fixed-date settlement) configured for the currency pair. You 
+can adjust the multiplier, max amount, and status per tenor.
+Setting Description
+Date Displays the settlement date for this tenor.
+Days Displays the number of days between the spot 
+settlement date and this tenor's settlement date.
+Bid Displays the incoming forward point bid rate in pips 
+for this tenor.
+Ask Displays the incoming forward point ask rate in pips 
+for this tenor.
+Max Tenor / Spread
+Combined column that exposes the spread for this 
+tenor and, for the currency-pair row, the Max Tenor.
+Click  to the left of this field to view additional 
+volume bands for the tenor.
+Note: Volume band notionals are specified in 
+millions ('M').
+
+Setting Description
+Bid (Out)
+Displays the outgoing forward point bid rate in pips 
+for the tenor. This rate includes:
+ l Spread l Multiplier
+Ask (Out)
+Displays the outgoing forward point ask rate in pips 
+for the tenor. This rate includes:
+ l Spread l Multiplier
+Multiplier Applies a multiplier to the spread for this tenor.
+Status If enabled, quotes are published for this tenor.
+If disabled, quoting is paused for this tenor.
+Max Amount
+Applies a maximum quantity to outgoing quotes. 
+Quotes greater than this value are clamped to the 
+Max amount before being sent to takers.
+Skew %
+Skews the spread by the specified percentage 
+toward either the bid or the ask, to improve one side 
+of the quote. Available on the Core tab only.  
+To set the skew, you can:  
+ l Enter the skew percentage.  l Click the stepper to adjust by increments of 
+5%.  l Click and drag the slider. 
+Note: Skew % must fall between -100 and 100.
+Model Name
+Displays the name of the pricing model currently 
+active for the symbol (for example, Default, Gold, 
+Silver, Low Liquidity). It updates automatically when 
+scheduled events or pricing model changes become 
+active.
+Note: Only applies to the Core stream. 
+
+Monitoring and Adjusting Forward Pricing
+Swap Curve Manager combines several scopes in one view: 
+ l A Global row represents the selected stream. l A currency-pair row displays the pair’s spot context and active events.  l Tenor and fixed-date rows display the forward curve and its pricing parameters. 
+Currency-pair tabs let you move between configured pairs. Stream tabs let you compare the 
+core stream with each taker stream configured for the selected pair. A stream tab appears only 
+when that stream is configured for the current pair.  
+For the selected stream, the grid can display: 
+ l Input Bid and Ask values.  l Output Bid (Out) and Ask (Out) values.  l The selected pricing model in Model Details.  l Active Event Schedule events in Active Events. 
+Note: The cell is hidden when no SCM exclusive event group is configured. l The effective enabled state in Status.  l Notional spread tiers in Max Tenor / Spread. 
+The tile refreshes when quotes or the pricing state change. This includes changes caused by 
+settings being saved and applied, scheduled events, or temporary changes submitted from 
+another authorized session. 
+Notes:
+ l There is no Save button on the tile. Editing Multiplier, Max Amount, Active Events or 
+Enabled immediately submits and applies the change. l If a submitted change is unsuccessful, the tile restores the preceding value and displays an 
+error indication.
+Active Events
+ l Active Events show the state. Selecting an event applies a manual override. Without edit 
+permission or an exclusive group, the cell is read-only. l On the pair row, Active Events shows a dropdown listing the events in the SCM exclusive 
+event group. The active event is shown as the selected value. SCM and SRM cannot use 
+the same exclusive event group. l The dropdown is color-coded to indicate an active manual override (own override vs 
+another user's override). l Global and forward-tenor rows do not show the dropdown.
+
+Utilities
+Swap Curve Manager has several utilities on the top of the tile and the right hand side which 
+allow you to configure how your swap products are displayed. 
+Utility Description
+Currency Pair 
+Tabs Click the plus icon to add a currency pair to the tile. 
+Click to collapse all of the tenors displayed in the tile.
+Click to expand all of the tenor rows available in the tile.
+Show/Hide fixed 
+dates
+Click to hide or display fixed date points in the tile, so that only tenor 
+points are shown. 
+
+Forward Points Chart
+The Forward Points Chart plots forward points across the swap curve for the selected currency 
+pair. The Y axis is Forward Points and the X axis is Days from the spot settlement date.
+Each plotted point uses the mid rate of the top-of-book forward points, computed from the bid 
+and ask. If only one side is available, the chart falls back to that side.
+ l White markers: Tenors that are actively quoting. l Red markers: Tenors that are not quoting (disabled by status or Max Tenor at the Global, 
+Currency Pair, or Tenor level).
+Click a point on the chart to highlight the corresponding row in the grid. Hover a point to display a 
+tooltip showing the tenor (or fixed date) and the forward points value.
+Chart Toolbar
+Control Description
+Chart type 
+toggle
+Cycles between three views of the swap curve:
+ l Show total points — absolute forward points at each tenor. l Show points per day — forward points divided by days to settlement. l Show marginal points per day — the incremental forward points per day 
+between consecutive tenors.
+Reset size Resets the chart pane to its default height.
+Source 
+selection
+Switches the chart between the input stream (raw incoming quotes) and the 
+output stream (adjusted outgoing quotes), so you can compare the curve before 
+and after your pricing adjustments.
+Chart Interactions
+ l Pan: Click and drag to pan the chart. l Zoom: Use the scroll wheel or pinch gesture to zoom. l Click a marker: Highlights the matching row in the grid.
+Note: The chart auto-refreshes every 30 seconds.
+
+Event Log
+The Event Log displays alerts when abnormal market events occur on currency pairs included in 
+a taker stream.
+Unacknowledged events are visually distinguished from acknowledged ones. Double-click an 
+event row to focus the Swap Curve Manager grid on the currency pair and tenor referenced by 
+the event.
+ l To view the Event Log, select the Event Log section from the bottom of the Swap Curve 
+Manager window to expand the log view. Click the arrows to expand or collapse the view.
+Note: Each column header includes filter controls. Open the side panel to apply multiple filters at 
+once.
+Field Description
+Pair The currency pair the event applies to.
+Tenor The tenor the event applies to.
+Message The text of the event message.
+Time The UTC time the event was generated, formatted in ISO 8601.
+AcknowledgeClick to acknowledge the event. Acknowledged events lose the 
+unacknowledged visual treatment.
+
+Example: Setting Up the Swap Curve Manager
+This example walks you through how to set up the Swap Curve Manager to manage the pricing 
+of EUR/USD forwards for several tenors.
+Creating a Pricing Model 
+Before configuring pricing rules for the core stream, create the pricing model that the Default and 
+Event Rules will use.
+ 1. Go to Swap Curve Manager Settings > Pricing Models.
+ 2. Add a pricing model named Standard Forward Pricing.
+ 3. Under Volume Tier Settings, add the required notional volumes and spread values.
+The following values are examples. Use values appropriate for your pricing requirements.
+Volume Spread Pips
+1,000,000 0.5
+5,000,000 1.0
+10,000,000 1.5
+Each volume must be unique within the pricing model.
+Result: The Standard Forward Pricing model is available for selection in the Default and Event 
+Rules configured for each core tenor or settlement date.
+Configuring Taker Streams
+For base functionality, you must configure three Taker Streams for the Swap Curve Manager, 
+which provide the following functionality:
+ l The first stream provides display-only forward point pricing from the market. l The second stream provides display-only spot/outright  pricing from the market. l The final stream is your core stream. In later steps, you will apply pricing adjustments to 
+this stream in the Swap Curve Manager.
+To set up these taker streams:
+ 1. Create a price-per-size Volume Band Profile with the maximum number of notional bands 
+you intend to allow in the Swap Curve Manager.    
+ 2. Set up and map forward point symbols to your Input Taker Stream. This stream is used to 
+display your incoming forward point market rates without any additional markups.
+
+ a. Go to Taker Related Settings > Taker Stream Rules and create a new taker stream.
+Taker Stream ID Taker Stream 
+Name
+Symb
+ol 
+Suffix
+Intern
+al 
+Trades 
+Only
+Institutio
+nal Trade
+Max 
+Subscripti
+on Depth
+FWD_
+IncomingMarketR
+ates
+AggregatedFWDP
+oints  Enabl
+ed   
+ b. Go to the Taker Related Settings > Market Data Price Channel Rules and create a 
+rule that maps symbols with the FWD symbol group path to the taker stream you just 
+created.
+Asset 
+Name
+Asset 
+Class
+Instrument 
+Definition
+Instrument 
+Type
+Core 
+Symbol
+* Any * Any *
+Symbol Group 
+Path Taker Stream ID Feed to Taker 
+Streams Maker Pool
+FWD FWD_
+IncomingMarketRatesEnabled Maker Pool Forward 
+Points
+ 3. Set up another internal-only stream for your internal spot only stream. This stream is for 
+display purposes only and can be used to view the bid and ask prices for the EUR/USD 
+currency pair.
+
+ a. Go to Taker Related Settings > Taker Stream Rules and create a new taker stream.
+Taker 
+Stream ID
+Taker Stream 
+Name
+Symbol 
+Suffix
+Internal 
+Trades 
+Only
+Institutional 
+Trade
+Max 
+Subscription 
+Depth
+InternalSpotInternalSpotOnly Enabled  
+ b. Create a rule that maps symbols with the MarketData symbol-group path to the 
+InternalSpotOnly taker stream.
+Asset 
+Name
+Asset 
+Class
+Instrument 
+Definition
+Instrument 
+Type
+Core 
+Symbol
+* Any * Any *
+Symbol Group 
+Path Taker Stream ID Feed to Taker 
+Streams Maker Pool
+MarketData InternalSpotOnlyEnabled Maker Pool 
+Spot
+ 4. Set up your forward point core stream and map symbols to it, which you add markups to in 
+the Swap Curve Manager.
+ a. Go to Taker Related Settings > Taker Stream Rules and create a new taker stream.
+Taker Stream 
+ID
+Taker Stream 
+Name
+Symbol 
+Suffix
+Internal 
+Trades 
+Only
+Institutiona
+l Trade
+Max 
+Subscription 
+Depth
+FWDPointCor
+e
+FWDPointCor
+e  Enabled  
+ b. Create a rule that maps symbols with the FWD symbol-group path to the FWDPointCore 
+taker stream.
+
+Asset 
+Name
+Asset 
+Class
+Instrument 
+Definition
+Instrument 
+Type
+Core 
+Symbol
+* Any * Any *
+Symbol Group 
+Path
+Taker Stream 
+ID
+Feed to Taker 
+Streams Maker Pool
+FWD FWDPointCoreEnabled Maker Pool Forward 
+Points
+ c. Expand the row for the Market Data Price Channel rule you just created, scroll to 
+Dynamic Stream Parameterization, and click to enable Create Unique Pricing Views 
+for Price Channels.
+ d. In the expanded row, scroll to the Advanced section. In the Volume and Consolidation 
+Profile dropdown, select the price-per-size Volume Band Profile you created in step 1.
+Result: Your taker streams for core pricing functionality have been set up and are ready to be 
+configured in the Swap Curve Manager settings.
+Add Symbols and Tenors
+Now that the core stream has been created, you can set up the Swap Curve Manager's initial 
+configuration. To populate the Swap Curve Manager tile with your EUR/USD currency:
+ 1. Expand the Core Stream Settings row.
+ 2. In the Symbol Settings section of the row, add EUR/USD. 
+Symbol Max Tenor Spread Multiplier Max Amount Enabled
+EUR/USD    True
+Note: You can apply Max Tenor, Spread Multiplier, and Max Amount to EUR/USD at this 
+time,  which surfaces these settings into a dashboard with real-time rates.
+ 3. In the Tenor Settings section of the row, add EUR/USD and the tenors you created in the 
+Symbol Settings after configuring your instruments.                 
+
+Tenor Settlement Date Spread Multiplier Max Amount Enabled
+1W    True
+2W    True
+1M    True
+2M    True
+1Y    True
+ March 21, 2027   True
+Note: You can apply Settlement Date, Spread Multiplier, and Max Amount to the tenor at this 
+time, which surfaces these settings into a dashboard with real-time rates.
+Result: EUR/USD and its configured tenors are available in the CORE tab of Swap Curve 
+Manager.
+Configuring Default Rules
+After adding the tenors and fixed settlement date, configure the Default Rule for each row. The 
+Default Rule determines the pricing model and rule-level values used when no Event Rule 
+matches.
+ 1. Expand each tenor or settlement-date row and configure the following Default Rule:
+Setting Value
+Pricing 
+Model Standard Forward Pricing
+Spread 
+Multiplier 1.0
+Max 
+Amount
+Leave unset when no additional rule-level limit is required, or enter the 
+required maximum notional amount.
+Repeat the configuration for the 1W, 2W, 1M, 2M, 1Y, and March 21, 2027 rows.
+
+If event-dependent pricing is required, add the applicable ordered Event Rules after configuring 
+the Default Rule. Each Event Rule must identify its rule expression and pricing model. The first 
+matching Event Rule is used; when no Event Rule matches, the Default Rule applies.
+Result: Every configured tenor and settlement date has a pricing model available for normal 
+pricing. When an applicable event becomes active, the first matching Event Rule replaces the 
+Default Rule.
+Configuring Additional Taker Streams
+Now that you've set up a core stream in the Swap Curve Manager, you have the option to set up 
+additional taker streams which you can associate with different client tiers. These additional 
+taker streams appear as tabs in the Swap Curve Manager, where you can add additional 
+markups on top of the markups you have added to the core stream. 
+To set up additional taker streams: 
+ 1. Create taker streams in the Symbol settings by following the same steps used to create the 
+forward point core stream (steps 4a - 4d in Configuring Taker Streams).
+Note: This example assumes the additional taker stream you create has an ID of 
+AdditionalTakerStream1.
+ 2. Go to the Swap Curve Manager Settings and associate taker streams in the Taker Stream 
+Settings section.                              
+Stream Display 
+Name Taker Stream ID Spot Taker 
+Stream ID
+Input Taker 
+Stream ID
+Stream 1 AdditionalTakerStream1InternalSpot FWDPointCore
+ 3. Add symbols and tenors (steps 2-3 of Add Symbols and Tenors) to set up the initial 
+configuration for the additional taker stream.
+Result: EUR/USD and its tenors are available in the Stream 1 tab on the Swap Curve Manager.
+Configuring Instruments
+Any currency pair you want to manage in the Swap Curve Manager must have one instrument 
+set up for spot pricing and for one instrument set up for forward point pricing. The forward point 
+instrument is then used in the Symbol Settings to create various tenors.
+To set up these instruments:
+ 1. Go to the Instrument Settings page. In the Assets table, create an asset for EUR/USD, as 
+follows:     
+
+Name Asset 
+Class
+Sub Asset 
+Class Is Index Base 
+Currency
+Term 
+Currency
+EUR/USDFX NA Disabled EUR USD
+ 2. In the Instrument Definitions table, create two EUR/USD instruments: one for outrights and 
+one for forwards, as shown in the table below. The EUR/USD instrument with the Outright 
+type is later used for sourcing spot rates, and the Fwd Pts type is used for pricing forward 
+points (see the Configuring Taker Streams section).
+Name Asset 
+Name Type Price Precision 
+Decimal Places
+Volume Precision 
+Decimal Places
+EUR/USD EUR/USDOutright 5 0
+EUR/USD_
+FWD EUR/USDFwd Pts 5 0
+Note: Several columns in the Instrument Definitions table are not relevant to this example, 
+and have been omitted from the table.
+ 3. Go to the Symbol Settings page, and add the EUR/USD to the Symbol settings with the 
+tenors you intend to offer to takers.
+Core Symbol Instrument 
+Definition
+Stream 
+Type
+Tenor 
+Value
+Symbol 
+Group Path
+Reference 
+Currency
+EUR/USD EUR/USD Market 
+Data NA MarketData USD
+EUR/USDFP_
+1W
+EUR/USD_
+FWD
+Market 
+Data 1W FWD USD
+EUR/USDFP_
+2W
+EUR/USD_
+FWD
+Market 
+Data 2W FWD USD
+EUR/USDFP_
+1M
+EUR/USD_
+FWD
+Market 
+Data 1M FWD USD
+
+Core Symbol Instrument 
+Definition
+Stream 
+Type
+Tenor 
+Value
+Symbol 
+Group Path
+Reference 
+Currency
+EUR/USDFP_
+2M
+EUR/USD_
+FWD
+Market 
+Data 2M FWD USD
+EUR/USDFP_
+1Y
+EUR/USD_
+FWD
+Market 
+Data 1Y FWD USD
+EUR/USDFP_
+March21
+EUR/USD_
+FWD
+Market 
+Data NA* FWD USD
+*Note: EUR/USDFP_March21 is a Broken Date symbol. For Broken Date symbols, set the 
+tenor to NA and the Settlement Date to the date required.
+Result: You now have your  settings configured to receive spot/outright rates for EUR/USD, as 
+well as forward points for the following tenors:
+ l 1 week l 2 weeks l 1 month l 2 months l 1 year l March 21, 2027
+
+Use Case | Setting Up the Swap Curve 
+Manager for Multiple Client Tiers
+You want to set up the Swap Curve Manager so that you can manage three taker streams 
+corresponding to three different client tiers: Gold, Silver, and Bronze. This allows you apply 
+different markups and limits to each client tier.
+Note: This use case assumes you have already set up instruments and symbols in your Hub.
+Configuring Taker Streams
+First, you configure the taker streams. Go to Taker Related Settings > Taker Stream Rules 
+and create the following taker streams:
+Taker Stream ID Taker Stream NameSymbol 
+Suffix
+Internal 
+Trades 
+Only
+Institutiona
+l Trade
+Max 
+Subscriptio
+n Depth
+FWD_
+IncomingMarketRat
+es
+AggregatedFWDPoi
+nts  Enabled  
+InternalSpot InternalSpotOnly  Enabled  
+FWDPointCore FWDPointCore  Enabled  
+GoldStream Gold     
+SilverStream Silver     
+BronzeStream Bronze     
+Explanation:
+ l The AggregatedFWDPoints stream is internal-only and is used to display your incoming 
+forward point market rates without any additional markups. l The InternalSpotOnly stream is internal-only and is used to display the incoming bid and 
+ask prices for your currency pairs without any additional markups. l The FWDPointCore stream is where you add markups and limits. The FWDPointCore 
+stream can be configured to price directly to your takers, but this use case treats it as 
+internal-only stream where you configure initial markups and limits before adding final 
+markups and limits for each client tier. l The GoldStream, SilverStream, and BronzeStream are active market data streams that 
+you route to clients.
+
+Configuring Taker Connections
+Next, you route the Gold, Silver, and Bronze streams to the appropriate taker connections.  This 
+example assumes your Gold tier clients are connected via the FIX_001 taker connection, your 
+Silver tier clients on FIX_002, and your Bronze tier clients on FIX_003. Go to the Taker Related 
+Settings > Market Data Taker Stream Routing and configure the following routing rules:
+Entity Name Taker Connection ID Taker Stream ID Valuation Stream
+TakerEntity1 FIX_001 GoldStream Enabled
+TakerEntity2 FIX_002 SilverStream Enabled
+TakerEntity3 FIX_003 BronzeStream Enabled
+Configuring Market Data Price Channel Rules
+Next, you create rules that map specific symbols to the taker streams you have created. This 
+example assumes that Symbol Group Paths have been set up using the "Outright" and "FWD" 
+naming convention shown in the Setting Up Instruments section, and that every symbol is 
+offered to all the client tiers. 
+Go to the Taker Related Settings > Market Data Price Channel Rules and create rules that 
+maps symbols to the taker streams you have created.
+For each row, the asset, instrument, and symbol information is configured as follows:
+Asset Name Asset Class Instrument DefinitionInstrument Type Core Symbol
+* Any * Any *
+The rows you configure differ for the following columns:
+Symbol Group PathTaker Stream ID Feed to Taker StreamsMaker Pool
+FWD AggregatedFWDPointsEnabled Maker Pool FWD
+MarketData InternalSpotOnly Enabled Maker Pool Spot
+FWD FWDPointCore Enabled Maker Pool FWD
+FWD GoldStream Enabled Maker Pool FWD
+FWD SilverStream Enabled Maker Pool FWD
+FWD BronzeStream Enabled Maker Pool FWD
+
+Explanation: This ensures that all incoming quotes that you mark up in the Swap Curve 
+Manager are coming from the same Maker Pool. The spot-only stream comes from a separate 
+Maker Pool. You could also configure these settings so that a specific symbol can be associated 
+with a specific maker pool, as different makers may be the source for forward points in different 
+currency pairs.
+Associating Taker Streams in the Swap Curve Manager
+Now that your taker streams have been created, you can configure them in the Swap Curve 
+Manager. 
+ 1. To set up the Swap Curve Manager's core stream, you follow the steps in the Associate 
+Taker Streams with the SCM Core Stream section. This process sets up the Swap Curve 
+Manager's base functionality.
+ 2. To set up the Swap Curve Manager's separate taker streams, configure the following in 
+Swap Curve Manager Settings > Taker Stream Settings:
+Stream Display 
+Name
+Taker Stream 
+ID
+Spot Taker Stream 
+ID Input Taker Stream ID
+GOLD GoldStream InternalSpot FWD_
+IncomingMarketRates
+SILVER SilverStream InternalSpot FWD_
+IncomingMarketRates
+BRONZE BronzeStreamInternalSpot FWD_
+IncomingMarketRates
+Add Symbols and Tenors
+Click the arrow to expand each row, and add symbols and tenors for the taker streams (see the 
+Add Symbols and Tenors section).
+Result
+The Swap Curve Manager is configured for Gold, Silver, and Bronze taker streams. 
+Adding the SCM Tile
+Go to a dashboard, and add the Swap Curve Manager tile. The tile has four tabs 
+configured: CORE, GOLD, SILVER, and BRONZE. 

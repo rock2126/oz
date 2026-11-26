@@ -1,0 +1,204 @@
+Hub Exposure Calculations
+Quick Reference Guide
+OCTOBER 2022
+Overview
+Exposure is a way to measure real time risk against financial products or currencies. Every entity involved in 
+a transaction generates exposure to a financial product or currency. The Hub calculates exposure using two 
+methods, described below:
+ • Daily Settlement Limit (DSL) — The amount of exposure to a currency or financial product for a 
+specific settlement date. 
+ • Net Open Position (NOP) — The amount of exposure to financial products or currencies across all 
+settlement dates.
+Understanding how these exposure measurements are calculated can help you understand a given entity's 
+level of risk, and determine what sort of Hub Credit Limits to place to protect against price movements.
+FX Example: Calculating NOP Exposure
+A Taker Entity places two trades for FX currencies 
+traded using the CCY1/CCY2 format. The Hub 
+creates currency positions for both the CCY1 
+currency and the CCY2 currency.  
+The table to the right shows exposure for both 
+positions created by the two trades:
+Trade Taker Entity Currency Position
+BUY 
+100,000 EUR/USD at 1.14
+T+2
+EUR = +100,000
+USD = -114,000
+SELL
+50,000 USD/CAD at 1.04
+T+1
+USD = -50,000
+CAD = +52,000
+Explanation:
+1. For a given entity, the positions in each currency for all trades are added up to create a total net per 
+currency position, shown above in the second column. For the Taker Entity:
+ • A buy for 100,000 EUR/USD at 1.14 creates a currency position of +100,000 EUR and a currency 
+position of -114,000 USD.
+ • A sell for 50,000 USD/CAD at 1.04 creates a currency position of -50,000 USD and a currency position 
+of +52,000 CAD.
+2. Negative currency positions are ignored. 
+ • EUR = +100,000
+ • USD = -114,000 (ignored)
+ • USD = -50,000 (ignored) 
+ • CAD = +52,000
+Note: Remaining positive currency positions are highlighted above in yellow.
+
+©  2022 oneZero Financial Systems. All rights reserved. This document is confidential and 
+proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+2
+oneZero | Hub Exposure Calculations Quick Reference Guide
+(continued) FX Example: Calculating NOP Exposure
+3. The remaining positions are converted to USD using the current risk management rate for the currency 
+against the US dollar. 
+Risk management exchange rates for these currencies are as follows:
+ EUR/USD bid...........1.10
+ USD/CAD ask...........1.29
+Currency Positions Conversion to USD Final Net NOP Exposure
+EUR = +100,000
+CAD = +52,000
+USD = +110,000
+USD= +40,310.07
+USD=+150,310.07
+Result: The total NOP exposure in the Hub is 150,310.07 USD.
+ 
+SNAPSHOT | Currency Exchange Rate
+When the Hub calculates exposure, it uses the risk management bid or ask rate to convert a 
+positive currency position to USD. 
+ • The bid rate is used if USD is the CCY2 currency, in a direct conversion from another 
+currency to USD.
+ • The ask rate is used if USD is the CCY1 currency, in an inverse conversion from another 
+currency to USD.
+CCY1/USD Conversion
+Example: EUR/USD
+Bid: 1.10
+Ask: 1.12
+100,000 EUR is converted using the 1.10 bid 
+rate, resulting in an exposure of +110,000 USD.
+USD/CCY2 Conversion
+Example: USD/CAD
+Bid: 1.27
+Ask: 1.29
+52,000 CAD is converted using the 1.29 ask rate, 
+resulting in an exposure of +40,310.07 USD.
+
+©  2022 oneZero Financial Systems. All rights reserved. This document is confidential and 
+proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+3
+oneZero | Hub Exposure Calculations Quick Reference Guide
+Explanation for September 16 DSL exposure:
+1. For a given entity, the positions in each currency for all T+1 trades are added up to create a total net per 
+currency position. 
+ • The buy placed for 100,000 EUR/USD is ignored until 
+tomorrow.
+ • The sell placed for 50,000 USD/CAD at 1.04 creates 
+a currency position of -50,000 USD, and a currency 
+position of +52,000 CAD.
+Currency Positions
+USD = -50,000
+CAD = +52,000
+FX Example: Calculating DSL Exposure
+When calculating DSL exposure in the Hub, the 
+settlement date for the currency pair becomes 
+very important. Recall that DSL stands for 
+Daily Settlement Limit. Only trades settling on 
+the same settlement date are included in that 
+specific day's DSL exposure calculation. Trades 
+with different settlement dates are ignored.
+This example uses the same trade data as the 
+NOP example, shown to the right for reference:
+Trade Taker Entity Currency 
+Position
+BUY 
+100,000 EUR/USD at 1.14
+T+2
+EUR = +100,000
+USD = -114,000
+SELL
+50,000 USD/CAD at 1.04
+T+1
+USD = -50,000
+CAD = +52,000
+Definition | Settlement Dates
+On the day a trade is placed, a T+1 settlement date means the trade will settle tomorrow. A T+2 settlement 
+date means the trade will settle the day after tomorrow.
+In the DSL explanation below: 
+ • T+0 — Today is September 15
+ • T+1 — Tomorrow is September 16
+ • T+2 — The day after tomorrow is September 17
+2. Negative currency positions are ignored.
+ • USD = -50,000 (ignored) 
+ • CAD = +52,000
+Note: The remaining positive currency position is highlighted above in yellow.
+
+©  2022 oneZero Financial Systems. All rights reserved. This document is confidential and 
+proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+4
+oneZero | Hub Exposure Calculations Quick Reference Guide
+Explanation for September 17 DSL exposure:
+1. For a given entity, the positions in each currency for all T+2 trades are added up to create a total net per 
+currency position. 
+2. The buy for 100,000 EUR/USD at 1.14 creates a currency position of 
++100,000 EUR and a currency position of -114,000 USD. 
+Note: In a real world scenario, any T+1 trades made on September 
+16 are included in DSL calculations for September 17 along with the 
+T+2 trade placed on September 15 (shown to the right).
+Currency Positions
+EUR = +100,000
+USD = -114,000
+Currency Positions Conversion to USD Final Net DSL Exposure
+EUR = +100,000 USD=+116,000 USD=+116,000
+Result: The total DSL exposure in the Hub for September 17 is 116,000 USD.
+3. Negative currency positions are ignored.
+ • EUR = +100,000
+ • USD = -114,000 (ignored)
+Note: The remaining positive currency position is highlighted above in yellow.
+4. The remaining position is converted to USD using the current risk management rate for the currency 
+against the US dollar.
+ The risk management exchange rate for this currency on September 17 is as follows:
+  EUR/USD bid...........1.16
+3. The remaining position is converted to USD using the current risk management rate for the currency 
+against the US dollar.
+  The risk management exchange rate for this currency on September 16 is as follows:
+  USD/CAD ask...........1.29
+Currency Position Conversion to USD Final Net DSL Exposure
+CAD = +52,000 USD=+40,310.07 USD=+40,310.07
+Result: The total DSL exposure in the Hub for September 16 is 40,310.07 USD.
+(continued) Explanation for September 16 DSL exposure:
+
+5
+oneZero | Hub Exposure Calculations Quick Reference Guide
+www.onezero.com | sales@onezero.com
+©  2022 oneZero Financial Systems. All rights reserved.
+This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+CFD Example: Calculating Exposure
+A Contract for Difference (CFD) is an instrument that uses the difference between opening and closing prices 
+to calculate profit and loss. The exposure created by a CFD is always positive regardless of the side taken 
+by the Hub. When calculating the USD equivalent for exposure created by a CFD, the Hub uses the CFD's 
+denomination currency.
+Note: This CFD example only calculates NOP exposure.
+Explanation:
+The absolute value of the positions are converted to USD using the current risk management rate for the 
+denomination currency against the US dollar.
+The risk management exchange rates are as follows:
+GBP/USD bid...........1.21 
+USD/JPY ask.............133.32
+Currency Positions Conversion to USD Final Net NOP Exposure
++100,000 UKOil
+-5,000 JPN225
+USD=+137,421.87
+USD=+1914.91
+USD=+139,336.78 
+Result: The total NOP exposure in the Hub is 139,336.78  USD.
+Trade Taker Entity Position
+BUY 
+100,000 UKOil at 1.14
++100,000 UKOil 
+SELL
+5,000 JPN225 at 51.04
+-5,000 JPN225
+A Taker Entity places trades for two CFDs: 
+UKOil and JPN225, which are traded with the 
+denomination of the British pound sterling (GBP) 
+and the Japanese yen (JPY) respectively. 
+The table to the right shows the two trades and 
+the exposure they create.

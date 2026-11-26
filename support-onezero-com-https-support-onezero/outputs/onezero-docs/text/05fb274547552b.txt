@@ -1,0 +1,74 @@
+# Pricing Models
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SpotRateManagerSettings/SRM_PricingModels.htm
+
+Pricing Models
+
+Pricing models are used with the Spot Rate Manager tile. The Hub applies the selected pricing model and returns the effective pricing tiers used by the tile. Pricing models may be shared across multiple symbols.
+
+This section defines the base pricing model settings and volume tiers that can be selected for SRM-managed symbols.
+
+Pricing Model Settings
+
+Configure the following Pricing Model Settings:
+
+Setting Description
+
+Name Unique name for the pricing model. This gets assigned to a currency pair and displayed in the SRM tile as the active model details.
+
+Target Spreading Option Determines the type of volume band pricing used by the model. Note: This setting is ignored if the Consolidation Type is set to TOB Mid Price. Options include: Allow Narrowing: If the market spread is wider than the target, the system narrows it to the target. Target acts as a maximum spread. Widen This Band Only: If the market spread is wider than the target, the system leaves that band at the wider spread and higher bands are unaffected. Widen and Propagate to Higher Bands: If the market spread is wider than the target, the system leaves that band at the wider spread. The difference between the market spread and the target (the excess) is then added to each higher band, making them wider by the same amount. Note: This setting only applies to VWAP Volume Bands.
+
+Target Spreading Option
+
+Determines the type of volume band pricing used by the model.
+
+Note: This setting is ignored if the Consolidation Type is set to TOB Mid Price.
+
+Options include:
+
+Allow Narrowing: If the market spread is wider than the target, the system narrows it to the target. Target acts as a maximum spread.
+
+Allow Narrowing: If the market spread is wider than the target, the system narrows it to the target. Target acts as a maximum spread.
+
+Widen This Band Only: If the market spread is wider than the target, the system leaves that band at the wider spread and higher bands are unaffected.
+
+Widen This Band Only: If the market spread is wider than the target, the system leaves that band at the wider spread and higher bands are unaffected.
+
+Widen and Propagate to Higher Bands: If the market spread is wider than the target, the system leaves that band at the wider spread. The difference between the market spread and the target (the excess) is then added to each higher band, making them wider by the same amount.
+
+Widen and Propagate to Higher Bands: If the market spread is wider than the target, the system leaves that band at the wider spread. The difference between the market spread and the target (the excess) is then added to each higher band, making them wider by the same amount.
+
+Note: This setting only applies to VWAP Volume Bands.
+
+Consolidation Type The consolidation method to use to build the volume banded quotes. Options include: VWAP: For each band, underlying quotes are accumulated starting from the ToB until the band is filled and the final banded quote price will be a VWAP of the prices of those underlying quotes. Top-of-Book Mid Price: For each band, underlying quotes are accumulated until the band is filled and the final banded quote price will be ToB mid-price from the underlying book (all layers will have the same price).
+
+The consolidation method to use to build the volume banded quotes.
+
+Options include:
+
+VWAP: For each band, underlying quotes are accumulated starting from the ToB until the band is filled and the final banded quote price will be a VWAP of the prices of those underlying quotes.
+
+VWAP: For each band, underlying quotes are accumulated starting from the ToB until the band is filled and the final banded quote price will be a VWAP of the prices of those underlying quotes.
+
+Top-of-Book Mid Price: For each band, underlying quotes are accumulated until the band is filled and the final banded quote price will be ToB mid-price from the underlying book (all layers will have the same price).
+
+Top-of-Book Mid Price: For each band, underlying quotes are accumulated until the band is filled and the final banded quote price will be ToB mid-price from the underlying book (all layers will have the same price).
+
+Max Incoming Liquidity Sets the maximum amount of underlying liquidity the Hub can use when building volume bands.
+
+Allow Build Larger Than Incoming If enabled, allows the Hub to publish larger configured volume bands even when incoming liquidity is smaller, using extrapolation.
+
+If enabled, allows the Hub to publish larger configured volume bands even when incoming liquidity is smaller, using extrapolation.
+
+Volume Tier Settings
+
+Volume Tier Settings define the notional tiers and spread values used by the pricing model. The Spot Rate Manager tile uses the tiers to show the pricing for each configured volume.
+
+Configure the following Volume Tier Settings:
+
+Field Description
+
+Volume Defines the notional amount for the tier. Each volume tier represents a published pricing level in the volume band book. If Max Notional removes higher tiers, those tiers are not shown or published for that stream or symbol.
+
+Defines the notional amount for the tier. Each volume tier represents a published pricing level in the volume band book. If Max Notional removes higher tiers, those tiers are not shown or published for that stream or symbol.
+
+Spread Pips Defines the target spread for the tier. The value is shown in pips on the Spot Rate Manager tile.

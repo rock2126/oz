@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Use Case 2 - Tracking Overall Warehouse Position in MetaTrader</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Use Case 2 - Tracking Overall Warehouse Position in MetaTrader</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TradeCapturePlugin/TradeCapture_UseCase2.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TradeCapturePlugin/TradeCapture_UseCase2.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Use Case 2 - Tracking Overall Warehouse Position in MetaTrader</h1>
+                                        <p>You manage Warehouse risk using the <span class="mc-variable Variables.ProductName variable">Hub</span>. However, you want to see Warehouse positions and risk reflected in MetaTrader as well. You configure the following settings on the <b><a name="kanchor1689"></a>FIX Post Trade Reporter Adapter Page</b> in the <span class="mc-variable Variables.ProductName variable">Hub</span> web application.</p>
+                                        <p>1. Identify Warehouse positions</p>
+                                        <p>Go to the<b>Order Classification Settings</b> and configure the following settings:</p>
+                                        <table class="TableStyle-NoShadeSimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1"><a name="kanchor1690"></a>Taker ID</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Taker Login</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Taker Group</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1"><a name="kanchor1691"></a>Taker Symbol</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Symbol Group Path</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadD-Column2-Header1">Classification ID</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">MT4_1</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyA-Column2-Body1">Meta-Warehouse</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Note:</b> This configuration collects all trades made in the <span class="mc-variable Variables.ProductName variable">Hub</span> via your MetaTrader server.</p>
+                                        <p>2. Route orders to MetaTrader account</p>
+                                        <p>Go to the<b>Trade Capture Settings</b>section, route the Classification ID to the target Taker Login, and change <b>Trade Direction</b> to "Opposite Side."</p>
+                                        <table class="TableStyle-NoShadeSimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column4">
+                                            <thead>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Classification ID</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1"><a name="kanchor1692"></a>Maker ID</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Target Taker Login</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Price Reporting Type</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Trade Direction</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadE-Column2-Header1">Quantity Adjustment</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadD-Column4-Header1">Price Markup Points</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">Meta-Warehouse</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">Warehouse</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">789</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">Executed w/ All Spreads</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">Client Side</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyB-Column2-Body1">100%</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyA-Column4-Body1">0</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Note:</b> This takes all orders made via your MetaTrader server (Taker ID MT4_1), and directs the opposite side of the orders to Taker Login 789, reflecting the broker taking the other sides of these orders.</p>
+                                        <h3>Use Case 2 Explanation</h3>
+                                        <p>
+                                            </p><p><a name="kanchor1693"></a><a name="kanchor1694"></a>Let's say that Taker Login 6698, part of Taker Group RFT, places an order to buy 100,000 EUR/USD at 1.16428. The following process occurs:</p>
+                                            <ol>
+                                                <li value="1">The order is filled at the Warehouse, and the <span class="mc-variable Variables.ProductName variable">Hub</span> records the order in the database.</li>
+                                                <li value="2">The <b>FIX PTR</b> identifies that the order matches the Meta-Warehouse Classification ID, and routes the order through the appropriate Trade Capture Settings.</li>
+                                                <li value="3">This generates a new Trade Capture Report to sell 100,000 EUR/USD at 1.16428, which is sent to the Trade Capture Plugin. <b>Note:</b> The Trade Capture Report records a sell because the <b>Trade Capture Settings &gt;&gt; Trade Direction</b> is set to "Opposite Side."</li>
+                                                <li value="4">The Trade Capture Plugin receives the Trade Capture Report and books a new order record in MetaTrader Account 789 for a sell of 1.0 EUR/USD at 1.16428.</li>
+                                            </ol>
+                                            <p><b>Result:</b> You have replicated orders filled at the Warehouse into a MetaTrader account, where you can now view Warehouse positions and risk.</p>
+                                        
+                                    </div>
+                                    </article></html>

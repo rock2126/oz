@@ -1,0 +1,146 @@
+# RFQ Pricing Using ESP to RFQ Stream Construction
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/RFQ/Pricing/RFQ_Pricing_ESPtoRFQ.htm
+
+RFQ Pricing Using ESP to RFQ Stream Construction
+
+ESP to RFQ Stream Construction allows the Hub to construct RFQ prices from existing full amount or sweepable ESP market data streams, instead of receiving complete RFQ quotes from liquidity providers. The Hub subscribes to spot and forward points symbols from your ESP feeds, algorithmically combines them to create RFQ prices for requested tenors, and publishes the results as a virtual maker stream.
+
+For sweepable ESP streams, the RFQ Stream Construction feature calculates a VWAP price for the requested notional. If there is not enough volume in the ESP maker pool to fulfill the requested volume of the RFQ, the session is rejected.
+
+The ESP to RFQ Stream Construction feature can price RFQs for varying tenors and instrument types based on existing ESP quotes. For instance:
+
+Forward outright prices can be constructed from spot and forward point streams
+
+Swap prices can be constructed from spot and forward point streams for both base and term currency
+
+Short-dated forward prices (TODAY, TOMORROW, TN, ON) can be constructed using special calculations from TODAY and TOMORROW forward point streams
+
+Uneven swap prices can be constructed where near leg and far leg have different notional amounts
+
+Forward-forward swap prices can be constructed where both legs settle after spot for both base and term currency
+
+Forward and swap prices for a requested currency pair (e.g., USD/EUR) can be constructed from the inverse pair (e.g., EUR/USD) when inverted instruments are configured. If the requested pair does not have a usable spot price, the Hub calculates the requested pair's bid by inverting the inverse pair's ask and calculates the requested pair's ask by inverting the inverse pair's bid. This behavior also applies to spot RFQs, and the spot stream and forward point stream do not need to use the same pair direction.
+
+Cross rate forward prices (e.g., EUR/JPY) can be constructed from component currency pairs (e.g., EUR/USD and USD/JPY). If neither the requested non-USD pair nor its inverse has a usable spot price, the Hub calculates the spot price from two USD component pairs when both component prices are available. For each component currency, the Hub can use the available USD spot pair, whether the component currency is the base currency or the term currency.
+
+Forward prices for intermediate tenors can be interpolated between available forward point symbols (e.g., 2M interpolated between 1M and 3M)
+
+Forward prices for intermediate tenors can be interpolated between available forward point symbols (e.g., 2M interpolated between 1M and 3M)
+
+Prices can optionally be interpolated between volume bands for more accurate pricing at intermediate notional amounts (notional band interpolation)
+
+Note: Some of the example tables may contain blank fields that are not relevant to the basic configuration procedure described.
+
+Setting Up Assets, Instruments, and Symbols
+
+To price an RFQ instrument, you'll need to set up the following:
+
+An underlying asset
+
+An underlying outright instrument
+
+An underlying forwards instrument
+
+A spot symbol, one or more forwards symbols, and an RFQ symbol
+
+Example:
+
+To set up an RFQ for EUR/USD, you do the following:
+
+Go to Instrument Settings > Assets and set up the following underlying asset: NameAsset ClassSub Asset ClassIs IndexBase CurrencyTerm CurrencyEUR/USDFXNAdisabledEURUSD
+
+NameAsset ClassSub Asset ClassIs IndexBase CurrencyTerm Currency
+
+EUR/USDFXNAdisabledEURUSD
+
+Create the following two instruments in the Instrument Definitions section: NameAsset NameTypePrice Precision Decimal PlacesVolume Precision Decimal PlacesEUR/USDEUR/USDOutright50EUR/USD-FwdPtsEUR/USDFwd Pts50Note: The EUR/USD instrument (Outright type) is used for spot pricing, while EUR/USD-FwdPts (Fwd Pts type) is used to calculate forward tenor pricing. Both must reference the same Asset Name (EUR/USD).
+
+NameAsset NameTypePrice Precision Decimal PlacesVolume Precision Decimal Places
+
+EUR/USDEUR/USDOutright50
+
+EUR/USD-FwdPtsEUR/USDFwd Pts50
+
+Note: The EUR/USD instrument (Outright type) is used for spot pricing, while EUR/USD-FwdPts (Fwd Pts type) is used to calculate forward tenor pricing. Both must reference the same Asset Name (EUR/USD).
+
+Go to Symbol Settings > Symbols and create the following symbols: Core SymbolInstrument DefinitionStream TypeTenor ValueSymbol Group PathReference CurrencyEUR/USDEUR/USDMarket DataSpotFX/SpotUSDEUR/USD-1MEUR/USD-FwdPtsMarket Data1MFWUSDEUR/USD-3MEUR/USD-FwdPtsMarket Data3MFWUSDEUR/USD-1YEUR/USD-FwdPtsMarket Data1YFWUSDEUR/USD-RFQEUR/USDRFQNARFQUSD
+
+Core SymbolInstrument DefinitionStream TypeTenor ValueSymbol Group PathReference Currency
+
+EUR/USDEUR/USDMarket DataSpotFX/SpotUSD
+
+EUR/USD-1MEUR/USD-FwdPtsMarket Data1MFWUSD
+
+EUR/USD-3MEUR/USD-FwdPtsMarket Data3MFWUSD
+
+EUR/USD-1YEUR/USD-FwdPtsMarket Data1YFWUSD
+
+EUR/USD-RFQEUR/USDRFQNARFQUSD
+
+Routing Liquidity
+
+To price RFQs using the ESP to RFQ Stream Construction routing type, do the following:
+
+Configure Taker Streams and Maker Related Settings
+
+Taker Related Settings and Maker Related Settings are configured the same way for the ESP to RFQ Construction method as they are for the native RFQ streams method.
+
+Configure Broker Stream Routing
+
+Create a new output Maker Stream ID using the ESP to RFQ Stream Construction routing type. To do this, go to Risk Related Settings > Broker Stream Routing and create a rule like the following:
+
+Input Taker Stream ID Broker Entity Output Maker Stream ID Routing Type
+
+RFQTakerStream BrokerOne RFQOutputPrices ESP to RFQ Stream Construction
+
+The Input Taker Stream ID (RFQTakerStream) identifies the Price Channel through which ESP market data flows into the Hub. The pricing module subscribes to ESP symbols (spot and forward points) arriving on this channel, constructs RFQ prices, and publishes them to the Output Maker Stream ID (RFQOutputPrices).
+
+Create a New Maker Pool for the RFQ Output Stream
+
+Go to Maker Related Settings > Maker Pools, and add a new Maker Pool that offers a quote stream from Broker1's RFQOutputPrices Maker Stream.
+
+Maker Pool Name Aggregation Priority Additional Hedge Symbols Enabled Type
+
+RFQPricerPool Maker Priority disabled Advanced Aggregation
+
+Advanced Aggregation
+
+Expand the row and add BrokerOne's RFQOutputPrices to the Maker Entities section. Set the Liquidity Type Filter to Full Amount.
+
+Configure Price Channel Rules
+
+Price Channel Rules are configured similarly to the native RFQ streams method, in that you must first create a Forward Notional Range Profile and a Spot Notional Range Profile. However, in this configuration, you set the RFQPricerPool as the Maker Pool for your RFQ Price Channel Rule.
+
+Go to Symbol Settings > Taker Related Settings > RFQ Price Channel Rules. In our example, the rule would be as follows:
+
+Asset Name  Core Symbol Symbol Group Path Taker Stream ID Maker Pool Forward Notional Range Profile Spot Notional Range Profile
+
+* RFQ RFQTakerStream RFQPricerPool RFQ Forward Prof RFQ Spot Prof
+
+Note: You can also set a Minimum and Maximum Tenor Range (for example, from Spot to 1 year), as well as a minimum and maximum value for RFQs passing through this price channel rule.
+
+Managing Risk
+
+Risk Stream Price Channel Rules
+
+Set up Risk Stream Price Channel Rules to determine which Maker Pools are used for risk valuation.
+
+Asset Name  Portfolio Symbol Group Path Portfolio Sweepable Maker Pool Full Amount Maker Pool Valuation Maker Pool
+
+* RFQ Default SweepableMakerPool RFQPricerPool Full Amount
+
+Configure Order Routing Settings
+
+Determine how risk from RFQs is handled in the Order Routing Settings. To warehouse RFQs, do the following:
+
+Go to the Order Routing Rules > Order Routing Profiles, and create an Order Routing Profile for warehousing in the Default portfolio, such as the following: Profile NameOrder Routing ModePercent for HedgeWarehouseProfileWarehouse50
+
+Profile NameOrder Routing ModePercent for Hedge
+
+WarehouseProfileWarehouse50
+
+Create an Order Routing Mapping rule that handles your RFQ stream and warehouses any risk from RFQ trades, such as the following rule: Taker Entity Symbol Group PathStream TypeOrder Notional SideOrder Routing Profile NamePortfolio Name*RFQAnyWarehouseProfileDefault
+
+Taker Entity Symbol Group PathStream TypeOrder Notional SideOrder Routing Profile NamePortfolio Name
+
+*RFQAnyWarehouseProfileDefault

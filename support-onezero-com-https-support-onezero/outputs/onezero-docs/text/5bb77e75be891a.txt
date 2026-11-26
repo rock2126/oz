@@ -1,0 +1,84 @@
+# Use Case 3 - Using MetaTrader as an Omnibus Account for Multiple FIX Takers
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/TradeCapturePlugin/TradeCapture_UseCase3.htm
+
+Use Case 3 - Using MetaTrader as an Omnibus Account for Multiple FIX Takers
+
+Your Hub setup has two FIX Taker connections to distribute omnibus liquidity. You want to use a MetaTrader account to track positions for both FIX connections together. This can be useful in circumstances like the following:
+
+You have two internal brokers who own different accounts. You pay the IBs on the overall P&L of their business so you book the orders they are responsible for together in one tracking account.
+
+The end user of both FIX connections is the same entity. They have a preference for using a single MetaTrader account to monitor the P&L of positions from both connections rather than using a oneZero Margin Account.
+
+You configure the following settings on the FIX Post Trade Reporter Adapter Page in the Hub web application.
+
+1. Identify FIX Taker positions
+
+Go to the Order Classification Settings and configure the following:
+
+Taker ID Taker Login Taker Group Taker Symbol Symbol Group Path Classification ID
+
+FIX_2 * * * * FIX_2-General
+
+FIX_2-General
+
+FIX_3 * * * * FIX_3-General
+
+2. Route Orders to MetaTrader Account
+
+Go to the Trade Capture Settings, and route the Classification IDs to the target Taker Login.
+
+Classification ID Maker ID Target Taker Login Price Reporting Type Trade Direction Quantity Adjustment Price Markup Points
+
+FIX_2-General * 333 Executed w/ All Spreads Same Side 100% 0
+
+FIX_3-General * 333 Executed w/ All Spreads Same Side 100% 0
+
+3. Set the Trade Capture Plugin's mode to Netting
+
+Go to the Trade Capture Plugin in MetaTrader. For the UseSinglePositionPerSymbol setting, select Netting (Position).
+
+Note: This step is outlined for this specific use case. Your setting needs may vary.
+
+Explanation
+
+Order 1
+
+The FIX_2 Taker connection places a buy for 100,000 EUR/USD at 1.16428.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR identifies that the order matches the FIX_2-General Classification ID, and routes it through the appropriate Trade Capture Settings.
+
+This generates a new Trade Capture Report to buy 100,000 EUR/USD at 1.16428, which is sent to the Trade Capture Plugin.
+
+The Trade Capture Plugin books the order to MetaTrader Account 333.
+
+Order 2
+
+The FIX_2 Taker connection places a sell for 75,000 EUR/USD at 1.16417.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR processes and sends the order to the Trade Capture Plugin, outlined in steps 2-4 above.
+
+Result:
+
+The order is booked to MetaTrader Account 333. Because the Trade Capture Plugin is set to net orders, the plugin nets the short and long positions as follows.
+
+1.0 - 0.75 = 0.25 (long)
+
+Now, Account 333 has a buy position of 0.25 at 1.16428.
+
+Order 3
+
+The FIX_3 Taker Connection places a sell for 250,000 EUR/USD at 1.16411.
+
+The Hub fills the order and records it in the database.
+
+The FIX PTR identifies that the order matches the FIX_3-General Classification ID, and processes and sends the order to the Trade Capture Plugin, outlined in steps 2-4 above.
+
+Result: The order is booked to MetaTrader Account 333. Because the Trade Capture Plugin is set to "netting" mode, the plugin nets the short and long positions:
+
+0.75 - 2.5 = 1.75 (short)
+
+Account 333 has a sell position of 1.75 at 1.16411.

@@ -1,0 +1,258 @@
+# Hedge Trade Profiles
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SystematicHedgeSettings/SysHedge_HedgeTradeProfiles.htm
+
+Hedge Trade Profiles
+
+Hedge Trade Profiles determine how hedge trades are routed. For hedged trades, this is where you configure the following:
+
+Maker Routing: The maker that hedge trades are sent to.
+
+Maker Routing: The maker that hedge trades are sent to.
+
+Taker Group: The taker group that places the hedge trades against the maker.
+
+Taker Group: The taker group that places the hedge trades against the maker.
+
+Hedge Trade Method: Determines the volume for the hedge trades when volume in the Systematic Hedge Profile (configured at the top of the page) exceeds the Position hedge rules set.
+
+Hedge Trade Method: Determines the volume for the hedge trades when volume in the Systematic Hedge Profile (configured at the top of the page) exceeds the Position hedge rules set.
+
+Hedge Tipping settings: Determines which limit rules you configured for the Profile trigger the hedge trades to "tip," or be placed.
+
+Hedge Tipping settings: Determines which limit rules you configured for the Profile trigger the hedge trades to "tip," or be placed.
+
+Setting Description
+
+Name Enter a name for the Hedge Trade Profile.
+
+Hedge Trade Method Determines the Hedge Trade Method. Options: Hedge All: When the bucket size goes over the amount designated in the settings, a hedge trade is placed for both the bucket size and the overfilled amount. Hedge Bucket Size: Hedge only the bucket size volume when placing a hedge trade. Example: For the EUR/USD position, Bucket Size in the Position Hedging section is set to 10,000,000. The position's current volume is 7,000,000. A taker places a trade for 6,000,000 EUR/USD. The resulting bucket size is 13,000,000, which triggers a systematic hedge trade. Hedge All The Hub places a hedge trade for 13,000,000 EUR/USD. The warehoused EUR/USD position is balanced. Hedge Bucket Size The Hub places a hedge trade for 10,000,000 EUR/USD. The warehoused EUR/USD position is 3,000,000 EUR/USD.
+
+Determines the Hedge Trade Method.
+
+Options:
+
+Hedge All: When the bucket size goes over the amount designated in the settings, a hedge trade is placed for both the bucket size and the overfilled amount.
+
+Hedge All: When the bucket size goes over the amount designated in the settings, a hedge trade is placed for both the bucket size and the overfilled amount.
+
+Hedge Bucket Size: Hedge only the bucket size volume when placing a hedge trade.
+
+Hedge Bucket Size: Hedge only the bucket size volume when placing a hedge trade.
+
+Example:
+
+For the EUR/USD position, Bucket Size in the Position Hedging section is set to 10,000,000. The position's current volume is 7,000,000. A taker places a trade for 6,000,000 EUR/USD. The resulting bucket size is 13,000,000, which triggers a systematic hedge trade.
+
+Hedge All
+
+The Hub places a hedge trade for 13,000,000 EUR/USD. The warehoused EUR/USD position is balanced.
+
+Hedge Bucket Size
+
+The Hub places a hedge trade for 10,000,000 EUR/USD. The warehoused EUR/USD position is 3,000,000 EUR/USD.
+
+Maker Routing Select the maker that hedge trades are sent to for this Hedge Trade profile. Notes: You may enter more than one maker. The Hub attempts to place a hedge trade against the first maker, and continues down the list if the trade is rejected. If this field is empty, then default top-of-book routing is used.
+
+Select the maker that hedge trades are sent to for this Hedge Trade profile.
+
+Notes:
+
+You may enter more than one maker. The Hub attempts to place a hedge trade against the first maker, and continues down the list if the trade is rejected.
+
+You may enter more than one maker. The Hub attempts to place a hedge trade against the first maker, and continues down the list if the trade is rejected.
+
+If this field is empty, then default top-of-book routing is used.
+
+If this field is empty, then default top-of-book routing is used.
+
+Trade Strategy Instance Name Determines the algo trading strategy to use for hedge trades in this profile. Notes: This field automatically populates with available Trade Strategy Instances configured in the Algo Trading settings. The default value for this field is blank.
+
+Determines the algo trading strategy to use for hedge trades in this profile.
+
+Notes:
+
+This field automatically populates with available Trade Strategy Instances configured in the Algo Trading settings.
+
+The default value for this field is blank.
+
+Order Type Determines the order type used for the hedge trade. Options: Market Limit Previously Quoted Stop Limit Peg Limit
+
+Determines the order type used for the hedge trade.
+
+Options:
+
+Market
+
+Market
+
+Limit
+
+Limit
+
+Previously Quoted
+
+Previously Quoted
+
+Stop Limit
+
+Stop Limit
+
+Peg Limit
+
+Peg Limit
+
+Time in Force Determines the time in force used for the hedge trade. Options: GTC IOC FOK DAY
+
+Determines the time in force used for the hedge trade.
+
+Options:
+
+GTC
+
+GTC
+
+IOC
+
+IOC
+
+FOK
+
+FOK
+
+DAY
+
+DAY
+
+Profile-Level Settings
+
+For each Hedge Trade Profile, you can determine various rules about how the hedge trades are placed and whether the hedge trades should be placed using a trade strategy.
+
+Hedge Trade Rules
+
+Determine what Taker Group places hedged trades, as well what percent of the bucket that is associated with this Hedge Trade Profile is hedged. These can be determined based on which setting in the Position Hedging rules triggered the system.
+
+Setting Description
+
+Tip Category Select the tip category that this rule applies to. Tip category refers to the limit in the Position Hedging rules that was reached and triggered the hedge trade. Options: * : Any limit in the Position Hedging rules Bucket Full: Bucket Size in the Position Hedging rules Profit Limit: Take Profit Limit or Daily Profit Limit in the Position Hedging rules Loss Limit: Stop Loss Limit and/or Daily Loss Limit in the Position Hedging rules User Initiated: A user clicked Hedge Now on the Position Portfolio tile. Tip After Time: The duration elapsed set in the Tip After Time setting in the Position Hedging rules
+
+Select the tip category that this rule applies to. Tip category refers to the limit in the Position Hedging rules that was reached and triggered the hedge trade.
+
+Options:
+
+* : Any limit in the Position Hedging rules
+
+* : Any limit in the Position Hedging rules
+
+Bucket Full: Bucket Size in the Position Hedging rules
+
+Bucket Full: Bucket Size in the Position Hedging rules
+
+Profit Limit: Take Profit Limit or Daily Profit Limit in the Position Hedging rules
+
+Profit Limit: Take Profit Limit or Daily Profit Limit in the Position Hedging rules
+
+Loss Limit: Stop Loss Limit and/or Daily Loss Limit in the Position Hedging rules
+
+Loss Limit: Stop Loss Limit and/or Daily Loss Limit in the Position Hedging rules
+
+User Initiated: A user clicked Hedge Now on the Position Portfolio tile.
+
+User Initiated: A user clicked Hedge Now on the Position Portfolio tile.
+
+Tip After Time: The duration elapsed set in the Tip After Time setting in the Position Hedging rules
+
+Tip After Time: The duration elapsed set in the Tip After Time setting in the Position Hedging rules
+
+Taker Group Enter the Taker Group that places hedge trades which were triggered by the selected tip category.
+
+Tip Percent Enter the percentage of the bucket that is hedged when this rule is triggered.
+
+Hedge Trade Strategy Instance Parameters
+
+For Hedge Trade Profiles executing trades using an algo strategy, use this section to specify algo trading parameters and values.
+
+Setting Description
+
+Parameter Name Enter the name of the parameter you would like to specify for hedge trades. Note: This text string must exactly match the name of an available parameter in the algo trading strategy, and must be an available parameter for the strategy selected in the Trade Strategy Instance Name setting.
+
+Enter the name of the parameter you would like to specify for hedge trades.
+
+Note: This text string must exactly match the name of an available parameter in the algo trading strategy, and must be an available parameter for the strategy selected in the Trade Strategy Instance Name setting.
+
+Value Enter a value for the parameter. Note: The value type must match the expected value type for the parameter. If the parameter accepts numerical values, you must enter a numerical value. If the parameter accepts text strings, you must enter a text string.
+
+Enter a value for the parameter.
+
+Note: The value type must match the expected value type for the parameter. If the parameter accepts numerical values, you must enter a numerical value. If the parameter accepts text strings, you must enter a text string.
+
+Offset From Sets the Value entered to be an offset from one of the available options. Options: Current Time Notional Midrate Side Rate Notes: If this field is left blank, then the Value entered is assumed to be fixed. When Side Rate is selected and the hedge trade is a buy, Side Rate is the ask price. If the hedge trade is a sell, Side Rate is the bid price. Example: You set Parameter Name to ‘Rate', which is available on one of your External Algo Strategies, and enter '0.00010' in the Value field. You set Offset From to Mid Rate, and Offset Type to Shift. The current Mid Rate is 1.23455. A buy hedge trade placed using this Hedge Trade Profile will be placed at 1.23465, which is 10 pips higher than the top-of-book Mid Rate in the current pricing book.
+
+Sets the Value entered to be an offset from one of the available options.
+
+Options:
+
+Current Time
+
+Notional
+
+Midrate
+
+Side Rate
+
+Notes:
+
+If this field is left blank, then the Value entered is assumed to be fixed.
+
+When Side Rate is selected and the hedge trade is a buy, Side Rate is the ask price. If the hedge trade is a sell, Side Rate is the bid price.
+
+Example: You set Parameter Name to ‘Rate', which is available on one of your External Algo Strategies, and enter '0.00010' in the Value field. You set Offset From to Mid Rate, and Offset Type to Shift. The current Mid Rate is 1.23455. A buy hedge trade placed using this Hedge Trade Profile will be placed at 1.23465, which is 10 pips higher than the top-of-book Mid Rate in the current pricing book.
+
+Offset Type Determines how the Value is applied to the option selected in the Offset From field. Options: Shift: Adds or subtracts the value from the parameter's default value. Scale: Multiplies the value by the default value of the option entered in the Offset From field. Note: If this field is left blank, then the Value entered is assumed to be fixed.
+
+Determines how the Value is applied to the option selected in the Offset From field.
+
+Options:
+
+Shift: Adds or subtracts the value from the parameter's default value.
+
+Scale: Multiplies the value by the default value of the option entered in the Offset From field.
+
+Note: If this field is left blank, then the Value entered is assumed to be fixed.
+
+Step Size Rules
+
+Configures the step size for hedge trades on a per-symbol basis. If a position's symbol matches a rule, the hedge trade volume is rounded down towards zero to the nearest multiple of that rule's step size before the trade is submitted. Rules are evaluated in order; the first matching rule is used. If no rule matches, a default step size of 1 is used (no meaningful rounding).
+
+Notes:
+
+If the hedge volume is less than the configured step size, the volume is rounded to zero and no hedge trade is placed. Ensure the step size is not larger than the expected tip volume.
+
+If the hedge volume is less than the configured step size, the volume is rounded to zero and no hedge trade is placed. Ensure the step size is not larger than the expected tip volume.
+
+After this step size rounding is applied, the resulting volume is further subject to the Minimum Order Quantity (Hedge) and Order Step Size (Hedge) constraints from the applicable Order Routing Profile.
+
+After this step size rounding is applied, the resulting volume is further subject to the Minimum Order Quantity (Hedge) and Order Step Size (Hedge) constraints from the applicable Order Routing Profile.
+
+Example: You set the step size for AUD/CAD to 50,000. Your position reaches 240,000, triggering a hedge trade. The hedge volume of 240,000 is rounded down towards zero to the nearest multiple of 50,000, resulting in a hedge trade of 200,000. This leaves a remaining AUD/CAD position of 40,000.
+
+Setting Description
+
+Symbol Select a core symbol from the dropdown or use * to match all symbols.
+
+Select a core symbol from the dropdown or use * to match all symbols.
+
+Symbol Group Path (Optional) Enter the Symbol Group Path that the rule applies to.
+
+Step Size The step size amount. Hedge trades are rounded down to the nearest multiple of this value. Notes: The value entered here must be greater than zero. The default value is 1.
+
+The step size amount. Hedge trades are rounded down to the nearest multiple of this value.
+
+Notes:
+
+The value entered here must be greater than zero.
+
+The value entered here must be greater than zero.
+
+The default value is 1.
+
+The default value is 1.

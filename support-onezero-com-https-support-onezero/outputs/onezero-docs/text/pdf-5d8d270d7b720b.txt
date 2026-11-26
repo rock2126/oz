@@ -1,0 +1,2315 @@
+Regulatory Reporting
+User Guide
+ 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial Sys-
+tems LLC and should only be distributed, shared, or otherwise made available to customers and 
+partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+RegulatoryReportingUserGuide
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee that any 
+information contained herein is and will remain accurate or that use of the information will ensure correct 
+and faultless operation of the relevant services. oneZero, its agents and employees, shall not be held 
+liable to or through any user for any loss or damage whatsoever resulting from reliance on the information 
+contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not be repro-
+duced, disclosed, or used in whole or in part without the express written permission of oneZero. If 
+oneZero approves a disclosure, then this document can only be shared or otherwise made available as 
+approved by oneZero and under a reasonable nondisclosure agreement (NDA), and you shall be respons-
+ible for any breaches of confidentiality in relation to this document by the persons to whom you disclose 
+this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organization 
+thereof, and documentation are protected by national copyright and other intellectual property laws and 
+international treaty provisions. This document is subject to U.S. and other national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or relationship 
+between yourself and oneZero as set out in any written contract(s) existing between us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+RegulatoryReportingUserGuide
+Table of Contents
+Regulatory Reporting 1
+Legal Information 2
+Table of Contents 3
+Regulatory Reporting 5
+Responsibility Matrix 6
+FAQs 8
+Manage Regulatory Report Details 9
+Report Details Settings 10
+LEI Overrides 13
+Country Code Mappings 14
+Country Code Mappings 14
+Margin Account Country Code Mappings 14
+Maker LEI Overrides 15
+Recurring Reports 16
+Report Groups 17
+Scheduling Recurring Reports 18
+Global Filters and Permission Groups 19
+Symbol Overrides 21
+Output Files 23
+Collateral File 24
+Positions File 27
+Trades File 42
+-3-
+
+RegulatoryReportingUserGuide
+Broker-Level Settings 56
+Glossary 58
+-4-
+
+Regulatory Reporting
+oneZero is integrated with select regulation technology venues for regulatory reporting. This integ-
+ration provides for a unified trade reporting model for global regulatory reporting. Reg-tech venues 
+have coupled this format with their existing, vetted transactions to a variety of trade repositories 
+and formats, including EMIR, EMIR II, and MiFID II. You should contact the vendor of your choice 
+regarding onboarding and fees. In addition, you must make arrangements with the vendor to trans-
+mit your identification information from your CRM to their system. 
+The production of regulatory reports can be run in real time or scheduled as recurring exports from 
+ARMS. The reporting output is in the form of three CSV files, which represent the required inform-
+ation for trades, positions, and collateral. Learn more about the output files here.
+To access your Regulatory Report management:
+ 1.   Open the reporting web-based application.   
+ 2.  From the top menu, select Broker >> Manage oneZero Regulatory Report Details from 
+the dropdown menu.   
+Result: The Manage oneZero Regulatory Report Details page for your account opens.
+ 
+Next Step: Manage Regulatory Report Details
+
+Responsibility Matrix
+The following table outlines the regulatory responsibilities between oneZero, the broker, and the 
+regulatory vendor. 
+Data Element oneZero Broker
+Regulatory 
+Vendor Details
+Permissions Trades, 
+Positions, Collateral 
+data for Regulatory 
+Vendor
+X     This data is provided by 
+oneZero via our S3 bucket.
+Design of Report   X    
+Global Filters   X   May require assistance 
+from oneZero support.
+DB Connections   X   May require assistance 
+from oneZero support.
+Manage Symbol 
+Overrides
+  X    
+Recreation of 
+Data/Past Reports
+  X X  
+UTI   X The primary purpose of the 
+UTI is to uniquely identify 
+individual transactions that 
+are reported to a Trade 
+Repository. They are also 
+used to pair each unique 
+transaction between the 
+trading parties. 
+Example: UTI=20 
+characters of LEI+ up to 32 
+chars from the TradeID.
+
+Data Element oneZero Broker
+Regulatory 
+Vendor Details
+Note: OZ TradeID in 
+regulatory 
+reports=YYMMDD+(OZ 
+Execution ID)+(13 digit 
+random hash).
+UPI   X The Unique product 
+Identifier is used alongside 
+LEI and the UPI identifies 
+what derivative product 
+was traded.
+P&L per trade   X  
+
+FAQs
+Here are some answers to your most frequently asked questions.
+I'm missing some data from my Trades output, what can I do?
+If you are missing some data from your Trades output, you can use the Global Filter in the ARMS 
+Hub Trades Grid to see if the proper data displays using the global filter. 
+To test the Global Filter, open a Hub Trades grid and select the desired Global Filter in the top Fil-
+ter dropdown. Ensure that:
+ l All appropriate trades have been filtered.
+ l  None have been omitted.
+ l Trades that should have been filtered out are not appearing the in the output.
+ This process is especially important when creating filters that have multiple Fields and Values.
+My Trades output has no data, what can I do?
+If your Trades output has no data, ensure that the Global Filter and database connections are 
+accurate, and that the database is connected.
+My Positions or Collateral data is missing, what can I do?
+These reports are driven by either MetaTrader or Margin Account data. Contact OZ support to 
+investigate further.
+How do I use maker-side reporting?
+In order to properly use maker-side reporting in the regulatory reports, you must define the correct 
+Maker Entities   in the Maker LEI Overrides section of Manage oneZero Regulatory report details. 
+Be sure to decide whether Warehouse trades should be included in the Maker LEI Overrides, and 
+which LEI to apply to the report.   For all rows in the Maker LEI Overrides section, a Connection, 
+Maker Entity value, and the corresponding Other_Counterparty_ID (LEI) are required.
+
+Manage Regulatory Report Details
+The Manage Regulatory Report Details page allows you to configure various aspects of your reg-
+ulatory reports. To configure the entire page, follow the order of the options below.
+Tip: After configuring the whole page or any section, be sure to click Save at the bottom of the 
+page to save your edits.
+Report Details Settings
+LEI Overrides
+Country Code Mappings
+Maker LEI Overrides
+
+Report Details Settings
+The Manage Regulatory Report Details page allows you to add a basic LEI1 and other codes. 
+ Field
+Output Field 
+(CSV Mappings)Description Example
+Counterparty_ID_
+Type
+Counterparty_ID_
+Type
+ARMS Input 
+(normally "L" for 
+LEI)
+L
+Counterparty_ID Counterparty_ID ARMS Input (LEI) 549300MP3SKVBZWAB12
+Other_
+Counterparty_ID_
+Type
+Other_
+Counterparty_ID_
+Type
+ARMS Input 
+(normally "C" for 
+Code)
+C
+Other_
+Counterparty_ID
+Other_
+Counterparty_ID
+MT4 Login, Margin 
+Account ID, or 
+LEI of trader
+ 
+Name_Of_
+CounterParty
+Name_Of_
+Counterparty
+Not currently in 
+use
+ 
+Domicile_Of_
+CounterParty
+Domicile_Of_
+Counterparty
+Not currently in 
+use
+ 
+Country_Of_
+CounterParty
+Country_Of_
+Counterparty
+ARMS Input GB
+Corporate_
+Secor_Of_
+Counterparty
+Corporate_
+Sector_Of_
+Counterparty
+Not currently in 
+use
+ 
+Nature_Of_ Nature_Of_ ARMS Input -  F
+1Legal Entity Identifier
+
+ Field
+Output Field 
+(CSV Mappings)Description Example
+Counterparty Counterparty (F)inancial
+Broker_ID_Type Broker_ID_Type Not currently in 
+use
+ 
+Broker_ID Broker_ID Not currently in 
+use
+ 
+Clearing_
+Member_ID_Type
+Clearing_
+Member_ID_Type
+Not currently in 
+use
+ 
+Clearing_
+Member_ID
+Clearing_
+Member_ID
+Not currently in 
+use
+ 
+Beneficiary_ID_
+Type
+Beneficiary_ID_
+Type
+ARMS Input 
+(normally "L" for 
+LEI)
+L
+Beneficiary_ID Beneficiary_ID ARMS Input (LEI) 549300MP3SKVBZGRWAB
+Trading_CapacityTrading_Capacity Arms Input - 
+(P)rincipal
+P
+Directly_Linked_
+To_Commercial_
+Activity
+Counterparty_
+Side
+Not currently in 
+use
+ 
+Clearing_
+Threshold
+Clearing_
+Threshold
+Not currently in 
+use
+ 
+Valuation_Type Valuation_Type ARMS Input - 
+"O" Mark to model
+O
+CollateralisationCollateralisationARMS Input - 
+(U)ncollateralised
+U
+
+ Field
+Output Field 
+(CSV Mappings)Description Example
+Collateral_
+Portfolio
+Collateral_
+Portfolio
+ARMS Input - (N)o N
+Taxonomy_Used Taxonomy_Used ARMS Input - 
+Interim Taxonomy
+E
+Venue_Of_
+Execution
+Venue_Of_
+Execution
+ARMS Input 
+(coded XXXX)
+XXXX
+Delivery_Point_
+Or_Zone
+Delivery_Point_
+Or_Zone
+Not currently in 
+use
+ 
+Interconnection_
+Point
+Interconnection_
+Point
+Not currently in 
+use
+ 
+Load_Type Load_Type Not currently in 
+use
+ 
+Next step: LEI Overrides
+
+LEI Overrides
+The LEI 1 overrides section allows you to map incoming Taker Names and Taker IDs to the LEIs 
+required to be included in your regulatory reports. You can also map multiple incoming Taker 
+Names or IDs to one reporting LEI. For example, if you have multiple employees in one office, 
+each using a different LEI, you can map all of the different LEIs to one "whole office" LEI for report-
+ing purposes.
+Field Description
+Database ConnectionThe database from which the account information comes.
+Account Type The type of account, MT4/MT5 or margin. 
+Note: Ensure that you select the correct account type.
+Account ID The incoming account ID from your Hub or MetaTrader data.
+LEI The LEI to which the incoming account should be mapped for 
+reporting purposes.
+ 
+Next step: Country Code Mappings
+1Legal Entity Identifier
+
+Country Code Mappings
+Country Code Mappings
+The country code mappings ensure that every country is properly represented in your regulatory 
+reports. If the country code field is blank due to an ISO 1 mismatch in the MT4 user record, you 
+can add any variable names or spellings and have them mapped to the proper regulatory country 
+name. 
+Field Description
+Country Spelling A free text field. Input any alternate names or spelling for the country.
+Country Select the associated country from the dropdown.
+ 
+Margin Account Country Code Mappings
+Each margin account that you configure must be mapped to a country as well. 
+Field Description
+Database 
+Connection
+Select the database connection from which ARMS pulls the margin account 
+information from the dropdown.
+Margin 
+Account ID
+Input the margin account ID.
+Country Select the associated country from the dropdown.
+ 
+Next step: Maker LEI Overrides
+1International Organization for Standardization
+
+Maker LEI Overrides
+The Maker LEI1 Overrides section is critical to Maker-side reporting. Normally, your regulatory 
+reports only include Taker-side information. Your Taker-side LEI Overrides connect to a Taker ID 
+and replace it with the proper LEI. However, if you select Maker Side Reporting in your report 
+group, you must use Maker LEI Overrides to replace incoming Maker names with   LEIs in your reg-
+ulatory reports. 
+Field Definition
+Database Connection The database from which the account information 
+comes.
+Maker Name The Maker Name coming from your database 
+connection.
+Include in Reports Select Yes to include the Maker LEI Override in your 
+reports.
+Maker Country The country from which the Maker originates.
+Other_Counterparty_ID_Type The ID type of the LEI, so set to L.
+Other_Counterparty_ID (LEI) The LEI to override the Maker Name.
+Contract_With_Non_EEA_
+Counterparty
+Set to N.
+ 
+Tip: Click Save at the bottom of the page to save your configurations.
+Note: If ARMS receives an unknown Maker Name without a configured LEI, the alert email set in 
+your report group is notified.
+1Legal Entity Identifier
+
+Recurring Reports
+Once you have your reports configured, you need to schedule them to run. The recurring reports 
+page shows you all of your scheduled reports. In order to schedule a recurring report, you need to 
+configure a Report Group to filter by Hub and/or MetaTrader connections.
+To configure a report group:
+ 1.  Open the reporting web-based application.
+ 2.  From the top menu, select Reports>> oneZero Regulatory Report from the dropdown 
+menu. 
+ 3.  Click Add Report Group.
+Result: The report group configuration dropdown opens. Learn how to configure it here.
+
+Report Groups
+Report Groups are the drivers behind your regulatory reports. They allow you to choose the 
+sources of the data to be included in your reports. 
+Configure your report groups using the table below:
+Field Description
+MT4/MT5 Select a MetaTrader connection from which to pull quotes.
+Hub Select a Hub database from which to pull quotes. This field is required.
+Included 
+Margin 
+Accounts
+Once you select a Hub database, the Included Margin Accounts option 
+appears. If necessary, select from the dropdown, or select specified account 
+to select accounts one-by-one.
+Broker Global 
+Filter
+Optionally, you can add a global filter to your recurring report. If you do, all 
+data is filtered by the selected Global filter or permission group filter.
+Maker-Side 
+Reporting
+Select this box if you want Maker-side reporting on this recurring report. 
+Learn more here.
+Error 
+Notification 
+Emails
+Enter one or more email addresses to be notified if an error in your report 
+arises.
+Report Time Specify a date range for the report to run.
+ 
+Once you configure a report group, you can schedule recurring reports.
+
+Scheduling Recurring Reports
+Once you've configured your report group,   select Schedule Recurring Report, located at the bot-
+tom of the page. A pop up box opens, with the following options:
+Field Description
+Name A free-text field to enter a name for your recurring report.
+Email Select an email to be associated with the recurring report.
+FTP1 Select one or more destination for your recurring report.
+Report 
+Days
+Select the days on which to run your recurring report. Schedule the time of day   
+under Report Time in your report group.
+ 
+Now your report is delivered to the configured destination on the scheduled days. If any errors 
+arise, the error notification emails in your report groups are notified.
+1File Transfer Protocol
+
+Global Filters and Permission Groups
+Global filters and permission groups allow you to filter incoming data on your entire report in one 
+place. Only data that matches the configured filter is included when the filter is applied to a report. 
+Once you have a configured global filter, you can select it in one or more of your Report Groups.
+Note: Any Global Filters applied to your output files limit the data. Generally, within Regulatory 
+Reports, Permission Groups are created to filter on fields such as Taker Name or Taker Group. If 
+you want a complete picture that includes all data, do not apply Global Filters.
+To configure global filters:
+ 1.  Open the reporting web-based application.
+ 2.  From the top menu, select Reports >> Manage Global Filters.
+Result: The Manage Global Filters page opens.
+Field Description
+Database 
+Connection
+Select the Database to which to apply the filter, or select "All Connections" to 
+apply the filter to all connections within the configured Report Group.
+Field Select the field to filter. To filter on multiple fields, select Add Filter Rule. 
+The following fields can be filtered on incoming data using global filters:
+ l Agent Account
+ l Core Symbol
+ l Feed Type
+ l Maker Entity
+ l Maker Stream Name
+ l Maker Symbol
+ l Margin Account ID
+ l Margin Account Name
+
+Field Description
+ l Ref CY
+ l Request Source
+ l Taker Entity
+ l Taker Group
+ l Taker Login
+ l Taker Name
+ l Taker Symbol
+ l Term CY
+Value Input the value to include in your filter. Only the values in this box are allowed 
+through the filter.
+
+Symbol Overrides
+Symbol overrides provide explicit definitions and contract sizes for all symbols in your Hub or 
+MetaTrader connections. You can also use symbol overrides to aggregate multiple symbols from 
+your Hub or MetaTrader connections into one symbol for your regulatory reports.
+These inputs map to the output columns in both the Trades.csv and Positions.csv, as well as other 
+sections throughout ARMS.
+Regulatory Report Details 
+Input Field Output Column Output Example
+Symbol Notional_Currency_1, Notional_
+Currency_2
+AUD/CAD
+Taker Symbol N/A AUDCAD*
+Contract Size N/A 100000
+Is CFD (Y/N) N/A N
+Base Currency N/A AUD
+Base Symbol N/A  
+Term Currency N/A CAD
+Reg Report Product Type Used as a filter (CFD or FX) FX
+Reg Report Product ID 1 Product_ID_1 CU
+Reg Report Product ID 2 Product_ID_2 CD
+Reg Report Underlying ID Type Underlying_ID_Type ISIN
+Reg Report Underlying ID Underlying XC0006013624
+Reg Report Country of 
+Underlying
+Country GB
+
+Regulatory Report Details 
+Input Field Output Column Output Example
+Reg Report Notional Currency 1 Notional_Currency_1 AUD
+Reg Report Notional Currency 2 Notional_Currency_2 CAD
+Reg Report Deliverable 
+Currency 1
+Deliverable_Currency AUD
+Reg Report Deliverable 
+Currency 2
+Deliverable_Currency2  
+Reg Report Price Multiplier Price_Multiplier 1
+Reg Report Commodity Base Commodity_Base ME
+Reg Report Commodity Details Commodity_Details PR
+Reg Report Cleared Cleared N
+Reg Report Product 
+Classification Type
+Product_Classification_Type C
+Reg Report Product 
+Classification
+Product_Classification JTIXCC
+
+Output Files
+The Trades, Positions, and Collateral Files are the files sent from ARMS to the regulatory agen-
+cies.
+When configuring reporting files, remember the following:
+ l Regulatory Reports always output three files. If you have more than one report group, each 
+group's data is added to the end of the previous report group's data in the same daily file.
+ l Groups are processed in order.
+ l Any Global Filters applied to your output files limit the data. If you want a complete picture 
+that includes all data, do not apply Global Filters.
+Note: Global Filters can also be applied on the Broker connection or Broker Group Setting level.
+Click to learn more about the different types of output files produced by ARMS:
+Collateral File
+Positions File
+Trades File
+
+Collateral File
+The collateral file tracks deposits, withdrawals, and other currency amounts separate from trades 
+and positions.
+It's important to remember the following points when configuring and reviewing collateral files:
+ l  To generate collateral files, either use MetaTrader in your report group or include margin 
+accounts. 
+ l If a MetaTrader connection is included in your report group, ARMS pulls data from the 
+MetaTrader Daily Table, which must be populated.
+ l If margin accounts are included, ARMS pulls data from the Hub MarginAccountState and 
+MarginLedger tables. Ensure that your Hub is set up for Taker margin accounts, and that 
+your ARMS account has Margin Accounts active.
+ l If you want to use Maker Margin Accounts, ensure that your Hub is set up for Maker margin 
+accounts, that your ARMS account has Margin Accounts active, and select maker-side 
+reporting in your report group.
+The following table outlines the CSV fields and mappings in your Collateral files:
+Column Column Name Description Data Source Example
+1 Record_Date Date of 
+collateral 
+records
+Generated at 
+report 
+compilation
+12/26/2017
+2 Generation_
+Timestamp
+Date and time 
+when report 
+was generated
+Generated at 
+report 
+compilation
+2017-12-
+26T23:20:24+00:00
+3 Other_
+Counterparty_id
+Account 
+Identifier
+MT4, Margin 
+Account State, 
+or LEI Override
+MARGINID95
+4 Account_
+Balance
+End of day 
+balance
+MT4 (MT4_
+DAILY) or 
+4528134.91
+
+Column Column Name Description Data Source Example
+Margin 
+Account State
+5 Account_
+Unrealized_PNL
+End of day 
+unrealized 
+profit/loss
+MT4 (MT4_
+DAILY) or 
+Margin 
+Account State
+-27124.52
+6 Account_Equity End of day 
+equity
+MT4 (MT4_
+DAILY) or 
+Margin 
+Account State
+4501010.39
+7 Account_
+Margin_
+Requirement
+End of day 
+margin 
+requirement
+MT4 (MT4_
+DAILY) or 
+Margin 
+Account State
+161295.57
+8 Account_Free_
+Margin
+End of day free 
+margin
+MT4 (MT4_
+DAILY) or 
+Margin 
+Account State
+4339714.82
+9 Account_Credit End of day 
+account credit 
+balance
+MT4 (MT4_
+DAILY) or 
+Margin 
+Account State
+0
+10 Account_
+Deposit_
+Currency
+Account 
+deposit 
+currency
+ARMS MT4 
+Group Deposit 
+Currency 
+Setting or 
+Margin 
+Account
+EUR
+
+Column Column Name Description Data Source Example
+11 Account_
+Deposit_
+Withdrawal
+Sum of 
+deposits / 
+withdrawals for 
+day
+MT4 (MT4_
+DAILY) or 
+Margin 
+Account 
+Ledger
+0
+
+Positions File
+The positions file consolidates your trades into one position per symbol/instrument. It's important 
+to remember the following points when configuring and reviewing positions files:
+ l If an MT4 or MT5 connection is included in the report group, those positions are included.
+ l If margin accounts are included in the report group, their positions are calculated from the 
+MarginAccountSymbolState table.
+ l For Taker-side positions to be included, the report group must have either a MetaTrader 
+connection or included margin accounts. Otherwise, no Taker-side positions are calculated 
+for the report group.
+ l If Maker-side reporting is included, the Hub:
+ 1.  Finds all trades by included Taker margin accounts.
+ 2.  Includes a list of taker names from a MetaTrader connection with "Hub Taker Names" 
+set at the broker connection level in addition to included Taker margin accounts from 
+step 1.
+ 3.  Runs a Hub position report by Maker for those included Takers and Taker margin 
+accounts. These positions include a prefix "Mx" in the positions file.
+ 
+The following table outlines the CSV fields and mappings in your Positions files:
+Colum
+n
+Column 
+Name Description Data Source Example
+1 Report_Type Required for 
+repositories
+Hard-coded A
+2 Sequence_
+Number
+Not currently in 
+use
+N/A  
+3 Counterpart
+y_ID_Type
+ARMS Input 
+(normally "L" 
+See Regulatory 
+Report Details
+L
+
+Colum
+n
+Column 
+Name Description Data Source Example
+for LEI)
+4 Counterpart
+y_ID
+ARMS Input 
+(LEI)
+See Regulatory 
+Report Details
+213800MJA1IYP2ASAN123
+4
+5 Other_
+Counterpart
+y_ID_Type
+ARMS Input 
+(normally "C" 
+for Code)
+MT4 or Hub C
+6 Other_
+Counterpart
+y_ID
+MT4 Login, 
+Margin 
+Account ID, or 
+LEI of trader
+MT4, Hub, or LEI 
+Override in 
+ARMS
+213800TUQ7N6STKG5555
+7 Name_Of_
+Counterparty
+Not currently in 
+use
+N/A  
+8 Domicile_Of_
+Counterparty
+Not currently in 
+use
+N/A  
+9 Country_Of_
+Counterparty
+ARMS Input See Regulatory 
+Report Details
+GB
+10 Corporate_
+Sector_Of_
+Counterparty
+Not currently in 
+use
+N/A  
+11 Nature_Of_
+Counterparty
+ARMS Input - 
+(F)inancial
+See Regulatory 
+Report Details
+F
+12 Broker_ID_
+Type
+Not currently in 
+use
+N/A  
+13 Broker_ID Not currently in 
+use
+N/A  
+
+Colum
+n
+Column 
+Name Description Data Source Example
+14 Reporting_
+Entity_ID_
+Type
+Not currently in 
+use
+N/A  
+15 Reporting_
+Entity_ID
+Not currently in 
+use
+N/A  
+16 Clearing_
+Member_ID_
+Type
+Not currently in 
+use
+N/A  
+17 Clearing_
+Member_ID
+Not currently in 
+use
+N/A  
+18 Beneficiary_
+ID_Type
+ARMS Input 
+(normally "L" 
+for LEI)
+See Regulatory 
+Report Details
+L
+19 Beneficiary_
+ID
+ARMS Input 
+(LEI)
+See Regulatory 
+Report Details
+213800MJA1IYP2123456
+20 Trading_
+Capacity
+ARMS Input - 
+(P)rincipal
+See Regulatory 
+Report Details
+P
+21 Counterpart
+y_Side
+MT4 or Margin 
+Account (Buy 
+or Sell)
+MT4 or Hub S
+22 Contract_
+With_Non_
+EEA_
+Counterparty
+ARMS Input -
+not currently in 
+use
+See Regulatory 
+Report Details
+N
+23 Directly_ Not currently in  N/A  
+
+Colum
+n
+Column 
+Name Description Data Source Example
+Linked_To_
+Commercial_
+Activity
+use
+24 Clearing_
+Threshold
+Not currently in 
+use
+N/A  
+25 Mark_To_
+Market_
+Value_Of_
+Contract
+MT4 or Margin 
+Account-
+Positions only
+MT4 or Hub 768.79
+26 Currency_
+Of_Mark_
+To_Market_
+Value_Of_
+Contract
+MT4 or Margin 
+Account-
+Positions only
+MT4 or Hub USD
+27 Valuation_
+Date
+Not currently in 
+use
+N/A  
+28 Valuation_
+Time
+Not currently in 
+use
+N/A  
+29 Valuation_
+Type
+ARMS Input -
+"O" Mark to 
+model
+See Regulatory 
+Report Details
+O
+30 Collateralisat
+ion
+ARMS Input -"
+(U)"ncollaterali
+sed
+See Regulatory 
+Report Details
+U
+31 Collateral_
+Portfolio
+ARMS Input -
+"N"o
+See Regulatory 
+Report Details
+N
+
+Colum
+n
+Column 
+Name Description Data Source Example
+32 Collateral_
+Portfolio_
+Code
+Not currently in 
+use-using 
+Collateral file
+N/A  
+33 Value_Of_
+Collateral
+Not currently in 
+use-using 
+Collateral file
+N/A  
+34 Currency_
+Of_
+Collateral_
+Value
+Not currently in 
+use-using 
+Collateral file
+N/A  
+35 Taxonomy_
+Used
+ARMS Input -
+Interim 
+Taxonomy
+See Regulatory 
+Report Details
+E
+36 Product_ID_
+1
+ARMS Input -
+Asset Class
+See Symbol 
+Overrides
+CO
+37 Product_ID_
+2
+ARMS Input -
+Contract Type
+See Symbol 
+Overrides
+CD
+38 Underlying_
+ID_Type
+ARMS Input -
+"ISIN" for 
+CFDs
+See Symbol 
+Overrides
+ISIN
+39 Underlying ARMS Input -
+ISIN number
+See Symbol 
+Overrides
+ES0113699999
+40 Country_Of_
+Underlying
+ARMS Input -
+Country Code
+See Symbol 
+Overrides
+ES
+41 Notional_ Far leg of trade See Symbol  JPY
+
+Colum
+n
+Column 
+Name Description Data Source Example
+Currency_1 Overrides
+42 Notional_
+Currency_2
+Near leg of 
+trade
+See Symbol 
+Overrides
+AUD
+43 Deliverable_
+Currency
+Far leg of trade See Symbol 
+Overrides
+JPY
+44 Deliverable_
+Currency2
+Near leg of 
+trade
+See Symbol 
+Overrides
+AUD
+45 Trade_ID Unique ID 
+generated at 
+report 
+compilation
+Note: The 
+hash is 
+generated 
+using the PHP 
+function called 
+UNIQID, which 
+gets a prefixed 
+unique 
+identifier 
+based on a 
+number of 
+factors 
+including the 
+current time in 
+microseconds.
+Trades File:
+YYYYMMDD + 
+ExecutionID + 
+13-digit random 
+hash
+20190508130358445cd353
+3da302a
+46 Message_ID Unique ID 
+generated at 
+Positions File: 33xEURUSD
+
+Colum
+n
+Column 
+Name Description Data Source Example
+report 
+compilation
+OtherCounterPa
+rtyID (aka Taker 
+Login) + x + 
+Symbol
+47 Record_ID Not currently in 
+use
+N/A  
+48 Venue_Of_
+Execution
+ARMS Input 
+(coded XXXX)
+See Regulatory 
+Report Details
+XXXX
+49 CompressionUsed for 
+positions. Y if a 
+position 
+consists of 
+more than one 
+trade.
+MT4 or Hub C
+50 Price_Rate Taker 
+Reported Price
+Notes:
+ l For 
+MetaTra
+der-
+based 
+position
+s, this is 
+a price 
+taken at 
+EOD fro
+m the 
+MT serv
+MT4 or Hub 1275.6
+
+Colum
+n
+Column 
+Name Description Data Source Example
+er for the 
+given 
+instrume
+nt. This 
+is a 
+midpoint 
+of the 
+bid/ask 
+for that 
+instrume
+nt.
+ l For 
+margin-
+based 
+position
+s, this is 
+the 
+VWAP o
+f the 
+Hub's 
+Taker_
+Reporte
+d_Price 
+taken at 
+EOD for 
+all of the 
+trades 
+containe
+d in that 
+position 
+for the 
+
+Colum
+n
+Column 
+Name Description Data Source Example
+given 
+instrume
+nt. 
+51 Price_
+Notation
+Far leg of trade MT4 or Hub USD
+52 Notional_
+Amount
+Price_Rate * 
+Quantity
+MT4 or Hub 6377.9
+53 Price_
+Multiplier
+ARMS Input See Symbol 
+Overrides
+1
+54 Quantity Filled Volume MT4 or Hub 5
+55 Upfront_
+Payment
+Not currently in 
+use
+N/A  
+56 Delivery_
+Type
+(C)ash Hardcoded C
+57 Execution_
+Date
+Date of trade 
+execution, for 
+Positions 
+equals date of 
+oldest open 
+trade
+MT4 or Hub 12/22/2017
+58 Execution_
+Time
+Time of trade 
+execution, for 
+Positions 
+equals time of 
+oldest open 
+trade
+MT4 or Hub 21:57:28Z
+
+Colum
+n
+Column 
+Name Description Data Source Example
+59 Effective_
+Date
+Date of trade 
+execution, for 
+Positions 
+equals date of 
+oldest open 
+trade
+MT4 or Hub 12/22/2017
+60 Maturity_
+Date
+Value Date 
+Roll Time
+MT4 or Hub 12/28/2017
+61 Termination_
+Date
+Not currently in 
+use
+N/A  
+62 Date_Of_
+Settlement
+Not currently in 
+use
+N/A  
+63 Master_
+Agreement_
+Type
+Not currently in 
+use
+N/A  
+64 Master_
+Agreement_
+Version
+Not currently in 
+use
+N/A  
+65 Confirmatio
+n_Date
+Date of trade 
+execution, for 
+Positions 
+equals date of 
+oldest open 
+trade
+MT4 or Hub 12/22/2017
+66 Confirmatio
+n_Time
+Time of trade 
+execution, for 
+Positions 
+MT4 or Hub 21:57:28Z
+
+Colum
+n
+Column 
+Name Description Data Source Example
+equals time of 
+oldest open 
+trade
+67 Confirmatio
+n_Means
+(E)lectronic Hardcoded E
+68 Clearing_
+Obligation
+(N)o Hardcoded N
+69 Cleared ARMS Input See Symbol 
+Overrides
+N
+70 Clearing_
+Date
+Not currently in 
+use
+N/A  
+71 Clearing_
+Time
+Not currently in 
+use
+N/A  
+72 CCP_ID_
+Type
+Not currently in 
+use
+N/A  
+73 CCP Not currently in 
+use
+N/A  
+74 Intragroup (N)o Hardcoded N
+75 Fixed_Rate_
+of_leg1
+Not currently in 
+use
+N/A  
+76 Fixed_Rate_
+of_leg2
+Not currently in 
+use
+N/A  
+77 Fixed_Rate_
+Day_Count
+Not currently in 
+use
+N/A  
+
+Colum
+n
+Column 
+Name Description Data Source Example
+78 Fixed_Rate_
+Day_Count2
+Not currently in 
+use
+N/A  
+79 Fixed_Leg_
+payment_
+Frequency
+Not currently in 
+use
+N/A  
+80 Fixed_Leg_
+Payment_
+Frequency2
+Not currently in 
+use
+N/A  
+81 Floating_
+Rate_
+Payment_
+Frequency
+Not currently in 
+use
+N/A  
+82 Floating_
+Rate_
+Payment_
+Frequency2
+Not currently in 
+use
+N/A  
+83 Floating_
+Rate_Reset_
+Frequency
+Not currently in 
+use
+N/A  
+84 Floating_
+Rate_Reset_
+Frequency2
+Not currently in 
+use
+N/A  
+85 Floating_
+Rate_Day_
+Count
+Not currently in 
+use
+N/A  
+86 Floating_ Not currently in  N/A  
+
+Colum
+n
+Column 
+Name Description Data Source Example
+Rate_Day_
+Count2
+use
+87 Floating_
+Rate_Of_
+Leg1
+Not currently in 
+use
+N/A  
+88 Floating_
+Rate_Of_
+Leg2
+Not currently in 
+use
+N/A  
+89 Currency_2 Far leg of trade MT4 or Hub CAD
+90 Exchange_
+Rate1
+Taker 
+Reported Price
+MT4 or Hub 0.9859
+91 Forward_
+Exchange_
+Rate
+Not currently in 
+use
+N/A  
+92 Exchange_
+Rate_Basis
+Inverse CCY of 
+symbol being 
+traded
+MT4 or Hub CAD/AUD
+93 Commodity_
+Base
+ARMS Input -
+Commodity 
+Code
+See Symbol 
+Overrides
+ME
+94 Commodity_
+Details
+ARMS Input -
+Commodity 
+Code
+See Symbol 
+Overrides
+PR
+95 Delivery_
+Point_Or_
+Not currently in 
+use
+N/A  
+
+Colum
+n
+Column 
+Name Description Data Source Example
+Zone
+96 Interconnecti
+on_Point
+Not currently in 
+use
+N/A  
+97 Load_Type Not currently in 
+use
+N/A  
+98 Delivery_
+Start_Date_
+Time
+Not currently in 
+use
+N/A  
+99 Delivery_
+End_Date_
+Time
+Not currently in 
+use
+N/A  
+100 Contract_
+Capacity
+Not currently in 
+use
+N/A  
+101 Quantity_Unit Not currently in 
+use
+N/A  
+102 Price_Time_
+Interval_
+Quantities
+Not currently in 
+use
+N/A  
+103 Option_Type Not currently in 
+use
+N/A  
+104 Option_
+Style_
+Exercise
+Not currently in 
+use
+N/A  
+105 Strike_Price_
+CapFloorRat
+Not currently in 
+use
+N/A  
+
+Colum
+n
+Column 
+Name Description Data Source Example
+e
+106 Action_Type (N)ew for 
+Trade, 
+(P)osition for 
+Position
+Generated at 
+compilation
+N
+107 Details_Of_
+Action_Type
+Not currently in 
+use
+N/A  
+108 Reporting_
+Timestamp
+Report time Generated at 
+compilation
+2017-12-
+22T23:34:04+00:00
+109 Country_Of_
+Other_
+Counterparty
+ARMS Input See Symbol 
+Overrides
+SC
+110 Product_
+Classificatio
+n_Type
+ARMS Input See Symbol 
+Overrides
+C
+111 Product_
+Classification
+ARMS Input See Symbol 
+Overrides
+JTIXCC
+112 Price_
+Notation_
+Type
+U for Units Hardcoded U
+113 Level (T)rade or 
+(P)osition
+Generated at 
+compilation
+T
+
+Trades File
+The trades file outlines every individual trade that occurred in the given time period. 
+It's important to remember the following points when configuring and reviewing trades files:
+ l The trades file only pulls data from the Hub connection, not from MT4 or MT5.
+ l Only trades that occur within the trade day, are not a swap or adjustment, and are approved 
+and filled are included in the trades file.
+ l If Maker Side Reporting is selected, the Taker side row is duplicated and modified using 
+Maker LEI Overrides to represent the Maker side of the trade. The following changes are 
+made:
+ l The Counterparty_side cell (cell U) is switched from buy to sell or sell to buy.
+ l Other_Counterparty_ID_Type (cell E) is populated with the Counterparty ID Type 
+from the Maker LEI Overrides section.
+ l Other_Counterparty_ID (cell F) is populated with the Counterparty ID from the Maker 
+LEI Overrides section.
+ l Trade_ID (cell AS) is populated with a unique reference with "Maker" in it, which also 
+has the date, ID, prefix, and suffix of the execution ID.
+ l  Message_ID (cell AT) is also populated with a unique reference hash, though dif-
+ferent from the one created above.
+ l Country_Of_Other_Counterparty (cell DE) is populated with the Maker country from 
+the Maker LEI Overrides section.
+ 
+The following table outlines the CSV fields and mappings in your Trades files:
+Colum
+n
+Column 
+Name Description Data Source Example
+1 Report_Type Required for 
+repositories
+Hard-coded A
+
+Colum
+n
+Column 
+Name Description Data Source Example
+2 Sequence_
+Number
+Not currently in 
+use
+N/A  
+3 Counterpart
+y_ID_Type
+ARMS Input 
+(normally "L" 
+for LEI)
+See Regulatory 
+Report Details
+L
+4 Counterpart
+y_ID
+ARMS Input 
+(LEI)
+See Regulatory 
+Report Details
+213800MJA1IYP2ASAN123
+4
+5 Other_
+Counterpart
+y_ID_Type
+ARMS Input 
+(normally "C" 
+for Code)
+MT4 or Hub C
+6 Other_
+Counterpart
+y_ID
+MT4 Login, 
+Margin 
+Account ID, or 
+LEI of trader
+MT4, Hub, or LEI 
+Override in 
+ARMS
+213800TUQ7N6STKG5555
+7 Name_Of_
+Counterparty
+Not currently in 
+use
+N/A  
+8 Domicile_Of_
+Counterparty
+Not currently in 
+use
+N/A  
+9 Country_Of_
+Counterparty
+ARMS Input See Regulatory 
+Report Details
+GB
+10 Corporate_
+Sector_Of_
+Counterparty
+Not currently in 
+use
+N/A  
+11 Nature_Of_
+Counterparty
+ARMS Input - 
+(F)inancial
+See Regulatory 
+Report Details
+F
+
+Colum
+n
+Column 
+Name Description Data Source Example
+12 Broker_ID_
+Type
+Not currently in 
+use
+N/A  
+13 Broker_ID Not currently in 
+use
+N/A  
+14 Reporting_
+Entity_ID_
+Type
+Not currently in 
+use
+N/A  
+15 Reporting_
+Entity_ID
+Not currently in 
+use
+N/A  
+16 Clearing_
+Member_ID_
+Type
+Not currently in 
+use
+N/A  
+17 Clearing_
+Member_ID
+Not currently in 
+use
+N/A  
+18 Beneficiary_
+ID_Type
+ARMS Input 
+(normally "L" 
+for LEI)
+See Regulatory 
+Report Details
+L
+19 Beneficiary_
+ID
+ARMS Input 
+(LEI)
+See Regulatory 
+Report Details
+213800MJA1IYP2123456
+20 Trading_
+Capacity
+ARMS Input - 
+(P)rincipal
+See Regulatory 
+Report Details
+P
+21 Counterpart
+y_Side
+MT4 or Margin 
+Account (Buy 
+or Sell)
+MT4 or Hub S
+22 Contract_ ARMS Input - See Regulatory  N
+
+Colum
+n
+Column 
+Name Description Data Source Example
+With_Non_
+EEA_
+Counterparty
+not currently in 
+use
+Report Details
+23 Directly_
+Linked_To_
+Commercial_
+Activity
+Not currently in 
+use
+N/A  
+24 Clearing_
+Threshold
+Not currently in 
+use
+N/A  
+25 Mark_To_
+Market_
+Value_Of_
+Contract
+MT4 or Margin 
+Account-
+Positions only
+MT4 or Hub 768.79
+26 Currency_
+Of_Mark_
+To_Market_
+Value_Of_
+Contract
+MT4 or Margin 
+Account-
+Positions only
+MT4 or Hub USD
+27 Valuation_
+Date
+Not currently in 
+use
+N/A  
+28 Valuation_
+Time
+Not currently in 
+use
+N/A  
+29 Valuation_
+Type
+ARMS Input -
+"O" Mark to 
+model
+See Regulatory 
+Report Details
+O
+30 CollateralisatARMS Input -" See Regulatory  U
+
+Colum
+n
+Column 
+Name Description Data Source Example
+ion (U)"ncollaterali
+sed
+Report Details
+31 Collateral_
+Portfolio
+ARMS Input -
+"N"o
+See Regulatory 
+Report Details
+N
+32 Collateral_
+Portfolio_
+Code
+Not currently in 
+use-using 
+Collateral file
+N/A  
+33 Value_Of_
+Collateral
+Not currently in 
+use-using 
+Collateral file
+N/A  
+34 Currency_
+Of_
+Collateral_
+Value
+Not currently in 
+use-using 
+Collateral file
+N/A  
+35 Taxonomy_
+Used
+ARMS Input -
+Interim 
+Taxonomy
+See Regulatory 
+Report Details
+E
+36 Product_ID_
+1
+ARMS Input -
+Asset Class
+See Symbol 
+Overrides
+CO
+37 Product_ID_
+2
+ARMS Input -
+Contract Type
+See Symbol 
+Overrides
+CD
+38 Underlying_
+ID_Type
+ARMS Input -
+"ISIN" for 
+CFDs
+See Symbol 
+Overrides
+ISIN
+39 Underlying ARMS Input - See Symbol  ES0113699999
+
+Colum
+n
+Column 
+Name Description Data Source Example
+ISIN number Overrides
+40 Country_Of_
+Underlying
+ARMS Input -
+Country Code
+See Symbol 
+Overrides
+ES
+41 Notional_
+Currency_1
+Far leg of trade See Symbol 
+Overrides
+JPY
+42 Notional_
+Currency_2
+Near leg of 
+trade
+See Symbol 
+Overrides
+AUD
+43 Deliverable_
+Currency
+Far leg of trade See Symbol 
+Overrides
+JPY
+44 Deliverable_
+Currency2
+Near leg of 
+trade
+See Symbol 
+Overrides
+AUD
+45 Trade_ID Unique ID 
+generated at 
+report 
+compilation
+Note: The 
+hash is 
+generated 
+using the PHP 
+function called 
+UNIQID, which 
+gets a prefixed 
+unique 
+identifier 
+based on a 
+number of 
+factors 
+Trades File:
+YYYYMMDD + 
+ExecutionID + 
+13-digit random 
+hash
+20190508130358445cd353
+3da302a
+
+Colum
+n
+Column 
+Name Description Data Source Example
+including the 
+current time in 
+microseconds.
+46 Message_ID Unique ID 
+generated at 
+report 
+compilation
+Positions File:
+OtherCounterPa
+rtyID (aka Taker 
+Login) + x + 
+Symbol
+33xEURUSD
+47 Record_ID Not currently in 
+use
+N/A  
+48 Venue_Of_
+Execution
+ARMS Input 
+(coded XXXX)
+See Regulatory 
+Report Details
+XXXX
+49 CompressionUsed for 
+positions. Y if a 
+position 
+consists of 
+more than one 
+trade.
+MT4 or Hub C
+50 Price_Rate Taker 
+Reported Price
+MT4 or Hub 1275.6
+51 Price_
+Notation
+Far leg of trade MT4 or Hub USD
+52 Notional_
+Amount
+Price_Rate * 
+Quantity
+MT4 or Hub 6377.9
+53 Price_
+Multiplier
+ARMS Input See Symbol 
+Overrides
+1
+
+Colum
+n
+Column 
+Name Description Data Source Example
+54 Quantity Filled Volume MT4 or Hub 5
+55 Upfront_
+Payment
+Not currently in 
+use
+N/A  
+56 Delivery_
+Type
+(C)ash Hardcoded C
+57 Execution_
+Date
+Date of trade 
+execution, for 
+Positions 
+equals date of 
+oldest open 
+trade
+MT4 or Hub 12/22/2017
+58 Execution_
+Time
+Time of trade 
+execution, for 
+Positions 
+equals time of 
+oldest open 
+trade
+MT4 or Hub 21:57:28Z
+59 Effective_
+Date
+Date of trade 
+execution, for 
+Positions 
+equals date of 
+oldest open 
+trade
+MT4 or Hub 12/22/2017
+60 Maturity_
+Date
+Value Date 
+Roll Time
+MT4 or Hub 12/28/2017
+61 Termination_
+Date
+Not currently in 
+use
+N/A  
+
+Colum
+n
+Column 
+Name Description Data Source Example
+62 Date_Of_
+Settlement
+Not currently in 
+use
+N/A  
+63 Master_
+Agreement_
+Type
+Not currently in 
+use
+N/A  
+64 Master_
+Agreement_
+Version
+Not currently in 
+use
+N/A  
+65 Confirmatio
+n_Date
+Date of trade 
+execution, for 
+Positions 
+equals date of 
+oldest open 
+trade
+MT4 or Hub 12/22/2017
+66 Confirmatio
+n_Time
+Time of trade 
+execution, for 
+Positions 
+equals time of 
+oldest open 
+trade
+MT4 or Hub 21:57:28Z
+67 Confirmatio
+n_Means
+(E)lectronic Hardcoded E
+68 Clearing_
+Obligation
+(N)o Hardcoded N
+69 Cleared ARMS Input See Symbol 
+Overrides
+N
+
+Colum
+n
+Column 
+Name Description Data Source Example
+70 Clearing_
+Date
+Not currently in 
+use
+N/A  
+71 Clearing_
+Time
+Not currently in 
+use
+N/A  
+72 CCP_ID_
+Type
+Not currently in 
+use
+N/A  
+73 CCP Not currently in 
+use
+N/A  
+74 Intragroup (N)o Hardcoded N
+75 Fixed_Rate_
+of_leg1
+Not currently in 
+use
+N/A  
+76 Fixed_Rate_
+of_leg2
+Not currently in 
+use
+N/A  
+77 Fixed_Rate_
+Day_Count
+Not currently in 
+use
+N/A  
+78 Fixed_Rate_
+Day_Count2
+Not currently in 
+use
+N/A  
+79 Fixed_Leg_
+payment_
+Frequency
+Not currently in 
+use
+N/A  
+80 Fixed_Leg_
+Payment_
+Frequency2
+Not currently in 
+use
+N/A  
+81 Floating_ Not currently in  N/A  
+
+Colum
+n
+Column 
+Name Description Data Source Example
+Rate_
+Payment_
+Frequency
+use
+82 Floating_
+Rate_
+Payment_
+Frequency2
+Not currently in 
+use
+N/A  
+83 Floating_
+Rate_Reset_
+Frequency
+Not currently in 
+use
+N/A  
+84 Floating_
+Rate_Reset_
+Frequency2
+Not currently in 
+use
+N/A  
+85 Floating_
+Rate_Day_
+Count
+Not currently in 
+use
+N/A  
+86 Floating_
+Rate_Day_
+Count2
+Not currently in 
+use
+N/A  
+87 Floating_
+Rate_Of_
+Leg1
+Not currently in 
+use
+N/A  
+88 Floating_
+Rate_Of_
+Leg2
+Not currently in 
+use
+N/A  
+89 Currency_2 Far leg of trade MT4 or Hub CAD
+
+Colum
+n
+Column 
+Name Description Data Source Example
+90 Exchange_
+Rate1
+Taker 
+Reported Price
+MT4 or Hub 0.9859
+91 Forward_
+Exchange_
+Rate
+Not currently in 
+use
+N/A  
+92 Exchange_
+Rate_Basis
+Inverse CCY 
+of symbol 
+being traded
+MT4 or Hub CAD/AUD
+93 Commodity_
+Base
+ARMS Input -
+Commodity 
+Code
+See Symbol 
+Overrides
+ME
+94 Commodity_
+Details
+ARMS Input -
+Commodity 
+Code
+See Symbol 
+Overrides
+PR
+95 Delivery_
+Point_Or_
+Zone
+Not currently in 
+use
+N/A  
+96 Interconnecti
+on_Point
+Not currently in 
+use
+N/A  
+97 Load_Type Not currently in 
+use
+N/A  
+98 Delivery_
+Start_Date_
+Time
+Not currently in 
+use
+N/A  
+99 Delivery_ Not currently in  N/A  
+
+Colum
+n
+Column 
+Name Description Data Source Example
+End_Date_
+Time
+use
+100 Contract_
+Capacity
+Not currently in 
+use
+N/A  
+101 Quantity_Unit Not currently in 
+use
+N/A  
+102 Price_Time_
+Interval_
+Quantities
+Not currently in 
+use
+N/A  
+103 Option_Type Not currently in 
+use
+N/A  
+104 Option_
+Style_
+Exercise
+Not currently in 
+use
+N/A  
+105 Strike_Price_
+CapFloorRat
+e
+Not currently in 
+use
+N/A  
+106 Action_Type (N)ew for 
+Trade, 
+(P)osition for 
+Position
+Generated at 
+compilation
+N
+107 Details_Of_
+Action_Type
+Not currently in 
+use
+N/A  
+108 Reporting_
+Timestamp
+Report time Generated at 
+compilation
+2017-12-
+22T23:34:04+00:00
+
+Colum
+n
+Column 
+Name Description Data Source Example
+109 Country_Of_
+Other_
+Counterparty
+ARMS Input See Symbol 
+Overrides
+SC
+110 Product_
+Classificatio
+n_Type
+ARMS Input See Symbol 
+Overrides
+C
+111 Product_
+Classification
+ARMS Input See Symbol 
+Overrides
+JTIXCC
+112 Price_
+Notation_
+Type
+U for Units Hardcoded U
+113 Level (T)rade or 
+(P)osition
+Generated at 
+compilation
+T
+114 OZ_TRADE_
+ID
+oneZero 
+Trade ID
+Hub  
+115 OZ_MAKER_
+TRADE_ID
+Maker Trade 
+ID
+Hub  
+116 OZ_
+ORDER_ID
+oneZero Order 
+ID
+Hub  
+117 OZ_TAKER_
+ORDER_ID
+Taker Order ID Hub  
+118 Symbol The core 
+symbol of the 
+given trade.
+Hub  
+
+Broker-Level Settings
+These settings can change the way certain data points are displayed, and allow greater 
+functionality. Contact onezero support at support@onezero.com to use these settings.
+Field Definition
+Include Core Symbol on Position File If enabled, the Position file displays the 
+Symbol for a reported position.
+Include OZ Trade ID in Trades File If enabled, includes the OZ Trade ID in 
+the Trades report to allow for links 
+between the Trades file output and Hub 
+Trade details.
+Include OZ Order ID in Trades File If enabled, includes the OZ Order ID in 
+the Trades report to allow for links 
+between the Trades file output and Hub 
+Order details.
+Include Maker Trade ID in Trades File If enabled, includes the Maker Trade ID in 
+the Trades report to allow for links 
+between the Trades file output and Hub 
+Trade details.
+Include Taker Order ID in Trades File If enabled, includes the Taker Order ID in 
+the Trades report to allow for links 
+between the Trades file output and Hub 
+Order details.
+Set Execution Date on Margin Positions based on 
+UTI1 tracking
+Based on the ESMA requirement, “UTI 
+which has matured or terminated cannot 
+be “re-opened”, the UTI in regulatory has 
+been reformatted to include the date the 
+1Unique Transaction Identifier
+
+Field Definition
+position was open. 
+(ALUMINIUM20241112). OZ Support can 
+be contacted to activate this as well as 
+setting the start date for this functionality.
+
+Glossary
+F
+FTP
+In ARMS, the File Transfer Protocol, or FTP, dictates the destination for your reg-
+ulatory reports.
+G
+Global Filter
+Global Filters can filter incoming data on a variety of fields, allowing you to refine 
+your reports by Maker, Taker, and more.
+L
+LEI
+A Legal Entity Identifier, or LEI, is a standardized identifier for a legal trading 
+entity. The LEI is tied to the data used in regulatory reporting.
+R
+Regulatory Report
+A report required to be sent to a regulatory agency at the end of every trading day.

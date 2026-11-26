@@ -1,0 +1,248 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Order Routing Mappings</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Order Routing Mappings</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/OrderRoutingSettings/Order_Routing_Mappings.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/OrderRoutingSettings/Order_Routing_Mappings.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Order Routing Mappings<a name="OrderRouting_Mappings"></a></h1>
+                                        <p><a name="kanchor548"></a><a name="kanchor549"></a>The Order Routing Mappings group orders based on a number of criteria, such as taker, taker login, symbol group path and more. Using the <a href="0daf6f2205949e.html">Order Routing Profiles</a> section in conjunction with these settings, you can set Order Routing Mode and Percent for Hedge for the orders you have grouped using the mappings.</p>
+                                        <p><b>Note:</b>
+                                        </p>
+                                        <p>Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Taker Entity</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The Taker Entity to which the rule applies.</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Taker Connection ID</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Taker Connection ID to which the rule applies. </p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>regex[&lt;expr&gt;]</li>
+                                                            <li>*</li>
+                                                            <li>&lt;value&gt;</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Taker Login</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Taker Login to which the rule applies.</p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>regex[&lt;expr&gt;]</li>
+                                                            <li>*</li>
+                                                            <li>&lt;value&gt;</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Taker Group</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Taker Group to which the rule applies if Taker Login is set to all (*).</p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>regex[&lt;expr&gt;]</li>
+                                                            <li>*</li>
+                                                            <li>&lt;value&gt;</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-7.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Taker Status</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p><a name="kanchor550"></a>Taker Status is a value provided by the MetaTrader server at the user account level. This value can be leveraged within order routing mapping rules, allowing brokers to implement more granular and tailored risk management strategies for MetaTrader accounts. By incorporating Taker Status into mapping rules, you can enhance flexibility and control over decision making. </p>
+                                                        <p><b>Notes:</b>
+                                                        </p>
+                                                        <p>The <span class="mc-variable Variables.ProductName variable">Hub</span> only receives the Taker Status if the IncludeUserStatusInOrder setting is enabled in the MT4 OmniPlugin or MT5 OmniGateway.</p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>regex[&lt;expr&gt;]</li>
+                                                            <li>*</li>
+                                                            <li>&lt;value&gt;</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-17.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Taker Color</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p><a name="kanchor551"></a>Routes MT4 and MT5 orders by the account Color value sent with the order request. Use this setting to apply a Gap Level Mapping only to orders from accounts with a matching MT4 or MT5 account Color.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Match All:</b> Leave the color empty to match any Taker Color, including orders with no color value and orders with a Taker Color of None. (This is the default.)</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Match None:</b> Matches only orders where the MT4 or MT5 account Color is explicitly set to None and that value is sent with the order request.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Named or custom color:</b> Select a named color, or specify a custom color using RGB values, to match only orders whose Taker Color exactly matches the selected color.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <h5>Routing behavior:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>If <b>IncludeUserColorInOrders</b> is disabled, the order has no color value and can only match <b>Match All</b>.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If <b>IncludeUserColorInOrders</b> is enabled and the MT4 or MT5 account Color is set to None, the order has a Taker Color of 'None' and can match <b>Match All</b> or <b>Match None</b>.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If <b>IncludeUserColorInOrders</b> is enabled and the MT4 or MT5 account Color is set to a specific color, the order has that Taker Color and can match <b>Match All</b> or an exact match to that color.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>For MT4 and MT5 orders, <b>IncludeUserColorInOrders</b> must be enabled on the relevant Omni Plugin or Gateway before the Hub can use the account Color for routing. When it is disabled, empty colors are sent, which is functionally different an order where the account color is explicitly set to None. Orders with empty color values can only match a <b>Match All</b> or * Taker Color rule.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Taker Color uses exact matching. It does not support regex, wildcard patterns, free-text color names, or partial matching.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Core Symbol</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Core Symbol to which this rule applies.</p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>regex[&lt;expr&gt;]</li>
+                                                            <li>*</li>
+                                                            <li>&lt;value&gt;</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Symbol Group Path</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The Symbol Group Path  that the rule applies to. <h5>Examples:</h5><ul><li>regex[&lt;expr&gt;]</li><li>*</li><li>&lt;value&gt;</li></ul></td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Input Order Type</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The type of order to which the rule applies.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul class="OZlist">
+                                                            <li>Any</li>
+                                                            <li>Instant</li>
+                                                            <li>Market</li>
+                                                            <li>Limit</li>
+                                                            <li>Stop</li>
+                                                            <li>Previously quoted</li>
+                                                            <li>Exchange</li>
+                                                            <li>Stop Limit</li>
+                                                            <li data-mc-conditions="General.9-9">Peg Limit<br></li>
+                                                        </ul>
+                                                        <p><b>Note:</b> Applies only to warehoused orders.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Input Time in Force</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The time in force setting for orders to which this rule applies.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul class="OZlist">
+                                                            <li>Any</li>
+                                                            <li>GTC</li>
+                                                            <li>IOC</li>
+                                                            <li>FOK</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-17.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Reference Currency</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p> Used with Minimum Order Quantity and Maximum Order Quantity to compare the order volume in a selected currency.</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>When a Reference Currency is selected, the Hub converts the order volume to that currency before checking whether the order matches the mapping's Minimum Order Quantity and Maximum Order Quantity.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>When Reference Currency is empty, the Hub compares base-denominated orders using the requested volume. For term-currency-denominated orders, Hub converts the volume to the symbol's base currency before comparing.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If the Hub cannot perform the required conversion, the mapping is skipped and the Hub evaluates the subsequent mapping.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <p><b>Note:</b> This setting is optional and applies only when Minimum Order Quantity or Maximum Order Quantity is configured.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Stream Type</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The stream type to which this rule applies.</p>
+                                                        <h5>Options: </h5>
+                                                        <ul>
+                                                            <li>All</li>
+                                                            <li>RFQ</li>
+                                                            <li>Market Data</li>
+                                                        </ul>
+                                                        <p data-mc-conditions="10-14.0"><b>Note:</b> For rules with Stream Type set to RFQ or ALL: </p>
+                                                        <ul data-mc-conditions="10-14.0">
+                                                            <li>When the <a href="0daf6f2205949e.html">Order Routing Profile</a> is set to Warehouse, orders must map to an <a href="5a75a8e3d1b0f9.html">RFQ Price Channel Rule</a><a name="kanchor552"></a> where the Maker Pool contains only internal makers (makers constructed using the ESP to RFQ Stream Construction feature).</li>
+                                                            <li>When the <a href="0daf6f2205949e.html">Order Routing Profile</a> is set to Sync Hedge, every order must map to an <a href="5a75a8e3d1b0f9.html">RFQ Price Channel Rule</a> where the Maker Pool contains only external RFQ makers (any maker other than the makers created by the ESP to RFQ Stream Construction feature). </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-7.1,General.Confirm">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Order Notional Side</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The notional side of the order that this rule applies to. </p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li>Any</li>
+                                                            <li>Base</li>
+                                                            <li>Term</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Depletion Profile</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The depletion profile to which this rule applies.
+
+</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Order Routing Profile Name</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The order routing profile name to which this rule applies.</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Portfolio Name</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The portfolio that all risk is booked to for this rule.</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-9.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Spot Risk Portfolio Name</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The portfolio that spot risk is booked to for this rule. </p>
+                                                        <p><b>Notes:</b> </p>
+                                                        <ul>
+                                                            <li>This feature only supports warehoused RFQ and market data trades.</li>
+                                                            <li>For non-deliverable swaps and non-deliverable forwards, no risk decomposition takes place, even if a Spot Risk Portfolio is set.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-9.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">Forward Risk Portfolio Name</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>The portfolio that forward risk is booked to for this rule. When a taker places a forward outright trade, the Hub books a risk transfer trade to the portfolio entered in this setting.</p>
+                                                        <p><b>Notes:</b> </p>
+                                                        <ul>
+                                                            <li>This feature only supports warehoused RFQ and market data trades. </li>
+                                                            <li>If the portfolio entered here is the same as the portfolio entered in the Portfolio Name field, then no risk transfer trade is generated. </li>
+                                                            <li>For non-deliverable swaps and non-deliverable forwards, no risk decomposition takes place, even if a Forward Risk Portfolio is set.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

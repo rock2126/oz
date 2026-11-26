@@ -1,0 +1,127 @@
+Hub Settings
+
+Hub settings allow you to view and modify the Hub's configuration.
+
+A few unique usability features are described in the following sections below.
+
+[图片: Open] Navigating
+
+Here are some tips for navigating the Settings pages:
+
+Click the dropdown to switch between different Settings pages.
+
+You can make changes to multiple settings pages at once. Changes must be saved before navigating away from the Settings, or they will be lost.
+
+Where settings are configured within a dropdown, choose the desired value from the dropdown list, filter the values in the list by typing, or type out the value you want to enter.
+
+[图片: Open] Searching
+
+Search is dynamic. As you enter a word, search filters through a list of potential matches and the Search bar opens to show a list of relevant sections, including results from the current page you are on.
+
+Here are some tips for searching:
+
+You can search from any Hub Settings page.
+
+You can search on Hub settings with any combination of keywords.
+
+You can search for:
+Settings - Displays a list of settings in the Hub that contain the given keyword.
+
+Entity ID - Displays a list of settings that reference the Entity ID searched. Each setting result includes the settings page and the full setting configuration path.
+
+Adapter ID - Displays a list of settings that reference the Adapter ID searched. Each setting result includes the settings page and the full setting configuration path.
+
+[图片: Open] Editing Exported Settings in Excel
+
+Opening exported settings in Excel is the easiest method to prepare settings for import. However, Excel makes certain assumptions about the data when using the default method for opening csv files which can be problematic. If Excel is manipulating settings after opening an exported csv file, or if the imported csv data looks incorrect, follow these steps:
+
+Open a new, blank workbook in Excel.
+
+Find Data and choose From Text.
+
+Select the exported settings file in the explorer window. This opens the Text Import Wizard.
+
+Click the Delimited option and clickNext.
+
+In Step 2 of 3, select the Comma option and click Finish.
+
+Click OK on the Import Data prompt. This starts the import at cell A1.
+Excel will format the data into separate columns using commas as separators.
+
+Change the data as needed and save as a CSV formatted file. The data should now import correctly.
+
+[图片: Open] Saving Settings
+
+Use the following options when saving changes to settings:
+
+| Setting
+| Description
+
+| Discard Changes
+| This button discards any unsaved settings and reloads the page.
+
+| Save
+| Save any configured settings, and backup the previous settings.
+Hub restart is required to apply any new or updated settings when using Save.
+
+| Save and Apple Dynamic Settings
+| Same functionality as Save, but also applies any dynamic settings changes.
+See below for more info on dynamic settings.
+
+[图片: Open] Using Dynamic Settings
+
+Dynamic settings can be saved and applied in real-time without restarting the Hub. These settings have light green padding on their left-hand side.
+
+Note: If a new rule or setting is created that has dynamic and non-dynamic fields, a Hub restart is required.
+
+[图片: Open] Using Regular Expressions and Wildcard in Settings
+
+Throughout Hub settings, certain fields allow for regular expression and wildcard matching rules. These fields are identified in the setting description and the blank field (this information is also available in the tool tips).
+
+Note: Wildcard * matches all possible values for a particular field.
+
+The table below shows some regular expressions that are useful when working with FX and CFD symbols.
+
+| Setting
+| Description
+| Explanation
+
+| regex[.../...]
+| Select FX (e.g. - EUR/USD, USD/CHF, USD/JPY).
+|
+
+"." matches any character, and "..." matches any character three times.
+
+| regex[\|.+]
+| Select CFDs starting with bar (e.g. - |.UK100, |US30M5, |.WTI).
+|
+
+"|" is as special character and needs to be escaped by "\", and ".+" matches any character 1..n times.
+
+| regex[\..+]
+| Select CFDs starting with dot (e.g. - .UKCash, .USSugar_XX, .US30Cash).
+
+|
+
+"." is as special character and needs to be escaped by "\", and ".+" matches any character 1..n times.
+
+| regex[[^/]+]
+| Select all CFDs (e.g. - |.UK100, US30, .US30CASH).
+
+|
+
+Matches any character in the set not "/" 1..n times (matches any string without a foward slash).
+
+| regex[.*XD.*]
+| For group matching, select any group in MT4 like *XD* (e.g. XDUSD01, USDXD01, XD, USDXD).
+|
+
+Matches any character 0..n times , then "XD", then any character 0..n times.
+
+Note: Wildcard matching in regular expressions needs to operate on character, regex[*XD*] is not a valid regular expression.
+
+© oneZero Financial Systems 2025. All Rights Reserved. Confidential and Proprietary.
+
+[图片: Open] Documentation Disclaimer
+
+Product enhancements and revisions are an integral part of what we do here at oneZero, and as a result, depending upon which version of our product you are currently using, the most up-to-date version of our documentation may not be aligned with your particular version of our product. Our documentation may reflect additional features and functionality that are not available in the version of our product that you have chosen to use. oneZero cannot guarantee that all information in our documentation is accurate or that use of such information will ensure correct and faultless operation of our product.

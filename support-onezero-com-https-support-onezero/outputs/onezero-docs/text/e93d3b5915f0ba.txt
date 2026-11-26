@@ -1,0 +1,194 @@
+# RFQ Pricing Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SwapCurveManagerSettings/RFQPricingSettings.htm
+
+RFQ Pricing Settings
+
+The RFQ Pricing Settings allow you to restrict RFQs per Taker Stream ID and per asset by setting maximum tenor and maximum notional amount limits. These settings are part of the Swap Curve Manager settings and apply to both outright and swap RFQs priced via ESP.
+
+To set up RFQ Pricing Settings:
+
+Select the Taker Stream ID you want to create RFQ pricing rules for. The Taker Stream ID must already be defined in Symbol Settings.
+
+Select the Taker Stream ID you want to create RFQ pricing rules for. The Taker Stream ID must already be defined in Symbol Settings.
+
+Add a Symbol Profile row. Select the Asset Name, then optionally set the Max Tenor and/or Max Amount for that asset. Each asset name must be unique within a Taker Stream ID.
+
+Add a Symbol Profile row. Select the Asset Name, then optionally set the Max Tenor and/or Max Amount for that asset. Each asset name must be unique within a Taker Stream ID.
+
+Optionally, expand the Symbol Profile row to add Tenor Settings rows, which let you override the symbol-level Max Amount for specific tenors.
+
+Optionally, expand the Symbol Profile row to add Tenor Settings rows, which let you override the symbol-level Max Amount for specific tenors.
+
+Notes:
+
+If no RFQ Pricing Settings entry exists for a given Taker Stream ID and asset combination, RFQs for that combination are allowed without restriction. Once a rule is added, only RFQs that satisfy the configured limits are accepted.
+
+If no RFQ Pricing Settings entry exists for a given Taker Stream ID and asset combination, RFQs for that combination are allowed without restriction. Once a rule is added, only RFQs that satisfy the configured limits are accepted.
+
+All RFQ Pricing Settings are dynamic and take effect immediately without requiring a restart.
+
+All RFQ Pricing Settings are dynamic and take effect immediately without requiring a restart.
+
+Symbol Profiles
+
+The following settings are available for each Symbol Profile:
+
+Setting Description
+
+Asset Name Select the FX asset you want to set limits for. Each asset name must be unique within a given Taker Stream ID.
+
+Max Tenor The maximum tenor (or effective settlement date) allowed for RFQs on this asset. Any RFQ with a requested settlement date that falls after the date corresponding to the Max Tenor is rejected. Supported tenor values: Today (T+0): Settlement date is derived from the trade date with a zero-day offset. Tomorrow (T+1): Settlement date is derived from the trade date with a one-day offset. Spot: Settlement date is the spot date, typically T+2 but may differ depending on the currencies involved. SpotNext: Settlement date is derived from the spot date with a one-day offset. #W: Settlement date is derived from the spot date with a # week offset (e.g., 1W, 2W). #M: Settlement date is derived from the spot date with a # month offset (e.g., 1M, 3M, 6M). #Y: Settlement date is derived from the spot date with a # year offset (e.g., 1Y, 2Y). 1IMM: Settlement date is the next valid March IMM date. 2IMM: Settlement date is the next valid June IMM date. 3IMM: Settlement date is the next valid September IMM date. 4IMM: Settlement date is the next valid December IMM date. Note: The system resolves both the Max Tenor and the requested tenor/settlement date to a number of days from spot, and compares those values. This means that even RFQs specifying an explicit settlement date (rather than a named tenor) are evaluated correctly.
+
+The maximum tenor (or effective settlement date) allowed for RFQs on this asset. Any RFQ with a requested settlement date that falls after the date corresponding to the Max Tenor is rejected.
+
+Supported tenor values:
+
+Today (T+0): Settlement date is derived from the trade date with a zero-day offset.
+
+Today (T+0): Settlement date is derived from the trade date with a zero-day offset.
+
+Tomorrow (T+1): Settlement date is derived from the trade date with a one-day offset.
+
+Tomorrow (T+1): Settlement date is derived from the trade date with a one-day offset.
+
+Spot: Settlement date is the spot date, typically T+2 but may differ depending on the currencies involved.
+
+Spot: Settlement date is the spot date, typically T+2 but may differ depending on the currencies involved.
+
+SpotNext: Settlement date is derived from the spot date with a one-day offset.
+
+SpotNext: Settlement date is derived from the spot date with a one-day offset.
+
+#W: Settlement date is derived from the spot date with a # week offset (e.g., 1W, 2W).
+
+#W: Settlement date is derived from the spot date with a # week offset (e.g., 1W, 2W).
+
+#M: Settlement date is derived from the spot date with a # month offset (e.g., 1M, 3M, 6M).
+
+#M: Settlement date is derived from the spot date with a # month offset (e.g., 1M, 3M, 6M).
+
+#Y: Settlement date is derived from the spot date with a # year offset (e.g., 1Y, 2Y).
+
+#Y: Settlement date is derived from the spot date with a # year offset (e.g., 1Y, 2Y).
+
+1IMM: Settlement date is the next valid March IMM date.
+
+1IMM: Settlement date is the next valid March IMM date.
+
+2IMM: Settlement date is the next valid June IMM date.
+
+2IMM: Settlement date is the next valid June IMM date.
+
+3IMM: Settlement date is the next valid September IMM date.
+
+3IMM: Settlement date is the next valid September IMM date.
+
+4IMM: Settlement date is the next valid December IMM date.
+
+4IMM: Settlement date is the next valid December IMM date.
+
+Note: The system resolves both the Max Tenor and the requested tenor/settlement date to a number of days from spot, and compares those values. This means that even RFQs specifying an explicit settlement date (rather than a named tenor) are evaluated correctly.
+
+Spread Multiplier Widens or narrows the spread by the multiple entered. The spread multiplier is applied to the forward points spread (bid–ask difference) after the bid and ask forward point prices are calculated for the settlement date. The mid price is preserved; the widened/narrowed spread is applied symmetrically around it (new ask rounded up, new bid rounded down to the configured precision). Notes: If a multiplier is entered for both an asset and a tenor, the multiplier used is the maximum of the two. This setting is dynamic and can impact in-flight RFQs.
+
+Widens or narrows the spread by the multiple entered. The spread multiplier is applied to the forward points spread (bid–ask difference) after the bid and ask forward point prices are calculated for the settlement date. The mid price is preserved; the widened/narrowed spread is applied symmetrically around it (new ask rounded up, new bid rounded down to the configured precision).
+
+Notes:
+
+If a multiplier is entered for both an asset and a tenor, the multiplier used is the maximum of the two.
+
+If a multiplier is entered for both an asset and a tenor, the multiplier used is the maximum of the two.
+
+This setting is dynamic and can impact in-flight RFQs.
+
+This setting is dynamic and can impact in-flight RFQs.
+
+Max Amount The maximum notional amount (in base currency) allowed for an RFQ on this asset. Any RFQ whose notional amount exceeds this value is rejected. Notes: If the RFQ is denominated in the term currency, the system converts the requested notional to base currency using the top-of-book midpoint spot rate before comparing it against this limit. If Tenor Settings rows are also configured, the most specific matching tenor-level Max Amount takes precedence over this symbol-level value. See Tenor Settings below.
+
+The maximum notional amount (in base currency) allowed for an RFQ on this asset. Any RFQ whose notional amount exceeds this value is rejected.
+
+Notes:
+
+If the RFQ is denominated in the term currency, the system converts the requested notional to base currency using the top-of-book midpoint spot rate before comparing it against this limit.
+
+If the RFQ is denominated in the term currency, the system converts the requested notional to base currency using the top-of-book midpoint spot rate before comparing it against this limit.
+
+If Tenor Settings rows are also configured, the most specific matching tenor-level Max Amount takes precedence over this symbol-level value. See Tenor Settings below.
+
+If Tenor Settings rows are also configured, the most specific matching tenor-level Max Amount takes precedence over this symbol-level value. See Tenor Settings below.
+
+Enabled Toggle to enable or disable this Symbol Profile. When disabled, all RFQs for this asset on the selected Taker Stream ID are rejected.
+
+Tenor Settings
+
+Expand the row for a Symbol Profile to set tenor-specific maximum notional amounts. When a Tenor Settings row matches the requested RFQ settlement date, its Max Amount overrides the symbol-level Max Amount.
+
+Setting Description
+
+Tenor Select the tenor at which this Max Amount override applies. Each tenor must be unique within the Symbol Profile.
+
+Spread Multiplier Widens or narrows the spread by the multiple entered. The spread multiplier is applied to the forward points spread (bid–ask difference) after the bid and ask forward point prices are calculated for the settlement date. Example: You set spread multipliers on EUR/USD for the following tenors: 1M: 1.4 3M: 1.6 6M: 1.8 This means that: For an RFQ with a settlement date before 1M (e.g., 3W), no spread multiplier is applied. For an RFQ at or after 1M but before 3M (e.g., 2M), the 1.4 spread multiplier is applied. For an RFQ at or after 3M but before 6M, the 1.6 spread multiplier is applied. For an RFQ at or after 6M, the 1.8 spread multiplier is applied. Notes: If a multiplier is entered for both an asset and a tenor, the multiplier used is the maximum of the two. In the example above, if you also set a 1.7 spread multiplier on the asset itself, the 1.7 asset-level multiplier would be used for any settlement date before 6M (since 1.7 exceeds all tenor multipliers below 6M). For settlement dates at or after 6M, the 1.8 tenor multiplier would be used. This setting is dynamic and can impact in-flight RFQs.
+
+Widens or narrows the spread by the multiple entered. The spread multiplier is applied to the forward points spread (bid–ask difference) after the bid and ask forward point prices are calculated for the settlement date.
+
+Example:
+
+You set spread multipliers on EUR/USD for the following tenors:
+
+1M: 1.4
+
+1M: 1.4
+
+3M: 1.6
+
+3M: 1.6
+
+6M: 1.8
+
+6M: 1.8
+
+This means that:
+
+For an RFQ with a settlement date before 1M (e.g., 3W), no spread multiplier is applied.
+
+For an RFQ with a settlement date before 1M (e.g., 3W), no spread multiplier is applied.
+
+For an RFQ at or after 1M but before 3M (e.g., 2M), the 1.4 spread multiplier is applied.
+
+For an RFQ at or after 1M but before 3M (e.g., 2M), the 1.4 spread multiplier is applied.
+
+For an RFQ at or after 3M but before 6M, the 1.6 spread multiplier is applied.
+
+For an RFQ at or after 3M but before 6M, the 1.6 spread multiplier is applied.
+
+For an RFQ at or after 6M, the 1.8 spread multiplier is applied.
+
+For an RFQ at or after 6M, the 1.8 spread multiplier is applied.
+
+Notes:
+
+If a multiplier is entered for both an asset and a tenor, the multiplier used is the maximum of the two. In the example above, if you also set a 1.7 spread multiplier on the asset itself, the 1.7 asset-level multiplier would be used for any settlement date before 6M (since 1.7 exceeds all tenor multipliers below 6M). For settlement dates at or after 6M, the 1.8 tenor multiplier would be used.
+
+If a multiplier is entered for both an asset and a tenor, the multiplier used is the maximum of the two. In the example above, if you also set a 1.7 spread multiplier on the asset itself, the 1.7 asset-level multiplier would be used for any settlement date before 6M (since 1.7 exceeds all tenor multipliers below 6M). For settlement dates at or after 6M, the 1.8 tenor multiplier would be used.
+
+This setting is dynamic and can impact in-flight RFQs.
+
+This setting is dynamic and can impact in-flight RFQs.
+
+Max Amount The maximum notional amount (in base currency) for RFQs settling at or after this tenor. This value overrides the symbol-level Max Amount when applicable.
+
+Enabled Toggle to enable or disable this Tenor Settings row. Disabled rows are ignored during validation.
+
+Validation Behavior
+
+For each leg of an incoming RFQ, the system validates:
+
+Max Tenor: The requested settlement date must not exceed the configured Max Tenor for the asset.
+
+Max Tenor: The requested settlement date must not exceed the configured Max Tenor for the asset.
+
+Max Amount: The requested notional amount must not exceed the applicable Max Amount. If a matching Tenor Settings row exists, its Max Amount is used; otherwise, the symbol-level Max Amount applies.
+
+Max Amount: The requested notional amount must not exceed the applicable Max Amount. If a matching Tenor Settings row exists, its Max Amount is used; otherwise, the symbol-level Max Amount applies.
+
+For swap RFQs, both the near leg and far leg are validated independently against these limits.

@@ -1,0 +1,110 @@
+# Setting up the Match Maker
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/MatchMaker/MatchMaker_SettingUp.htm
+
+Setting up the Match Maker
+
+You'll have to complete a few easy steps to set up the Match Maker. Optionally, you can also configure a number of pre-trade assessment settings for incoming trades requests before they are processed by your Match Maker.
+
+Contact oneZero Support Email: support@onezero.com Phone: +1 (888) 703-4285 to obtain a license for this service.
+
+Go to Settings >> Match Maker Adapter.
+
+Go to Settings >> Match Maker Adapter.
+
+Select the Enable checkbox to turn the Match Maker on.
+
+Select the Enable checkbox to turn the Match Maker on.
+
+Type a unique Maker Stream ID to identify your Maker adapter.
+
+Type a unique Maker Stream ID to identify your Maker adapter.
+
+Click Save & Apply Dynamic Settings.
+
+Click Save & Apply Dynamic Settings.
+
+Restart the Hub.
+
+Restart the Hub.
+
+Result: The Match Maker Adapter is named and enabled in the Hub.
+
+Note: The Message Logging fields are populated by default.
+
+The Match Maker adapter must be identified as the Limit Order Book Maker in Symbol Settings.
+
+In Settings >> Symbol Settings, scroll to Limit Order Book Maker Configuration.
+
+In Settings >> Symbol Settings, scroll to Limit Order Book Maker Configuration.
+
+Select the Maker Adapter ID from the Limit Order Book Maker dropdown.
+
+Select the Maker Adapter ID from the Limit Order Book Maker dropdown.
+
+Click Save.
+
+Click Save.
+
+Result: The Maker Adapter is added to your Limit Order Book Maker.
+
+Important: Any Limit GTC orders that are placed on a Matching Aggregation Taker Stream, which cannot be fully filled by existing liquidity, are sent to the Limit Order Book Maker.
+
+In Settings >> Symbol Settings, scroll to Settings Rules.
+
+In Settings >> Symbol Settings, scroll to Settings Rules.
+
+Add a new row for the combination Taker Stream and symbol (or symbol group), or use an existing row of settings.
+
+Add a new row for the combination Taker Stream and symbol (or symbol group), or use an existing row of settings.
+
+Select Matching Aggregation from the Type dropdown.
+
+Select Matching Aggregation from the Type dropdown.
+
+Select one or more Makers to seed your market from the Maker Stream IDs dropdown, and your Match Maker Adapter.
+
+Select one or more Makers to seed your market from the Maker Stream IDs dropdown, and your Match Maker Adapter.
+
+Click Save and Apply Dynamic Settings.
+
+Click Save and Apply Dynamic Settings.
+
+Result: Settings to accommodate Match Maker Adapter are now added.
+
+When using the Match Maker configuration, it can be beneficial to set up pre-trade assessment as well as optimize Make feeds, GTC trades, and volume pricing.
+
+Order Volume Controls
+
+Set a volume limit on the size of any trade, for any symbol or group of symbols, executed in the Hub. Trade Requests matching the rule are rejected if the raw requested volume exceeds the maximum volume limit. This prevents large orders from being placed and sweeping the entire market.
+
+Go to: Settings >> Behavior Controls
+
+Limit Level Controls
+
+Restrict how far outside the market a Taker order is allowed to be. Trade requests are rejected if the requested price exceeds the specified limit level.
+
+Go to: Settings >> Behavior Controls
+
+Order Rate Throttling Controls
+
+Set a threshold for the number of trades per second allowed into the Hub based on the type, order and time in force, or the Classification ID for orders. This helps prevent Takers from firing too many micro lots.
+
+Go to: Settings >> Behavior Controls
+
+Circuit Breaker
+
+Set up a profile that turns off a Maker Stream feed if it begins to price quotes that are too high or low in relation to a configured reference point. Maker feeds can be turned back on once prices are better aligned with the market using Maker Controls.
+
+Go to: Settings >> Symbol Settings >> Quote Circuit Breaker Settings
+
+Volume Consolidated at Price Profiles
+
+Set up profiles that combine the volume of quotes with the same price into a single quote.
+
+Go to: Settings >> Symbol Settings >> Volume Consolidated at Price Profiles
+
+Persist GTC Orders
+
+Enable in the Taker adapter so that when the Hub shuts down, canceled orders are no longer sent to the Taker for outstanding GTC orders. Instead, they are resumed upon start-up and added back into the order book.
+
+Go to: Settings >> [Taker Adapter] >> Provider Obfuscation >> Mappings

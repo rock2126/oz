@@ -1,0 +1,84 @@
+# Setting Up Custom Index CFD Instruments
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/CustomCFDIndexes/CustomCFDIndex_SetUpInstruments.htm
+
+Setting Up Custom Index CFD Instruments
+
+To build a custom index CFD for FANG, you must set up asset and instrument definitions for the custom index instrument as well as its underlying component instruments.
+
+To do this:
+
+Go to Settings > Instrument Settings.
+
+Add the following assets to the Assets table: Name Asset Class Sub Asset Class Is Index Base Currency Term Currency USFANG Equity NA Enabled USD FACEBOOK Equity NA Disabled USD APPLE Equity NA Disabled USD NETFLIX Equity NA Disabled USD GOOGLE Equity NA Disabled USD Notes: Term currency must be the same for all underlying assets. Base currency is not required for these equity assets.
+
+Add the following assets to the Assets table:
+
+Name Asset Class Sub Asset Class Is Index Base Currency Term Currency
+
+USFANG Equity NA Enabled USD
+
+FACEBOOK Equity NA Disabled USD
+
+APPLE Equity NA Disabled USD
+
+NETFLIX Equity NA Disabled USD
+
+GOOGLE Equity NA Disabled USD
+
+Notes:
+
+Term currency must be the same for all underlying assets.
+
+Base currency is not required for these equity assets.
+
+Add the following instruments to the Instrument Definitions table: Name Asset Name Type Contract Size Pay Currency USFANG_CFD USFANG CFD USD FACEBOOK FACEBOOK CFD USD NETFLIX NETFLIX CFD USD APPLE APPLE CFD USD GOOGLE GOOGLE CFD USD Notes: Pay Currency must be the same for all underlying assets. All instrument definitions must be classified as CFDs, Futures, or Perpetual CFDs. Contract size can be used to indicate the quantity of the custom index instrument that is delivered for a single contract. For example, if contract size were set to 0.1, then a trade placed for a quantity of 100 results in 10 contracts. Several columns in the Instrument Definitions have been omitted from the table above. Depending on your organization's needs, the values you enter in the Instrument Definitions columns may vary.
+
+Add the following instruments to the Instrument Definitions table:
+
+Name Asset Name Type Contract Size Pay Currency
+
+USFANG_CFD USFANG CFD USD
+
+FACEBOOK FACEBOOK CFD USD
+
+NETFLIX NETFLIX CFD USD
+
+APPLE APPLE CFD USD
+
+GOOGLE GOOGLE CFD USD
+
+Notes:
+
+Pay Currency must be the same for all underlying assets.
+
+All instrument definitions must be classified as CFDs, Futures, or Perpetual CFDs.
+
+Contract size can be used to indicate the quantity of the custom index instrument that is delivered for a single contract. For example, if contract size were set to 0.1, then a trade placed for a quantity of 100 results in 10 contracts.
+
+Several columns in the Instrument Definitions have been omitted from the table above. Depending on your organization's needs, the values you enter in the Instrument Definitions columns may vary.
+
+Create the custom index CFD by adding it to the Index Instrument Definition settings: Index Instrument Name Price Offset USFANG_CFD 55 Note: Price Offset is added to the price of the index instrument. See Pricing Custom Index CFD Instruments for more information.
+
+Create the custom index CFD by adding it to the Index Instrument Definition settings:
+
+Index Instrument Name Price Offset
+
+USFANG_CFD 55
+
+Note: Price Offset is added to the price of the index instrument. See Pricing Custom Index CFD Instruments for more information.
+
+Click  to open the row for the index instrument, and configure the underlying component instruments that make up the custom index CFD instrument: Instrument Name Instrument Weight FACEBOOK 0.2 APPLE 0.3 NETFLIX 0.1 GOOGLE 0.4
+
+Click  to open the row for the index instrument, and configure the underlying component instruments that make up the custom index CFD instrument:
+
+Instrument Name Instrument Weight
+
+FACEBOOK 0.2
+
+APPLE 0.3
+
+NETFLIX 0.1
+
+GOOGLE 0.4
+
+Result: The instrument is configured and can now be routed through the Hub.

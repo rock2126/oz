@@ -1,0 +1,251 @@
+ 
+ 
+ 
+ 
+DataSource 
+Margin File 
+Specification 
+Confidential and Proprietary 
+All information contained in this document is proprietary information of oneZero Financial Systems LLC 
+and should only be distributed, shared or otherwise made available to customers and partners of 
+oneZero Financial Systems under an existing NDA agreement.
+
+
+1 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+Contents 
+MarginAccountState ................................ ................................ ................................ ................................ ................................ 2 
+MarginAccountSymbolState ................................ ................................ ................................ ................................ .................... 4 
+MarginLedger ................................ ................................ ................................ ................................ ................................ ..........5 
+MarginMarktoMarketRates ................................ ................................ ................................ ................................ ...................... 6 
+Snowflake-Only Configuration Tables ................................ ................................ ................................ ................................ ......7 
+Margin Account Config ................................ ................................ ................................ ................................ ............................ 7 
+Margin Account Entity Config ................................ ................................ ................................ ................................ ..................7 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+2 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+ 
+ 
+Margin File Specification 
+ 
+Description 
+This view allows consistent and efficient external access to margin-related data through a .csv file. Please contact 
+oneZero support for anonymized and aggregated example files. We have four Margin files: MarginAccountState, 
+MarginAccountSymbolState, MarginLedger and MarginMarktoMarketRates. We also have two Snowflake-only 
+configuration files.  
+ 
+Specification Tables:  
+This file contains specifications for S3 and Snowflake. All S3 fields are present in Snowflake as well. The Snowflake-only 
+fields or name differences are noted in the tables below. 
+MarginAccountState: 
+The current state of the Margin Accounts in use within the hub as a result of trades made against the margin account. 
+Capturing unrealized profit and loss, balance, credit, equity, free margin and margin utilization percent per margin 
+account. 
+Schema 
+Field Type Description 
+id bigint ID of the database record. 
+account_id integer The margin account ID this state is associated with. 
+timestamp (S3) / TIME (Snowflake) timestamp The time the state was recorded. 
+account_currency_code character 
+varying 
+The currency code of the account at the time this state was 
+recorded. Margin and Unrealized PnL values will be in this 
+currency. 
+margin numeric(24,8) Total margin currently in use for this account in the account 
+currency. 
+unrealized_pnl numeric(24,8) Unrealized profit and loss on open positions in the account. 
+account_balance numeric(24,8) Account ledger balance. 
+account_credit numeric(24,8) The amount of broker credit the account has extended to it. 
+equity numeric(24,8) Total account equity in account currency. 
+free_margin numeric(24,8) Free margin in account currency. 
+
+3 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+margin_utilization_pct numeric(24,8) Margin utilization as a percent of equity. 
+broker_name (Snowflake Only) text The broker that owns the record. 
+machine_name (Snowflake Only) text The Hub machine that processed the record.  
+
+4 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+MarginAccountSymbolState: 
+Captures the positions, value date, and margin state per margin account, per symbol. 
+ 
+Field Type Description 
+id bigint ID of the database record. 
+account_id integer The margin account ID this state is associated with. 
+timestamp (S3) / TIME (Snowflake) timestamp The time the state was recorded. 
+value_roll_time_utc timestamp This is optional as it is only set on rows that represent results 
+for a specific value date (rather than net results across 
+multiple value dates) 
+core_symbol character 
+varying 
+A core symbol is the name a symbol has when referenced by 
+the Hub. This symbol may have different names per adapter, 
+but whenever a transaction from these adapters gets to the 
+Hub it will be converted to this type 
+quote_currency (S3) / 
+PNL_QUOTE_CURRENCY (Snowflake) 
+character 
+varying 
+Term currency 
+position numeric(24,8) Net position 
+ccy2_position numeric(24,8) Net term currency position. 
+vwap numeric(24,8) Volume weighted average price 
+margin_rate numeric(24,8) Margin utilization as a percent of equity. 
+margin_in_account_currency numeric(24,8) Marginable position x margin_rate 
+unrealized_pnl_in_quote_currency numeric(24,8) Unrealized P&L in term currency 
+unrealized_pnl_account_currency numeric(24,8) Unrealized P&L in account currency 
+margin_type  Signifies maker or taker margin 
+broker_name (Snowflake Only) text The broker that owns the record. 
+machine_name (Snowflake Only) text The Hub machine that processed the record.  
+ 
+
+5 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+MarginLedger: 
+Contains a row for each entry made to the margin ledger. 
+ 
+Field Type Description 
+id bigint ID of the database record. 
+account_id integer The margin account ID this state is associated with. 
+linked_record_id integer Generic linked record ID field. This is never read anywhere by 
+Hub code and is only present to allow audit trail links to be 
+set up in ledger entries in the Database. For example, a client 
+system might use it to tie ledger entries to a back office 
+system. 
+timestamp (S3) / TIME (Snowflake) timestamp The time the state was recorded. 
+type character 
+varying 
+Options: Unknown, Cash, Cash Sweep, Settled PnL, 
+Commission, Swap Charge, CFD Dividend, CFD Split Fractional 
+Share Liquidation, Credit. 
+amount numeric(24,8) Amount for the entry 
+currency_code character 
+varying 
+Currency code for the entry. 
+conversion_rate numeric(24,8) Rate to convert the Amount back into account currency, if 
+Amount is not already in account currency. 
+comment character 
+varying 
+A field for adding comment. 
+broker_comment character 
+varying 
+A field for adding broker comment. 
+broker_name (Snowflake Only) text The broker that owns the record. 
+machine_name (Snowflake Only) text The Hub machine that processed the record.  
+ 
+ 
+ 
+
+6 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+ 
+MarginMarktoMarketRates: 
+Tracks historical mark to markets rates used by margin accounts. Currently we do an export of these once per day at 
+cash sweep time (so the rates used for the cash sweep are known). 
+ 
+Field Type Description 
+id bigint ID of the database record. 
+account_id integer The margin account ID this state is associated with. 
+timestamp (S3) / TIME (Snowflake) timestamp The time the state was recorded. 
+provider_type character 
+varying 
+What type of provider this price is derived from, can be 
+Maker, Taker, Risk_Management or Unknown. 
+adapter_id integer Adapter id will be a maker id if provider_type equals MAKER. 
+Otherwise, it will be empty. 
+entity_id integer Entity id will be a taker entity id if provider_type equals 
+TAKER, otherwise it will be an empty. 
+symbol character 
+varying 
+Taker symbol if provider_type equals TAKER else is a core 
+symbol 
+bid_price numeric(24,8) The symbol bid price. Will be unset if it was unavailable. 
+ask_price numeric(24,8) The symbol ask price. Will be unset if it was unavailable. 
+markup numeric(24,8) The markup applied by the broker (raw price value, not in 
+points) 
+swap_points_short numeric(24,8) Markup applied to price if it is a short position being 
+swapped. Can be positive or negative 
+swap_points_long numeric(24,8) Markup applied to price if it is a long position being swapped. 
+Can be positive or negative 
+swap_profile_mode (S3) / 
+SWAPS_PROFILE_MODE (Snowflake) 
+character 
+varying 
+Swap or Ledger. 
+broker_name (Snowflake Only) text The broker that owns the record. 
+machine_name (Snowflake Only) text The Hub machine that processed the record.  
+ 
+ 
+
+7 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+Snowflake-Only Configuration Tables 
+       The following tables are Snowflake only. The Hub does not export them to S3.  
+ 
+Margin Account Config 
+Field Name Type Description 
+ACCOUNT_ID Number The margin account id. 
+NAME Text The name of the margin account. 
+TYPE Number The type of the margin account.  
+TAKER_LOGIN Text If set, the taker login associated 
+with this margin account. 
+BROKER_NAME Text The broker that this row is 
+associated with. 
+MACHINE_NAME Text The machine (Hub) that this row is 
+associated with. 
+ 
+Margin Account Entity Config 
+Field Name Type Description 
+ACCOUNT_ID Number The margin account id. 
+ENTITY Text The associated entity. 
+BROKER_NAME Text The broker that this row is 
+associated with. 
+MACHINE_NAME Text The machine (Hub) that this row is 
+associated with.  
+ 
+ 

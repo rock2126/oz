@@ -1,0 +1,202 @@
+ 
+    
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Data Source 
+Execution Quote 
+Book Specification 
+ 
+Confidential and Proprietary 
+All information contained in this document is proprietary information of oneZero Financial Systems LLC and 
+should only be distributed, shared or otherwise made available to customers and partners of oneZero 
+Financial Systems under an existing NDA agreement. 
+ 
+ 
+ 
+
+
+1 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary 
+ 
+Revision History 
+ 
+ 
+Hub 
+Version 
+Execution Quote 
+Book File Version 
+Change Description 
+9.9.0 v1 Spec created. 
+ v2 Added the following fields to the Execution Quote Book: 
+• origin_time_sent 
+• origin_time_received 
+10.9.0 v3 Added the following field to the Execution Quote Book: 
+• aggressorside 
+
+2 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary  
+ 
+Schema 
+Field Type Description Version 
+Introduced 
+id integer   The id of the quote book. v1 
+time_sent timestamp(6) 
+without time 
+zone 
+The time at which the server sends the 
+quote. 
+v1 
+time_received timestamp 
+(6) 
+without 
+time zone 
+The time at which the maker adapter 
+receives the quote. 
+v1 
+core_symbol character 
+varying 
+The core symbol on the received quote. v1 
+maker_stream_id character 
+varying 
+The Maker Stream ID for the received 
+quote. 
+v1 
+maker_entity_id character 
+varying 
+The Maker entity ID for the received quote. v1 
+maker_organization_id character 
+varying 
+The Maker Organization ID for the received 
+quote. 
+v1 
+maker_entity_flags integer The flag on the maker entity, as follows: 
+0 – Unknown 
+1 – Counterparty 
+2 – Channel 
+4 - Credit 
+v1 
+type integer The type of quote received, as follows: 
+0 – Bid 
+1 – Ask 
+2 – Last price 
+v1 
+price numeric(24,8) The price of the core symbol in the received 
+quote. 
+v1 
+raw_size numeric(24,8) The total available size of the underlying 
+quote. 
+v1 
+size numeric(24,8) The total tradable size of the underlying 
+quote. 
+v1 
+warehouse_raw_size numeric(24,8) The total available size of the underlying 
+quote for warehouse orders. 
+Note: This field = quote size – STP encoded 
+size. 
+v1 
+
+3 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary  
+warehouse_size numeric(24,8) The total tradable size of the underlying 
+quote for warehouse orders. 
+Note: This field = (quote size – STP encoded 
+size) rounded to the tradable volume step 
+size. If the rounded number is less than the 
+minimum allowed trade size, this field is set 
+to 0.  
+v1 
+step_size numeric(24,8) The step size of the tradable volume of the 
+quote. 
+v1 
+maker_quote_id character 
+varying 
+The quote id given to the quote by the 
+Maker. 
+v1 
+maker_quote_secondary_id character 
+varying 
+A secondary id given to the quote by the 
+Maker. 
+v1 
+provider character 
+varying 
+The provider that provides the quote to the 
+Maker. 
+v1 
+book_id character 
+varying 
+The id of the quote book from which each 
+quote originates. 
+v1 
+book_group_id character 
+varying 
+The id of the quote book group from which 
+each quote originates. If quotes derive from 
+other quotes, they have the same 
+book_group_id. 
+v1 
+annotation_flags integer Annotation flags. 
+Note: Annotation flags can appear as 
+multiple integers added together. For 
+example: 
+1033 = 1024 + 8 + 1 
+1025 = 1024 + 1 
+2305 = 2048 + 256 + 1 
+0 – None 
+1 – Indicative 
+2 – NonSweepableLiquidityForSTPExecution 
+4 – NonSweepableLiquidityForWarehouse 
+Execution 
+8 – VolumeDoesNotAccountForSome 
+PendingOrFilledSTPExecution 
+16 – TradableVolumeIsLessThanAvailable 
+VolumeDueToStepSizeRequirement 
+32 – TradableVolumeIsLessThanAvailable 
+VolumeDueToMinQuantityRequirement 
+64 – SweepableSingleUseLiquidityForSTP 
+v1 
+
+4 | P a g e 
+Copyright © 2025 – oneZero Financial Systems, LLC 
+Confidential and Proprietary  
+Executions 
+128 – SweepableSingleUseLiquidityFor 
+WarehouseExecutions 
+256 – Synthetic 
+512 – FullVolumeRoutingExecution 
+1024 – VolumeDoesNotAccountForSome 
+PendingOrFilledWarehouseExecutions 
+2048 - IsTermCurrencyDenominated 
+origin_time_sent timestamp (6) 
+without time 
+zone 
+The time at which the quote was sent. v2 
+origin_time_sent timestamp (6) 
+without time 
+zone 
+The time at which the quote was received.  v2 
+aggressorside character 
+varying 
+The side of aggressive order or quote 
+resulting in match event. 
+1 – Buy / Ask 
+2 – Sell / Bid 
+v3 

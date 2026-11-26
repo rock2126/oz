@@ -1,0 +1,98 @@
+# Margin Profiles
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/MarginAccountsSettings/MarginAccts_MarginProfiles.htm
+
+Margin Profiles
+
+Create Margin profiles that control settings related to margin percentages per symbol and symbol group. Apply these profiles to individual margin accounts created in Entity Accounts and Taker Login Accounts.
+
+Note: You can configure a catch-all profile using wildcards (*) in the Core Symbol and Symbol Group Path fields and a default margin percentage.
+
+Setting Description
+
+Setting
+
+Description
+
+Name A unique name for the profile.
+
+Name
+
+A unique name for the profile.
+
+Row-Level Settings
+
+For each Margin Profile, the following settings can be configured the Items table.
+
+Example: If two rows are created for EUR/USD and *, then a custom setting is created for EUR/USD, and a default setting is applied to all other symbols.
+
+Setting Description
+
+Setting
+
+Description
+
+Core Symbol The Core Symbol to which this rule applies. Examples: * Regular expression (ex. regex[.../...]) Specific symbol from the Core Symbols section of the Symbol Settings page (ex. EUR/USD)
+
+Core Symbol
+
+The Core Symbol to which this rule applies.
+
+Examples:
+
+*
+
+Regular expression (ex. regex[.../...])
+
+Specific symbol from the Core Symbols section of the Symbol Settings page (ex. EUR/USD)
+
+Symbol Group Path The Symbol Group Path that the rule applies to. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path that the rule applies to.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Margin Pct (Overflow Margin Pct in Multi Tier) Margin requirement for the symbol expressed as a percent. Example: A value of 2.5 equates to 40:1 leverage. Note: Margin Pct functions differently depending on the Margin Type selected. If Single Tier, Margin Pct applies to all position. If Multi Tier, Margin Pct applies to positions that are greater than the configured range.
+
+Margin Pct (Overflow Margin Pct in Multi Tier)
+
+Margin requirement for the symbol expressed as a percent.
+
+Example: A value of 2.5 equates to 40:1 leverage.
+
+Note: Margin Pct functions differently depending on the Margin Type selected. If Single Tier, Margin Pct applies to all position. If Multi Tier, Margin Pct applies to positions that are greater than the configured range.
+
+Margin Type Select a margin type from the dropdown. Note: This setting is part of the Tiered Margin feature and is available for license in 9.8+. Options: Multi Tier Single Tier
+
+Select a margin type from the dropdown.
+
+Note: This setting is part of the Tiered Margin feature and is available for license in 9.8+.
+
+Options:
+
+Multi Tier
+
+Single Tier
+
+Row-Level Settings
+
+For each Core Symbol, you may configure the following settings in the Tiers table.
+
+Setting Description
+
+Setting
+
+Description
+
+From Value Range > Sets the lower boundary of the volume range for this margin tier.
+
+To Value Range <= Sets the upper boundary of the volume range for this margin tier.
+
+Margin Pct The margin requirement for the given Value range for the given symbol expressed as a percent. For example, 2.5% equates to 40:1 leverage.

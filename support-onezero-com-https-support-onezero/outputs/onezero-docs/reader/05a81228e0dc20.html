@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Order Rate Throttling Controls</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Order Rate Throttling Controls</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/BehaviorControls/Behavior_Controls_Order_Rate_Throt.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/BehaviorControls/Behavior_Controls_Order_Rate_Throt.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Order Rate Throttling Controls</h1>
+                                        <p><a name="Order2"></a>Use the Order Rate Throttling Controls to set a threshold for how many trades per second are allowed into the <span class="mc-variable Variables.ProductName variable">Hub</span>. You can set up rules that set order rate throttling limits based on the type of order and time in force, as well as the Classification ID for incoming orders. </p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">ClassificationID</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">The Classification ID for the incoming order this rule applies to. Classification IDs are configured in the <span class="mc-variable Variables.ProductName variable">Hub</span> App settings, where this identifier can encompass specific Takers, Taker Logins, and Taker Groups. </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Order Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">The type of order this rule applies to. <h5>Options: </h5><ul><li>Any</li><li>Market</li><li>Limit</li><li>Previously Quoted</li><li>Stop Limit</li><li>Peg Limit</li></ul></td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Time in Force</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The type of time in force attributes an order must have for this rule to apply to it. </p>
+                                                        <h5>Options: </h5>
+                                                        <ul>
+                                                            <li>Any</li>
+                                                            <li>GTC</li>
+                                                            <li>IOC </li>
+                                                            <li>FOK</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="General.8-7">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Max Orders Over Duration</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The maximum number of orders allowed over a specified duration. If this limit is exceeded, orders are rejected. </p>
+                                                        <p><b>Example:</b> Max Orders Over Duration is set to 5 and Duration is set to 2 seconds. If more than 5 orders that match this rule occur over a 2 second period, new incoming orders are rejected until less than 5 occur over the previous 2 second period.</p>
+                                                        <p><b>Notes:</b> </p>
+                                                        <ul>
+                                                            <li>This setting is available in versions 8.7+.</li>
+                                                            <li>This limit applies only to orders that match this rule.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="General.8-7">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Duration</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The period of time over which the maximum number of orders is limited. </p><b>Note:</b> This setting is available in versions 8.7+.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Rate Limiting Threshold</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The maximum number of orders per second allowed, when orders match (have the same requested price and volume) and are from the same Taker.</p>
+                                                        <p>If the limit is exceeded, subsequent orders during the given time period are rejected.</p>
+                                                        <p><b>Note:</b> This setting is deprecated in versions 8.7+.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">If enabled, the rule is enabled. </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

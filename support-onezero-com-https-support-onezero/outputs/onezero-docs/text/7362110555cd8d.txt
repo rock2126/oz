@@ -1,0 +1,98 @@
+# Skew Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/Skew_Settings.htm
+
+Skew Settings
+
+The Skew Settings allow you to more easily offset your risk by providing better prices to certain Takers in instruments that you need to trade. Once you've configured skew settings, you can connect them to a portfolio in the Portfolio Settings on the Order Routing Settings page. All quotes routed through the selected portfolio are subject to these skew settings.
+
+Using your current portfolio position, your configured minimum and maximum positions, and your Maximum Applied Spread, the Hub calculates a Potential Spread on skew. It compares this value to the Spread Percentage Check value of the current quote If the current spread in the quote book is 8, and the Spread Percentage Check value is 25, the resulting value would be 25% of 8.0, or 2.0., and uses the lesser of the two to skew the quote. For more information, see the Risk Based Skew Pricing Quick Reference Guide.
+
+Note: Skewing is a licensed feature. To learn more or obtain a license, contact support at support@onezero.com.
+
+Viewing and Editing Row-Level Settings
+
+To view row-level settings, click the arrow on the left.
+
+To move a row, click  and drag and drop the row.
+
+To delete a row, double click .
+
+To duplicate a row, click .
+
+Setting Description
+
+Profile Name The name of the skew settings profile. This value is used to apply these settings to a portfolio.
+
+Core Symbol The core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table. Examples: * = all Channels Name of a specific Core Symbol Note: Skewing can be used even if Position Tracking by Instrument is enabled in the Hub. Each Skewing rule is only applied to positions on the instrument instance for the single settlement date or tenor that the market data symbol maps to. Only market data taker streams can be skewed; RFQ streams cannot.
+
+The core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table.
+
+Examples:
+
+* = all Channels
+
+Name of a specific Core Symbol
+
+Note: Skewing can be used even if Position Tracking by Instrument is enabled in the Hub. Each Skewing rule is only applied to positions on the instrument instance for the single settlement date or tenor that the market data symbol maps to. Only market data taker streams can be skewed; RFQ streams cannot.
+
+Symbol Group Path The Symbol Group Path that the rule applies to.
+
+Taker Stream IDs The Taker Stream to which this Core Symbol & Symbol Group Path, along with their configured rules, are sent. Examples: Name of a specific Taker Stream
+
+The Taker Stream to which this Core Symbol & Symbol Group Path, along with their configured rules, are sent.
+
+Examples:
+
+Name of a specific Taker Stream
+
+Skew Type The type of skew applied to the spread. One-Sided: The bid or ask of the quote is skewed. The opposite side has no spread applied. Two-Sided: The bid or ask is skewed, depending on the portfolio position. The same spread is applied in the same direction to the other side of the quote. Example: The side that the Hub skews depends on the position of the symbol in the portfolio. If the portfolio position is negative, the Hub applies spread to the bid. If the portfolio position is positive, the Hub applies spread to the ask.
+
+The type of skew applied to the spread.
+
+One-Sided: The bid or ask of the quote is skewed. The opposite side has no spread applied.
+
+One-Sided: The bid or ask of the quote is skewed. The opposite side has no spread applied.
+
+Two-Sided: The bid or ask is skewed, depending on the portfolio position. The same spread is applied in the same direction to the other side of the quote.
+
+Two-Sided: The bid or ask is skewed, depending on the portfolio position. The same spread is applied in the same direction to the other side of the quote.
+
+Example: The side that the Hub skews depends on the position of the symbol in the portfolio. If the portfolio position is negative, the Hub applies spread to the bid. If the portfolio position is positive, the Hub applies spread to the ask.
+
+Minimum Risk Position Range The minimum position in an instrument that a portfolio must have in order for skew to apply. This value is also used when calculating the spread to apply to skew a quote. Note: If Position Tracking by Instrument is enabled in the Hub, positions can aggregate RFQ and market data stream orders, as well as the positions from one leg of a swap.
+
+The minimum position in an instrument that a portfolio must have in order for skew to apply. This value is also used when calculating the spread to apply to skew a quote.
+
+Note: If Position Tracking by Instrument is enabled in the Hub, positions can aggregate RFQ and market data stream orders, as well as the positions from one leg of a swap.
+
+Maximum Risk Position Range This field is used to calculate the spread to apply when skewing a quote. Note: If Position Tracking by Instrument is enabled in the Hub, positions can aggregate RFQ and market data stream orders, as well as the positions from one leg of a swap.
+
+This field is used to calculate the spread to apply when skewing a quote.
+
+Note: If Position Tracking by Instrument is enabled in the Hub, positions can aggregate RFQ and market data stream orders, as well as the positions from one leg of a swap.
+
+Maximum Applied Spread The maximum spread to be applied to incoming quotes to skew them.
+
+Max Quantity to Apply Spread The maximum quantity of a quote that the Hub should apply skew to. Examples: Your portfolio position is 1,000,000 and you leave this setting blank. The Hub targets quotes with a quantity up to 1,000,000 to skew. Your portfolio position is 1,000,000 and you set your Max Quantity to Apply Spread to 500,000. The Hub only targets quotes with a quantity up to 500,000 to skew.
+
+The maximum quantity of a quote that the Hub should apply skew to.
+
+Examples:
+
+Your portfolio position is 1,000,000 and you leave this setting blank. The Hub targets quotes with a quantity up to 1,000,000 to skew.
+
+Your portfolio position is 1,000,000 and you leave this setting blank. The Hub targets quotes with a quantity up to 1,000,000 to skew.
+
+Your portfolio position is 1,000,000 and you set your Max Quantity to Apply Spread to 500,000. The Hub only targets quotes with a quantity up to 500,000 to skew.
+
+Your portfolio position is 1,000,000 and you set your Max Quantity to Apply Spread to 500,000. The Hub only targets quotes with a quantity up to 500,000 to skew.
+
+Spread Percentage Check The percentage applied to the quote book to ensure that the spread doesn't turn negative. The Hub takes this percentage of the incoming spread from the quote book, and if the resulting value is less than the maximum potential spread, the Hub uses it to skew the quotes.
+
+Minimum Taker Depth The minimum number of quotes in the Taker quote book that is necessary for skew to occur. Example: Your Minimum Taker Depth is set to 10. If the Taker quote book only has 5 quotes, no skew is applied. If the Taker quote book has 12 quotes, skew is applied.
+
+The minimum number of quotes in the Taker quote book that is necessary for skew to occur.
+
+Example: Your Minimum Taker Depth is set to 10. If the Taker quote book only has 5 quotes, no skew is applied. If the Taker quote book has 12 quotes, skew is applied.
+
+Maximum Top-of-Book Spread Level The maximum spread at the top of the quote book for skew to occur. If the top-of-book spread is greater than this value, skew does not occur.

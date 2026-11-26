@@ -1,0 +1,130 @@
+{
+  "basis": "Official Swagger 10.18.0-v1.39; not tested against a live Hub",
+  "status": "Unresolved placeholders; proposals only",
+  "base_path": "/api/rest",
+  "templates": [
+    {
+      "name": "01 Maker Pool",
+      "method": "POST",
+      "path": "/settings/maker-pools",
+      "purpose": "单一 Maker 的参数结构示例；不是生产聚合策略的选择。",
+      "body": {
+        "name": "<POOL_NAME>",
+        "additionalHedgeSymbolsGroupPathFilter": "<SYMBOL_GROUP_PATH>",
+        "type": "FAILOVER",
+        "aggregationPriority": "MAKER_PRIORITY",
+        "makerIds": [
+          {
+            "entityId": "<MAKER_ENTITY_ID>",
+            "makerId": "<MAKER_STREAM_ID>"
+          }
+        ]
+      },
+      "headers": {
+        "Authorization": "Bearer <HUB_ACCESS_TOKEN>",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "<UNIQUE_KEY_FOR_THIS_CHANGE>"
+      }
+    },
+    {
+      "name": "02 Maker Symbol Mapping",
+      "method": "POST",
+      "path": "/settings/maker-stream-rules",
+      "purpose": "把真实 LP Symbol 映射至已存在的 Core Symbol；Session 必须已配置。",
+      "body": {
+        "makerStreamId": "<MAKER_STREAM_ID>",
+        "coreSymbol": "<CORE_SYMBOL>",
+        "symbolGroupPath": "<SYMBOL_GROUP_PATH>",
+        "makerSymbol": "<LP_SYMBOL>",
+        "sessionProfileName": "<SESSION_PROFILE_NAME>"
+      },
+      "headers": {
+        "Authorization": "Bearer <HUB_ACCESS_TOKEN>",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "<UNIQUE_KEY_FOR_THIS_CHANGE>"
+      }
+    },
+    {
+      "name": "03 Price Channel Rule",
+      "method": "POST",
+      "path": "/settings/price-channel-rule/profiles/{profileId}/settings",
+      "path_parameters": {
+        "profileId": "<VERIFIED_ACTIVE_PRICE_CHANNEL_PROFILE_ID>"
+      },
+      "purpose": "向已核对的活动 Profile 新增规则；Taker Stream 至 Price Channel 的绑定需另在原始设置中验证。",
+      "body": {
+        "instrument": "<INSTRUMENT_FILTER>",
+        "asset": "<ASSET_FILTER>",
+        "coreSymbol": "<CORE_SYMBOL>",
+        "symbolGroupPath": "<SYMBOL_GROUP_PATH>",
+        "priceChannelId": "<PRICE_CHANNEL_ID>",
+        "makerPoolName": "<POOL_NAME>",
+        "feedToTakers": true,
+        "bidSpreadPoints": "<BID_MARKUP_DECIMAL_STRING>",
+        "askSpreadPoints": "<ASK_MARKUP_DECIMAL_STRING>"
+      },
+      "headers": {
+        "Authorization": "Bearer <HUB_ACCESS_TOKEN>",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "<UNIQUE_KEY_FOR_THIS_CHANGE>"
+      }
+    },
+    {
+      "name": "04 Portfolio",
+      "method": "POST",
+      "path": "/settings/portfolio",
+      "purpose": "如现有 Portfolio 已符合要求，应引用现有对象而不是重复创建。",
+      "body": {
+        "portfolioName": "<PORTFOLIO_NAME>",
+        "referenceCurrency": "<REFERENCE_CURRENCY>",
+        "defaultPortfolio": false
+      },
+      "headers": {
+        "Authorization": "Bearer <HUB_ACCESS_TOKEN>",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "<UNIQUE_KEY_FOR_THIS_CHANGE>"
+      }
+    },
+    {
+      "name": "05 Routing Profile",
+      "method": "POST",
+      "path": "/settings/order-routing-profile",
+      "purpose": "仅用于 UAT 单一测试链路的同步对冲参数结构示例。仓储比例、限额和 fallback 应依据业务要求另外配置。",
+      "body": {
+        "profileName": "<ROUTING_PROFILE_NAME>",
+        "brokerTraderName": "<BROKER_TRADER_NAME>",
+        "orderRoutingMode": "SYNC_HEDGE",
+        "synchronousHedgeTradeMakerPool": "<POOL_NAME>"
+      },
+      "headers": {
+        "Authorization": "Bearer <HUB_ACCESS_TOKEN>",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "<UNIQUE_KEY_FOR_THIS_CHANGE>"
+      }
+    },
+    {
+      "name": "06 Routing Mapping",
+      "method": "POST",
+      "path": "/settings/order-routing-mapping",
+      "purpose": "限定具体 Taker、测试用户、品种和 Symbol Group；实际规则顺序须与现有配置比较后设置。",
+      "body": {
+        "orderRoutingProfileName": "<ROUTING_PROFILE_NAME>",
+        "takerEntityIds": [
+          "<TAKER_ENTITY_ID>"
+        ],
+        "takerConnectionIdFilter": "<TAKER_CONNECTION_ID>",
+        "takerLoginFilter": "<TEST_LOGIN_FILTER>",
+        "takerGroupFilter": "<TEST_GROUP_FILTER>",
+        "coreSymbolStreamType": "MARKET_DATA",
+        "coreSymbolFilter": "<CORE_SYMBOL>",
+        "symbolGroupFilter": "<SYMBOL_GROUP_PATH>",
+        "portfolioName": "<PORTFOLIO_NAME>"
+      },
+      "headers": {
+        "Authorization": "Bearer <HUB_ACCESS_TOKEN>",
+        "Content-Type": "application/json",
+        "Idempotency-Key": "<UNIQUE_KEY_FOR_THIS_CHANGE>"
+      }
+    }
+  ]
+}

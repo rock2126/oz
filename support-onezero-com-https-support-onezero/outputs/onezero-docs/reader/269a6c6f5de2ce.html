@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Quote Throttling</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Quote Throttling</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/TakerAdapterSettings/Taker_AdapterSettings_QuoteThrott.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/TakerAdapterSettings/Taker_AdapterSettings_QuoteThrott.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor995"></a>Quote Throttling</h1>
+                                        <p><a name="kanchor996"></a><a name="kanchor997"></a>Determines rules for the rate at which quotes are sent to the Taker.</p>
+                                        <p data-mc-conditions="General.9-7"><b>Note:</b> In version 9.7+, Quote Throttling is handled in <a href="7116d164e0b188.html" class="MCXref xref">Taker Quote Filtering Behavior Settings</a>.</p>
+                                        <h2>Throttling Rules</h2>
+                                        <p>Use these rules to control which symbols are throttled to specific Takers, and to specify the update period for throttling.</p>
+                                        <p>Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Taker Symbol Filter</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Symbol or regular expression used to identify which symbols to throttle.</p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>regex[&lt;expr&gt;]</li>
+                                                            <li>*</li>
+                                                            <li>&lt;value&gt;</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Taker Connection ID Filter</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Taker Connection ID or regular expression used to identify to which Takers quotes should be throttled.</p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>regex[&lt;expr&gt;]</li>
+                                                            <li>*</li>
+                                                            <li>&lt;value&gt;</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Update Period</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Time, in seconds, between quote updates sent to the Taker.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">Last Price Quote Dropping Mode</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Determines which quote dropping mode to use for processing last price quotes. </p>
+                                                        <p>Options include:</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>No Dropping</b>: Always passes all the last prices.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Current Last Price, Accumulating Volume:</b> Keep the three prices (min/max/last). Add and accumulate the volume. </p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Drop All:</b> Drops all last price quotes from the outgoing quote data.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <p><b>Note:</b> This setting only applies when Enable Quote Throttling is enabled.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Enable Quote Throttling and Latent Quote Dropping</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>If selected, quotes are throttled to Takers using the rules above.</p>
+                                                        <p data-mc-conditions="10-1.0"><b>Note:</b> If Rate Limiting is enabled in <a href="fe8189e3a3c56c.html" class="MCXref xref">Per Symbol Rate Limit Rules</a>, Quote Throttling must be disabled.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

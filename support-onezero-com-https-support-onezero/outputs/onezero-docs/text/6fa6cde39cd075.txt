@@ -1,0 +1,38 @@
+# Use Case | Hedging by Currency
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/InstoSystematicHedge/Use%20Cases/Currency_Hedging_UseCase.htm
+
+Use Case | Hedging by Currency
+
+You want to use systematic hedging by currency to automatically manage your risk. You configure your limits in the Currency section of the Systematic Hedge Settings page as follows:
+
+ID Position Currency Limit Currency Position Limit Hedge Symbol Alert Pct
+
+0 EUR EUR 1,000,000 EUR/USD 85%
+
+1 CHF CHF 1,000,000 EUR/CHF 85%
+
+2 INR USD 1,000,000 USD/INR 85%
+
+3 GBP USD 1,000,000 EUR/GBP 85%
+
+Notes:
+
+The buy/sell direction of the hedge trade depends on whether the Position Currency is the base or term currency of the Hedge Symbol. If the Position Currency is the base currency (EUR/XXX), the hedge trade is a buy if the position is negative, and a sell if the position is positive. If the Position Currency is the term currency (XXX/EUR), the hedge trade is a buy if the position is positive, or a sell if the position is negative.
+
+The currencies used here must be configured in the Currencies table on the Symbol Settings page of the Hub.
+
+CHF Example
+
+Your position in CHF reaches 1,000,000, which is your configured CHF position limit. No conversion is needed to track the position, since the Position Currency and Limit Currency are the same. However, because CHF is the term currency of the Hedge Symbol, the Hub converts CHF to EUR in order to hedge using the configured Hedge Symbol. This conversion reverses the direction of the trade, in this case from a sell to a buy. Using the current spot rate, the Hub buys 800,000 EUR/CHF, equivalent to 1,000,000 CHF, offsetting your position.
+
+INR Example
+
+Your position in INR reaches -75,000,000. As the Position Currency differs from the Limit Currency, the Hub first converts your INR position to USD to track the position limit, using the currency spot rate of 75.00. Your -75,000,000 INR converts to 1,000,000 USD, which is the configured limit for INR, in terms of USD. Because INR is the term currency of the Hedge Symbol, the Hub reverses the Hedge Trade from a buy to a sell. Using the current spot rate, the Hub sells 1,000,000 USD/INR, equivalent to 75,000,000 INR, offsetting your position.
+
+GBP Example
+
+Your position in GBP reaches 571,428.58. As the Position Currency differs from the Limit Currency, the Hub first converts your GBP position to USD to track the position limit, using the currency spot rate of 1.75. The conversion comes to $1,000,000.02, breaching your position limit and triggering a hedge trade. In order to use the configured Hedge Symbol (EUR/GBP), the Hub converts the position from GBP to EUR and reverses the hedge trade from a sell to a buy. Using the current spot rate of 1.3, the Hub buys 439,560.45 EUR/GBP, offsetting your position.
+
+EUR Example
+
+Your position in EUR reaches 500,000. No hedge trade occurs. However, because your CHF and GBP limit rules use hedge symbols with EUR as the base currency, they have affected your EUR position. Although your raw EUR position remains at 500,000, your actual exposure including other hedge trades is 1,739,560.45. The Hub doesn't need to convert anything, since the Limit Currency is the base currency of the Hedge Symbol, so the Hub sells 1,739,560.45 EUR/USD, offsetting your position.

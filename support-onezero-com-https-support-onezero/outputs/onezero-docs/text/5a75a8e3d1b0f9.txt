@@ -1,0 +1,142 @@
+# RFQ Price Channel Rules
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Taker%20Related%20Settings/RFQ_Price_Channel_Rules.htm
+
+RFQ Price Channel Rules
+
+RFQ Price Channel Rules allow you to configure which Maker Pools feed which Taker Streams by setting Core Symbols or Symbol Group Paths specifically to handle RFQs.
+
+Example: If a EUR/USD RFQ has a Tenor less than six months and has a different markup profile than a EUR/USD RFQ with a Tenor greater than six months, both RFQs would require separate configuration set ups.
+
+Setting Description
+
+Setting
+
+Description
+
+Core Symbol The core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table. Examples: regex[<expr>] * <value>
+
+Core Symbol
+
+The core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Symbol Group Path The Symbol Group Path that the rule applies to. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path that the rule applies to.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Taker Stream ID The Taker Stream used for quoting and trading for the chosen Taker Entity.
+
+Taker Stream ID
+
+The Taker Stream used for quoting and trading for the chosen Taker Entity.
+
+Minimum Tenor Range A list of available tenors, excluding fix date tenors such as IMM, that sets the minimum boundary for the Tenor on a RFQ for a rule match. Options: Today, Tomorrow, Spot, SpotNext, 1W, 2W, 3W, 1M, 2M, 3M, 4M, 5M, 6M, 7M, 8M, 9M, 10M, 11M, 1Y, 2Y, 3Y, 4Y, 5Y, 6Y, 7Y, 8Y, 9Y, 10Y
+
+Minimum Tenor Range
+
+A list of available tenors, excluding fix date tenors such as IMM, that sets the minimum boundary for the Tenor on a RFQ for a rule match.
+
+Options:
+
+Today, Tomorrow, Spot, SpotNext, 1W, 2W, 3W, 1M, 2M, 3M, 4M, 5M, 6M, 7M, 8M, 9M, 10M, 11M, 1Y, 2Y, 3Y, 4Y, 5Y, 6Y, 7Y, 8Y, 9Y, 10Y
+
+Minimum Range Inclusive Determines whether the minimum tenor range should be a greater than or greater than and equal to check.
+
+Minimum Range Inclusive
+
+Determines whether the minimum tenor range should be a greater than or greater than and equal to check.
+
+Maximum Tenor Range A list of available tenors, excluding fix date tenors such as IMM, that sets the maximum boundary for the Tenor on a RFQ for a rule match. Options: Today, Tomorrow, Spot, SpotNext, 1W, 2W, 3W, 1M, 2M, 3M, 4M, 5M, 6M, 7M, 8M, 9M, 10M, 11M, 1Y, 2Y, 3Y, 4Y, 5Y, 6Y, 7Y, 8Y, 9Y, 10Y
+
+Maximum Tenor Range
+
+A list of available tenors, excluding fix date tenors such as IMM, that sets the maximum boundary for the Tenor on a RFQ for a rule match.
+
+Options:
+
+Today, Tomorrow, Spot, SpotNext, 1W, 2W, 3W, 1M, 2M, 3M, 4M, 5M, 6M, 7M, 8M, 9M, 10M, 11M, 1Y, 2Y, 3Y, 4Y, 5Y, 6Y, 7Y, 8Y, 9Y, 10Y
+
+Maximum Range Inclusive Determines whether the maximum tenor range should be less than or less than and equal to check.
+
+Maximum Range Inclusive
+
+Determines whether the maximum tenor range should be less than or less than and equal to check.
+
+Maker Pool Determines the Maker Pool of the RFQs included in this rule.
+
+Maker Pool
+
+Reference Currency The reference currency used when calculating conversion ratios. This field is used only in single currencies / CFDs / non-traditional exotic pairs. It is not used for currency pairs. Note: This column can be left blank. If left blank, the volume limit is considered to be in the base currency.
+
+The reference currency used when calculating conversion ratios. This field is used only in single currencies / CFDs / non-traditional exotic pairs. It is not used for currency pairs.
+
+Note: This column can be left blank. If left blank, the volume limit is considered to be in the base currency.
+
+Min Volume The minimum volume used to determine the underlying quotes to build this notional band layer.Note: This column can be left blank. If both min and max volume are blank, no volume check is done.
+
+The minimum volume used to determine the underlying quotes to build this notional band layer.
+
+Max Volume The maximum volume used to determine the underlying quotes to build this notional band layer.Note: This column can be left blank. If both min and max volume are blank, no volume check is done.
+
+The maximum volume used to determine the underlying quotes to build this notional band layer.
+
+Notional Range Profile The Notional Range Profile that is applied to the rule. Note: RFQ orders with a spot value apply markup in the Spot profile to the spot price. RFQ orders with Spot and Forward profile apply to the all-in price.
+
+Notional Range Profile
+
+The Notional Range Profile that is applied to the rule.
+
+Note: RFQ orders with a spot value apply markup in the Spot profile to the spot price. RFQ orders with Spot and Forward profile apply to the all-in price.
+
+Forward Notional Range Profile The Forward Notional Range Profile that is applied to the rule.
+
+The Forward Notional Range Profile that is applied to the rule.
+
+Spot Notional Range Profile The Spot Notional Range Profile that is applied to the rule. Note: RFQ orders with a spot value apply markup in the Spot profile to the spot price. RFQ orders with Spot and Forward profile apply to the all-in price.
+
+The Spot Notional Range Profile that is applied to the rule.
+
+Note: RFQ orders with a spot value apply markup in the Spot profile to the spot price. RFQ orders with Spot and Forward profile apply to the all-in price.
+
+Setting Description
+
+Setting
+
+Description
+
+Bid/Ask Spread The bid/ask spread applied to quotes that pass through the Taker Stream. If left blank, no spread is applied. Note: The bid/ask spread is applied in addition to Tenor and Volume markups defined in the Forward and Spot Notional Range Profile. Trades against this stream do not have a core spread value equal to this sum.
+
+Bid/Ask Spread
+
+The bid/ask spread applied to quotes that pass through the Taker Stream. If left blank, no spread is applied.
+
+Note: The bid/ask spread is applied in addition to Tenor and Volume markups defined in the Forward and Spot Notional Range Profile. Trades against this stream do not have a core spread value equal to this sum.
+
+Markup Type Determines how markup is applied. Points Pips
+
+Determines how markup is applied.
+
+Points
+
+Points
+
+Pips
+
+Pips

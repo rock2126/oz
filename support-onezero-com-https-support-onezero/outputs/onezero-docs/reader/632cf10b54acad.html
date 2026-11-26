@@ -1,0 +1,323 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Primary and Miscellaneous Settings</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Primary and Miscellaneous Settings</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/PTRs/FIX_PTR_PrimarySettings.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/PTRs/FIX_PTR_PrimarySettings.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Primary and Miscellaneous Settings</h1>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0" data-mc-conditions="General.8-0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1" data-mc-conditions="General.8-0">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2" data-mc-conditions="General.8-0">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Enabled</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p><a name="kanchor1226"></a>If enabled, enables the FIX PTR Adapter.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                        <p>View Type for Reporting<a name="View"></a></p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p><a name="kanchor1227"></a>Determines whether individual Maker trades and fills are reported or if <span class="mc-variable Variables.ProductName variable">Hub</span>executions are reported.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li><b>MakerTradesView</b> — Trade data is retrieved from the maker_trades_view section of the database. The FIX PTR Adapter reports individual Maker trades and fills.</li>
+                                                            <li><b>TradesView</b> — Trade data is retrieved from the trades_view section of the database. The FIX PTR Adapter reports only <span class="mc-variable Variables.ProductName variable">Hub</span> executions.</li>
+                                                        </ul>
+                                                        <p><b>Example:</b> The downstream platform you use for reporting requires trade data for intermediate fills. To report these, select <b>MakerTradesView</b>.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>Query Batch Settings</h4>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0" data-mc-conditions="General.8-0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1" data-mc-conditions="General.8-0">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2" data-mc-conditions="General.8-0">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Max Number of Trades to Query From the Database Per Batch</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines the maximum number of trades to fetch from the database per batch.</p>
+                                                        <ul>
+                                                            <li>A higher value fetches more trades per query and increases processing efficiency. However, if an adapter is overworked and needs to pause processing, it must wait until all of the remaining Trades View rows in the current batch have been read, thus potentially reducing performance in certain situations.</li>
+                                                            <li>A lower value can avoid exacerbating these situations, but decreases processing efficiency.</li>
+                                                        </ul>
+                                                        <p><b>Guideline:</b> Default is 500.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Max Number of Query Batches to Fetch Before Yielding to Other Adapters</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Determines the maximum number of trades to fetch before yielding to other adapters.</p>
+                                                        <ul>
+                                                            <li>A higher value lets the adapter process more trades with fewer breaks, but can starve other adapters and/or generate an unresponsive thread alert.</li>
+                                                            <li>A lower value decreases the risks of starving other adapters and generating unresponsive thread alerts, but may reduce processing efficiency.</li>
+                                                        </ul>
+                                                        <p><b>Guideline:</b> Default is 1.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>Processing and Logging</h4>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0" data-mc-conditions="General.8-0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1" data-mc-conditions="General.8-0">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2" data-mc-conditions="General.8-0">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Require orders to be finalized before processing related trades</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, a trade's related order must be finalized before the adapter can process the trade.</p>
+                                                        <p><b>Note:</b> This setting can not be applied when reporting maker trades (i.e. <a href="#View">View Type For Reporting</a> is set to <b>MakerTradesView</b>).</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Minimum Log Severity Level to escalate to the Platform Node log</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Only messages of the entered Severity Level or higher are logged to the Platform Node log.</p>
+                                                        <h5>Options: </h5>
+                                                        <ul>
+                                                            <li>Debug Verbose</li>
+                                                            <li>Debug</li>
+                                                            <li>Info</li>
+                                                            <li>Warning</li>
+                                                            <li>Error</li>
+                                                            <li>Critical</li>
+                                                        </ul>
+                                                        <h5>Notes: </h5>
+                                                        <ul>
+                                                            <li>This setting only applies to log messages generated by this PTR Adapter's thread.</li>
+                                                            <li>Regardless of this setting, log messages of all Severity Levels are recorded in the log file in the PTR's StatusLogs folder.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>Counterparty Details</h4>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Include Counterparty Details</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, Trade Capture Reports include information about the trade capture's counterparties.<br></p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Include Volume in Counterparty Details</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the volume associated with each counterparty is included in the trade capture report.</p>
+                                                        <p><b>Note:</b> Ignored unless <b>Include Counterparty Details</b> is enabled.<br></p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Include Price in Counterparty Details</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the price associated with each counterparty is included in the trade capture report.</p>
+                                                        <p><b>Note:</b> Ignored unless <b>Include Counterparty Details</b> is enabled.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Include Trade Id in Counterparty Details</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the Trade ID associated with each counterparty is included in the trade capture report.</p>
+                                                        <p><b>Note:</b> Ignored unless <b>Include Counterparty Details</b> is enabled.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Obfuscate Counterparties</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p class="table_indent">If enabled, the name of each counterparty in the Trade Capture Report is obfuscated by the rules defined in Provider Obfuscation.</p>
+                                                        <p class="table_indent"><b>Note:</b> Ignored unless <b>Include Counterparty Details</b>.<br></p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>Miscellaneous Settings</h4>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Exec ID Prefix</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>String appended to the execution ID tag (tag 11).<br><b>OZ-</b> by default.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Execution Firm Party</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Executing firm.<br><b>Note:</b> This field is set to <b>oneZero</b> by default.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Use Trade Acknowledgment</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the FIX PTR Adapter tracks all <b>TradeCaptureReport</b> messages it has sent and checks that it has received acknowledgment <b>TradeCaptureReportAck</b> message back from the downstream platform.</p>
+                                                        <p>If disabled, the adapter doesn't check for acknowledgment messages.</p>
+                                                        <p><b>Note:</b> If this setting is enabled, the adapter logs an error if a <b>TradeCaptureReport</b> message has not received a corresponding <b>TradeCaptureReportAck</b> message after 30 seconds.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p><a name="kanchor1228"></a><a name="kanchor1229"></a>Use Taker Symbol For Taker Side Instead Of Core Symbol<a name="useTakerSymbol"></a></p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, this setting formats symbols as they appear on the Taker platform instead of using the Core Symbol in <a href="b623873fa12295.html" target="_self">Settings Rules</a>.</p>
+                                                        <p><b>Example:</b> If natural gas is <b>NGAS</b> on MT4 and <b><a name="kanchor1230"></a>XNG/USD</b> in Symbol Settings, <b>NGAS</b> is used.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Use Maker Symbol For Maker Side Instead of Core Symbol<a name="useMakersymbol"></a></p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, this setting formats symbols as they appear on the Maker platform instead of using the Core Symbol in <a href="b623873fa12295.html" target="_self">Settings Rules</a>.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Populate Account With Taker Login</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, <b>Account</b> (tag 1) is populated with the Taker Login.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Include Replicated Trade Request Flag <a name="includereplicated"></a></p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, <b>OZIsReplicatedTradeRequest</b> (tag 33001) is included in messages. The tag's value is set to true for trades placed via the <a href="8ceb30bac4bb6c.html">OZFIX Replication Trade Capture Adapter</a>. <br></p>
+                                                        <p class="table_indent"><b>Note:</b> This field must be enabled to use the <a href="8ceb30bac4bb6c.html">Replication Trade Capture Adapter</a>.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Skip Taker Side Reports<a name="SkipTaker"></a></p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the Post Trade Reporter continues to send two reports per trade (Taker side and Maker side) but the Taker side report is ignored. <br></p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Skip Maker Side Reports<a name="skipmakerside"></a></p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the Post Trade Reporter continues to send two reports per trade (Taker side and Maker side) but the Maker side report is ignored.</p>
+                                                        <p><b>Note:</b> This field is usually enabled when using the <a href="8ceb30bac4bb6c.html">Replication Trade Capture Adapter</a>, which is typically used to replicate Taker trades.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Missing Session Log Throttler Duration</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets the duration to engage throttler when the <span class="mc-variable Variables.ProductName variable">Hub</span> cannot write to session log.</p>
+                                                        <p><b>Guideline:</b> This setting specified in HHHH:MM:SS.UUUUUU.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Include Trade Metadata</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, includes OZTradeMetaData tags in reporting.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Use Taker Entity Name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">If enabled, passes along the Taker Entity name in reporting instead of the Taker Connection ID.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Use Maker Entity Name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">If enabled, passes along the Maker Entity name in reporting instead of the Maker Stream ID.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

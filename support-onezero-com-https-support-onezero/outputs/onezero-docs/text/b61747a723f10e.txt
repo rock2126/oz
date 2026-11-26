@@ -1,0 +1,142 @@
+# Using the Swap Curve Manager Tile
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SwapCurveManager/Tile/SCM_UsingSCMTile.htm
+
+Using the Swap Curve Manager Tile
+
+Note: Swap Curve Manager is a licensed feature. To obtain a license, contact oneZero Support.
+
+Use this tile to organize pricing into one or more tabs. Each tab manages the pricing for a single taker stream.
+
+Core tab: The first tab in the tile. The core tab exposes the available pricing controls and displays the resolved volume bands for each tenor.
+
+Taker-stream tabs: One tab per additional taker stream (for example, "Silver"). Taker-stream tabs share their notional spreads with the core tab and expose a reduced set of pricing controls.
+
+Swap Curve Manager Grid
+
+The Swap Curve Manager grid displays streams of FX swaps, RFQs denominated in either base or term currency, and forward products, and lets you adjust their pricing.
+
+You can dynamically compare raw incoming pricing with the adjusted outgoing pricing:
+
+Incoming market rates appear in the Bid and Ask columns.
+
+Outgoing rates with your pricing adjustments appear in the Bid (Out) and Ask (Out) columns and update in real time as you make changes.
+
+The grid has three row types where you can make pricing adjustments:
+
+Currency Pair: The second (pinned) row. Settings apply to the currently selected currency pair and override the tenor-level rows for it.
+
+Tenor: One row per tenor or fixed-date settlement. Settings apply only to that tenor.
+
+Global Row Settings
+
+The Global row settings apply to all currency pairs and tenors in the tab. Global settings override more specific (Currency Pair and Tenor) settings.
+
+Setting Description
+
+Multiplier Applies a multiplier to all spreads in the tab, widening or tightening the difference between the bid and ask published to the taker stream.
+
+Max Amount Applies a maximum quantity to outgoing quotes. Quotes greater than this value are clamped to the Max amount before being sent to takers.
+
+Status If enabled, quotes are published for all currency pairs in the tab. If disabled, quoting is paused for the entire tab.
+
+If enabled, quotes are published for all currency pairs in the tab.
+
+If disabled, quoting is paused for the entire tab.
+
+Currency Pair Settings
+
+Currency Pair settings apply to the selected currency pair and all of its tenors. They are overridden by Global row settings and override Tenor row settings.
+
+Setting Description
+
+Date Displays the spot settlement date for the currency pair.
+
+Bid Displays the raw incoming Bid price for the currency pair, without spread applied.
+
+Ask Displays the raw incoming Ask price for the currency pair, without spread applied.
+
+Bid (Out) Displays the outgoing Bid price published to the taker stream after Multiplier adjustments.
+
+Ask (Out) Displays the outgoing Ask price published to the taker stream after Multiplier adjustments.
+
+Active Events Displays the name(s) of the listing events in the SCM Exclusive Event Group setting.
+
+Status If enabled, quotes are published for the currency pair. If disabled, quoting is paused for the currency pair.
+
+If enabled, quotes are published for the currency pair.
+
+If disabled, quoting is paused for the currency pair.
+
+Tenor Settings
+
+Tenor rows surface each tenor (or fixed-date settlement) configured for the currency pair. You can adjust the multiplier, max amount, and status per tenor.
+
+Setting Description
+
+Date Displays the settlement date for this tenor.
+
+Days Displays the number of days between the spot settlement date and this tenor's settlement date.
+
+Bid Displays the incoming forward point bid rate in pips for this tenor.
+
+Ask Displays the incoming forward point ask rate in pips for this tenor.
+
+Max Tenor / Spread Combined column that exposes the spread for this tenor and, for the currency-pair row, the Max Tenor. Click to the left of this field to view additional volume bands for the tenor. Note: Volume band notionals are specified in millions ('M').
+
+Combined column that exposes the spread for this tenor and, for the currency-pair row, the Max Tenor.
+
+Click to the left of this field to view additional volume bands for the tenor.
+
+Note: Volume band notionals are specified in millions ('M').
+
+Bid (Out) Displays the outgoing forward point bid rate in pips for the tenor. This rate includes: Spread Multiplier
+
+Displays the outgoing forward point bid rate in pips for the tenor. This rate includes:
+
+Spread
+
+Multiplier
+
+Ask (Out) Displays the outgoing forward point ask rate in pips for the tenor. This rate includes: Spread Multiplier
+
+Displays the outgoing forward point ask rate in pips for the tenor. This rate includes:
+
+Spread
+
+Multiplier
+
+Multiplier Applies a multiplier to the spread for this tenor.
+
+Status If enabled, quotes are published for this tenor. If disabled, quoting is paused for this tenor.
+
+If enabled, quotes are published for this tenor.
+
+If disabled, quoting is paused for this tenor.
+
+Max Amount Applies a maximum quantity to outgoing quotes. Quotes greater than this value are clamped to the Max amount before being sent to takers.
+
+Skew % Skews the spread by the specified percentage toward either the bid or the ask, to improve one side of the quote. Available on the Core tab only. To set the skew, you can: Enter the skew percentage. Click the stepper to adjust by increments of 5%. Click and drag the slider. Note: Skew % must fall between -100 and 100.
+
+Skews the spread by the specified percentage toward either the bid or the ask, to improve one side of the quote. Available on the Core tab only.
+
+To set the skew, you can:
+
+Enter the skew percentage.
+
+Enter the skew percentage.
+
+Click the stepper to adjust by increments of 5%.
+
+Click the stepper to adjust by increments of 5%.
+
+Click and drag the slider.
+
+Click and drag the slider.
+
+Note: Skew % must fall between -100 and 100.
+
+Model Name Displays the name of the pricing model currently active for the symbol (for example, Default, Gold, Silver, Low Liquidity). It updates automatically when scheduled events or pricing model changes become active. Note: Only applies to the Core stream.
+
+Displays the name of the pricing model currently active for the symbol (for example, Default, Gold, Silver, Low Liquidity). It updates automatically when scheduled events or pricing model changes become active.
+
+Note: Only applies to the Core stream.

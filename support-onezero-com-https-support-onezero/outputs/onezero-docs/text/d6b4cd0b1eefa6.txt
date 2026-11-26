@@ -1,0 +1,118 @@
+# Market Data Sentinel MT5
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/MarketDataSentinelSettings/Market_Data_Sent_MT5.htm
+
+Market Data Sentinel MT5
+
+Use these settings to configure MDS for MT5. These settings control the following:
+
+Connections to the database where MDS records market data usage
+
+Connections to MT5, from which the MDS captures market data usage
+
+Classification settings that direct MDS to track certain MT5 logins, capture their access to market data, and charge a monthly fee
+
+These settings connect MDS to one or more databases, to which market data is recorded.
+
+Note: The database configured here is separate from the Hub database.
+
+Setting Description
+
+Host Database host. Guideline: Database host is 127.0.0.1 by default.
+
+Database host.
+
+Guideline: Database host is 127.0.0.1 by default.
+
+Port Database port. Guideline: Database port is 5432 by default.
+
+Database port.
+
+Guideline: Database port is 5432 by default.
+
+Database Name The name of the database. Guideline: Database name is "marketdatasentineldb" by default.
+
+The name of the database.
+
+Guideline: Database name is "marketdatasentineldb" by default.
+
+User ID The Database username. Guideline: Username is "postgres" by default.
+
+The Database username.
+
+Guideline: Username is "postgres" by default.
+
+Password Database password; set when PGSQL was installed.
+
+Use these settings to create multiple connection instances to the database or databases. Each connection instance configured allows for unique connections to MT5 as well as unique classifications for the market data to be captured.
+
+Setting Description
+
+Instance Name Identifies this connection instance.
+
+Database Name Database to which market data usage is recorded.
+
+Row-Level Settings
+
+Use the row-level settings for each connection instance to configure a connection to the MT5 Manager account from which market data usage is pulled.
+
+Manager API Settings
+
+Most connection settings can be found in the MT5 Administrator application >> Gateways >> OmniGateway in the Parameters tab.
+
+Setting Description
+
+Manager IP MT5 Manager IP address found in MT5 OmniGateway >> Parameters >> ManagerIP.
+
+Manager Port MT5 Manager port found in MT5 OmniGateway >> Parameters >> ManagerPort.
+
+Manager Login MT5 Manager Login found in MT5 OmniGateway >> Parameters >> ManagerLogin.
+
+Manager Password Password for the MT5 Manager found in MT5 OmniGateway >> Parameters >> ManagerPassword.
+
+MT5 Manager Timeout Seconds Timeout seconds for the MT5 Manager found in MT5 OmniGateway Parameters >> ManagerTimeout.
+
+Classifications
+
+The Classifications settings target groups of securities that are captured by MDS over a monthly period. For every security an MT4 login accessed, the MDS locates the first classification rule to which the login applies.
+
+Note: An MT5 Manager login can be part of multiple classifications.
+
+Example: MT5 login 2001 may belong to both the 'London Stock Exchange' and 'CBOE' classifications.
+
+Setting Description
+
+Classification Name Identifier for this classification rule used for grouping, reporting, and applying a monthly fee.
+
+Security Types Determines the security type (i.e. the symbol or symbol group) belonging to this classification. Guideline: You may enter the SecurityType\SymbolName itself, or use a trailing '*' to match multiple entries. Example: "Forex\*" matches Forex\CCY1CCY2, meaning any symbol in the Forex list, for example Forex\AUDUSD. If the Forex list is empty, this classification matches all symbols.
+
+Determines the security type (i.e. the symbol or symbol group) belonging to this classification.
+
+Guideline: You may enter the SecurityType\SymbolName itself, or use a trailing '*' to match multiple entries.
+
+Example: "Forex\*" matches Forex\CCY1CCY2, meaning any symbol in the Forex list, for example Forex\AUDUSD. If the Forex list is empty, this classification matches all symbols.
+
+Group Paths of any MT5 groups that belong to this classification. You can enter the group name itself, or use a trailing "*" to include subgroups and logins within a larger MT5 group. Guidelines: You can enter the group name itself, or use a trailing "*" to include subgroups and logins within a larger MT5 group. If this list entered is empty, the classification matches all groups. Example: "Managers\*" includes "managers\administrators" as well as any other subgroups within the Managers group.
+
+Paths of any MT5 groups that belong to this classification. You can enter the group name itself, or use a trailing "*" to include subgroups and logins within a larger MT5 group.
+
+Guidelines:
+
+You can enter the group name itself, or use a trailing "*" to include subgroups and logins within a larger MT5 group.
+
+If this list entered is empty, the classification matches all groups.
+
+Example: "Managers\*" includes "managers\administrators" as well as any other subgroups within the Managers group.
+
+Logins MT5 Logins that belong to this classification. Note: If this list is left empty, the classification matches all logins.
+
+MT5 Logins that belong to this classification.
+
+Note: If this list is left empty, the classification matches all logins.
+
+Monthly Fee Enter the value of the monthly fee charged to all users matched to this classification rule.
+
+Monthly Fee
+
+Enter the value of the monthly fee charged to all users matched to this classification rule.
+
+Currency The currency in which the monthly fee is applied.

@@ -1,0 +1,98 @@
+# Commission Profiles
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/MarginAccountsSettings/MarginAccts_CommProfiles.htm
+
+Commission Profiles
+
+Commission Profiles control settings related to charging commissions on account activity per symbol or symbol group. You can create these profiles and apply them to individual margin accounts created in Entity Accounts and Taker Login Accounts.
+
+Setting Description
+
+Setting
+
+Description
+
+Name A unique name for the profile.
+
+Name
+
+A unique name for the profile.
+
+Row-Level Settings
+
+For each Commission Profile, configure the following settings in the Items table.
+
+Setting Description
+
+Setting
+
+Description
+
+Core Symbol The core symbol to which this rule applies. Examples: regex[<expr>] * <value>
+
+Core Symbol
+
+The core symbol to which this rule applies.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Symbol Group Path The Symbol Group Path that the rule applies to. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path that the rule applies to.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Commission Charge The amount to be charged per Commission Volume. Example: Commission Charge = 1 and Commission Volume = 100,000. A commission of $1.00 per 100,000 volume is charged. For these values, a fractional trade of 25,000 is charged $0.25. Note: If this value is set to a negative number, the account is credited the calculated commission instead of charged it.
+
+Commission Charge
+
+The amount to be charged per Commission Volume.
+
+Example: Commission Charge = 1 and Commission Volume = 100,000. A commission of $1.00 per 100,000 volume is charged.
+
+For these values, a fractional trade of 25,000 is charged $0.25.
+
+Note: If this value is set to a negative number, the account is credited the calculated commission instead of charged it.
+
+Commission Volume The volume on which the account is charged the value in Commission Charge.
+
+Commission Volume
+
+The volume on which the account is charged the value in Commission Charge.
+
+Charge Currency The currency in which commission is charged. Notes: In most cases, Charge Currency is the same as Deposit Currency for the account. When Charge Currency and Deposit Currency are different, commission is converted to the deposit currency as part of the daily cash sweep.
+
+Charge Currency
+
+The currency in which commission is charged.
+
+Notes:
+
+In most cases, Charge Currency is the same as Deposit Currency for the account.
+
+When Charge Currency and Deposit Currency are different, commission is converted to the deposit currency as part of the daily cash sweep.
+
+Commission Mode The mode by which the commission charge is calculated. Options: Per Volume / Base: Commission is calculated based on the trade volume and then charged to the account in the Charge Currency. Per Volume / USD: The trade volume is converted from the base currency of the symbol into US Dollars. The commission is calculated on the converted volume and then charged to the account in the Charge Currency.
+
+Commission Mode
+
+The mode by which the commission charge is calculated.
+
+Options:
+
+Per Volume / Base: Commission is calculated based on the trade volume and then charged to the account in the Charge Currency.
+
+Per Volume / USD: The trade volume is converted from the base currency of the symbol into US Dollars. The commission is calculated on the converted volume and then charged to the account in the Charge Currency.

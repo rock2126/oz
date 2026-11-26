@@ -1,0 +1,100 @@
+# Core Stream Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SpotRateManagerSettings/SRM_CoreStreamSettings.htm
+
+Core Stream Settings
+
+Core Stream Settings define the SRM-managed core stream used by the Spot Rate Manager tile. The Hub applies core stream settings before applying taker stream settings.
+
+These settings determine the core stream’s enabled state, spread multiplier, max amount, and symbol-level pricing model selection. Core stream pricing can also affect taker stream pricing, because taker stream pricing is derived from the core stream before taker-specific settings are applied.
+
+Configure the following Core Stream Settings:
+
+Field Description
+
+Taker Stream ID The Taker Stream ID of the output Taker Stream. Note: Must match a Taker Stream ID configured in Symbol Settings.
+
+The Taker Stream ID of the output Taker Stream.
+
+Note: Must match a Taker Stream ID configured in Symbol Settings.
+
+Input Taker Stream ID The ID of the input Taker Stream whose prices are displayed as the input reference alongside the output stream's prices. Note: This is not the actual input stream and does not affect pricing. This setting only controls what appears on the left side of the Spot Rate Manager tile.
+
+The ID of the input Taker Stream whose prices are displayed as the input reference alongside the output stream's prices.
+
+Note: This is not the actual input stream and does not affect pricing. This setting only controls what appears on the left side of the Spot Rate Manager tile.
+
+Spread Multiplier Optional core stream multiplier used to widen or tighten spreads before publishing prices. The default value is 1.0 and the spread is unchanged. Values below 1.0 tighten the spread; values above 1.0 widen the spread.
+
+Optional core stream multiplier used to widen or tighten spreads before publishing prices. The default value is 1.0 and the spread is unchanged. Values below 1.0 tighten the spread; values above 1.0 widen the spread.
+
+Max Amount Optional core stream maximum notional amount. If multiple levels define a max, the smallest applicable value is used.
+
+Optional core stream maximum notional amount. If multiple levels define a max, the smallest applicable value is used.
+
+Enabled Enables the taker stream definition for the core stream. If disabled, entries are ignored in pricing.
+
+Enables the taker stream definition for the core stream. If disabled, entries are ignored in pricing.
+
+Symbol Settings
+
+Symbol Settings are located in the Core Stream Settings when you expand a row.
+
+Symbol Settings allow you to define symbol-level pricing controls for the core stream. These settings are combined with stream-level and core-stream settings to determine the effective taker stream output.
+
+Configure the following Symbol Settings:
+
+Field Description
+
+Symbol Symbol or currency pair to which the core stream pricing rule applies.
+
+Spread Multiplier Optional symbol-level multiplier used to widen or tighten spreads before publishing prices. The default value is 1.0, which leaves the spread unchanged. Values below 1.0 tighten the spread. Values above 1.0 widen the spread. Note: When stream-level and symbol-level multipliers both apply, the Hub uses the highest applicable multiplier.
+
+Optional symbol-level multiplier used to widen or tighten spreads before publishing prices. The default value is 1.0, which leaves the spread unchanged. Values below 1.0 tighten the spread. Values above 1.0 widen the spread.
+
+Note: When stream-level and symbol-level multipliers both apply, the Hub uses the highest applicable multiplier.
+
+Max Amount Optional core stream maximum notional amount. If multiple levels define a max, the smallest applicable value is used.
+
+Enabled Enables or disables the SRM pricing definition for the symbol settings.
+
+Enabled
+
+Default
+
+The default settings (pricing model, spread multiplier, and max amount) applied when there is no matching event rule.
+
+Configure the Default settings for the specific Symbol Settings:
+
+Field Description
+
+Default The pricing model used when there isn't a match for an event rule.
+
+The pricing model used when there isn't a match for an event rule.
+
+Spread Multiplier The spread multiplier override for the default rule. 1.0 leaves spread unchanged. Values below 1 tighten spread, above 1 widen it.
+
+Max Amount The maximum notional amount override for the default rule.
+
+Event Rules
+
+Even Rules are a list of event-based overrides. The first rule that matches the active events is used instead of the default.
+
+Note: When no event rule applies, the symbol uses the default values configured.
+
+Configure the following Event Rules for the Symbol Settings:
+
+Field Description
+
+Rule Expression A Boolean expression over event-schedule event names. The first matching rule wins.
+
+A Boolean expression over event-schedule event names. The first matching rule wins.
+
+Model Name The pricing model name used when this event rule matches.
+
+Spread Multiplier The spread multiplier override for this event rule. Note: A value of 1.0 leaves the spread unchanged. Values below 1 tighten the spread. Values above 1 widen the spread.
+
+The spread multiplier override for this event rule.
+
+Note: A value of 1.0 leaves the spread unchanged. Values below 1 tighten the spread. Values above 1 widen the spread.
+
+Max Amount The maximum notional amount override for this event rule.

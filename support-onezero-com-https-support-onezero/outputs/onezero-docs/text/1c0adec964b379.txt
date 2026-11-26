@@ -1,0 +1,102 @@
+# Configuring Core Streams
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SwapCurveManager/Example%20Setup/SCM_CoreStreamSettings.htm
+
+Configuring Core Streams
+
+For base functionality, you must configure three Core Streams for the Swap Curve Manager, which provide the following functionality:
+
+The first stream provides display-only forward point pricing from the market.
+
+The second stream provides display-only spot/outright pricing from the market.
+
+The final stream is your core stream. In later steps, you will apply pricing adjustments to this stream in the Swap Curve Manager.
+
+To set up these core streams:
+
+Create a price-per-size Volume Band Profile with the maximum number of notional bands you intend to allow in the Swap Curve Manager.
+
+Set up and map forward point symbols to your Input Core Stream. This stream is used to display your incoming forward point market rates without any additional markups.Go to Core Related Settings > Core Stream Rules and create a new core stream.Core Stream IDCore Stream NameSymbol SuffixInternal Trades OnlyInstitutional TradeMax Subscription DepthFWD_IncomingMarketRatesAggregatedFWDPoints Enabled Go to the Core Related Settings > Market Data Price Channel Rules and create a rule that maps symbols with the FWD symbol group path to the Core stream you just created.Asset NameAsset ClassInstrument DefinitionInstrument TypeCore Symbol*Any*Any*Symbol Group PathCore Stream IDFeed to Core StreamsMaker PoolFWDFWD_IncomingMarketRatesEnabledMaker Pool Forward Points
+
+Go to Core Related Settings > Core Stream Rules and create a new core stream.Core Stream IDCore Stream NameSymbol SuffixInternal Trades OnlyInstitutional TradeMax Subscription DepthFWD_IncomingMarketRatesAggregatedFWDPoints Enabled
+
+Go to Core Related Settings > Core Stream Rules and create a new core stream.
+
+Core Stream IDCore Stream NameSymbol SuffixInternal Trades OnlyInstitutional TradeMax Subscription Depth
+
+FWD_IncomingMarketRatesAggregatedFWDPoints Enabled
+
+Go to the Core Related Settings > Market Data Price Channel Rules and create a rule that maps symbols with the FWD symbol group path to the Core stream you just created.Asset NameAsset ClassInstrument DefinitionInstrument TypeCore Symbol*Any*Any*Symbol Group PathCore Stream IDFeed to Core StreamsMaker PoolFWDFWD_IncomingMarketRatesEnabledMaker Pool Forward Points
+
+Go to the Core Related Settings > Market Data Price Channel Rules and create a rule that maps symbols with the FWD symbol group path to the Core stream you just created.
+
+Asset NameAsset ClassInstrument DefinitionInstrument TypeCore Symbol
+
+Core Symbol
+
+*Any*Any*
+
+Symbol Group PathCore Stream IDFeed to Core StreamsMaker Pool
+
+FWDFWD_IncomingMarketRatesEnabledMaker Pool Forward Points
+
+Set up another internal-only stream for your internal spot only stream. This stream is for display purposes only and can be used to view the bid and ask prices for the EUR/USD currency pair. Go to Core Related Settings > Core Stream Rules and create a new core stream. Core Stream ID Core Stream Name Symbol Suffix Internal Trades Only Institutional Trade Max Subscription Depth InternalSpot InternalSpotOnly Enabled Go to the Core Related Settings > Market Data Price Channel Rules and create a rule that maps symbols with the FWD symbol group path to the core stream you just created. Asset Name Asset Class Instrument Definition Instrument Type Core Symbol * Any * Any * Symbol Group Path Core Stream ID Feed to Core Streams Maker Pool MarketData FWDPointCore Enabled Maker Pool Spot
+
+Set up another internal-only stream for your internal spot only stream. This stream is for display purposes only and can be used to view the bid and ask prices for the EUR/USD currency pair.
+
+Go to Core Related Settings > Core Stream Rules and create a new core stream. Core Stream ID Core Stream Name Symbol Suffix Internal Trades Only Institutional Trade Max Subscription Depth InternalSpot InternalSpotOnly Enabled
+
+Go to Core Related Settings > Core Stream Rules and create a new core stream.
+
+Core Stream ID Core Stream Name Symbol Suffix Internal Trades Only Institutional Trade Max Subscription Depth
+
+InternalSpot InternalSpotOnly Enabled
+
+Go to the Core Related Settings > Market Data Price Channel Rules and create a rule that maps symbols with the FWD symbol group path to the core stream you just created. Asset Name Asset Class Instrument Definition Instrument Type Core Symbol * Any * Any * Symbol Group Path Core Stream ID Feed to Core Streams Maker Pool MarketData FWDPointCore Enabled Maker Pool Spot
+
+Go to the Core Related Settings > Market Data Price Channel Rules and create a rule that maps symbols with the FWD symbol group path to the core stream you just created.
+
+Asset Name Asset Class Instrument Definition Instrument Type Core Symbol
+
+Core Symbol
+
+* Any * Any *
+
+Symbol Group Path Core Stream ID Feed to Core Streams Maker Pool
+
+MarketData FWDPointCore Enabled Maker Pool Spot
+
+Set up your forward point core stream and map symbols to it, which you add markups to in the Swap Curve Manager. Go to Core Related Settings > Core Stream Rules and create a new core stream. Core Stream ID Core Stream Name Symbol Suffix Internal Trades Only Institutional Trade Max Subscription Depth FWDPointCore FWDPointCore Enabled Go to the Core Related Settings > Market Data Price Channel Rules and create a rule that maps symbols with the MarketData symbol group path to the core stream you just created. Note: This example assumes that the EUR/USD spot symbol is mapped to a symbol group path named “MarketData” when you Configure Instruments. Asset Name Asset Class Instrument Definition Instrument Type Core Symbol * Any * Any * Symbol Group Path Core Stream ID Feed to Core Streams Maker Pool FWD InternalSpotOnly Enabled Maker Pool Forward Points Expand the row for the Market Data Price Channel rule you just created, scroll to Dynamic Stream Parameterization, and click to enable Create Unique Pricing Views for Price Channels. In the expanded row, scroll to the Advanced section. In the Volume and Consolidation Profile dropdown, select the price-per-size Volume Band Profile you created in step 1.
+
+Set up your forward point core stream and map symbols to it, which you add markups to in the Swap Curve Manager.
+
+Go to Core Related Settings > Core Stream Rules and create a new core stream. Core Stream ID Core Stream Name Symbol Suffix Internal Trades Only Institutional Trade Max Subscription Depth FWDPointCore FWDPointCore Enabled
+
+Go to Core Related Settings > Core Stream Rules and create a new core stream.
+
+Core Stream ID Core Stream Name Symbol Suffix Internal Trades Only Institutional Trade Max Subscription Depth
+
+FWDPointCore FWDPointCore Enabled
+
+Go to the Core Related Settings > Market Data Price Channel Rules and create a rule that maps symbols with the MarketData symbol group path to the core stream you just created. Note: This example assumes that the EUR/USD spot symbol is mapped to a symbol group path named “MarketData” when you Configure Instruments. Asset Name Asset Class Instrument Definition Instrument Type Core Symbol * Any * Any * Symbol Group Path Core Stream ID Feed to Core Streams Maker Pool FWD InternalSpotOnly Enabled Maker Pool Forward Points
+
+Go to the Core Related Settings > Market Data Price Channel Rules and create a rule that maps symbols with the MarketData symbol group path to the core stream you just created. Note: This example assumes that the EUR/USD spot symbol is mapped to a symbol group path named “MarketData” when you Configure Instruments.
+
+Asset Name Asset Class Instrument Definition Instrument Type Core Symbol
+
+Core Symbol
+
+* Any * Any *
+
+Symbol Group Path Core Stream ID Feed to Core Streams Maker Pool
+
+FWD InternalSpotOnly Enabled Maker Pool Forward Points
+
+Expand the row for the Market Data Price Channel rule you just created, scroll to Dynamic Stream Parameterization, and click to enable Create Unique Pricing Views for Price Channels.
+
+Expand the row for the Market Data Price Channel rule you just created, scroll to Dynamic Stream Parameterization, and click to enable Create Unique Pricing Views for Price Channels.
+
+In the expanded row, scroll to the Advanced section. In the Volume and Consolidation Profile dropdown, select the price-per-size Volume Band Profile you created in step 1.
+
+In the expanded row, scroll to the Advanced section. In the Volume and Consolidation Profile dropdown, select the price-per-size Volume Band Profile you created in step 1.
+
+Result: Your core streams for core pricing functionality have been set up and are ready to be configured in the Swap Curve manager settings.

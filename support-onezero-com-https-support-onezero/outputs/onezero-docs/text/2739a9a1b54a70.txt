@@ -1,0 +1,134 @@
+# End-of-Day: Value Date Configuration
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/HubEndofDayProcess/EODValueDateConfig.htm
+
+End-of-Day: Value Date Configuration
+
+Your Symbol Settings > Value Date Configurations impact how your Hub treats each symbol during the End-of-Day process.
+
+Important Settings
+
+Settlement Period
+
+Default: Uses industry-standard conventions for FX instruments (T+2, or T+1 for USD/CCY2 and CCY1/USD pairs where CCYx is of [CAD, TRY, PHP, RUB, KZT, PKR]. T+0 for all other instruments.) Most instruments do not settle on weekends or holidays, so the value date is moved from Friday to Monday (or Tuesday for Monday holidays) instead of Saturday. Crypto instruments trade every day, so they roll over weekends and holidays.
+
+Default: Uses industry-standard conventions for FX instruments (T+2, or T+1 for USD/CCY2 and CCY1/USD pairs where CCYx is of [CAD, TRY, PHP, RUB, KZT, PKR]. T+0 for all other instruments.)
+
+Most instruments do not settle on weekends or holidays, so the value date is moved from Friday to Monday (or Tuesday for Monday holidays) instead of Saturday.
+
+Most instruments do not settle on weekends or holidays, so the value date is moved from Friday to Monday (or Tuesday for Monday holidays) instead of Saturday.
+
+Crypto instruments trade every day, so they roll over weekends and holidays.
+
+Crypto instruments trade every day, so they roll over weekends and holidays.
+
+T+x: Trade Date + Value.
+
+T+x: Trade Date + Value.
+
+Note: The tenor configured in the Instrument Definitions is applied to the spot settlement date to determine the forward settlement date.
+
+Roll Behavior for Positions
+
+Auto Roll: On the value date, the position is closed and automatically reopened at the current market rate.
+
+Auto Roll: On the value date, the position is closed and automatically reopened at the current market rate.
+
+Settle: On the value date, the position is closed and removed from the Hub.
+
+Settle: On the value date, the position is closed and removed from the Hub.
+
+Manual Roll: On the value date, the Hub sends an alert that positions need to be manually rolled (see step 3). Positions that are set to Manual Roll remain open until they are manually rolled.
+
+Manual Roll: On the value date, the Hub sends an alert that positions need to be manually rolled (see step 3).
+
+Positions that are set to Manual Roll remain open until they are manually rolled.
+
+Positions that are set to Manual Roll remain open until they are manually rolled.
+
+Note: If the Hub is restarted after the value date of the position has passed, it is removed from the Hub.
+
+USD/Non-USD Holidays on T+1:
+
+Holidays can impact value date calculations.
+
+Default: For FX instruments, follows industry-standard conventions for holidays. For all other instruments, the holiday is ignored.
+
+Default: For FX instruments, follows industry-standard conventions for holidays. For all other instruments, the holiday is ignored.
+
+Observe: Always observe the holiday and shift T+1 to the next business day.
+
+Observe: Always observe the holiday and shift T+1 to the next business day.
+
+Ignore: Always ignore the holiday, and leave T+1 on that day.
+
+Ignore: Always ignore the holiday, and leave T+1 on that day.
+
+Example: Value Date Configuration
+
+You configure your Value Date Configuration as follows:
+
+Core Symbol Settlement Period Roll Behavior for Positions Local Close Time USD Holidays on T+1
+
+AUD/USD T + 0 Auto Roll 0017:00:00.0000 New York Time Default
+
+GBP/USD Default Auto Roll 0017:00:00.0000 New York Time Default
+
+EUR/USD Default Settle 0017:00:00.0000 New York Time Observe
+
+You have the following positions in your Hub at 4:59:
+
+Symbol Position VWAP P&L
+
+AUD/USD 500,000 1.91143 +450
+
+GBP/USD -1,000,000 1.90837 +500
+
+EUR/USD 250,000 1.12364 -1000
+
+At 5 p.m., when the Hub performs its EoD process, the following occurs:
+
+The Hub sends a risk adjustment to sell 500,000 to net out the AUD/USD position and sends another adjustment to buy 500,000. Both adjustments happen at the market rate, generating no profit or loss. The AUD/USD Settlement Period is set to T + 0, so the value date occurs on the trade date. The position settles at the end of the trade date and auto-rolls, maintaining a Settlement Period of T+0 on the new position.
+
+The Hub sends a risk adjustment to sell 500,000 to net out the AUD/USD position and sends another adjustment to buy 500,000. Both adjustments happen at the market rate, generating no profit or loss.
+
+The AUD/USD Settlement Period is set to T + 0, so the value date occurs on the trade date. The position settles at the end of the trade date and auto-rolls, maintaining a Settlement Period of T+0 on the new position.
+
+The AUD/USD Settlement Period is set to T + 0, so the value date occurs on the trade date. The position settles at the end of the trade date and auto-rolls, maintaining a Settlement Period of T+0 on the new position.
+
+The Hub sends a risk adjustment to buy 1,000,000 to net out the GBP/USD position and sends another adjustment to sell 1,000,000. Both adjustments happen at the market rate, generating no profit or loss. The GBP/USD Settlement Period is set to Default, which for GBP/USD is T+2. The position auto-rolls daily to keep the value date at T+2.
+
+The Hub sends a risk adjustment to buy 1,000,000 to net out the GBP/USD position and sends another adjustment to sell 1,000,000. Both adjustments happen at the market rate, generating no profit or loss.
+
+The GBP/USD Settlement Period is set to Default, which for GBP/USD is T+2. The position auto-rolls daily to keep the value date at T+2.
+
+The GBP/USD Settlement Period is set to Default, which for GBP/USD is T+2. The position auto-rolls daily to keep the value date at T+2.
+
+The Hub sends a risk adjustment to sell 250,000 to net out the EUR/USD position, but does not send a buy adjustment as the symbol is configured to settle on its value date.
+
+The Hub sends a risk adjustment to sell 250,000 to net out the EUR/USD position, but does not send a buy adjustment as the symbol is configured to settle on its value date.
+
+Result: After the EoD process is complete, your positions look as follows:
+
+Symbol Position VWAP P&L
+
+AUD/USD 500,000 1.91143 +450
+
+GBP/USD -1,000,000 1.90837 +500
+
+The EUR/USD position has settled, and it's removed from your account positions. The AUD/USD and GBP/USD positions auto-rolled and have new value dates set.
+
+Example: Holiday Implications
+
+Your Hub runs through the End-of-Day process on a Friday. The following Monday is a USD holiday.
+
+The AUD/USD position settles on the trade date, so it is not affected by the holiday.
+
+The AUD/USD position settles on the trade date, so it is not affected by the holiday.
+
+The GBP/USD position is not affected by the holiday, as most USD currency pairs are not affected by USD holidays. T+1 remains on Monday.
+
+The GBP/USD position is not affected by the holiday, as most USD currency pairs are not affected by USD holidays. T+1 remains on Monday.
+
+The EUR/USD position is set to Observe all USD holidays, so its T+1 is moved to Tuesday.
+
+The EUR/USD position is set to Observe all USD holidays, so its T+1 is moved to Tuesday.

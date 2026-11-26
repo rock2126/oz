@@ -1,0 +1,140 @@
+# Value Date Configuration | Symbol Specific Options
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/SymbolsSettings/ValueDateConfiguration_SymbolSpecificOptions.htm
+
+Value Date Configuration | Symbol Specific Options
+
+Use these settings to adjust various aspects of how the Hub calculates value dates.
+
+These are divided into Symbol-Specific and Maker-Specific options.
+
+Setting Description Value / Example
+
+Core Symbol The core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table. Examples: regex[<expr>] = match symbol to regular expression * = any symbol
+
+The core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table.
+
+Examples:
+
+regex[<expr>] = match symbol to regular expression
+
+* = any symbol
+
+Symbol Group Path The Symbol Group Path that the rule applies to. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Base Currency Override Makes changes to the CCY format of the base currency. If no value is entered, the CCY base currency defaults to the instrument's standard term currency. Guidelines: No value for a currency pair: defaults to CCY1 currency. Leave blank for all other instruments. Regex Guidelines and Examples: May refer to the entire match of the Core symbol filter using $& and any paranthetical sub-expressions matched by their integer ($1, $2, etc.). This permits the following examples: Core Symbol Base Currency Override Base Currency Used in Value Date Calculations * EUR * JPY JPY regex[(\w\w\w)/(\w\w\w)] regex[$1] EUR regex[(\w\w\w)/ (\w\w\w)] regex[$2] USD
+
+Guidelines:
+
+No value for a currency pair: defaults to CCY1 currency.
+
+Leave blank for all other instruments.
+
+Regex Guidelines and Examples:
+
+May refer to the entire match of the Core symbol filter using $& and any paranthetical sub-expressions matched by their integer ($1, $2, etc.).
+
+This permits the following examples:
+
+Core Symbol Base Currency Override Base Currency Used in Value Date Calculations
+
+* EUR
+
+* JPY JPY
+
+regex[(\w\w\w)/(\w\w\w)] regex[$1] EUR
+
+regex[(\w\w\w)/ (\w\w\w)] regex[$2] USD
+
+Term Currency Override Makes changes to the CCY format of the term currency. If no value is entered, the CCY term currency defaults to the instrument's standard term currency. Guidelines: No value for a currency pair: defaults to CCY2 currency All other instruments should set currency to the denomination of the instrument. Regex Guidelines and Examples: May refer to the entire match of Core Symbol filter using $&, and any parenthetical sub-expressions that match by their number $1, $2, etc). This permits the following examples: Core Symbol Term Currency Override Term Currency Used in Value Date Calculations UKOil GBP GBP * JPY JPY regex[(\w\w\w)/(\w\w\w)] regex[$1] EUR regex[(\w\w\w)/ (\w\w\w)] regex[$2] USD
+
+Guidelines:
+
+No value for a currency pair: defaults to CCY2 currency
+
+All other instruments should set currency to the denomination of the instrument.
+
+Regex Guidelines and Examples:
+
+May refer to the entire match of Core Symbol filter using $&, and any parenthetical sub-expressions that match by their number $1, $2, etc).
+
+This permits the following examples:
+
+Core Symbol Term Currency Override Term Currency Used in Value Date Calculations
+
+UKOil GBP GBP
+
+* JPY JPY
+
+regex[(\w\w\w)/(\w\w\w)] regex[$1] EUR
+
+regex[(\w\w\w)/ (\w\w\w)] regex[$2] USD
+
+Settlement Period How a value date is determined for a symbol given a trade date (T). Options: Default: Uses industry-standard conventions for FX instruments [T+2, or T+1 for USD/CCY2 and CCY1/USD pairs where CCYx is of [CAD, TRY, PHP, RUB, KZT, PKR]. T+0 for all other instruments. T+x: Trade date + value.
+
+Options:
+
+Default: Uses industry-standard conventions for FX instruments [T+2, or T+1 for USD/CCY2 and CCY1/USD pairs where CCYx is of [CAD, TRY, PHP, RUB, KZT, PKR]. T+0 for all other instruments.
+
+T+x: Trade date + value.
+
+Roll Behavior for Positions If selected, all positions for the symbol are rolled automatically to next value date. Tip: Disable this option for NDFs. Boolean
+
+If selected, all positions for the symbol are rolled automatically to next value date. Tip: Disable this option for NDFs.
+
+Boolean
+
+Treat Weekends As Valid Business Days If selected, weekends are treated as valid business days in value date calculations for the symbol. Boolean
+
+Ignore All Holidays If selected, holidays are ignored in value date calculations for the symbol. Boolean
+
+USD Holidays on T+1 Determines how value date calculations are handled when a USD currency holiday falls on T+1. Options: Default: For FX instruments, industry-standard conventions for the instrument are used (i.e. USD crosses are not affected by USD holidays on T+1 unless CCY2 is CAD/TRY/PHP/RUB/KZT/PKR). Holiday is ignored for all other instruments. Observe: The holiday is explicitly observed and T+1 is shifted to the following business day. Ignore: The holiday is not observed, and the day remains as T+1.
+
+Options:
+
+Default: For FX instruments, industry-standard conventions for the instrument are used (i.e. USD crosses are not affected by USD holidays on T+1 unless CCY2 is CAD/TRY/PHP/RUB/KZT/PKR). Holiday is ignored for all other instruments.
+
+Observe: The holiday is explicitly observed and T+1 is shifted to the following business day.
+
+Ignore: The holiday is not observed, and the day remains as T+1.
+
+Time Zone Time zone in which the symbol closes. Timezones: America/New_York Pacific/Aukland UTC/GMT
+
+Timezones:
+
+America/New_York
+
+Pacific/Aukland
+
+UTC/GMT
+
+Local Close Time Local market close time in the specified time zone in 24-hour time. Note: A value date calculation error can occur if the market session close time is midnight UTC. hh:mm:ss:mili
+
+Local market close time in the specified time zone in 24-hour time.
+
+Note: A value date calculation error can occur if the market session close time is midnight UTC.
+
+Suppress Trade Relevant Date Mismatch Alerts If selected, prevents alerts from sending if there is a difference between an internally calculated value date and a value date supplied by the Maker. Boolean
+
+Use END-END Rule If enabled, the END-END rule is applied in value date calculations for eligible tenors. If disabled, the END-END rule is not be applied even for eligible tenors.
+
+If enabled, the END-END rule is applied in value date calculations for eligible tenors.
+
+If disabled, the END-END rule is not be applied even for eligible tenors.
+
+Ignore USD Holidays for non-USD Currency Pair Settlement If enabled, non-USD currency pairs are allowed to settle on USD holidays or any day that is not a holiday for either currency pair. If disabled, non-USD currency pairs are rejected if the settlement date falls on a USD holiday. Note: This setting does not impact calculations for spot and tenor settlement dates for FX cross pairs. These calculations will always use USD calendar to determine the settlement date.
+
+If enabled, non-USD currency pairs are allowed to settle on USD holidays or any day that is not a holiday for either currency pair.
+
+If disabled, non-USD currency pairs are rejected if the settlement date falls on a USD holiday.
+
+Note: This setting does not impact calculations for spot and tenor settlement dates for FX cross pairs. These calculations will always use USD calendar to determine the settlement date.
+
+Comment Comments or additional documentation for this setting. Comments have no impact on the settings functionality. Hover over the field to view the entire comment as a tooltip.

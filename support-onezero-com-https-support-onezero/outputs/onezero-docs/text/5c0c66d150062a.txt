@@ -1,0 +1,488 @@
+# MT5 OmniGateway Parameters
+Source: https://documentation-external.onezero.com:4434/Omni/Content/OmniHelp/MT5_Gateway/Gateway_Parameters.htm
+
+MT5 OmniGateway Parameters
+
+The parameters tab contains all the available gateway settings. Settings require a restart to implement.
+
+Note: A field with an arrow next to it (►), indicates settings that must be enabled, or are dependent upon, a another setting to function.
+
+Parameter Description Value
+
+Manager IP The IP Address of the MetaTrader 5 History server. IP Address
+
+Manager Port The MetaTrader 5 Manager port. Port # (default = 443)
+
+Port #
+
+(default = 443)
+
+Manager Login The Manager identifier used to log into the history server. Alphanumeric
+
+Manager Password The password used for the Manager login. Alphanumeric
+
+ManagerTimeout Length of time in seconds that the OmniGateway attempts to connect with the Manager before timing out. Integer (time in seconds) Default = 30
+
+Integer (time in seconds)
+
+Default = 30
+
+NewsCategory QuotesDelay QuotesTickStatsSample Quotes Ticks Sample Quotes Books Sample MetaTrader 5 placeholder setting. Do not use. Do not use
+
+NewsCategory
+
+QuotesDelay
+
+QuotesTickStatsSample
+
+Quotes Ticks Sample
+
+Quotes Books Sample
+
+AgentID The ID in the Hub database used to identify a specific incoming instance of the MT5 OmniGateway. AgentID should be unique per gateway, per MetaTrader 5 Server, and must match the Taker ID field on the Native Taker Adapter Settings page. Alphanumeric
+
+The ID in the Hub database used to identify a specific incoming instance of the MT5 OmniGateway.
+
+AgentID should be unique per gateway, per MetaTrader 5 Server, and must match the Taker ID field on the Native Taker Adapter Settings page.
+
+BridgeIP The IP address used by the gateway to connect to the Hub. IP Address
+
+TradesPort The port used by the gateway to send trade requests and associated data to the Hub. Guideline: Must match the entry in the Trades Port field of the Native Taker Adapter Settings page. Port #
+
+The port used by the gateway to send trade requests and associated data to the Hub.
+
+Guideline: Must match the entry in the Trades Port field of the Native Taker Adapter Settings page.
+
+QuotesPort The port used by the gateway to send quote requests and associated data to the Hub. Guideline: Must match the entry in the Quotes Port field of the Native Taker Adapter Settings page. Port #
+
+The port used by the gateway to send quote requests and associated data to the Hub.
+
+Guideline: Must match the entry in the Quotes Port field of the Native Taker Adapter Settings page.
+
+BridgeIPBackup Failover IP address for the backup Hub. IP Address (secondary)
+
+BridgeIPBackup
+
+Failover IP address for the backup Hub.
+
+IP Address (secondary)
+
+TradesPortBackup Failover Trades Port in the Native Taker Adapter Settings of the backup Hub. Port # (secondary)
+
+TradesPortBackup
+
+Failover Trades Port in the Native Taker Adapter Settings of the backup Hub.
+
+Port # (secondary)
+
+QuotesPortBackup Failover Quotes Port in the Native Taker Adapter Settings of the backup Hub. Port # (secondary)
+
+QuotesPortBackup
+
+Failover Quotes Port in the Native Taker Adapter Settings of the backup Hub.
+
+Port # (secondary)
+
+Warning: The following settings should not be changed without contacting oneZero support Email: support@onezero.com Phone: +1 (888) 703-4285. These settings are for advanced configuration only.
+
+Advanced TCP Settings Receive Buffer Size Internal Receive Buffer Size SendBufferSize InternalSendBufferSize InactivityTimeout MaxQueueSizeBeforeForcedDisconnect MaxIndividualMessageSize MaxReceiveMessageQueueSize TCPNoDelay UseSocketPushImmediate Warning: These settings are experimental and should not be altered under any circumstances without contacting oneZero support Email: support@onezero.com Phone: +1 (888) 703-4285.
+
+Advanced TCP Settings
+
+Receive Buffer Size
+
+Internal Receive Buffer Size
+
+SendBufferSize
+
+InternalSendBufferSize
+
+InactivityTimeout
+
+MaxQueueSizeBeforeForcedDisconnect
+
+MaxIndividualMessageSize
+
+MaxReceiveMessageQueueSize
+
+TCPNoDelay
+
+UseSocketPushImmediate
+
+Execution Types ExecutionMarketFOK ExecutionMarketIOC ExecutionLimitFOK ExecutionLimitIOC ExecutionInstantFOK ExecutionInstantIOC ExecutionStopFOK ExecutionStopIOC ExecutionExchangeFOK ExecutionExchangeIOC The execution types listed on the left refer to the original Taker-requested execution type in MT5. The OmniGateway can be used to change original execution types to any of the following options when sent to the Hub. Options: 0 — Market GTC: Default Trade requests are sent to liquidity providers until the total volume of the order fills, or the market order times out. 1 — Limit IOC A single trade request is sent at the requested price or better. After trade requests are filled by liquidity providers, a partial or filled order is returned to the client. When the order timeout value is reached, the order is reported back to the client in its current order state. 2 — Limit GTC A single trade request is sent at the requested price or better. Trade requests attempt to fill indefinitely until the entire order fills or the order timeout value is reached. 3 — Market IOC A single trade request is sent to a liquidity provider at the best available price for the requested volume. The order is canceled if it is not filled immediately. 4— Market FOK A single trade request is sent to a liquidity provider at the best available price for the requested volume. The order is canceled when the timeout value is reached. Note: A risk alert e-mail is sent if a partial fill is returned. 5 — Limit FOK A single trade request is sent at the requested price or better. The client receives either a filled order or a canceled order. The order is canceled when the timeout value is reached. Note: A risk alert e-mail is sent if a partial fill is returned. 0, 1, 2, 3, 4, 5 (described left)
+
+Execution Types
+
+ExecutionMarketFOK
+
+ExecutionMarketIOC
+
+ExecutionLimitFOK
+
+ExecutionLimitIOC
+
+ExecutionInstantFOK
+
+ExecutionInstantIOC
+
+ExecutionStopFOK
+
+ExecutionStopIOC
+
+ExecutionExchangeFOK
+
+ExecutionExchangeIOC
+
+The execution types listed on the left refer to the original Taker-requested execution type in MT5. The OmniGateway can be used to change original execution types to any of the following options when sent to the Hub.
+
+0 — Market GTC: Default
+
+Trade requests are sent to liquidity providers until the total volume of the order fills, or the market order times out.
+
+1 — Limit IOC
+
+A single trade request is sent at the requested price or better. After trade requests are filled by liquidity providers, a partial or filled order is returned to the client. When the order timeout value is reached, the order is reported back to the client in its current order state.
+
+2 — Limit GTC
+
+A single trade request is sent at the requested price or better. Trade requests attempt to fill indefinitely until the entire order fills or the order timeout value is reached.
+
+3 — Market IOC
+
+A single trade request is sent to a liquidity provider at the best available price for the requested volume. The order is canceled if it is not filled immediately.
+
+4— Market FOK
+
+A single trade request is sent to a liquidity provider at the best available price for the requested volume. The order is canceled when the timeout value is reached.
+
+Note: A risk alert e-mail is sent if a partial fill is returned.
+
+5 — Limit FOK
+
+A single trade request is sent at the requested price or better. The client receives either a filled order or a canceled order. The order is canceled when the timeout value is reached.
+
+Note: A risk alert e-mail is sent if a partial fill is returned.
+
+RoundExecPriceToDigits If enabled, on approval of an order, the filled price given to the client is rounded to the amount of digits specified in the Symbol Settings for the specific instrument. If disabled, the filled price is not rounded to the number of digits specified in the Symbol Settings. Warning: Group spreading on MetaTrader can widen spreads if settings are not applied properly. Note: Rounding is done via a "true round" with no truncation or shifts. 0 = Disabled 1 = Enabled
+
+If enabled, on approval of an order, the filled price given to the client is rounded to the amount of digits specified in the Symbol Settings for the specific instrument.
+
+If disabled, the filled price is not rounded to the number of digits specified in the Symbol Settings.
+
+Warning: Group spreading on MetaTrader can widen spreads if settings are not applied properly.
+
+Note: Rounding is done via a "true round" with no truncation or shifts.
+
+0 = Disabled
+
+1 = Enabled
+
+AllowAnyIEDeviation If enabled, instant executions can be configured with a max deviation. If the Maker's quotes fall outside the maximum deviation due to market volatility, trades are adjusted to execute inside the range. If disabled, instant executions are executed at the price the Maker is quoting, regardless of the configured maximum deviation. Guidelines: The allowed range for an instant execution is determined by the base price plus and minus the maximum deviation. The maximum deviation is set in MT5 Admin >> Symbols>>> Desired Symbol >> Symbol >> Execution >> Instant. Fill "Enable maximum deviation from quoted price" and set the maximum deviation in pips. 0 = Disabled 1 = Enabled
+
+If enabled, instant executions can be configured with a max deviation. If the Maker's quotes fall outside the maximum deviation due to market volatility, trades are adjusted to execute inside the range.
+
+If disabled, instant executions are executed at the price the Maker is quoting, regardless of the configured maximum deviation.
+
+Guidelines:
+
+The allowed range for an instant execution is determined by the base price plus and minus the maximum deviation.
+
+The maximum deviation is set in MT5 Admin >> Symbols>>> Desired Symbol >> Symbol >> Execution >> Instant.
+
+Fill "Enable maximum deviation from quoted price" and set the maximum deviation in pips.
+
+0 = Disabled
+
+1 = Enabled
+
+InvertedSpreadBehavior Sets the default behavior when inverted pricing occurs. Options: 0 = Set bid and ask to midpoint price. 1 = Set bid and ask to bid price. 2 = Set bid and ask to ask price. 3 = Leave bid and ask inverted. Note: Option 3 does not print inverted quotes on the MT5 Market Watch and Client Terminals. Inverted pricing is not supported by MT5 natively. Using Option 3 allows you to see the ticks captured as Raw, but they will not be Accepted ticks. The broker to not be forced in to choosing one of the other options to print a price. The only exception is on Exchange Symbols using Last Price since the Bid and Ask are not used for the charting, triggering orders or revaluating accounts. 0, 1, 2, 3 (described left)
+
+Sets the default behavior when inverted pricing occurs.
+
+Options:
+
+0 = Set bid and ask to midpoint price.
+
+1 = Set bid and ask to bid price.
+
+2 = Set bid and ask to ask price.
+
+3 = Leave bid and ask inverted.
+
+Note: Option 3 does not print inverted quotes on the MT5 Market Watch and Client Terminals. Inverted pricing is not supported by MT5 natively. Using Option 3 allows you to see the ticks captured as Raw, but they will not be Accepted ticks. The broker to not be forced in to choosing one of the other options to print a price. The only exception is on Exchange Symbols using Last Price since the Bid and Ask are not used for the charting, triggering orders or revaluating accounts.
+
+0, 1, 2, 3
+
+(described left)
+
+CommentType Determines what value from MT5 is written in the PlatformComment field for each trade in the Hub's database. Guideline: This setting can be configured so the PlatformComment originates from different sources (e.g. the MT5 User or MT5UserRecord), or it may be omitted entirely. 0 = No comment is written in the record. 1 = The comment field from the MT5 trade is written to the database. 2 = The comment field from the MT5 user account is written to the database. 3 = The ID Number from the MT5 user account is written to the database.
+
+Determines what value from MT5 is written in the PlatformComment field for each trade in the Hub's database.
+
+Guideline: This setting can be configured so the PlatformComment originates from different sources (e.g. the MT5 User or MT5UserRecord), or it may be omitted entirely.
+
+0 = No comment is written in the record.
+
+1 = The comment field from the MT5 trade is written to the database.
+
+2 = The comment field from the MT5 user account is written to the database.
+
+3 = The ID Number from the MT5 user account is written to the database.
+
+RequestTimeoutCancel Controls the amount of time before the plugin issues a cancel request for an outstanding instant or market order request. Note: This setting applies to market and instant orders only. Integer (time in seconds) Default = 170
+
+Controls the amount of time before the plugin issues a cancel request for an outstanding instant or market order request.
+
+Note: This setting applies to market and instant orders only.
+
+Integer (time in seconds)
+
+Default = 170
+
+RequestTimeoutReject Controls the amount of time before the plugin auto-rejects an instant or market order back to the trader when there is no response from the Hub. Note: This setting applies to market and instant orders only. Integer (time in seconds) Default = 179
+
+Controls the amount of time before the plugin auto-rejects an instant or market order back to the trader when there is no response from the Hub.
+
+Note: This setting applies to market and instant orders only.
+
+Integer (time in seconds)
+
+Default = 179
+
+RequestTimeoutFlush Controls the amount of time MT5 waits for the result of an instant or market order approval to appear in MT5's quotebook, before reporting an error back to the Hub. Note: This setting applies to market and instant orders only. Integer (time in seconds) Default = 60
+
+Controls the amount of time MT5 waits for the result of an instant or market order approval to appear in MT5's quotebook, before reporting an error back to the Hub.
+
+Note: This setting applies to market and instant orders only.
+
+Integer (time in seconds)
+
+Default = 60
+
+OffsetBrokerTrades If enabled, trades placed by the MT5 Manager application are sent out to the liquidity provider via the Hub. If disabled, trades placed by the MT5 Manager application are not sent to the liquidity provider via the Hub. Warning: Enabling this setting means all manager action to client accounts (e.g. open trades, closed trades) route to the liquidity provider via the Hub. This can lead to issues since trades placed by the MT5 Manager application have their price determined prior to sending the trade to the Hub. 0 = Disabled 1 = Enabled
+
+If enabled, trades placed by the MT5 Manager application are sent out to the liquidity provider via the Hub.
+
+If disabled, trades placed by the MT5 Manager application are not sent to the liquidity provider via the Hub.
+
+Warning: Enabling this setting means all manager action to client accounts (e.g. open trades, closed trades) route to the liquidity provider via the Hub. This can lead to issues since trades placed by the MT5 Manager application have their price determined prior to sending the trade to the Hub.
+
+0 = Disabled
+
+1 = Enabled
+
+► CorrectBrokerTradePrices If enabled, corrects trades from the MT5 Manager application on the trader's behalf if the executed price returned by the liquidity provider differs from the reported price. If disabled, does not correct trades when the liquidity provider price differs from the reported price. Note: This setting is only applicable if OffsetBrokerTrades is enabled. 0 = Disabled 1 = Enabled
+
+If enabled, corrects trades from the MT5 Manager application on the trader's behalf if the executed price returned by the liquidity provider differs from the reported price.
+
+If disabled, does not correct trades when the liquidity provider price differs from the reported price.
+
+Note: This setting is only applicable if OffsetBrokerTrades is enabled.
+
+►AllowBrokerOpenRejections If enabled, in the event an MT5 Manager application open execution sent to the Hub is rejected, the trader's MT5 trade is booked to the trader anyway. An out trade notifies the broker of potential risk. If disabled, the client's trade is canceled. Note: This setting is only applicable if OffsetBrokerTrades is enabled. 0 = Disabled 1 = Enabled
+
+If enabled, in the event an MT5 Manager application open execution sent to the Hub is rejected, the trader's MT5 trade is booked to the trader anyway. An out trade notifies the broker of potential risk.
+
+If disabled, the client's trade is canceled.
+
+Note: This setting is only applicable if OffsetBrokerTrades is enabled.
+
+0 = Disabled
+
+1 = Enabled
+
+►AllowBrokerCloseRejections If enabled, in the event an MT5 Manager application close execution sent to the Hub is rejected, the trader's MT5 trade is booked to the trader anyway. An out trade notifies the broker of potential risk. If disabled, the client's trade is canceled. Note: This setting is only applicable if OffsetBrokerTrades is enabled. 0 = Disabled 1 = Enabled
+
+If enabled, in the event an MT5 Manager application close execution sent to the Hub is rejected, the trader's MT5 trade is booked to the trader anyway. An out trade notifies the broker of potential risk.
+
+If disabled, the client's trade is canceled.
+
+Note: This setting is only applicable if OffsetBrokerTrades is enabled.
+
+0 = Disabled
+
+1 = Enabled
+
+KeepPartiallyFilledPending- OrdersOpen If enabled and a partial fill is received from the Hub, then the pending order continues attempting to fill remaining volume. If disabled, the remaining pending order is canceled, and the trader receives a partial fill. 0 = Disabled 1 = Enabled
+
+If enabled and a partial fill is received from the Hub, then the pending order continues attempting to fill remaining volume.
+
+If disabled, the remaining pending order is canceled, and the trader receives a partial fill.
+
+0 = Disabled
+
+1 = Enabled
+
+UsePriceTriggerWhenActivating- StopLimits potentially will be removed
+
+potentially will be removed
+
+AlertOnPartialFillPrecisionLoss If enabled, an alert is sent to the Hub if precision is lost during a partial fill. When a mismatch in precision is detected the following occurs: An out trade is sent to the Hub An error is recorded in the Status Log An email may be sent if email settings are configured If disabled, no action its taken if a mismatch in precision is detected. Note: This setting can be used to guard against unwanted volume loss on executions, which can occur when precision differences occur between the Hub and the Taker. 0 = Disabled 1 = Enabled
+
+If enabled, an alert is sent to the Hub if precision is lost during a partial fill. When a mismatch in precision is detected the following occurs:
+
+An out trade is sent to the Hub
+
+An error is recorded in the Status Log
+
+An email may be sent if email settings are configured
+
+If disabled, no action its taken if a mismatch in precision is detected.
+
+Note: This setting can be used to guard against unwanted volume loss on executions, which can occur when precision differences occur between the Hub and the Taker.
+
+0 = Disabled
+
+1 = Enabled
+
+TruncatePartialFilltoVolumeStep If enabled, the volume of partial fills is rounded down to a multiple of the volume step size configured in MT5 Administrator >> Symbols >>Relevant Symbol >> Trade >> Step. If disabled, no rounding occurs. Warning: This setting only rounds down volume within MT5, causing there to be a difference between the Hub volume and MT5 volume. If AlertOnPartialFillPrecisionLoss is enabled, out trades may occur due to the volume mismatch. 0 = Disabled 1 = Enabled
+
+If enabled, the volume of partial fills is rounded down to a multiple of the volume step size configured in MT5 Administrator >> Symbols >>Relevant Symbol >> Trade >> Step.
+
+If disabled, no rounding occurs.
+
+Warning: This setting only rounds down volume within MT5, causing there to be a difference between the Hub volume and MT5 volume. If AlertOnPartialFillPrecisionLoss is enabled, out trades may occur due to the volume mismatch.
+
+0 = Disabled
+
+1 = Enabled
+
+WarnOnAPICallDurationMS If an MT5 API call exists for longer than this duration in milliseconds, an alert is reported in the MT5 OmniGateway log located at C:|MetaTrader 5 Platform\History\Gateway\MT5OmniGateway\logs. Integer (time in milliseconds) Default = 500
+
+If an MT5 API call exists for longer than this duration in milliseconds, an alert is reported in the MT5 OmniGateway log located at C:|MetaTrader 5 Platform\History\Gateway\MT5OmniGateway\logs.
+
+Integer (time in milliseconds)
+
+Default = 500
+
+ForceShutdownPostGateway- StopSeconds If you attempt to shut down the gateway (i.e. manual stop) and it does not shut down, this setting determines the amount of time in seconds after the attempt at which point a hard shutdown is initiated. Example: If ForceShutdownPostGatewayStopSeconds is set to 45, then if a manual stop takes more than 45 seconds, a hard shutdown is forced. If the manual stop does not take more than 45 seconds, no hard shutdown occurs because the gateway is already stopped 0 = Disabled Integer (time in seconds)
+
+If you attempt to shut down the gateway (i.e. manual stop) and it does not shut down, this setting determines the amount of time in seconds after the attempt at which point a hard shutdown is initiated.
+
+Example:
+
+If ForceShutdownPostGatewayStopSeconds is set to 45, then if a manual stop takes more than 45 seconds, a hard shutdown is forced.
+
+If the manual stop does not take more than 45 seconds, no hard shutdown occurs because the gateway is already stopped
+
+0 = Disabled
+
+Integer (time in seconds)
+
+LogLevel Determines the log-level saved in the MT5 Gateway log. 0 = Critical 1 = Error 2 = Warning 3 = Info 4 = Debug (not recommended for production) 5 = Debug Verbose (not recommended for production)
+
+0 = Critical
+
+1 = Error
+
+2 = Warning
+
+3 = Info
+
+4 = Debug (not recommended for production)
+
+5 = Debug Verbose (not recommended for production)
+
+JournalLogLevel Determines the log-level saved in the MT5 journal. 0 = Critical 1 = Error 2 = Warning 3 = Info 4 = Debug (not recommended for production) 5 = Debug Verbose (not recommended for production)
+
+0 = Critical
+
+1 = Error
+
+2 = Warning
+
+3 = Info
+
+4 = Debug (not recommended for production)
+
+5 = Debug Verbose (not recommended for production)
+
+SendToBridgeLogLevel Determines the log-level sent to the Hub log. 0 = Critical 1 = Error 2 = Warning 3 = Info 4 = Debug (not recommended for production) 5 = Debug Verbose (not recommended for production)
+
+0 = Critical
+
+1 = Error
+
+2 = Warning
+
+3 = Info
+
+4 = Debug (not recommended for production)
+
+5 = Debug Verbose (not recommended for production)
+
+LogFileSplitSizeMB Size the Gateway log can reach in MB before creating the next log. Integer (in MB)
+
+LogFileSplitTime Time used to create a new Gateway log after reaching MT5 OmniGateway Parameters. Unix time format: 00:00:00:0000 HH:MM:SS:MILLISECONDS
+
+Unix time format:
+
+00:00:00:0000
+
+HH:MM:SS:MILLISECONDS
+
+LogFileSplitTimeZone Timezone used by the MT5 OmniGateway Parameters setting. Timezone Default: UTC/GMT
+
+Timezone
+
+Default: UTC/GMT
+
+TickLoggerSymbolFile Specifies the filter used to determine which symbol ticks should be logged. Symbol, *, <regex>
+
+TickLoggerLevel Log severity level used when logging symbol ticks. 0 = Critical 1 = Error 2 = Warning 3 = Info 4 = Debug (not recommended for production) 5 = Debug Verbose (not recommended for production)
+
+0 = Critical
+
+1 = Error
+
+2 = Warning
+
+3 = Info
+
+4 = Debug (not recommended for production)
+
+5 = Debug Verbose (not recommended for production)
+
+FBLFileSplitSizeMB Size the FIX binary log (FBL) can reach before creating the next log. Integer (in MB)
+
+FBLDaysOfTrafficToRetain The number of days to retain FBLs before deleting them from the host file system. Integer (in number of days)
+
+Integer (in number of days)
+
+►FBLFileSplitTime The time to create a new FIX binary log after reaching FBLFileSplitSizeMB Unix time format: 00:00:00:0000 HH:MM:SS:MILLISECONDS
+
+Unix time format:
+
+00:00:00:0000
+
+HH:MM:SS:MILLISECONDS
+
+►FBLFileSplitTimeZone Indicates the timezone used by FBLFileSplitTime setting. Timezone Default: UTC/GMT
+
+Timezone
+
+Default: UTC/GMT
+
+FBLShouldIncludeAnnotations If enabled, FIX log events are added with the OZAnnotation tag to the FBL file. 0 = Disabled 1 = Enabled
+
+FBLShouldIncludeAnnotations
+
+0 = Disabled
+
+1 = Enabled
+
+PushQuotesWithLessThan- OneVolume If enabled, when a quote is received with a volume of less than one, the quote will push to the MetaTrader 5 server. If disabled, the quote is ignored. 0 = Disabled 1 = Enabled
+
+If enabled, when a quote is received with a volume of less than one, the quote will push to the MetaTrader 5 server.
+
+If disabled, the quote is ignored.
+
+0 = Disabled
+
+1 = Enabled
+
+PreventOneSidedPricing If enabled, any quote received by the OmniGateway that doesn't have both a bid value and an ask value is not added to the MT5 quote book. 0 = Disabled 1 = Enabled
+
+0 = Disabled
+
+1 = Enabled

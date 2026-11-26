@@ -1,0 +1,140 @@
+# Taker Stream Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SwapCurveManagerSettings/Swap_Curve_TakerStream.htm
+
+Taker Stream Settings
+
+Taker Stream Settings define additional outbound streams managed by the Swap Curve Manager. Each taker stream derives its pricing from the core stream, then applies its own spread multiplier, max amount, and enabled state. You can add multiple taker stream entries to publish tailored pricing to different taker entities from the same core stream. Each entry must have a unique Taker Stream ID.
+
+Setting Description
+
+Setting
+
+Description
+
+Stream Display Name The name shown in the Swap Curve Manager tile to identify this taker stream. Note: Must not be empty.
+
+Note: Must not be empty.
+
+Taker Stream ID The output taker stream that this entry publishes prices to. Notes:Taker Stream IDs are associated with symbols through Market Data Price Channel Rules. Symbol Settings define the symbols/instruments. They do not create Taker Stream IDs. Each Taker Stream ID must be unique across all taker stream entries.
+
+Notes:
+
+Taker Stream IDs are associated with symbols through Market Data Price Channel Rules. Symbol Settings define the symbols/instruments. They do not create Taker Stream IDs.
+
+Each Taker Stream ID must be unique across all taker stream entries.
+
+Spot Taker Stream ID The spot taker stream used by this taker stream. Note: This must reference Taker Stream IDs associated through Market Data Price Channel Rules. Symbol Settings do not create Taker Stream IDs.
+
+Note: This must reference Taker Stream IDs associated through Market Data Price Channel Rules. Symbol Settings do not create Taker Stream IDs.
+
+Input Taker Stream ID The input taker stream used by this taker stream. Note: This must reference Taker Stream IDs associated through Market Data Price Channel Rules. Symbol Settings do not create Taker Stream IDs.
+
+Note: This must reference Taker Stream IDs associated through Market Data Price Channel Rules. Symbol Settings do not create Taker Stream IDs.
+
+Max Tenor The longest tenor that this taker stream will quote. The value participates in the effective minimum calculation. Note: IMM tenors are excluded from the available options.
+
+Note: IMM tenors are excluded from the available options.
+
+Spread Multiplier Multiplier applied to the spread before publishing prices on this taker stream. A value of 1.0 leaves the spread unchanged. Values below 1 tighten the spread; values above 1 widen it. Notes:This is applied on top of any spread already set by the core stream.Can be overridden at the symbol or tenor level.
+
+Notes:
+
+This is applied on top of any spread already set by the core stream.
+
+Can be overridden at the symbol or tenor level.
+
+Max Amount The maximum notional amount (in base currency) that this taker stream will quote. Notes:If set at multiple levels (global, symbol, tenor), the smallest applicable value is used.A value of 0 disables quoting.
+
+Notes:
+
+If set at multiple levels (global, symbol, tenor), the smallest applicable value is used.
+
+A value of 0 disables quoting.
+
+Enabled If selected, this taker stream is active and publishes prices. If cleared, the taker stream is disabled and no prices are published on it. Note: Selected by default.
+
+Note: Selected by default.
+
+Symbol Settings
+
+Expand a Taker Stream Settings row to configure per-symbol overrides. Each symbol entry must be unique. Settings configured here override the corresponding stream-level values for the specified symbol.
+
+Setting Description
+
+Setting
+
+Description
+
+Symbol The symbol (currency pair) this configuration applies to. Notes:Each symbol must be unique within the taker stream.Must also exist in the Core Stream Symbol Settings.Must not be empty.
+
+Notes:
+
+Each symbol must be unique within the taker stream.
+
+Must also exist in the Core Stream Symbol Settings.
+
+Must not be empty.
+
+Max Tenor The longest tenor that this taker stream will quote for this symbol and is part of the minimum calculation. Note: IMM tenors are excluded from the available options.
+
+Note: IMM tenors are excluded from the available options.
+
+Spread Multiplier Multiplier applied to the spread for this symbol before publishing prices on this taker stream. Overrides the stream-level Spread Multiplier. A value of 1.0 leaves the spread unchanged. Note: Can be further overridden at the tenor level.
+
+Note: Can be further overridden at the tenor level.
+
+Max Amount The maximum notional amount (in base currency) that this taker stream will quote for this symbol. Note: If set at multiple levels (stream, symbol, tenor), the smallest applicable value is used.
+
+Note: If set at multiple levels (stream, symbol, tenor), the smallest applicable value is used.
+
+Enabled If selected, the symbol is active on this taker stream. If cleared, no prices are published for this symbol. Note: Selected by default.
+
+Note: Selected by default.
+
+How the Hub evaluates taker Max Tenor
+
+Effective taker Max Tenor is the earliest of the effective core Max Tenor, taker-stream Max Tenor, and taker-symbol Max Tenor. Only configured caps participate, and all caps are converted to dates before comparison.
+
+For example, when the effective core cap is 1Y, the taker-stream cap is 9M, and the taker-symbol cap is 2Y, the effective taker cap is 9M.
+
+The Hub performs the comparison using dates. A fixed settlement date later than the effective cap is treated in the same way as a standard tenor later than the cap.
+
+Tenor Settings
+
+Expand a Symbol Settings row to configure per-tenor overrides. Each tenor/settlement date combination must be unique within a symbol. Tenor Settings configured here override the corresponding symbol-level values.
+
+Setting Description
+
+Setting
+
+Description
+
+Tenor The standard tenor this row applies to (for example, 1W, 1M, 1Y). Notes:IMM tenors are excluded from the available options.Either Tenor or Settlement Date must be set, but not both.
+
+Notes:
+
+IMM tenors are excluded from the available options.
+
+Either Tenor or Settlement Date must be set, but not both.
+
+Settlement Date A specific settlement date this row applies to. Use this instead of Tenor when configuring a broken (non-standard) date. Notes: Either Tenor or Settlement Date must be set, but not both. The settlement date must not be earlier than today.
+
+Notes:
+
+Either Tenor or Settlement Date must be set, but not both.
+
+Either Tenor or Settlement Date must be set, but not both.
+
+The settlement date must not be earlier than today.
+
+The settlement date must not be earlier than today.
+
+Spread Multiplier Multiplier applied to the spread for this tenor on this taker stream. Overrides the symbol-level Spread Multiplier.
+
+Max Amount The maximum notional amount (in base currency) for this tenor on this taker stream. Note: If set at multiple levels (stream, symbol, tenor), the smallest applicable value is used.
+
+Note: If set at multiple levels (stream, symbol, tenor), the smallest applicable value is used.
+
+Enabled If selected, this tenor is active on the taker stream. If cleared, no prices are published for this tenor. Note: Selected by default.
+
+Note: Selected by default.

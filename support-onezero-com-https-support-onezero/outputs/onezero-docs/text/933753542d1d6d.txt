@@ -1,0 +1,52 @@
+# Pricing Custom Index CFD Instruments
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/CustomCFDIndexes/CustomIndex_Pricing.htm
+
+Pricing Custom Index CFD Instruments
+
+You set up a custom index instrument for FANG which consists of the following component instruments:
+
+Component Instrument Instrument Weight
+
+Facebook 0.2
+
+Apple 0.3
+
+Netflix 0.1
+
+Google 0.4
+
+You configure a Price Offset for FANG of 5.
+
+A taker places a trade for 10,000 FANG. At the time, the prices for the underlying component instruments is as follows:
+
+Component Instrument Current Price
+
+Facebook 529
+
+Apple 225
+
+Netflix 710
+
+Google 169
+
+The Hub calculates the price for the custom index using the following formula:
+
+Index Price = Sum Over All Component Instruments (Weight(Component Instrument) * Price(Component Instrument) + Price Offset
+
+For the FANG example, this works out as follows:
+
+Facebook(0.2 * 429)
+
++ Apple(0.3 * 225)
+
++ Netflix (710 * 0.1)
+
++ Google(169 * 0.4)
+
++ Price Offset
+
+= 133.02 + Price Offset (55)
+
+= 138.02
+
+The taker pays 138.02 to buy 10,000 FANG.

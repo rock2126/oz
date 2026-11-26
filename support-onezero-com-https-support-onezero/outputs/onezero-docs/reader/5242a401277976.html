@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>OnBehalfOfSubID</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>OnBehalfOfSubID</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/AdditionalMakerAdapterSettings/AdditionalMakerAdapters_OnBehalf.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/AdditionalMakerAdapterSettings/AdditionalMakerAdapters_OnBehalf.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>OnBehalfOfSubID</h1>
+                                        <p>When sending a message on behalf of a client, these settings determine how the Sub ID tag is filled.</p>
+                                        <h5>Guidelines:</h5>
+                                        <ul>
+                                            <li>For each rule, if the characteristics match the rule being evaluated, that rule's classification ID is on behalf of the order.</li>
+                                            <li>If no rules match the order's characteristics, then the default classification ID is associated.</li>
+                                        </ul>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Selection Order</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Order of execution for Default settings and the Mappings settings.</p>
+                                                        <h5>Options: </h5>
+                                                        <ul>
+                                                            <li>Mappings, Default</li>
+                                                            <li>Default, Mappings</li>
+                                                        </ul>
+                                                        <p><b>Note:</b> Setting this value to <b>Default, Mappings</b> effectively causes the <span class="mc-variable Variables.ProductName variable">Hub</span> to ignore the mappings.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Default</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Select a value to fill the Sub ID tag.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li class="OZlist">Use Specific Value</li>
+                                                            <li class="OZlist"><a name="kanchor102"></a>Use Taker Login</li>
+                                                            <li class="OZlist">Use Taker Groups</li>
+                                                            <li class="OZlist">Use Taker Comment</li>
+                                                            <li class="OZlist">Use Taker Login (Obfuscated)</li>
+                                                            <li class="OZlist">Use Executing Trader</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Specific Value</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Value to use when <b>Default</b> is set to <b>Use Specific Value</b>.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Obfuscation Seed</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p><a name="kanchor103"></a>Enter a value to algorithmically create an obfuscated Sub ID tag to send to the Maker.</p>
+                                                        <p> </p>
+                                                        <p class="li_margin"><b>Note:</b> This setting is only used if <b>Default</b> is set to <b>Use Taker Login (Obfuscated)</b>.</p>
+                                                        <p class="li_margin"> </p>
+                                                        <p><b>Guidelines:</b>
+                                                        </p>
+                                                        <ul>
+                                                            <li>If you want identical raw values to be obfuscated using the same value across multiple adapters, make this value the same in each adapter.<br></li>
+                                                            <li>The entry here can be any value or phrase, and value itself is never exposed outside of settings.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h3>Mappings</h3>
+                                        <p>Select <span></span><b>Add Row</b> to add a new Mapping.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Classification ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Classification ID used in Selection order.<br>Examples:regex[&lt;expr&gt;]*&lt;value&gt;</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Value</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Enter a value to fill the Sub ID tag.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

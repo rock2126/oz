@@ -1,0 +1,108 @@
+# Use Case | Using Systematic Hedge with an Internal TWAP Algo Trading Strategy
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SystematicHedge10.2/AlgoTrading/SysHedge_InternalAlgoUseCase.htm
+
+Use Case | Using Systematic Hedge with an Internal TWAP Algo Trading Strategy
+
+You want to use Systematic Hedge in tandem with an internal TWAP algo trading strategy so that when your position in AUD/CAD reaches 10,000,000, the Hub automatically hedges several smaller slices of the outstanding over a defined period of time.
+
+Configuring the Internal TWAP Trading Strategy
+
+In the Algo Trading settings, you configure the TWAP trade strategy instance which you will later associate with a specific Hedge Trade Profile. You do the following:
+
+Go to TWAP Trade Strategy Instances in the Algo Trading settings and add a row.
+
+You configure the row as follows:
+
+Instance Name Behavior If Not Completed Timeout Num Slices Slice Size Duration
+
+TWAP Fill Remainder 0001:00.00.000000 0000:30:00.000000
+
+This creates an instance of the TWAP trading strategy that sends out hedge trades over 30 minutes. If an order created using the strategy is not completed by the 1 hour mark, then an order is submitted for the remainder which sweeps the book. Num Slice and Slice Size are left blank as one of these settings will be determined later in the Systematic Hedge settings.
+
+Configuring the Systematic Hedge Settings
+
+In the Systematic Hedge settings, you create a Hedge Trade Profile that uses the TWAP algo strategy, and then associate it with a profile that specifies limits for AUD/CAD.
+
+Creating the Hedge Trade Profile
+
+To create a Hedge Trade Profile that uses the TWAP algo strategy, you do the following:
+
+Go to the Hedge Trade Profiles section of the Systematic Hedge settings and add a row.
+
+Configure the row as follows:
+
+Name Hedge Trade Method Maker Routing Trade Strategy Instance Name
+
+TWAP Strategy Hedge Bucket Size TWAP
+
+Go to the Hedge Trade Strategy Instance Parameters by expanding the row.
+
+Configure a row as follows:
+
+Parameter Name Parameter Value
+
+NumSlices 5
+
+This creates a Hedge Trade Profile that uses a TWAP strategy that splits a hedge into five smaller trades.
+
+Note: For TWAP algo strategies, only the NumSlices and SliceSize parameters are valid.
+
+Adding the Hedge Trade Profile to the Profile Rule for AUD/CAD
+
+To associate the Hedge Trade Profile with a Systematic Hedge rule for your position in AUD/CAD, you do the following:
+
+Go to the Profiles section of the Systematic Hedge settings and add a row.
+
+Go to the Profiles section of the Systematic Hedge settings and add a row.
+
+Name the profile Default Forex and expand the row to open the Position settings.
+
+Name the profile Default Forex and expand the row to open the Position settings.
+
+Add the following rule:
+
+Add the following rule:
+
+Core Symbol Auto Tip Mode Bucket Size Hedge Trade Profile Name
+
+AUD/CAD Hedge Trade 10,000,000 TWAP Strategy
+
+Notes:
+
+In this Default Forex profile, you might add additional rows to handle hedging for various other currencies.
+
+In this Default Forex profile, you might add additional rows to handle hedging for various other currencies.
+
+Various other settings which are not relevant to this use case have been excluded from the Position Buckets setting table above.
+
+Various other settings which are not relevant to this use case have been excluded from the Position Buckets setting table above.
+
+Associating the Systematic Hedge Profile with an Order Routing Portfolio
+
+Finally, you associate the "Default Forex" Systematic Hedge Profile with a portfolio in the Order Routing settings by doing the following:
+
+Go to the Portfolio Settings section of the Order Routing settings page and add a row.
+
+Go to the Portfolio Settings section of the Order Routing settings page and add a row.
+
+Create the following rule:
+
+Create the following rule:
+
+ID Portfolio Name Systematic Hedge Profile Skew Profile Default Reference Currency
+
+0 Default Default Forex Enabled USD
+
+Monitoring Hedge Trades Sent Using an Internal TWAP Trading Algo
+
+When your position in AUD/CAD reaches 10,000,000, a hedge trade is initiated using theTWAP algorithm. Because this algo takes 30 minutes to reduce the position, the Hub pauses submission of any new hedge orders for the AUD/CAD position until the order has completed.
+
+You can monitor the progress of the hedge trade in the following tiles:
+
+In the Buckets tile, which is available as part of the Systematic Hedge tiles, the Position column shows your AUD/CAD reaching 10,000,000. The TWAP trading strategy sends out five hedges for 2,000,000 AUD/CAD over the course of 30 minutes. The amount shown in the Position column decreases as these orders are filled.
+
+In the Buckets tile, which is available as part of the Systematic Hedge tiles, the Position column shows your AUD/CAD reaching 10,000,000. The TWAP trading strategy sends out five hedges for 2,000,000 AUD/CAD over the course of 30 minutes. The amount shown in the Position column decreases as these orders are filled.
+
+You can also view the hedge trade in the Institutional Order Log, which displays an order for the hedge trade. The Requested Quantity column displays 10,000,000, and Trade Strategy displays "TWAP." You can expand the row to see the status of each slice of the hedge.
+
+You can also view the hedge trade in the Institutional Order Log, which displays an order for the hedge trade. The Requested Quantity column displays 10,000,000, and Trade Strategy displays "TWAP." You can expand the row to see the status of each slice of the hedge.

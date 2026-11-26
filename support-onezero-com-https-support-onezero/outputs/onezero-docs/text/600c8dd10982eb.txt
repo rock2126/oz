@@ -1,0 +1,136 @@
+# Use Case | Independent
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/UseCase4_Independent.htm
+
+Use Case | Independent
+
+Let's take a look at the following use case to understand how depletion works in Independent mode, where the Buys and Sells contribute to different depletion values that are tracked separately.
+
+This example shows: how a Buy vs Sell impacts the depletion value and determines whether bid or ask quotes are depleted. The Hub has quotes, but no orders have been placed.
+
+Depletion Decay Amount 200,000
+
+Depletion Decay Period (seconds) 0.1
+
+Depletion Step Size 100,000
+
+Mode Independent
+
+Note: The Hub has quotes but no orders have been placed.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 100,000
+
+150,000 1.08522 8 1.08530 175,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 200,000 100,000 1.08528 108,528
+
+100,000 1.08530 108,530
+
+200,000 1.08529 217,058
+
+Bid Depletion Value 0.00
+
+Ask Depletion Value 200,000
+
+Result:
+
+The Buy order adds to the Aggregate Ask depletion value and is rounded toward zero to the configured step-size to calculate observed depletion. These are the same. Ask quotes are depleted. The first Ask quote is depleted as the sum of the quote volume is less than the observed depletion. The Bid quotes remain unchanged.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 100,000
+
+150,000 1.08522 8 1.08530 175,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Incoming Order from Taker Executions
+
+Market Sell 400,000 100,000 1.08525 108,525
+
+150,000 1.08522 162,783
+
+150,000 1.08518 162,777
+
+400,000 1.08521 434,085
+
+Bid Depletion Value 400,000
+
+Ask Depletion Value 200,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 100,000
+
+150,000 1.08522 8 1.08530 175,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Result:
+
+The Sell order adds to the Aggregate Bid depletion value and is rounded toward zero to the configured step size to calculate observed depletion. These are the same. Bid quotes are depleted. The first two Bid quotes are depleted as the sum of the quote volume is less than the observed depletion. The Ask quotes remain depleted.
+
+Depletion Decay Period Ticks (1)
+
+Bid Depletion Value 200,000
+
+Ask Depletion Value 0
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 100,000
+
+150,000 1.08522 8 1.08530 175,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Result: Decay Period Ticks
+
+Decay moves both the Bid and Ask depletion toward zero by the configured decay amount (200,000). The values are independent of each other. As a result, the Bid quote is depleted but all Ask quotes become available.
+
+Use Cases
+
+Use Case | Simple
+
+Use Case | Simple
+
+Use Case | Switching Signs
+
+Use Case | Switching Signs
+
+Use Case | Decay
+
+Use Case | Decay
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Last Layer Behavior with Offset
+
+Use Case | Last Layer Behavior with Offset
+
+Use Case | Add or Remove Last Layers with Offset
+
+Use Case | Add or Remove Last Layers with Offset

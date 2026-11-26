@@ -1,0 +1,78 @@
+# Peg Limit FIX Example
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/PegLimitOrders/PegLimitFIXExample.htm
+
+Peg Limit FIX Example
+
+BUY order, type Mid, 0 distance
+
+Additionally required tags:
+
+40=P 27000=peg_limit 27001=1 957=3 958=distance 959=6 960=0 958=rate 959=6 960=1.17436 958=type 959=14 960=Mid 215=1 216=1 217=DBRapid
+
+NoRoutingIDs (215=1)
+
+NoRoutingIDs (215=1)
+
+RoutingType (216=1)
+
+RoutingType (216=1)
+
+RoutingID (217=<trade maker ID>)
+
+RoutingID (217=<trade maker ID>)
+
+NoStrategyParameters (957=<Number of Strategy Parameters to follow>, usually 957=3)
+
+NoStrategyParameters (957=<Number of Strategy Parameters to follow>, usually 957=3)
+
+StrategyParameters group: distance (Float): Peg distance - “958=distance 959=6 960=0” type (String): BID, ASK, or MID - “958=type 959=14 960=Mid” rate (Float): Peg rate - “958=rate 959=6 960=1.17436”
+
+StrategyParameters group:
+
+distance (Float): Peg distance - “958=distance 959=6 960=0”
+
+distance (Float): Peg distance - “958=distance 959=6 960=0”
+
+type (String): BID, ASK, or MID - “958=type 959=14 960=Mid”
+
+type (String): BID, ASK, or MID - “958=type 959=14 960=Mid”
+
+rate (Float): Peg rate - “958=rate 959=6 960=1.17436”
+
+rate (Float): Peg rate - “958=rate 959=6 960=1.17436”
+
+Validation
+
+OZFIXTaker places the algorithmic trade strategy peg_limit:1 order with all the tags correctly supplied.
+
+Hub correctly parses the order: price, order type/tif, side of trade, volume, symbol, Peg Limit order type/ distance. Order is “Passthrough”.
+
+17:52:28.149#OZFIX-10.12.x Quotes+Trades, #OZFIXTakerAdapterTTA, #NanoFromApp: 8=FIX.4.4 9=262 35=D 34=112 49=QA2 52=20260515-17:52:28.179 56=QA1 11=OZ-7 38=100000 40=P 44=1.3333 54=1 55=GBPUSD 59=4 60=20260515-17:52:28.178 215=1 216=1 217=DBRapid 957=3 958=distance 959=6 960=0 958=rate 959=6 960=1.17436 958=type 959=14 960=Mid 27000=peg_limit 27001=1 10=110
+
+17:52:28.149#OZFIX-10.12.x Quotes+Trades, #OZFIXTakerAdapterTTAReceived algorithmic trade with ClOrdID OZ-7 using algorithmic trade strategy peg_limit:1
+
+17:52:28.149#CoreSymbolPipeline, #BridgeAppTrade received from taker OZFIX-10.12.x with taker trade ID OZ-7. Acknowledgement message sent to taker.
+
+17:52:28.150#CoreSymbolPipeline, #BridgeAppTrade accepted from taker OZFIX-10.12.x with taker trade ID OZ-7. Acceptance message sent to taker.
+
+17:52:28.150#OZFIX-10.12.x Quotes+Trades, #OZFIXTakerAdapterTTA, #NanoToApp: 8=FIX.4.4 9=135 35=8 34=112 49=QA1 52=20260515-17:52:28.150 56=QA2 6=0 11=OZ-7 14=0 17=1 37=3 38=100000 39=A 40=P 54=1 55=GBPUSD 59=4 150=A 151=100000 10=178
+
+17:52:28.150#CoreSymbolPipeline, #BridgeAppOZTakerToBrokerOrderID: 3 TakerOrderID: OZ-7; New order from originating taker OZFIX-10.12.x: BUY Peg Limit 100,000.0 GBPUSD @ 1.17436 (core symbol: GBP/USD, term trade: false, order/counter/settlement currencies: GBP/USD/USD), Pegged at 0 from Mid, Taker OrderType: Peg Limit, Taker TimeInForce: FOK, Taker Spread: 0. Executing taker [ID: OZFIX-10.12.x, Entity: QA Test Taker, Login: , Group: , Type: FIX]. Quote Id: -1. Requested maker routing: ["TMA-Quotes"]. Linked OZTakerToBrokerOrderID: -1. Annotation Flags: [Passthrough Order]. Order received on 2026-May-15 17:52:28.150031
+
+Hub passes all trade information downstream
+
+17:52:28.150#CoreSymbolPipeline, #BridgeAppOZTakerToBrokerOrderID: 3 request to BUY 100,000.0 GBPUSD @ 1.17436 (core symbol: GBP/USD) matched classification IDs {["Default"]} and ["Order Routing Mapping: None, resulting in order configuration: {FillStyle: Hedge, QuantityToHedge: 100,000.0, QuantityToWarehouse: 0.0, AppliedMaxSpreadThresholdForAllowingHedgeExecution: 0, AppliedMaxSpreadThresholdForAllowingWarehouseExecution: 0, BrokerPortfolioId: 0, QuoteType: Previously Quoted, SynchronousHedgeMaxSpreadRejectEnabled: 0}"]. Order Lifetime Configuration: ["Order Timeout: 2m 10s, Order Replace Timeout: 00:00:30.000000, Maker Response to Cancel Request Timeout: 00:00:30.000000"]. Maker Routing Configuration: ["Forced Maker Routing: <none>, Applies To Risk Management Trades: false"]. Symbol volume/price precision: 0/5 decimal places
+
+17:52:28.151#CoreSymbolPipeline, #BridgeAppOZTakerToBrokerOrderID: 3 OZBrokerToMakerOrderID: 1 TradeRequestId: 1 sent trade maker TMA-Quotes a BUY [Peg Limit Execution Method] 100,000.0 GBP/USD @ 1.17436 (maker requested price) for quote ID '' from quote maker TMA-Quotes (core symbol: GBP/USD, total spread: [0], request order type: Peg Limit). Pegged at 0 from Mid. Order sent to maker adapter at 2026-May-15 17:52:28.151463
+
+Order is passed to the OZSBE maker<>LP Hub without changes - as Peg Limit with the correct price:
+
+17:52:28.151#TMA-Quotes Trades, #OZSBEMakerAdapterTMAOZTakerToBrokerOrderID: 3 TradeRequestID: 1 was requested to be passthrough and will use Execution Method Setting: [Price Type: RequestedPrice, Limit Slippage Delta: 0, Slippage Style: Points, ExecutionMethod: Peg Limit GOOD_TILL_CANCEL], which matches the requested MakerInputExecutionMethod: 'Peg Limit' and TimeInForce: 'FOK'
+
+17:52:28.158#CoreSymbolPipeline, #BridgeAppTrade acknowledgement received from maker for order on maker symbol 'GBP/USD' with trade request ID 1 for trade with core trade ID 3.
+
+17:52:28.159#CoreSymbolPipeline, #BridgeAppTrade accepted by maker for order on maker symbol 'GBP/USD' with trade request ID 1 for trade with core trade ID 3.
+
+After the LP executes the order, verify OZFIXTaker Execution Report contains the correct order ID, order type 40=P, price, volume, and last price.
+
+17:54:38.322#OZFIX-10.12.x Quotes+Trades, #OZFIXTakerAdapterTTA, #NanoToApp: 8=FIX.4.4 9=207 35=8 34=125 49=QA1 52=20260515-17:54:38.322 56=QA2 6=0 11=OZ-7 14=0 17=2 37=3 38=100000 39=4 40=P 44=1.17436 54=1 55=GBPUSD 58=Canceled with comment "Canceled" 59=4 60=20260515-17:54:38.321 150=4 151=100000 10=161

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-us" xml:lang="en-us" class="_Skins_HTML5___Side_Navigation" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-output-analytics-server="https://onezerofinancialsystems.api.madcapflare.com/" data-mc-output-analytics-topic-id="1xBCeJNnhjCNVXUDRkTz543ABlkZaBV7IxGpWg9pMrJiIoRE/i1gm+Ws8SA0e70nz5S2elyjC6Rv/qQgY4bjJYWub0Lg63ojC/OBTuAAAIi4x8YNx/KLP3TdfvEvsUCQO3gXDCTBDwChiN2bbsRNDe/7Xoh/DOR8pBvDXcxO+kR2zleXEAHG+T+SiiWebqUi" data-mc-has-content-body="True" data-mc-toc-path="[%=System.LinkedTitle%]|[%=System.LinkedTitle%]" data-mc-community-features="enabled" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic;Default" data-mc-preload-images="false" data-mc-in-preview-mode="false">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" /><title>Peg Limit FIX Example</title>
+        <link rel="preconnect" href="https://fonts.gstatic.com" />
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Print.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Fluid/Stylesheets/foundation.6.2.3.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Fluid/Stylesheets/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Fluid/Stylesheets/Tablet.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Fluid/Stylesheets/Mobile.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Fluid/Stylesheets/Print.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <style>/*&lt;meta /&gt;*/
+
+.button.previous-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.next-topic-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.separator-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.print-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.expand-all-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.button.collapse-all-button
+{
+	-pie-background: linear-gradient(transparent, transparent);
+}
+
+.needs-pie
+{
+	behavior: url('../../../Resources/Scripts/PIE-no-motw.htc');
+}
+
+</style>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/purify.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.6.2.3_custom.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript" defer="defer">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript" defer="defer">
+        </script>
+    </head>
+    <body>
+        <div class="foundation-wrap off-canvas-wrapper">
+            <div class="off-canvas-wrapper-inner" data-off-canvas-wrapper="">
+                <aside class="off-canvas position-right" role="complementary" id="offCanvas" data-off-canvas="" data-position="right" data-mc-ignore="true">
+                    <ul class="off-canvas-drilldown vertical menu off-canvas-list" data-drilldown="" data-mc-back-link="Back" data-mc-css-tree-node-expanded="is-drilldown-submenu-parent" data-mc-css-tree-node-collapsed="is-drilldown-submenu-parent" data-mc-css-sub-menu="vertical menu slide-in-right is-drilldown-submenu" data-mc-include-indicator="False" data-mc-include-icon="False" data-mc-include-parent-link="True" data-mc-include-back="True" data-mc-defer-expand-event="True" data-mc-expanded-event="open.zf.drilldown closed.zf.drilldown" data-mc-expand-event="click.zf.drilldown" data-mc-toc="True">
+                    </ul>
+                </aside>
+                <div class="off-canvas-content inner-wrap" data-off-canvas-content="">
+                    <div data-sticky-container="" class="title-bar-container">
+                        <nav class="title-bar tab-bar sticky" aria-label="Main navigation and search" data-sticky="" data-options="marginTop:0" style="width:100%" data-sticky-on="only screen and (max-width: 1279px)" data-mc-ignore="true"><a class="skip-to-content fluid-skip showOnFocus" href="#">Skip To Main Content</a>
+                            <div class="middle title-bar-section outer-row clearfix">
+                                <div class="menu-icon-container relative clearfix">
+                                    <div class="central-account-wrapper">
+                                        <div class="central-dropdown"><a class="central-account-drop"><span class="central-account-image"></span><span class="central-account-text">Account</span></a>
+                                            <div class="central-dropdown-content"><a class="MCCentralLink central-dropdown-content-settings">Settings</a>
+                                                <hr class="central-separator" /><a class="MCCentralLink central-dropdown-content-logout">Logout</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="menu-icon" aria-label="Show Navigation Panel" data-toggle="offCanvas"><span></span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="title-bar-layout outer-row">
+                                <div class="logo-wrapper"><a class="logo" href="../../Home.htm" alt="Logo"></a>
+                                </div>
+                                <div class="navigation-wrapper nocontent">
+                                    <ul class="navigation clearfix" data-mc-css-tree-node-has-children="has-children" data-mc-css-sub-menu="sub-menu" data-mc-expand-event="mouseenter" data-mc-top-nav-menu="True" data-mc-max-depth="3" data-mc-include-icon="False" data-mc-include-indicator="False" data-mc-include-children="True" data-mc-include-siblings="True" data-mc-include-parent="True" data-mc-toc="True">
+                                        <li class="placeholder" style="visibility:hidden"><a>placeholder</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="central-account-wrapper">
+                                    <div class="central-dropdown"><a class="central-account-drop"><span class="central-account-image"></span><span class="central-account-text">Account</span></a>
+                                        <div class="central-dropdown-content"><a class="MCCentralLink central-dropdown-content-settings">Settings</a>
+                                            <hr class="central-separator" /><a class="MCCentralLink central-dropdown-content-logout">Logout</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="nav-search-wrapper">
+                                    <div class="nav-search row">
+                                        <form class="search" action="#">
+                                            <div class="search-bar search-bar-container needs-pie">
+                                                <input class="search-field needs-pie" type="search" aria-label="Search Field" placeholder="Search our help site..." />
+                                                <div class="search-filter-wrapper"><span class="invisible-label" id="search-filters-label">Filter: </span>
+                                                    <div class="search-filter" aria-haspopup="true" aria-controls="sf-content" aria-expanded="false" aria-label="Search Filter" title="All Files" role="button" tabindex="0">
+                                                    </div>
+                                                    <div class="search-filter-content" id="sf-content">
+                                                        <ul>
+                                                            <li>
+                                                                <button class="mc-dropdown-item" aria-labelledby="search-filters-label filterSelectorLabel-00001"><span id="filterSelectorLabel-00001">All Files</span>
+                                                                </button>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <div class="search-submit-wrapper" dir="ltr">
+                                                    <div class="search-submit" title="Search" role="button" tabindex="0"><span class="invisible-label">Submit Search</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                    <div class="main-section">
+                        <div class="row outer-row sidenav-layout">
+                            <nav class="sidenav-wrapper">
+                                <div class="sidenav-container">
+                                    <ul class="off-canvas-accordion vertical menu sidenav" data-accordion-menu="" data-mc-css-tree-node-expanded="is-accordion-submenu-parent" data-mc-css-tree-node-collapsed="is-accordion-submenu-parent" data-mc-css-sub-menu="vertical menu accordion-menu is-accordion-submenu nested" data-mc-include-indicator="False" data-mc-include-icon="False" data-mc-include-parent-link="False" data-mc-include-back="False" data-mc-defer-expand-event="True" data-mc-expanded-event="down.zf.accordionMenu up.zf.accordionMenu" data-mc-expand-event="click.zf.accordionMenu" data-mc-toc="True" data-mc-side-nav-menu="True">
+                                    </ul>
+                                </div>
+                            </nav>
+                            <div class="body-container">
+                                <div data-mc-content-body="True">
+                                    <div class="nocontent">
+                                        <div class="MCBreadcrumbsBox_0 breadcrumbs" role="navigation" aria-label="Breadcrumbs" data-mc-breadcrumbs-divider=" &gt; " data-mc-breadcrumbs-count="3" data-mc-toc="True"><span class="MCBreadcrumbsPrefix">You are here: </span>
+                                        </div>
+                                    </div>
+                                    <div class="buttons popup-container clearfix topicToolbarProxy _Skins_Toolbar mc-component nocontent" style="mc-topic-toolbar-items: ;">
+                                        <div class="button-group-container-left">
+                                            <button class="button needs-pie previous-topic-button" title="Navigate previous" disabled="true">
+                                                <div>
+                                                    <div role="img" class="button-icon-wrapper" aria-label="Navigate previous">
+                                                        <div class="button-icon"> </div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            <button class="button needs-pie next-topic-button" title="Navigate next" disabled="true">
+                                                <div>
+                                                    <div role="img" class="button-icon-wrapper" aria-label="Navigate next">
+                                                        <div class="button-icon"> </div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            <div class="button-separator">
+                                            </div>
+                                            <button class="button needs-pie print-button" title="Print">
+                                                <div>
+                                                    <div role="img" class="button-icon-wrapper" aria-label="Print">
+                                                        <div class="button-icon"> </div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            <button class="button needs-pie expand-all-button" data-state1-class="expand-all-button" data-state2-class="collapse-all-button" data-state2-title="Collapse all" title="Expand all" data-state1-title="Expand all">
+                                                <div>
+                                                    <div role="img" class="button-icon-wrapper" aria-label="Expand all">
+                                                        <div class="button-icon"> </div>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor2422"></a>Peg Limit FIX Example</h1>
+                                        <p><b style="font-weight: bold;">BUY order, type Mid, 0 distance</b>
+                                        </p>
+                                        <p>Additionally required tags:</p>
+                                        <p>40=P 27000=peg_limit 27001=1 957=3 958=distance 959=6 960=0 958=rate 959=6 960=1.17436 958=type 959=14 960=Mid 215=1 216=1 217=DBRapid</p>
+                                        <ol>
+                                            <li value="1">
+                                                <p>NoRoutingIDs (215=1)</p>
+                                            </li>
+                                            <li value="2">
+                                                <p>RoutingType (216=1)</p>
+                                            </li>
+                                            <li value="3">
+                                                <p><a name="kanchor2423"></a>RoutingID (217=&lt;trade maker ID&gt;)</p>
+                                            </li>
+                                            <li value="4">
+                                                <p>NoStrategyParameters (957=&lt;Number of Strategy Parameters to follow&gt;, usually 957=3)</p>
+                                            </li>
+                                            <li value="5">
+                                                <p>StrategyParameters group:</p>
+                                                <ul>
+                                                    <li>
+                                                        <p>distance (Float): Peg distance - “958=distance 959=6 960=0”</p>
+                                                    </li>
+                                                    <li>
+                                                        <p><a name="kanchor2424"></a><a name="kanchor2425"></a>type (String): BID, ASK, or MID - “958=type 959=14 960=Mid”</p>
+                                                    </li>
+                                                    <li>
+                                                        <p>rate (Float): Peg rate - “958=rate 959=6 960=1.17436”</p>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ol>
+                                        <h3>Validation</h3>
+                                        <p>OZFIXTaker places the algorithmic trade strategy peg_limit:1 order with all the tags correctly supplied.</p>
+                                        <p><span class="mc-variable Variables.ProductName variable">Hub</span><a name="kanchor2426"></a> correctly parses the order: price, order type/tif, side of trade, volume, symbol, Peg Limit order type/ distance. Order is “Passthrough”.</p>
+                                        <div class="message">
+                                            <p><a name="kanchor2427"></a>17:52:28.149#OZFIX-10.12.x Quotes+Trades, #OZFIXTakerAdapterTTA, #NanoFromApp: 8=FIX.4.4 9=262 35=D 34=112 49=QA2 52=20260515-17:52:28.179 56=QA1 11=OZ-7 38=100000 40=P 44=1.3333 54=1 55=GBPUSD 59=4 60=20260515-17:52:28.178 215=1 216=1 217=DBRapid 957=3 958=distance 959=6 960=0 958=rate 959=6 960=1.17436 958=type 959=14 960=Mid 27000=peg_limit 27001=1 10=110</p>
+                                            <p>17:52:28.149#OZFIX-10.12.x Quotes+Trades, #OZFIXTakerAdapterTTAReceived algorithmic trade with ClOrdID OZ-7 using algorithmic trade strategy peg_limit:1</p>
+                                            <p>17:52:28.149#CoreSymbolPipeline, #BridgeAppTrade received from taker OZFIX-10.12.x with taker trade ID OZ-7. Acknowledgement message sent to taker.</p>
+                                            <p>17:52:28.150#CoreSymbolPipeline, #BridgeAppTrade accepted from taker OZFIX-10.12.x with taker trade ID OZ-7. Acceptance message sent to taker.</p>
+                                            <p>17:52:28.150#OZFIX-10.12.x Quotes+Trades, #OZFIXTakerAdapterTTA, #NanoToApp: 8=FIX.4.4 9=135 35=8 34=112 49=QA1 52=20260515-17:52:28.150 56=QA2 6=0 11=OZ-7 14=0 17=1 37=3 38=100000 39=A 40=P 54=1 55=GBPUSD 59=4 150=A 151=100000 10=178</p>
+                                            <p><a name="kanchor2428"></a><a name="kanchor2429"></a>17:52:28.150#CoreSymbolPipeline, #BridgeAppOZTakerToBrokerOrderID: 3 TakerOrderID: OZ-7; New order from originating taker OZFIX-10.12.x: BUY Peg Limit 100,000.0 GBPUSD @ 1.17436 (core symbol: GBP/USD, term trade: false, order/counter/settlement currencies: GBP/USD/USD), Pegged at 0 from Mid, Taker OrderType: Peg Limit, Taker TimeInForce: FOK, Taker Spread: 0. Executing taker [ID: OZFIX-10.12.x, Entity: QA Test Taker, Login: , Group: , Type: FIX]. Quote Id: -1. Requested maker routing: ["TMA-Quotes"]. Linked OZTakerToBrokerOrderID: -1. Annotation Flags: [Passthrough Order]. Order received on 2026-May-15 17:52:28.150031</p>
+                                        </div>
+                                        <p>Hub passes all trade information downstream</p>
+                                        <div class="message">
+                                            <p><a name="kanchor2430"></a>17:52:28.150#CoreSymbolPipeline, #BridgeAppOZTakerToBrokerOrderID: 3 request to BUY 100,000.0 GBPUSD @ 1.17436 (core symbol: GBP/USD) matched classification IDs {["Default"]} and ["Order Routing Mapping: None, resulting in order configuration: {FillStyle: Hedge, QuantityToHedge: 100,000.0, QuantityToWarehouse: 0.0, AppliedMaxSpreadThresholdForAllowingHedgeExecution: 0, AppliedMaxSpreadThresholdForAllowingWarehouseExecution: 0, BrokerPortfolioId: 0, QuoteType: Previously Quoted, SynchronousHedgeMaxSpreadRejectEnabled: 0}"]. Order Lifetime Configuration: ["Order Timeout: 2m 10s, Order Replace Timeout: 00:00:30.000000, Maker Response to Cancel Request Timeout: 00:00:30.000000"]. Maker Routing Configuration: ["Forced Maker Routing: &lt;none&gt;, Applies To Risk Management Trades: false"]. Symbol volume/price precision: 0/5 decimal places</p>
+                                            <p>17:52:28.151#CoreSymbolPipeline, #BridgeAppOZTakerToBrokerOrderID: 3 OZBrokerToMakerOrderID: 1 TradeRequestId: 1 sent trade maker TMA-Quotes a BUY [Peg Limit Execution Method] 100,000.0 GBP/USD @ 1.17436 (maker requested price) for quote ID '' from quote maker TMA-Quotes (core symbol: GBP/USD, total spread: [0], request order type: Peg Limit). Pegged at 0 from Mid. Order sent to maker adapter at 2026-May-15 17:52:28.151463</p>
+                                        </div>
+                                        <p>Order is passed to the OZSBE maker&lt;&gt;LP Hub without changes - as Peg Limit with the correct price:</p>
+                                        <div class="message">
+                                            <p><a name="kanchor2431"></a>17:52:28.151#TMA-Quotes Trades, #OZSBEMakerAdapterTMAOZTakerToBrokerOrderID: 3 TradeRequestID: 1 was requested to be passthrough and will use Execution Method Setting: [Price Type: RequestedPrice, Limit Slippage Delta: 0, Slippage Style: Points, ExecutionMethod: Peg Limit GOOD_TILL_CANCEL], which matches the requested MakerInputExecutionMethod: 'Peg Limit' and TimeInForce: 'FOK'</p>
+                                            <p>17:52:28.158#CoreSymbolPipeline, #BridgeAppTrade acknowledgement received from maker for order on maker symbol 'GBP/USD' with trade request ID 1 for trade with core trade ID 3.</p>
+                                            <p>17:52:28.159#CoreSymbolPipeline, #BridgeAppTrade accepted by maker for order on maker symbol 'GBP/USD' with trade request ID 1 for trade with core trade ID 3.</p>
+                                        </div>
+                                        <p>After the LP executes the order, verify OZFIXTaker Execution Report contains the correct order ID, order type 40=P, price, volume, and last price.</p>
+                                        <div class="message">
+                                            <p>17:54:38.322#OZFIX-10.12.x Quotes+Trades, #OZFIXTakerAdapterTTA, #NanoToApp: 8=FIX.4.4 9=207 35=8 34=125 49=QA1 52=20260515-17:54:38.322 56=QA2 6=0 11=OZ-7 14=0 17=2 37=3 38=100000 39=4 40=P 44=1.17436 54=1 55=GBPUSD 58=Canceled with comment "Canceled" 59=4 60=20260515-17:54:38.321 150=4 151=100000 10=161</p>
+                                        </div>
+                                        <p>&#160;</p>
+                                    </div>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <p>&#160;</p>
+                                    <hr width="100%" size="0" align="center" /><span style="font-size: 10pt;">© oneZero Financial Systems 2025. All Rights Reserved. Confidential and Proprietary.</span>
+                                    <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a style="font-size: 10pt;" href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../../../Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open" />Documentation Disclaimer</a></span>
+                                        <div class="MCDropDownBody dropDownBody"><span style="font-size: 10pt;">Product enhancements and revisions are an integral part of what we do here at oneZero, and as a result, depending upon which version of our product you are currently using, the most up-to-date version of our documentation may not be aligned with your particular version of our product.  Our documentation may reflect additional features and functionality that are not available in the version of our product that you have chosen to use.   oneZero cannot guarantee that all information in our documentation is accurate or that use of such information will ensure correct and faultless operation of our product.  </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div><a data-close="true"></a>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

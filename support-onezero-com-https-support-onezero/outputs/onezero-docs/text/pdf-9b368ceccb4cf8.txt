@@ -1,0 +1,983 @@
+MarginPlus GraphQL API Guide 
+oneZero Financial Systems 
+MarginPlus GraphQL API Guide 
+Concepts, Access, Query Design, and Brokerage Reporting Examples 
+May 2026 
+  
+
+MarginPlus GraphQL API Guide 
+Document Purpose and Objectives 
+This document provides information to enable you to:  
+• Explain what GraphQL is and how it differs from REST.  
+• Authenticate against the MarginPlus GraphQL endpoint and send a request.  
+• Understand root queries, relationships, pagination, filtering, sorting, and date handling.  
+• Design efficient queries that respect platform limits and update frequencies.  
+• Adapt the included examples for common brokerage reporting workflows.  
+Important: The MarginPlus GraphQL API is read -only. It is intended for querying and reporting. It cannot create, update, or delete 
+records. 
+Table of Contents 
+1. GraphQL Overview 
+2. Access and Authentication 
+3. Schema and Core Data Model 
+4. Query Building Blocks 
+5. Starter Query Examples 
+6. Brokerage Reporting Use Cases 
+7. Commission Calculation Guidance 
+8. Error Handling and Troubleshooting 
+9. External Learning Resources 
+  
+
+MarginPlus GraphQL API Guide 
+1. GraphQL Overview 
+What is GraphQL? 
+GraphQL is a query language for APIs that lets you request exactly the data you need. Instead of calling multiple  REST 
+endpoints and filtering the results yourself, you write a single query that describes the data you want, and the server 
+returns precisely what you request. 
+GraphQL Compared with REST 
+Area REST GraphQL 
+Endpoints Many endpoints, usually one per resource, 
+such as /api/accounts, /api/positions, or 
+/api/ledger. 
+One endpoint for all supported data. 
+Fields returned The server decides which fields each endpoint 
+returns. 
+The query specifies exactly which fields to 
+include. 
+Related data Related resources usually require multiple 
+round trips. 
+Related data can be included in a single query.  
+Over-fetching Common: the response may include fields 
+that are not needed. 
+Reduced: only requested fields are returned. 
+Under-fetching Common: another endpoint may be needed 
+for related data. 
+Reduced: related data can be fetched in the 
+same request. 
+Why MarginPlus Uses GraphQL 
+• Flexibility: brokers can build custom reports by selecting the exact fields and relationships required.  
+• Efficiency: accounts, positions, orders, ledger entries, and state snapshots can be queried together when appropriate.  
+• Reduced bandwidth: large datasets such as EOD snapshots and position histories can be narrowed to the fields needed 
+for a report. 
+• Reporting focus: the API exposes MarginPlus data for querying and analysis without modifying operational data.  
+ 
+Platform Constraints and Technical Characteristics 
+System Limits 
+Use this table as a quick reference before writing production queries. 
+Limit Area Current Behavior in MarginPlus 
+Query Depth and 
+Complexity 
+No explicit enforced depth/complexity limit; 
+pagination and backend capacity are the 
+practical constraints 
+Data Update 
+Frequency 
+Transactional data (accounts, positions, 
+orders, ledger entries) is near-real-time; 
+account state snapshots (equity, margin) 
+update approximately every 5 seconds; EOD 
+snapshots update once per day. 
+Default Take Limits Root collections: 1,000 default/max per page; 
+nested collections: 50 default/max per page 
+
+MarginPlus GraphQL API Guide 
+Timeout Thresholds No GraphQL-specific timeout; standard web 
+server request timeout applies 
+ 
+Pagination Limits 
+ 
+Pagination is the primary mechanism that controls how much data you can retrieve in a single request. 
+Query Type Maximum Items Per Page Default Items Per Page 
+Root Collections 
+(accounts, positions, 
+ledgerEntries) 
+1,000 1,000 
+Nested Collections (an 
+account’s positions or 
+ledgerEntries) 
+50 50 
+ 
+If you request more items than the maximum, the server will return an error. To retrieve large datasets, use pagination 
+to fetch results in pages. 
+ 
+Query Depth and Complexity 
+ 
+There are no enforced limits on query depth or complexity. The pagination limits described above serve as the primary 
+guard against overly expensive queries. However, keep in mind:  
+ A query that fetches 1,000 accounts, each with 50 nested positions, could return up to 50,000 position records. 
+Design your queries to be as specific as possible. 
+ If your queries are very large or frequent, they may need to wait for a connection to become available. 
+ 
+Data Update Frequency 
+Not all data exposed by the GraphQL API is updated at the same frequency. The table below summarises how often each 
+query type reflects changes made in the system.  
+ 
+Query Update Frequency Details 
+Accounts Near-real-Time Updated each time an account is created or 
+its settings change. 
+LedgerEntries Near-real-Time Each deposit, withdrawal, or credit 
+adjustment is recorded as it occurs. 
+Positions Near-real-time Updated as trades are opened, modified, and 
+closed. 
+Orders Near-real-time Updated as orders are placed, filled, or 
+canceled. 
+AccountStates ~5 seconds A complete snapshot of every account's live 
+state (balance, equity, margin, etc.) is 
+
+MarginPlus GraphQL API Guide 
+captured approximately every 5 seconds. 
+Between snapshots the data may lag the 
+latest market tick by up to 5 seconds. 
+AccountEODStates Once per day A snapshot is written for each account at the 
+configured end-of-day time. Data does not 
+change until the next end-of-day run. 
+PositionEODStates Once per day A snapshot is written for each open position 
+at the configured end-of-day time. Data does 
+not change until the next end-of-day run. 
+ 
+Tip: If you need the most current account equity or margin figures and your workflow is sensitive to a few seconds of 
+delay, consider querying accountStates shortly after a known market event rather than polling in a tight loop. For 
+historical or auditing purposes, the accountEODStates and positionEODStates snapshots provide a stable, 
+point-in-time reference. 
+ 
+Timeout Thresholds 
+There is no GraphQL-specific timeout. Queries use the web server's standard request timeout. In practice, well-designed 
+queries return quickly. If a query takes an unusually long time, it may be cancelled by the server.  
+Impact on Query Design 
+To get the best performance: 
+ Request only the fields you need. The server translates your field selection directly into a targeted database 
+query, so fewer fields means faster responses.  
+ Use filtering and sorting to narrow results at the server rather than fetching everything and filtering locally. 
+ Paginate large collections. Rather than retrieving all 10,000 ledger entries at once, fetch them in pages of 1,000. 
+ Limit nesting depth when dealing with large parent collections. Fetching 1,000 accounts with all nested  
+positions, orders, and ledger entries in one query will be slow. Consider querying top-level entities first, then 
+fetching nested data for specific accounts of interest . 
+ Align polling frequency with data update frequency. Account state snapshots update approximately every 5 
+seconds — polling more frequently than that for accountStates returns the same data and wastes resources. 
+Transactional queries (accounts, positions, orders, ledgerEntries) reflect changes near-real-time. 
+Common Error Responses 
+Error Cause What to Do 
+HTTP 401 
+Unauthorized 
+Your token is missing, invalid, or expired. Obtain a new token (see Section 2). 
+HTTP 403 
+Forbidden 
+Your user account does not have the 
+MarginPlus Account Admin permission. 
+Contact your Hub administrator to assign the 
+required permission to your user group. 
+HTTP 400 Bad 
+Request 
+The GraphQL query has a syntax error. Check your query syntax. Use the built-in IDE 
+(see Section 3) to validate queries 
+interactively. 
+HTTP 408/504 (or 
+gateway timeout) 
+The query takes too long due to large result 
+sets or heavy nesting. 
+Reduce result scope, lower take, and query 
+data in smaller pages. 
+GraphQL errors The query is syntactically valid but references Review the errors[].message field in the 
+
+MarginPlus GraphQL API Guide 
+array (HTTP 200) a field or type that does not exist, uses 
+incorrect argument types, or violates other 
+schema rules. 
+response for details. User Nitro’s schema 
+browser to verify available fields and types. 
+Pagination overflow 
+error 
+The take parameter exceeds the maximum 
+page size (1,000 for root queries, 50 for 
+nested). 
+Reduce the take value to the allowed 
+maximum. 
+ 
+Note: GraphQL typically returns HTTP 200 even when there are query-level errors. Always check the errors array in the 
+response body, not just the HTTP status code. 
+  
+
+MarginPlus GraphQL API Guide 
+2. Access and Authentication 
+Permission Requirements 
+A Hub administrator must grant the user the appropriate permissions before the API can be used. The user must be able to 
+obtain a token through the Hub REST API and must have the MarginPlus Account Admin permission enabled through the 
+user group or permission profile. 
+• Create or identify a Hub user account. 
+• Ensure the user belongs to a group with Hub Rest API enabled.  
+• Ensure the group’s Tile and Settings Permission Profile includes MarginPlus Account Admin . 
+• Use the user credentials to obtain a bearer token.  
+Token Request 
+All GraphQL requests require a bearer token. Obtain one from the token endpoint:  
+HTTP request 
+POST https://localhost:44300/api/token?rest_version=<latest_rest_version> 
+Content-Type: multipart/form-data 
+  
+username: {your_username} 
+password: {your_password} 
+grant_type: password 
+A successful token response returns an access_token, token_type, and expires_in value:  
+JSON response 
+{ 
+  "access_token": "eyJhbGciOi...", 
+  "token_type": "bearer", 
+  "expires_in": 3600 
+} 
+GraphQL Request Endpoint 
+Item Value 
+Method POST 
+Endpoint /api/rest/marginplus-account-admin/graphql/v1/ 
+Content-Type application/json 
+Authorization Bearer {access_token} 
+Tip: In Postman, set Authorization to Bearer Token, paste the access_token value, then use the Body tab with GraphQL selected to 
+write and run queries.  
+  
+
+MarginPlus GraphQL API Guide 
+https://localhost:44300/api/rest/marginplus-account-admin/graphql/v1 
+3. Schema and Core Data Model 
+The GraphQL schema defines all available types, fields, queries, and their relationships. 
+Available Root Queries 
+Root Query Single Item Query Description 
+accounts account(id: Long!) Trading accounts and account settings. 
+positions position(id: Long!) Open and closed positions, also referred to as tickets. 
+orders order(id: Long!) Pending, filled, and other order records. 
+ledgerEntries ledgerEntry(id: Long!) Cash deposits, withdrawals, and credit adjustments. 
+accountStates accountState(id: Long!) Near-real-time account state, including balance, equity, and 
+margin. 
+accountEODStates accountEODState(id: Long!) End-of-day account snapshots. 
+positionEODStates positionEODState(id: Long!) End-of-day position snapshots. 
+Nitro 
+The MarginPlus GraphQL endpoint includes Nitro, an interactive browser-based IDE for exploring the schema and 
+running queries. 
+1. Open your browser and navigate to: 
+ 
+• Tip: Nitro provides auto-complete as you type, making it the easiest way to discover available 
+fields and learn the query syntax. 
+• Note: Introspection queries (e.g. ___schema, ___type) are disabled on this endpoint. Use Nitro’s 
+built-in schema browser to explore available types and fields.  
+ 
+2. Log in to the Hub web interface with your Hub credentials if you are not already logged in. Nitro will use your 
+existing Hub session for authentication. 
+3. Use the Schema tab to browse all available types and fields. 
+4. Use the Query tab to write and execute queries interactively, with auto-complete and validation. 
+ 
+ 
+Common Relationships 
+• Account to ledgerEntries: ledger transactions for an account. 
+• Account to positions: open and closed positions for an account. 
+• Account to orders: pending and historical order records for an account. 
+• Account to eodStates: end-of-day account snapshots. 
+• Account to state: current real-time account state. 
+• Position to positionEODStates: end-of-day snapshots for a position. 
+  
+
+MarginPlus GraphQL API Guide 
+Example: Account with Nested Positions 
+ 
+{ 
+ 
+ accounts(where: {accountEnabled: {eg: true} }) { 
+  items { 
+ 
+   id 
+   userId 
+ 
+   depositCurrency 
+   positions { 
+    items { 
+     id 
+     symbol 
+     volume 
+ 
+     openPrice 
+     settledPnL 
+    } 
+   } 
+  }  
+ } 
+} 
+ 
+Tip: Do not poll accountStates more frequently than its approximate 5 -second update interval unless there is a specific operational 
+reason. 
+  
+
+MarginPlus GraphQL API Guide 
+4. Query Building Blocks 
+Pagination 
+Pagination is the primary mechanism that controls how much data is retrieved in a single request.  
+Query Type Maximum Items Per Page Default Items Per Page 
+Root collections, such as accounts, positions, and ledgerEntries 1,000 1,000 
+Nested collections, such as account.positions or 
+account.ledgerEntries 
+50 50 
+ 
+All list queries support take and skip. The take parameter controls how many items to return; skip controls how many to 
+skip. The response includes pageInfo with hasNextPage and hasPreviousPage.  
+Paginated query example 
+query FirstAccountsPage { 
+  accounts(take: 10, skip: 0) { 
+    pageInfo { 
+      hasNextPage 
+      hasPreviousPage 
+    } 
+    items { 
+      id 
+      userEmail 
+      accountGroup 
+      depositCurrency 
+      enabled 
+    } 
+  } 
+} 
+Filtering 
+Operator Purpose Example 
+eq Equals where: { symbol: { eq: "EURUSD-fix" } } 
+gt Greater than where: { volume: { gt: 1000 } } 
+gte Greater than or equal where: { timeOpened: { gte: "2026-04-16T21:00:00Z" } } 
+lt Less than where: { openPrice: { lt: 1.5 } } 
+lte Less than or equal where: { amount: { lte: 10000 } } 
+contains String contains where: { symbol: { contains: "AUDUSD" } } 
+or Logical OR where: { or: [{ side: { eq: BUY } }, { volume: { gt: 5000 } }] } 
+Sorting 
+Use the order argument to sort results. Common examples include order: { timeOpened: DESC }, order: { settledPnL: DESC }, 
+order: { volume: DESC }, and order: { creationTime: DESC }.  
+Sorting example 
+positions( 
+  take: 20 
+  where: { ticketStatus: { eq: OPEN } } 
+  order: { volume: DESC } 
+) { 
+
+MarginPlus GraphQL API Guide 
+  items { id symbol volume } 
+} 
+Date and Time Handling 
+• Use ISO 8601 UTC timestamps, for example: 2026 -04-17T21:00:00Z. 
+• EOD timestamps use the configured end-of-day time. In the examples, a trading-day boundary of 21:00:00 UTC is used. 
+• All timestamps are stored and queried in UTC. Convert to local timezone outside the API when presenting reports.  
+• Adjust 5:00 PM New York trading-day boundaries when U.S. daylight saving time changes.  
+Scenario Filter Pattern 
+Previous day activity timeOpened: { gte: "2026-04-15T21:00:00Z", lt: "2026-04-16T21:00:00Z" } 
+Intra-day activity timeClosed: { gte: "2026-04-16T21:00:00Z" } 
+Previous calendar month timeOpened: { gte: "2026-02-28T21:00:00Z", lt: "2026-03-31T21:00:00Z" } 
+Specific EOD date eodTimeStamp: { eq: "2026-04-17T21:00:00.000Z" } 
+Performance Design Rules 
+• Request only the fields needed for the report.  
+• Filter and sort at the server instead of fetching everything and filtering locally.  
+• Paginate large collections rather than requesting all rows in one query.  
+• Limit nesting when the parent collection is large. Fetch top -level entities first, then query nested data for specific 
+records of interest. 
+• Remember that 1,000 accounts each with 50 nested positions can produce up to 50,000 nested position records.  
+  
+
+MarginPlus GraphQL API Guide 
+5. Starter Query Examples 
+Account with Nested Resources 
+Use this pattern when a report needs one account and a small sample of related positions, ledger entries, orders, and EOD 
+states. 
+GraphQL 
+query GetAccountFullDetail($id: Long!) { 
+  account(id: $id) { 
+    id 
+    userId 
+    userEmail 
+    enabled 
+    accountEnabled 
+    closeOnly 
+    accountGroup 
+    depositCurrency 
+    creationTime 
+    lastModified 
+    positions(take: 5) { 
+      items { 
+        id 
+        symbol 
+        side 
+        volume 
+        openPrice 
+        ticketStatus 
+      } 
+    } 
+    ledgerEntries(take: 5) { 
+      items { 
+        id 
+        type 
+        amount 
+        currencyCode 
+        timestamp 
+      } 
+    } 
+    orders(take: 5) { 
+      items { 
+        id 
+        symbol 
+        side 
+        volume 
+        limitPrice 
+        ticketStatus 
+      } 
+    } 
+    eodStates(take: 5) { 
+      items { 
+        id 
+        eodTimeStamp 
+        totalMarginUsageInAccountCurrency 
+
+MarginPlus GraphQL API Guide 
+      } 
+    } 
+  } 
+} 
+  
+# Variables 
+# { "id": 1 } 
+OR Filter 
+GraphQL 
+query GetAccountsWithORFilter { 
+  accounts( 
+    take: 10 
+    where: { 
+      or: [ 
+        { depositCurrency: { eq: "USD" } } 
+        { depositCurrency: { eq: "EUR" } } 
+      ] 
+    } 
+  ) { 
+    pageInfo { hasNextPage hasPreviousPage } 
+    items { 
+      id 
+      userId 
+      userEmail 
+      depositCurrency 
+      enabled 
+    } 
+  } 
+} 
+Multiple Top-Level Queries in One Request 
+GraphQL 
+query MultipleQueries { 
+  accounts(take: 3) { 
+    items { 
+      id 
+      userId 
+      depositCurrency 
+    } 
+  } 
+  positions(take: 3) { 
+    items { 
+      id 
+      symbol 
+      volume 
+      side 
+    } 
+  } 
+  orders(take: 3) { 
+    items { 
+      id 
+
+MarginPlus GraphQL API Guide 
+      symbol 
+      volume 
+      side 
+    } 
+  } 
+} 
+Date Range Filter 
+GraphQL 
+query GetPositionsInDateRange { 
+  positions( 
+    take: 10 
+    where: { 
+      timeOpened: { 
+        gte: "2025-01-01T00:00:00Z" 
+        lte: "2026-12-31T23:59:59Z" 
+      } 
+    } 
+  ) { 
+    pageInfo { hasNextPage hasPreviousPage } 
+    items { 
+      id 
+      symbol 
+      side 
+      volume 
+      openPrice 
+      timeOpened 
+      ticketStatus 
+    } 
+  } 
+} 
+Real-Time Account State 
+GraphQL 
+query GetAccountStateWithProjection($id: Long!) { 
+  accountState(id: $id) { 
+    id 
+    timestamp 
+    balanceInAccountCurrency 
+    creditInAccountCurrency 
+    unrealizedPnlInAccountCurrency 
+    equityInAccountCurrency 
+    marginInAccountCurrency 
+    marginLevelPercentage 
+    account { 
+      id 
+    } 
+  } 
+} 
+  
+# Variables 
+# { "id": 1 } 
+
+MarginPlus GraphQL API Guide 
+Reverse State Projection from Account 
+GraphQL 
+query GetAccountWithStateProjection($id: Long!) { 
+  account(id: $id) { 
+    id 
+    state { 
+      id 
+      timestamp 
+      balanceInAccountCurrency 
+      creditInAccountCurrency 
+      unrealizedPnlInAccountCurrency 
+      equityInAccountCurrency 
+      marginInAccountCurrency 
+      marginLevelPercentage 
+    } 
+  } 
+} 
+  
+# Variables 
+# { "id": 1 } 
+Position EOD State with Nested Position Data 
+GraphQL 
+query GetPositionEODStateById($id: Long!) { 
+  positionEODState(id: $id) { 
+    id 
+    ticketId 
+    eodTimeStamp 
+    accumulatedSwapAmount 
+    markToMarketPriceIncludingGroupSpread 
+    unrealizedPnLInTicketCurrency 
+    unrealizedPnLInAccountCurrency 
+    position { 
+      id 
+      symbol 
+      side 
+      volume 
+      openPrice 
+      account { 
+        id 
+        userId 
+        depositCurrency 
+      } 
+    } 
+  } 
+} 
+  
+# Variables 
+# { "id": 1 } 
+
+MarginPlus GraphQL API Guide 
+Combined Filter, Sort, and Pagination 
+GraphQL 
+query AccountStatesFilterSortPaginate { 
+  accountStates( 
+    where: { marginLevelPercentage: { gt: 0 } } 
+    order: { marginLevelPercentage: ASC } 
+    take: 5 
+  ) { 
+    pageInfo { hasNextPage hasPreviousPage } 
+    items { 
+      id 
+      timestamp 
+      balanceInAccountCurrency 
+      creditInAccountCurrency 
+      unrealizedPnlInAccountCurrency 
+      equityInAccountCurrency 
+      marginInAccountCurrency 
+      marginLevelPercentage 
+    } 
+  } 
+} 
+  
+
+MarginPlus GraphQL API Guide 
+6. Brokerage Reporting Use Cases 
+UC-1: Largest Open Positions for a Given Group and Symbol 
+Purpose: Identify the largest open positions for a specific account group and symbol for risk monitoring and exposure 
+analysis. 
+ 
+Field Brokerage Concept 
+ticketStatus OPEN means the position is active and unrealized.  
+volume Position size / lot quantity. 
+side BUY or SELL direction. 
+openPrice Entry price. 
+account.accountGroup Broker-defined group that can be filtered or post-filtered. 
+ 
+Approach: 
+ Filter: ticketStatus: { eq: OPEN } to get only open positions, symbol: { contains: "EURGBP" } to 
+target the symbol 
+ Sort: volume: DESC to get the largest positions first 
+ Nested account data is used to check the accountGroup 
+ 
+GraphQL 
+query LargestOpenPositionsByGroupAndSymbol { 
+  positions( 
+    take: 20 
+    where: { 
+      ticketStatus: { eq: OPEN } 
+      symbol: { contains: "EURGBP" } 
+    } 
+    order: { volume: DESC } 
+  ) { 
+    pageInfo { 
+      hasNextPage 
+      hasPreviousPage 
+    } 
+    items { 
+      id 
+      accountId 
+      symbol 
+      coreSymbol 
+      side 
+      volume 
+      openPrice 
+      timeOpened 
+      ticketStatus 
+      openConversionRateToAccountCurrency 
+      account { 
+        id 
+        userEmail 
+        accountGroup 
+
+MarginPlus GraphQL API Guide 
+        depositCurrency 
+      } 
+    } 
+  } 
+} 
+Variables 
+None required. Adjust the symbol: { contains: "..." } value and post-filter by accountGroup as needed. 
+ 
+Sample Response 
+{ 
+  "data": { 
+    "positions": { 
+      "pageInfo": { "hasNextPage": false, "hasPreviousPage": false }, 
+      "items": [ 
+        { 
+          "id": 3, 
+          "accountId": 1, 
+          "symbol": "EURGBP-fix", 
+          "coreSymbol": "EUR/GBP", 
+          "side": "BUY", 
+          "volume": 6000.0, 
+          "openPrice": 0.8602, 
+          "timeOpened": "2026-04-17T03:45:38.556Z", 
+          "ticketStatus": "OPEN", 
+          "account": { 
+            "id": 1, 
+            "userEmail": "account000@test.com", 
+            "accountGroup": "TestAcc1", 
+            "depositCurrency": "USD" 
+          } 
+        } 
+      ] 
+    } 
+  } 
+} 
+UC-2: Accounts with the Largest Closed PnL Today 
+Purpose: Identify accounts with the highest realized PnL from closed trades during the current trading day. GraphQL 
+returns positions; aggregate settledPnL by accountId client -side to calculate each account’s total closed PnL. 
+ 
+GraphQL 
+query AccountsWithLargestClosedPnLToday { 
+  positions( 
+    take: 100 
+    where: { 
+      ticketStatus: { eq: CLOSED } 
+      timeClosed: { gte: "2026-04-16T21:00:00Z" } 
+    } 
+    order: { settledPnL: DESC } 
+  ) { 
+
+MarginPlus GraphQL API Guide 
+    pageInfo { 
+      hasNextPage 
+      hasPreviousPage 
+    } 
+    items { 
+      id 
+      accountId 
+      symbol 
+      side 
+      volume 
+      openPrice 
+      closePrice 
+      settledPnL 
+      commissionCharge 
+      swapCharge 
+      timeClosed 
+      closePnlConversionRateToAccountCurrency 
+      account { 
+        id 
+        userEmail 
+        accountGroup 
+        depositCurrency 
+      } 
+    } 
+  } 
+} 
+Note: For an intra-day report, set timeClosed.gte to the start of the trading day in UTC.  
+UC-3: Positions Opened or Closed on the Previous Day 
+Purpose: review positions opened or closed during the previous trading day for reconciliation and audit reporting. Use 
+separate queries for opened and closed positions, or adapt the pattern into an OR filter.  
+Positions Opened Yesterday 
+GraphQL 
+query PositionsOpenedYesterday { 
+  positions( 
+    take: 100 
+    where: { 
+      timeOpened: { 
+        gte: "2026-04-19T21:00:00Z" 
+        lt: "2026-04-20T21:00:00Z" 
+      } 
+    } 
+    order: { timeOpened: ASC } 
+  ) { 
+    pageInfo { hasNextPage hasPreviousPage } 
+    items { 
+      id 
+      accountId 
+      symbol 
+      coreSymbol 
+      side 
+      volume 
+
+MarginPlus GraphQL API Guide 
+      openPrice 
+      closePrice 
+      ticketStatus 
+      timeOpened 
+      timeClosed 
+      settledPnL 
+      commissionCharge 
+      account { 
+        id 
+        userEmail 
+        accountGroup 
+        depositCurrency 
+      } 
+    } 
+  } 
+} 
+Positions Closed Yesterday 
+GraphQL 
+query PositionsClosedYesterday { 
+  positions( 
+    take: 100 
+    where: { 
+      timeClosed: { 
+        gte: "2026-04-19T21:00:00Z" 
+        lt: "2026-04-20T21:00:00Z" 
+      } 
+    } 
+    order: { timeClosed: ASC } 
+  ) { 
+    pageInfo { hasNextPage hasPreviousPage } 
+    items { 
+      id 
+      accountId 
+      symbol 
+      coreSymbol 
+      side 
+      volume 
+      openPrice 
+      closePrice 
+      ticketStatus 
+      timeOpened 
+      timeClosed 
+      settledPnL 
+      commissionCharge 
+      closePnlConversionRateToAccountCurrency 
+      account { 
+        id 
+        userEmail 
+        accountGroup 
+        depositCurrency 
+      } 
+    } 
+  } 
+} 
+
+MarginPlus GraphQL API Guide 
+UC-4: Total Commissions Charged on Accounts in a Group Over a Previous Month 
+Purpose: calculate commissions across accounts in a group for a month. Query the relevant positions by timeOpened, 
+retrieve commissionCharge, and sum the values client -side by account and group. 
+ 
+GraphQL 
+query CommissionsForGroupInPreviousMonth { 
+  positions( 
+    take: 1000 
+    where: { 
+      timeOpened: { 
+        gte: "2026-03-19T21:00:00Z" 
+        lt: "2026-04-19T21:00:00Z" 
+      } 
+    } 
+    order: { timeOpened: ASC } 
+  ) { 
+    pageInfo { hasNextPage hasPreviousPage } 
+    items { 
+      id 
+      accountId 
+      symbol 
+      side 
+      volume 
+      commissionCharge 
+      timeOpened 
+      ticketAnnotationFlag 
+      comment 
+      account { 
+        id 
+        userEmail 
+        accountGroup 
+        depositCurrency 
+      } 
+    } 
+  } 
+} 
+UC-5: Accounts with the Largest Intra-day Equity Change 
+Purpose: compare previous -day EOD equity against current account state to find the accounts whose equity changed the 
+most during the trading day. 
+Step 1: Previous Day EOD Equity 
+GraphQL 
+query PreviousDayEODEquity { 
+  accountEODStates( 
+    take: 100 
+    where: { 
+      eodTimeStamp: { eq: "2026-04-17T21:00:00.000Z" } 
+    } 
+
+MarginPlus GraphQL API Guide 
+  ) { 
+    items { 
+      id 
+      accountId 
+      eodTimeStamp 
+      balanceInAccountCurrency 
+      creditInAccountCurrency 
+      unrealizedPnlInAccountCurrency 
+      equityInAccountCurrency 
+      marginLevelPercentage 
+      account { 
+        id 
+        userEmail 
+        accountGroup 
+        depositCurrency 
+      } 
+    } 
+  } 
+} 
+Step 2: Current Real-Time Equity 
+GraphQL 
+query CurrentAccountEquity { 
+  accountStates(take: 100) { 
+    items { 
+      id 
+      timestamp 
+      balanceInAccountCurrency 
+      creditInAccountCurrency 
+      unrealizedPnlInAccountCurrency 
+      equityInAccountCurrency 
+      marginInAccountCurrency 
+      marginLevelPercentage 
+      account { 
+        id 
+      } 
+    } 
+  } 
+} 
+Client-side calculation: join the two result sets by account.id, calculate equityChange = current.equityInAccountCurrency - 
+previousEOD.equityInAccountCurrency, then sort by absolute equityChange descending.  
+  
+
+MarginPlus GraphQL API Guide 
+7. Commission Calculation Guidance 
+Commission values are exposed through commissionCharge on positions. For reporting purposes, the common pattern is to 
+retrieve positions for the period of interest, then aggregate commissionCharge outside GraphQL.  
+• Commission is charged at position open and recorded in commissionCharge.  
+• A positive commissionCharge is a debit charged to the account; a negative value is a credit or refund.  
+• Sum all commissionCharge values for net commission. Sum only positive values for gross charges.  
+• For partial closes, commission is split proportionally between the remaining open position and the closed portion.  
+• Use ticketAnnotationFlag, linkedTicketId, and comment fields to investigate split positions and carry -over notes. 
+• For accurate totals, sum commissionCharge from all related positions with the same open time; this avoids double -
+counting because split records carry proportional commission shares.  
+Example split-position interpretation: 
+• Position #2 may represent the closed portion of a partially closed trade, linked to the remaining position.  
+• Position #3 may represent the remaining open portion, flagged with ticketAnnotationFlag = 128.  
+• Use linkedTicketId and the comment field to trace how commission was carried over or split.  
+  
+
+MarginPlus GraphQL API Guide 
+8. Error Handling and Troubleshooting 
+Scenario Expected Response / Meaning What to Do 
+Missing, invalid, or expired token HTTP 401 Unauthorized. Request a new token and resend the GraphQL 
+request. 
+User lacks MarginPlus Account 
+Admin 
+HTTP 403 Forbidden. Ask a Hub administrator to assign the required 
+permission. 
+Syntax error HTTP 400 Bad Request. Validate the query in Nitro or Postman. 
+Invalid field or type GraphQL errors array, often with HTTP 200 or 400 
+depending on failure type. 
+Check errors[].message and confirm the field in 
+Nitro schema browser. 
+Large result set or heavy nesting Timeout or gateway error. Reduce take, filter more narrowly, or split into 
+multiple requests. 
+Pagination overflow Error if take exceeds the maximum page size. Use 1,000 or less for root collections and 50 or less 
+for nested collections. 
+Non-existent single ID data.account or equivalent single result may be 
+null. 
+Treat null as not found. 
+Empty list result 200 OK with an empty items array. Confirm filters and date boundaries. 
+Case-sensitive field mismatch Invalid field error, such as unrealizedPnL... vs 
+unrealizedPnl... 
+Use exact schema field casing. 
+Example Error Response 
+JSON 
+{ 
+  "errors": [ 
+    { 
+      "message": "The field 'unrealizedPnLInAccountCurrency' does not exist on the type 
+'GQLMarginPlusAccountEODState'.", 
+      "locations": [{ "line": 14, "column": 7 }], 
+      "path": ["accountEODStates", "items"], 
+      "extensions": { 
+        "type": "GQLMarginPlusAccountEODState", 
+        "fieldId": "unrealizedPnlInAccountCurrency", 
+        "responseName": "unrealizedPnlInAccountCurrency", 
+        "specifiedBy": "https://spec.graphql.org/October2021/..." 
+      } 
+    } 
+  ] 
+} 
+  
+
+MarginPlus GraphQL API Guide 
+9. External Learning Resources 
+For users new to GraphQL, start with general GraphQL fundamentals and then use Nitro to inspect the actual MarginPlus 
+schema. 
+Category Resource / Tool How to Use It 
+GraphQL fundamentals Official GraphQL documentation Learn concepts such as queries, schemas, fields, and types. 
+GraphQL tutorials How to GraphQL Practice query-writing patterns. 
+GraphQL tutorial video GraphQL Explained in 100 Seconds  
+GraphQL Best Practices GraphQL Best Practices & Principled 
+GraphQL 
+ 
+GraphQL IDE Nitro Explore the MarginPlus schema, validate queries, and run test requests. 
+API client Postman GraphQL Send authenticated GraphQL requests and save examples. 
+API client Insomnia Alternative GraphQL-capable API client. 
+Server framework HotChocolate by ChilliCream Useful for deeper understanding of filtering, sorting, and pagination 
+behavior. 
+ 

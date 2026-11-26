@@ -1,0 +1,166 @@
+# Margin Accounts
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginTrading/MarginAccounts.htm
+
+Margin Accounts
+
+The Margin Accounts tile provides a summary of your account and the corresponding balances, unrealized profit and loss, margin percentages and other important details.
+
+To access and view the Margin Accounts Summary:
+
+Open the Hub web-based application.
+
+Open the Hub web-based application.
+
+Select the Margin dashboard from the sidebar.
+
+Select the Margin dashboard from the sidebar.
+
+The summary overview is provided in the following table.
+
+Column Name Description
+
+ID Automatically assigned numeric identifier for the account.
+
+Name Name assigned to the margin account in the settings.
+
+Cash Balance Balance of cash in the margin account in the deposit currency. Cash Balance = Initial margin deposit + Settled P&L - Cash withdrawals Note: Denomination is based on the Deposit Currency configured for the account.
+
+Balance of cash in the margin account in the deposit currency.
+
+Cash Balance = Initial margin deposit + Settled P&L - Cash withdrawals
+
+Note: Denomination is based on the Deposit Currency configured for the account.
+
+Credit Amount of credit extended to the account. This amount can be based on funds in transit to the account (pending). Note: Denomination is based on the Deposit Currency configured for the account.
+
+Amount of credit extended to the account. This amount can be based on funds in transit to the account (pending).
+
+Note: Denomination is based on the Deposit Currency configured for the account.
+
+Unrealized P&L The sum of profit and loss (P&L) for all positions that have yet to setting across all future value dates. This value includes closed positions for value dates where P&L is locked in but has yet to settle, and P&L on open positions for future value. The P&L remains unrealized until the value date is reached and all executions for that value date are settled. Unrealized P&L = SUM (Floating P&L of all open positions) + SUM (UnrealizedP&L by Value Date) Example open positions: EURUSD Floating: 1.00 Value date X: 2.50 Value date Y: -1.00 SUM: 2.50 CADUSD Floating: 5.10 Value date X: 7.00 SUM: 12.10 Total Unrealized P&L: 14.60
+
+The sum of profit and loss (P&L) for all positions that have yet to setting across all future value dates.
+
+This value includes closed positions for value dates where P&L is locked in but has yet to settle, and P&L on open positions for future value. The P&L remains unrealized until the value date is reached and all executions for that value date are settled.
+
+Unrealized P&L = SUM (Floating P&L of all open positions) + SUM (UnrealizedP&L by Value Date)
+
+Example open positions: EURUSD
+
+Floating: 1.00
+
+Value date X: 2.50
+
+Value date Y: -1.00
+
+SUM: 2.50
+
+CADUSD
+
+Floating: 5.10
+
+Value date X: 7.00
+
+SUM: 12.10
+
+Total Unrealized P&L: 14.60
+
+Equity The sum of all the cash and credit balances plus the sum of all the unrealized P&L. Note: The equity balance fluctuates as the unrealized P&L moves in concert with the market. Equity = Cash + Credit + SUM(All CCY Unrealized P&L) Example negative P&L: 110,000.00 + (-7,787.76) = 102,212.24 Example positive P&L: 110,000.00 + 3,000.45 = 113,000.45
+
+The sum of all the cash and credit balances plus the sum of all the unrealized P&L.
+
+Note: The equity balance fluctuates as the unrealized P&L moves in concert with the market.
+
+Equity = Cash + Credit + SUM(All CCY Unrealized P&L)
+
+Example negative P&L: 110,000.00 + (-7,787.76) = 102,212.24
+
+Example positive P&L: 110,000.00 + 3,000.45 = 113,000.45
+
+Margin The amount of funds required to support open positions. This amount is the sum of the margin requirement for each open position held on the margin account. Note: The margin requirements fluctuate as each open position is revalued against the current market price.
+
+The amount of funds required to support open positions. This amount is the sum of the margin requirement for each open position held on the margin account.
+
+Note: The margin requirements fluctuate as each open position is revalued against the current market price.
+
+Free Margin The amount of equity available which can be used as future margin for opening new positions or increasing existing exposures on opened positions. Free Margin = Equity - Margin Note: Free margin fluctuates as each open position is revalued against the current market price.
+
+The amount of equity available which can be used as future margin for opening new positions or increasing existing exposures on opened positions.
+
+Free Margin = Equity - Margin
+
+Note: Free margin fluctuates as each open position is revalued against the current market price.
+
+Margin Call The benchmark for the percentage of margin requirement against available equity in use before triggering a margin call on the account. A margin call is a notification that an account has reached the designated margin call threshold. Regardless of the margin call level, new positions that increase the margin requirement cannot be opened once the margin level reaches 100%. Reducing the margin level below 100% requires that the account holder either close some open positions to return funds to the account, makes a cash deposit, or adds a credit entry to bring the margin requirement as a percentage of equity down to a level that is less than 100%. Note: The Margin Call Pct is configured in Margin Account settings.
+
+The benchmark for the percentage of margin requirement against available equity in use before triggering a margin call on the account.
+
+A margin call is a notification that an account has reached the designated margin call threshold. Regardless of the margin call level, new positions that increase the margin requirement cannot be opened once the margin level reaches 100%.
+
+A margin call is a notification that an account has reached the designated margin call threshold. Regardless of the margin call level, new positions that increase the margin requirement cannot be opened once the margin level reaches 100%.
+
+Reducing the margin level below 100% requires that the account holder either close some open positions to return funds to the account, makes a cash deposit, or adds a credit entry to bring the margin requirement as a percentage of equity down to a level that is less than 100%.
+
+Reducing the margin level below 100% requires that the account holder either close some open positions to return funds to the account, makes a cash deposit, or adds a credit entry to bring the margin requirement as a percentage of equity down to a level that is less than 100%.
+
+Note: The Margin Call Pct is configured in Margin Account settings.
+
+Auto Liquidation The benchmark percentage of the margin requirement against available equity before automatically liquidating all of the open positions on the margin account. Auto Liquidation occurs when Margin Utilization % > = Auto Liquidation % Example: Margin: 200,000 Equity: 125,000 Margin Utilization: 160% Auto Liquidation: 150% Result: Once the Auto Liquidation level is reached, the Hub automatically liquidates all open positions in the margin account. Notes: The Auto Liquidation Level Pct is configured in the Margin Account settings. The Auto Liquidation process cannot be terminated once it’s started.
+
+The benchmark percentage of the margin requirement against available equity before automatically liquidating all of the open positions on the margin account.
+
+Auto Liquidation occurs when Margin Utilization % > = Auto Liquidation %
+
+Example:
+
+Margin: 200,000
+
+Equity: 125,000
+
+Margin Utilization: 160%
+
+Auto Liquidation: 150%
+
+Result: Once the Auto Liquidation level is reached, the Hub automatically liquidates all open positions in the margin account.
+
+Notes:
+
+The Auto Liquidation Level Pct is configured in the Margin Account settings.
+
+The Auto Liquidation Level Pct is configured in the Margin Account settings.
+
+The Auto Liquidation process cannot be terminated once it’s started.
+
+The Auto Liquidation process cannot be terminated once it’s started.
+
+Margin Utilization The percentage of the margin balance in use. Note: The percentage of utilization fluctuates as each open position is revalued against the current market price. Margin Utilization = Margin / Equity Example: Margin: 2,500 Equity: 125,000 Margin Utilization: 2%
+
+The percentage of the margin balance in use.
+
+Note: The percentage of utilization fluctuates as each open position is revalued against the current market price.
+
+Margin Utilization = Margin / Equity
+
+Example:
+
+Margin: 2,500
+
+Equity: 125,000
+
+Margin Utilization: 2%
+
+What happens when the auto liquidation percentage threshold is met?
+
+The Hub:
+
+Prevents further trading on the account and attempts to cancel any in-flight trades.
+
+Prevents further trading on the account and attempts to cancel any in-flight trades.
+
+Places an opposite trade to clear all open positions.
+
+Places an opposite trade to clear all open positions.
+
+Notifies the email designees on the Account Status Notification List of the liquidation event.
+
+Notifies the email designees on the Account Status Notification List of the liquidation event.

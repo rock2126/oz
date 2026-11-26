@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>oneZero Financial REST API Specification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro" rel="stylesheet">
+	<link rel="stylesheet" href="select/select-theme-chosen.css" />
+    <!--
+    ReDoc doesn't change outer page styles
+    -->
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+		width: auto;
+      }
+    </style>
+  </head>
+  <body>
+
+
+    <redoc scroll-y-offset="body > nav"></redoc>
+	
+	<!--
+	https://github.com/HubSpot/tether
+	
+	Copyright (c) 2014-2017 HubSpot, Inc.
+
+	Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), 
+	to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, 
+	and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+	The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, 
+	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER 
+	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+	-->
+	<script src="select/tether.min.js"></script>
+	<!--
+	https://github.com/HubSpot/select
+	
+	Copyright (c) 2013 HubSpot, Inc.
+
+	Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), 
+	to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, 
+	and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+	The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, 
+	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER 
+	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+	-->
+	<script src="select/select.min.js"></script>
+	<script src="redoc.standalone.js"> </script>
+	<script src="oneZeroConfig.js"></script>
+    <script>
+		var g_selectedIndex = 0;
+	
+		// initially render first API
+		redocInit();
+	  
+		function onClick() {
+			var x = document.querySelector("#apiSelector");
+
+			g_selectedIndex = x.selectedIndex;
+			redocInit();
+		}
+	  
+		function buildApiList() {
+
+			// If the drop down already exists, just return.  This handles the case when the already open
+			// version is selected again.
+			if (document.querySelector("#apiSelector") != null)
+			{
+				return;
+			}
+		
+			// Find the oneZero logo which we will append our version selector after
+			var x = document.querySelector('[role="search"]');
+
+			// Create the selector and bind to the onClick method
+			var selectList = document.createElement("select");
+
+			selectList.addEventListener('change', onClick);
+			selectList.id = "apiSelector";
+
+			// Add each API entry
+			for (var i = 0; i < oneZeroAPIs.length; i++) {
+
+				var option = document.createElement("option");
+
+				option.value = oneZeroAPIs[i].name;
+				option.text = oneZeroAPIs[i].name;
+				selectList.appendChild(option);
+			}
+
+			// Set the initial index
+			selectList.selectedIndex = g_selectedIndex;
+
+			// Add the "API Version" span / label
+			var span = document.createElement("span");
+			span.textContent = "API Version";
+			span.style = "padding-right: 10px;"
+
+			// Add the div and add both the label and selector inline
+			var div = document.createElement("div");
+			div.style = "display: inline-block; padding-top: 15px; padding-bottom: 10px; padding-left: 15px;";
+			div.appendChild(span);
+			div.appendChild(selectList);
+
+			// Insert after the oneZero logo
+			x.parentNode.insertBefore(div, x);
+
+			// Using the Select library to make our select box look nicer
+			Select.init({selector: '#apiSelector', className: 'select-theme-chosen'})
+		}
+
+		function redocInit() {
+			Redoc.init(oneZeroAPIs[g_selectedIndex].url, redocOptions, document.querySelector('redoc'), buildApiList);
+		}
+
+    </script>
+  </body>
+</html>

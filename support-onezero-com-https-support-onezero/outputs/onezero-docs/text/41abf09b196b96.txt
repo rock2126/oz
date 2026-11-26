@@ -1,0 +1,30 @@
+# Maker Trades View
+Source: https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/MakerTradesView/MakerTradesView_Overview.htm
+
+Maker Trades View
+
+The Maker Trades view allows consistent and efficient external access to trade and order-related data for individual fills that make up a trade.
+
+Note: Version 8.2.0 of the Hub supports intermediate fill reporting.
+
+Each individual fill that makes up a trade is recorded to the database. The maker trades view is used to report these individual fills as they are received instead of the entire trade on trade completion.
+
+On the Hub’s settings page is a section for the “Orders View Settings”. Customers can use the version setting to change the orders view version at a time that is convenient. oneZero will make reasonable efforts to support older versions of the view for as long as is feasible.
+
+Intended for Makers w/ Intermediate Fill Support
+
+In version 8.2.0 of the Hub, intermediate fill support was added for select maker adapters. Each intermediate fill along with the final fill in the final trade response will get reported using this view. If a maker does not support intermediate fills or it has not been enabled in the maker adapter configuration, then only the fill information for the final trade response will get reported.
+
+Fills Should Contain at most One Provider
+
+With intermediate fill support, we expect that individual fills will have at most one provider. If multiple providers are specified, then the information for those providers will be aggregated where possible.
+
+Row Contents Do Not Change
+
+Unlike the other views, the data of any given column within a row will not be updated once it is inserted. This can cause discrepancies between the views for the same trade, e.g. when a cancel-replace changes the request type and/or the trade request ID.
+
+Related Topics:
+
+Maker Trades View Example
+
+Maker Trades View Schema

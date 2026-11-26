@@ -1,0 +1,74 @@
+# Setting Up Warehouse Liquidity Depletion
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/Warehouse%20Liquidity%20Depletion/WarehouseLiquidityDepletion_Settings.htm
+
+Setting Up Warehouse Liquidity Depletion
+
+Configuring Warehouse Liquidity Depletion
+
+To configure Warehouse Liquidity Depletion settings in the Settings Rules on the Hub:
+
+Click Settings >> Symbol Settings and scroll to Settings Rules.
+
+Locate the rule in the table scheduled for Warehouse Volume Depletion and configure as follows:SettingDo this...Enable Warehouse Liquidity DepletionSelect to deplete the quote volume on this Taker Stream’s quote book as a result of Warehouse executions.Warehouse Liquidity Replenishment IntervalIndicate in milliseconds how often the available warehouse volume should be resynced to match the available hedge volume.Guidelines: The default is 1 second; the minimum allowed is 100 milliseconds.
+
+SettingDo this...
+
+Setting
+
+Do this...
+
+Enable Warehouse Liquidity DepletionSelect to deplete the quote volume on this Taker Stream’s quote book as a result of Warehouse executions.
+
+Enable Warehouse Liquidity Depletion
+
+Select to deplete the quote volume on this Taker Stream’s quote book as a result of Warehouse executions.
+
+Warehouse Liquidity Replenishment IntervalIndicate in milliseconds how often the available warehouse volume should be resynced to match the available hedge volume.Guidelines: The default is 1 second; the minimum allowed is 100 milliseconds.
+
+Warehouse Liquidity Replenishment Interval
+
+Indicate in milliseconds how often the available warehouse volume should be resynced to match the available hedge volume.
+
+Guidelines: The default is 1 second; the minimum allowed is 100 milliseconds.
+
+Click Save and Apply Dynamic Settings.
+
+Result: The Warehouse Liquidity Depletion Settings for the symbol or symbols and corresponding Taker Stream are configured and saved.
+
+How does the Warehouse Liquidity Replenishment Interval work?
+
+The liquidity depleted, due to Warehouse executions, refreshes when either:
+
+There is a quote update from the Maker that would normally update the synchronous hedge tradable volume.
+
+The configured Warehouse Refresh Interval timer hits.
+
+Result: This causes the warehouse tradable quote liquidity to resynchronize to the hedge tradable quote liquidity.
+
+Implementing Warehouse Liquidity Depletion
+
+To implement Warehouse Liquidity Depletion, the Order Routing Profile in the Warehouse settings must be configured to be 100% Warehoused. Apply the Order Routing Profile (from the Order Routing Mappings) for the corresponding Taker.
+
+To configure Warehouse settings:
+
+Click Settings >> Warehouse and scroll to Order Routing Profiles.
+
+Add or modify a profile with the following configuration:Order Routing Mode--> WarehousePercent for Hedge--> 0
+
+Order Routing Mode--> Warehouse
+
+Percent for Hedge--> 0
+
+Scroll to Order Routing Mappings and add or modify to have the following configuration:Core Symbol --> * (wildcard), regular expression, or symbol value.Symbol Group Path --> * (wildcard), regular expression, or symbol group.Order Routing Profile Name --> Profile with 100% Warehoused.
+
+Core Symbol --> * (wildcard), regular expression, or symbol value.
+
+Symbol Group Path --> * (wildcard), regular expression, or symbol group.
+
+Order Routing Profile Name --> Profile with 100% Warehoused.
+
+Click Save and Apply Dynamic Settings.
+
+Result: The Warehouse settings for implementing Warehouse Liquidity Depletion are configured and saved.
+
+Tip: A Maker Quotes tab for Taker Quotes on the Status page lets you compare the liquidity in the Warehouse (Quotes tab) with available Maker liquidity.

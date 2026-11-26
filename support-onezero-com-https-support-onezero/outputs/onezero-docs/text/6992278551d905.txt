@@ -1,0 +1,104 @@
+# MarginPlus Daily Cumulative Trading Limit
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusTickets/MarginPlusDailyCumulativeTradingLimit.htm
+
+MarginPlus Daily Cumulative Trading Limit
+
+To assist with risk management, the Daily Cumulative Trading Limit (DCTL) sets the maximum volume from new Open tickets that an account can accumulate in a single day. The Daily Cumulative Amount Used column in the Accounts tile counts the absolute value of the tickets opened in the account in the account currency, regardless of the instrument being traded. It resets to 0 at the Daily Cumulative Trading Limit Reset Time.
+
+If an account with an account currency of USD opens a buy ticket with a notional value of 1,000,000 USD and a sell ticket with a notional value of 1,000,000 USD, those tickets count for 2,000,000 USD against the DCTL. The Daily Cumulative Amount Used column shows 2,000,000. New Open ticket attempts that would take the Daily Cumulative Amount Used above the DTCL are rejected.
+
+Example: Daily Cumulative Trading Limit
+
+You want to manage your risk and set a limit of 10,000,000 on the absolute value that accounts in a certain account group can trade each day in the form of new Open tickets. The limit of 10,000,000 is in the account currency, in this case USD.
+
+Configuration: In the MarginPlus Account Groups settings, you find the account group that you want to limit and do the following:
+
+You configure a Daily Cumulative Trading Limit of 10,000,000. This setting limits the accounts in the account group to a total of 10,000,000 USD in new Open tickets since the last DCTL reset time.
+
+You configure a Daily Cumulative Trading Limit of 10,000,000.
+
+This setting limits the accounts in the account group to a total of 10,000,000 USD in new Open tickets since the last DCTL reset time.
+
+This setting limits the accounts in the account group to a total of 10,000,000 USD in new Open tickets since the last DCTL reset time.
+
+You configure a Daily Cumulative Trading Limit Percentage of 75%. This setting sends an email alert when an account in the account group reaches 75% of the DCTL in any given day, which in this case is 7,500,000 USD in new Open tickets.
+
+You configure a Daily Cumulative Trading Limit Percentage of 75%.
+
+This setting sends an email alert when an account in the account group reaches 75% of the DCTL in any given day, which in this case is 7,500,000 USD in new Open tickets.
+
+This setting sends an email alert when an account in the account group reaches 75% of the DCTL in any given day, which in this case is 7,500,000 USD in new Open tickets.
+
+In the MarginPlus settings, you leave the default Daily Cumulative Trading Limit Reset Time as 17:00 New York time.
+
+Reaching the Limit: Account 123 is in the account group with the above DCTL set.
+
+At 14:00 New York time, Account 123 has opened 7,500,000 USD in new Open tickets since the last reset time, which was yesterday at 17:00 New York time. An alert email is sent that the account has hit 75% of the DCTL.
+
+At 14:00 New York time, Account 123 has opened 7,500,000 USD in new Open tickets since the last reset time, which was yesterday at 17:00 New York time. An alert email is sent that the account has hit 75% of the DCTL.
+
+At 15:00 New York time, Account 123 has opened 9,500,000 USD in new Open tickets since the last reset time, which was yesterday at 17:00 New York time. The Daily Cumulative Amount Used is 9,500,000. The account can only open new tickets up to a value of 500,000 USD.
+
+At 15:00 New York time, Account 123 has opened 9,500,000 USD in new Open tickets since the last reset time, which was yesterday at 17:00 New York time. The Daily Cumulative Amount Used is 9,500,000. The account can only open new tickets up to a value of 500,000 USD.
+
+At 16:00 New York time, Account 123 attempts to open a new ticket worth 600,000 USD. Because this new Open ticket would take the Daily Cumulative Amount Used above the DCTL, the new ticket attempt is rejected and receives an annotation flag specifying that it was rejected due to the DCTL being breached.
+
+At 16:00 New York time, Account 123 attempts to open a new ticket worth 600,000 USD. Because this new Open ticket would take the Daily Cumulative Amount Used above the DCTL, the new ticket attempt is rejected and receives an annotation flag specifying that it was rejected due to the DCTL being breached.
+
+Reset Time: At 17:00 New York time, the Daily Cumulative Trading Limit Reset Time is reached. The account can open another 10,000,000 USD worth of Open tickets, regardless of the current volume of Open tickets.
+
+Setting Up a Daily Cumulative Trading Limit
+
+1. Go to the MarginPlus Account Groups settings.
+
+2. In a specific account group, configure a Daily Cumulative Trading Limit and a Daily Cumulative Trading Limit Percentage.
+
+3. The default DCTL reset time is 17:00 New York time. If you want to modify it, go to the MarginPlus settings and configure the Daily Cumulative Trading Limit Reset Time.
+
+Result: Each account in the account group has a Daily Cumulative Trading Limit set.
+
+Notes:
+
+The absolute value in the account currency of the requested volume of an Activating Open ticket is calculated and added to the existing Daily Cumulative Amount Used. If this value does not cause the Daily Cumulative Amount Used to breach the DCTL, the attempt to open the ticket passes. If it is filled and moved to an Open status, the Daily Cumulative Amount Used is updated with the filled volume of the ticket. Once the ticket is filled, the volume in the account currency associated with it for the Daily Cumulative Amount Used stays the same, even if the value of the ticket changes.
+
+The absolute value in the account currency of the requested volume of an Activating Open ticket is calculated and added to the existing Daily Cumulative Amount Used. If this value does not cause the Daily Cumulative Amount Used to breach the DCTL, the attempt to open the ticket passes. If it is filled and moved to an Open status, the Daily Cumulative Amount Used is updated with the filled volume of the ticket. Once the ticket is filled, the volume in the account currency associated with it for the Daily Cumulative Amount Used stays the same, even if the value of the ticket changes.
+
+If you adjust the DCTL lower than the current Daily Cumulative Amount Used, existing tickets are not automatically closed. New Open tickets are rejected because they would cause the Daily Cumulative Amount Used to breach the DCTL.
+
+If you adjust the DCTL lower than the current Daily Cumulative Amount Used, existing tickets are not automatically closed. New Open tickets are rejected because they would cause the Daily Cumulative Amount Used to breach the DCTL.
+
+Tickets that are rejected because they fail the DCTL limit check are moved to a Rejected Open status with an annotation flag noting that the rejection was caused by the DCTL limit check failing.
+
+Tickets that are rejected because they fail the DCTL limit check are moved to a Rejected Open status with an annotation flag noting that the rejection was caused by the DCTL limit check failing.
+
+Account Groups:
+
+If you move an account from one group to another, the new group's DCTL applies to the account.
+
+If you move an account from one group to another, the new group's DCTL applies to the account.
+
+If the account is already over the DCTL of the new group, existing tickets are not automatically closed. New attempted Open tickets are rejected because the account's Daily Cumulative Amount Used is above the DCTL of the new group.
+
+If the account is already over the DCTL of the new group, existing tickets are not automatically closed. New attempted Open tickets are rejected because the account's Daily Cumulative Amount Used is above the DCTL of the new group.
+
+If you remove the DCTL from a group, the volume limit is infinite.
+
+If you remove the DCTL from a group, the volume limit is infinite.
+
+Tickets that do not contribute to the Daily Cumulative Amount Used:
+
+Splits
+
+Splits
+
+Close tickets
+
+Close tickets
+
+Pending Open tickets
+
+Pending Open tickets
+
+Tickets opened as a result of a partial fill
+
+Tickets opened as a result of a partial fill

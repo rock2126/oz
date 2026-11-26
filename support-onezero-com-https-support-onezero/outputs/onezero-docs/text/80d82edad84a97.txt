@@ -1,0 +1,248 @@
+# Groups, Buckets, and Cross-Rate Mappings
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/SystematicHedge/Settings/Groups_Buckets_CrossRateMappings.htm
+
+Groups, Buckets, and Cross-Rate Mappings
+
+Start by configuring your groups and buckets, along with any cross-rate symbol mappings that you want to add, on the Systematic Hedge Settings page.
+
+To configure groups, buckets, and cross-rate mappings:
+
+Open the Hub web-based application.
+
+Click Settings >> Systematic Hedge Settings.
+
+Click Add Row and configure settings as follows:SettingDescriptionGroupsIDAutomatically generated unique identifier for the group.This value cannot be edited.NameType a unique name for the group.Guideline: Alphanumeric characters and spaces are supported.P&L DenominationIndicate the currency in which to determine P&L calculations.Note: Unrealized P&L is calculated using the risk management TOB price.Daily Profit LimitType a numeric limit for the daily profit for the group.Set to 0 for no set limit, in which case daily profits can continue to accumulate unless or until one of the other limits is met.Explanation: When the net Realized + Unrealized P&L for all of the buckets in the group reaches this limit, hedge trading is triggered automatically on all of the buckets in the group. The buckets are also locked and prevented from accepting additional trade volume.Daily Loss LimitType a numeric limit for the daily loss for the group.Set to 0 for no set limit, in which case daily losses can continue to accumulate unless or until one of the other limits is met.Explanation: When the net Realized + Unrealized P&L for all of the buckets in the group drops below this limit, hedge trading is triggered automatically on all of the buckets in the group. The buckets are also locked and prevented from accepting additional trade volume.Default Tip After TimeIndicate the time after which the corresponding group of buckets are tipped if no other conditions have been met first. Indicate the time upon which the corresponding group of buckets are tipped if no other conditions have been met first. Buckets: Expand and click Add RowIDAutomatically generated unique identifier for the bucket.This value cannot be edited.Core SymbolSelect the symbol for the bucket.Guidelines: A bucket can contain only one symbol.Once a bucket has been created, its symbol can never bechanged.Lock RoutingSelect an option to route trades when a bucket is locked and no longer accepting trade volume: Hedge Trade: Trades bypass the locked bucket and are hedged.Send to Warehouse: Trades bypass the bucket and are warehoused (i.e. the trades are still warehoused but their quantity is not added to the bucket).Auto Tip ModeSelect from one of three modes to enable or disable Systematic Hedge buckets.Disabled: All automatic tipping is disabled on this bucket.Hedge Buckets: Qualified trades are routed to buckets first; then, bucket size and/or P&L targets are used to initiate an auto-tip.Hedge Buckets and Trades: If a trade routed to a bucket would cause the bucket to be greater than or equal to the bucket size limit, then the trade is hedged instead and is not placed in the bucket. P&L targets are still used to initiate a bucket auto tip when appropriate.Bucket SizeType the numeric target position for the bucket.Set to 0 for no target position, in which case the volume in the bucket can continue to accumulate unless or until one of the other limits is met.Explanation: When the trade volume reaches the limit for this bucket, hedge trading is triggered automatically.Take Profit LimitType a numeric limit for the cumulative profit for the bucket.Set to 0 for no set limit, in which case daily profits can continue to accumulate unless or until one of the other limits is met.Explanation: When the Unrealized P&L (only) reaches the limit for this bucket, a hedge trade is triggered automatically.Stop Loss LimitType a numeric limit for the stop loss for the bucket.Set to 0 for no set limit, in which case daily losses can continue to accumulate unless or until one of the other limits is met.Explanation: When the Unrealized P&L drops to this limit for this bucket, a hedge trade is triggered automatically.Daily Profit LimitType a numeric limit for the daily profit limit for the bucket.Set to 0 for no set limit, in which case daily profits can continue to accumulate unless or until one of the other conditions is met.Explanation: When the Realized + Unrealized P&L for the bucket reaches this limit, a hedge trade is triggered automatically.Daily Loss LimitType a numeric limit for the daily loss limit for the bucket.Set to 0 for no set limit, in which case daily losses can continue to accumulate unless or until one of the other conditions is met.Explanation: When the Realized + Unrealized P&L for the bucket reaches this limit, a hedge trade is triggered automatically.Hedge Profile NameSelect a hedge profile from the dropdown.Click here for instructions on configuring a Hedge Profile.Alert PercentageType in the percentage for the bucket size; which, when reached, triggers a risk alert message.Set to 0 to disable alert messages for this bucket.Lock Session Profile NameSelect the Session Profile to apply to the bucket.Guideline: Only Session Profiles that have already been set up for trade sessions in the Symbol Settings are available for selection.Explanation: This is an on/off switch for determining trade sessions by time on the indicated symbol. During the closed or “off” session, no additional trade volume is allowed into the bucket, but the bucket can still be tipped if any of the other limits are reached, e.g. Take Profit Limit.Auto Tip Session Profile NameSelect the Session Profile to apply to the bucket.Guideline: Only Session Profiles that have already been set up for trade sessions in the Symbol Settings are available for selection.Explanation: This is an on/off switch for determining trade sessions by time on the indicated symbol. During the closed or “off” session, trade volume is allowed into the bucket, but the bucket cannot be tipped even if any of the limits are reachedTip After TimeIndicate the time after which the bucket is tipped if no other conditions have been met first.Note: If set to a non-zero duration, this field is no overwritten by the Default Tip After Time group level setting.Loss Checks Use Opposite SideSelect to use the opposite side of the trade to calculate loss limits.Notes:The calculation is displayed on the Systematic Hedge Buckets tile on your dashboard.An asterisk displays on the tile to indicate this option is enabled.Cross-Rate Symbol Mappings: Expand and click Add RowCore SymbolSelect a symbol from the dropdown.Cross-Rate BucketsCorresponding cross-rate buckets (symbols) automatically display; otherwise, an error will occur.Guideline: The corresponding cross-rate symbols must already be set up in the Buckets settings.
+
+SettingDescription
+
+Setting
+
+Description
+
+Groups
+
+Groups
+
+IDAutomatically generated unique identifier for the group.This value cannot be edited.
+
+ID
+
+Automatically generated unique identifier for the group.
+
+This value cannot be edited.
+
+NameType a unique name for the group.Guideline: Alphanumeric characters and spaces are supported.
+
+Name
+
+Type a unique name for the group.
+
+Guideline: Alphanumeric characters and spaces are supported.
+
+P&L DenominationIndicate the currency in which to determine P&L calculations.Note: Unrealized P&L is calculated using the risk management TOB price.
+
+P&L Denomination
+
+Indicate the currency in which to determine P&L calculations.
+
+Note: Unrealized P&L is calculated using the risk management TOB price.
+
+Daily Profit LimitType a numeric limit for the daily profit for the group.Set to 0 for no set limit, in which case daily profits can continue to accumulate unless or until one of the other limits is met.Explanation: When the net Realized + Unrealized P&L for all of the buckets in the group reaches this limit, hedge trading is triggered automatically on all of the buckets in the group. The buckets are also locked and prevented from accepting additional trade volume.
+
+Daily Profit Limit
+
+Type a numeric limit for the daily profit for the group.
+
+Set to 0 for no set limit, in which case daily profits can continue to accumulate unless or until one of the other limits is met.
+
+Explanation: When the net Realized + Unrealized P&L for all of the buckets in the group reaches this limit, hedge trading is triggered automatically on all of the buckets in the group. The buckets are also locked and prevented from accepting additional trade volume.
+
+Daily Loss LimitType a numeric limit for the daily loss for the group.Set to 0 for no set limit, in which case daily losses can continue to accumulate unless or until one of the other limits is met.Explanation: When the net Realized + Unrealized P&L for all of the buckets in the group drops below this limit, hedge trading is triggered automatically on all of the buckets in the group. The buckets are also locked and prevented from accepting additional trade volume.
+
+Daily Loss Limit
+
+Type a numeric limit for the daily loss for the group.
+
+Set to 0 for no set limit, in which case daily losses can continue to accumulate unless or until one of the other limits is met.
+
+Explanation: When the net Realized + Unrealized P&L for all of the buckets in the group drops below this limit, hedge trading is triggered automatically on all of the buckets in the group. The buckets are also locked and prevented from accepting additional trade volume.
+
+Default Tip After TimeIndicate the time after which the corresponding group of buckets are tipped if no other conditions have been met first. Indicate the time upon which the corresponding group of buckets are tipped if no other conditions have been met first.
+
+Default Tip After Time
+
+Indicate the time after which the corresponding group of buckets are tipped if no other conditions have been met first. Indicate the time upon which the corresponding group of buckets are tipped if no other conditions have been met first.
+
+Buckets: Expand and click Add Row
+
+IDAutomatically generated unique identifier for the bucket.This value cannot be edited.
+
+ID
+
+Automatically generated unique identifier for the bucket.
+
+This value cannot be edited.
+
+Core SymbolSelect the symbol for the bucket.Guidelines: A bucket can contain only one symbol.Once a bucket has been created, its symbol can never bechanged.
+
+Core Symbol
+
+Select the symbol for the bucket.
+
+Guidelines:
+
+A bucket can contain only one symbol.
+
+Once a bucket has been created, its symbol can never be
+
+changed.
+
+Lock RoutingSelect an option to route trades when a bucket is locked and no longer accepting trade volume: Hedge Trade: Trades bypass the locked bucket and are hedged.Send to Warehouse: Trades bypass the bucket and are warehoused (i.e. the trades are still warehoused but their quantity is not added to the bucket).
+
+Lock Routing
+
+Select an option to route trades when a bucket is locked and no longer accepting trade volume:
+
+Hedge Trade: Trades bypass the locked bucket and are hedged.
+
+Send to Warehouse: Trades bypass the bucket and are warehoused (i.e. the trades are still warehoused but their quantity is not added to the bucket).
+
+Auto Tip ModeSelect from one of three modes to enable or disable Systematic Hedge buckets.Disabled: All automatic tipping is disabled on this bucket.Hedge Buckets: Qualified trades are routed to buckets first; then, bucket size and/or P&L targets are used to initiate an auto-tip.Hedge Buckets and Trades: If a trade routed to a bucket would cause the bucket to be greater than or equal to the bucket size limit, then the trade is hedged instead and is not placed in the bucket. P&L targets are still used to initiate a bucket auto tip when appropriate.
+
+Auto Tip Mode
+
+Select from one of three modes to enable or disable Systematic Hedge buckets.
+
+Disabled: All automatic tipping is disabled on this bucket.
+
+Hedge Buckets: Qualified trades are routed to buckets first; then, bucket size and/or P&L targets are used to initiate an auto-tip.
+
+Hedge Buckets and Trades: If a trade routed to a bucket would cause the bucket to be greater than or equal to the bucket size limit, then the trade is hedged instead and is not placed in the bucket. P&L targets are still used to initiate a bucket auto tip when appropriate.
+
+Bucket SizeType the numeric target position for the bucket.Set to 0 for no target position, in which case the volume in the bucket can continue to accumulate unless or until one of the other limits is met.Explanation: When the trade volume reaches the limit for this bucket, hedge trading is triggered automatically.
+
+Bucket Size
+
+Type the numeric target position for the bucket.
+
+Set to 0 for no target position, in which case the volume in the bucket can continue to accumulate unless or until one of the other limits is met.
+
+Explanation: When the trade volume reaches the limit for this bucket, hedge trading is triggered automatically.
+
+Take Profit LimitType a numeric limit for the cumulative profit for the bucket.Set to 0 for no set limit, in which case daily profits can continue to accumulate unless or until one of the other limits is met.Explanation: When the Unrealized P&L (only) reaches the limit for this bucket, a hedge trade is triggered automatically.
+
+Take Profit Limit
+
+Type a numeric limit for the cumulative profit for the bucket.
+
+Set to 0 for no set limit, in which case daily profits can continue to accumulate unless or until one of the other limits is met.
+
+Explanation: When the Unrealized P&L (only) reaches the limit for this bucket, a hedge trade is triggered automatically.
+
+Stop Loss LimitType a numeric limit for the stop loss for the bucket.Set to 0 for no set limit, in which case daily losses can continue to accumulate unless or until one of the other limits is met.Explanation: When the Unrealized P&L drops to this limit for this bucket, a hedge trade is triggered automatically.
+
+Stop Loss Limit
+
+Type a numeric limit for the stop loss for the bucket.
+
+Set to 0 for no set limit, in which case daily losses can continue to accumulate unless or until one of the other limits is met.
+
+Explanation: When the Unrealized P&L drops to this limit for this bucket, a hedge trade is triggered automatically.
+
+Daily Profit LimitType a numeric limit for the daily profit limit for the bucket.Set to 0 for no set limit, in which case daily profits can continue to accumulate unless or until one of the other conditions is met.Explanation: When the Realized + Unrealized P&L for the bucket reaches this limit, a hedge trade is triggered automatically.
+
+Daily Profit Limit
+
+Type a numeric limit for the daily profit limit for the bucket.
+
+Set to 0 for no set limit, in which case daily profits can continue to accumulate unless or until one of the other conditions is met.
+
+Explanation: When the Realized + Unrealized P&L for the bucket reaches this limit, a hedge trade is triggered automatically.
+
+Daily Loss LimitType a numeric limit for the daily loss limit for the bucket.Set to 0 for no set limit, in which case daily losses can continue to accumulate unless or until one of the other conditions is met.Explanation: When the Realized + Unrealized P&L for the bucket reaches this limit, a hedge trade is triggered automatically.
+
+Daily Loss Limit
+
+Type a numeric limit for the daily loss limit for the bucket.
+
+Set to 0 for no set limit, in which case daily losses can continue to accumulate unless or until one of the other conditions is met.
+
+Explanation: When the Realized + Unrealized P&L for the bucket reaches this limit, a hedge trade is triggered automatically.
+
+Hedge Profile NameSelect a hedge profile from the dropdown.Click here for instructions on configuring a Hedge Profile.
+
+Hedge Profile Name
+
+Select a hedge profile from the dropdown.
+
+Click here for instructions on configuring a Hedge Profile.
+
+Alert PercentageType in the percentage for the bucket size; which, when reached, triggers a risk alert message.Set to 0 to disable alert messages for this bucket.
+
+Alert Percentage
+
+Type in the percentage for the bucket size; which, when reached, triggers a risk alert message.
+
+Set to 0 to disable alert messages for this bucket.
+
+Lock Session Profile NameSelect the Session Profile to apply to the bucket.Guideline: Only Session Profiles that have already been set up for trade sessions in the Symbol Settings are available for selection.Explanation: This is an on/off switch for determining trade sessions by time on the indicated symbol. During the closed or “off” session, no additional trade volume is allowed into the bucket, but the bucket can still be tipped if any of the other limits are reached, e.g. Take Profit Limit.
+
+Lock Session Profile Name
+
+Select the Session Profile to apply to the bucket.
+
+Guideline: Only Session Profiles that have already been set up for trade sessions in the Symbol Settings are available for selection.
+
+Explanation: This is an on/off switch for determining trade sessions by time on the indicated symbol. During the closed or “off” session, no additional trade volume is allowed into the bucket, but the bucket can still be tipped if any of the other limits are reached, e.g. Take Profit Limit.
+
+Auto Tip Session Profile NameSelect the Session Profile to apply to the bucket.Guideline: Only Session Profiles that have already been set up for trade sessions in the Symbol Settings are available for selection.Explanation: This is an on/off switch for determining trade sessions by time on the indicated symbol. During the closed or “off” session, trade volume is allowed into the bucket, but the bucket cannot be tipped even if any of the limits are reached
+
+Auto Tip Session Profile Name
+
+Select the Session Profile to apply to the bucket.
+
+Guideline: Only Session Profiles that have already been set up for trade sessions in the Symbol Settings are available for selection.
+
+Explanation: This is an on/off switch for determining trade sessions by time on the indicated symbol. During the closed or “off” session, trade volume is allowed into the bucket, but the bucket cannot be tipped even if any of the limits are reached
+
+Tip After TimeIndicate the time after which the bucket is tipped if no other conditions have been met first.Note: If set to a non-zero duration, this field is no overwritten by the Default Tip After Time group level setting.
+
+Tip After Time
+
+Indicate the time after which the bucket is tipped if no other conditions have been met first.
+
+Note: If set to a non-zero duration, this field is no overwritten by the Default Tip After Time group level setting.
+
+Loss Checks Use Opposite SideSelect to use the opposite side of the trade to calculate loss limits.Notes:The calculation is displayed on the Systematic Hedge Buckets tile on your dashboard.An asterisk displays on the tile to indicate this option is enabled.
+
+Loss Checks Use Opposite Side
+
+Select to use the opposite side of the trade to calculate loss limits.
+
+Notes:
+
+The calculation is displayed on the Systematic Hedge Buckets tile on your dashboard.
+
+An asterisk displays on the tile to indicate this option is enabled.
+
+Cross-Rate Symbol Mappings: Expand and click Add Row
+
+Cross-Rate Symbol Mappings: Expand and click Add Row
+
+Core SymbolSelect a symbol from the dropdown.
+
+Core Symbol
+
+Select a symbol from the dropdown.
+
+Cross-Rate BucketsCorresponding cross-rate buckets (symbols) automatically display; otherwise, an error will occur.Guideline: The corresponding cross-rate symbols must already be set up in the Buckets settings.
+
+Cross-Rate Buckets
+
+Corresponding cross-rate buckets (symbols) automatically display; otherwise, an error will occur.
+
+Guideline: The corresponding cross-rate symbols must already be set up in the Buckets settings.
+
+Click Save and Apply Dynamic Settings.
+
+Result: The Systematic Hedge settings for groups, buckets, and cross-rate symbol mappings are saved.

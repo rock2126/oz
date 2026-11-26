@@ -1,0 +1,212 @@
+ 
+ 
+     
+ 
+ 
+Data Source 
+Maker Trades File 
+Specification 
+ 
+Confidential and Proprietary 
+All information contained in this document is proprietary information of oneZero Financial Systems LLC 
+and should only be distributed, shared, or otherwise made available to customers and partners of 
+oneZero Financial Systems under an existing NDA agreement. 
+ 
+
+
+ 
+2 | P a g e  
+Copyright © 2025 - oneZero Financial Systems, LLC  
+Confidential and Proprietary 
+       Revision History 
+ 
+ 
+Added In 
+Hub Version 
+Maker Trades File 
+Version 
+Change Description 
+10.11.0 v1 Initial fields. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+3 | P a g e  
+Copyright © 2025 - oneZero Financial Systems, LLC  
+Confidential and Proprietary 
+ 
+Data Source Maker Trades File Specification 
+ 
+Description 
+The Maker Trades File provides consistent and efficient access to data related to maker trades. 
+ 
+Data Types:  
+• Number (X,Y): Allows X number of digits total, including up to Y after the decimal point. 
+• Integer: A positive integer. 
+• Timestamp without time zone: Allows a timestamp but does not include the time zone, uses UTC.  
+• Text: Allows a mix of letters and numbers.  
+• Date: Allows a date.  
+• Boolean: Allows yes or no.  
+ 
+Column Name Version 
+Added 
+Type Description 
+trade_id v1 Integer The primary key for int-fills in 
+the MakerExecution table in the 
+Hub. 
+execution_id v1 Integer The ID of the owning Broker-to-
+Maker order for which this fill 
+was received. 
+order_id v1 Integer The ID of the Taker-to-Broker 
+order for which the owning 
+Broker-to-Maker order was 
+created. 
+maker_trade_id v1 Text A trade-ID assigned by the 
+maker to this fill. 
+Note: This has no correlation 
+with the 
+MAKER_TRADES.trade_id or 
+TRADES.trade_id. 
+maker_fill_trade_time v1 Timestamp The UTC time at which the Hub 
+received this fill from the maker. 
+maker_stream_name v1 Text The MakerID of the maker 
+which sent this execution to the 
+Hub. 
+trade_date v1 Date The trade date (computed by 
+the Hub) for this execution. 
+provider v1 Text The ID of the LP that filled this 
+execution (if provided by the 
+maker). 
+
+ 
+4 | P a g e  
+Copyright © 2025 - oneZero Financial Systems, LLC  
+Confidential and Proprietary 
+provider_trade_id v1 Text The trade-id provided by the LP 
+to the maker (if provided by the 
+maker). 
+provider_executed_price v1 Number (24,8) The LP executed price (if 
+provided by the maker). 
+last_spot_price v1 Number (24,8) The last spot price at which the 
+maker filled an execution for 
+this instrument (if provided by 
+the maker). 
+spot_price v1 Number (24,8) The VWAP spot price for the 
+owning Broker-to-Maker order 
+including this execution (if 
+provided by the maker). 
+side v1 Integer The side of the far-leg in the 
+owning Broker-to-Maker order. 
+price v1 Number (24,8) The VWAP executed price for 
+the far-leg for the linked Broker-
+to-Maker order. 
+volume v1 Number (24,8) The total volume filled for the 
+far-leg for the owning Broker-to-
+Maker order (including this fill) 
+at the time when this fill was 
+received at the Hub. 
+last_price v1 Number (24,8) The all-in (spot + fwd price 
+delta) price of the far-leg at 
+which the maker filled this 
+execution. 
+last_forward_price_delta v1 Number (24,8) The last forward price delta of 
+the far-leg for this fill (if 
+provided by the maker). 
+last_volume v1 Number (24,8) The last volume filled by the 
+maker (i.e. just in this fill) for the 
+far-leg. 
+taker_price v1 Number (24,8) The VWAP taker executed 
+price for the far-leg for the 
+owning Broker-to-Maker order 
+(including this fill) at the time 
+when this fill was received at 
+the Hub. 
+taker_last_price v1 Number (24,8) The last price for the far-leg that 
+will be reported to the taker (as 
+per the matching price reporting 
+type rule configured on the 
+Hub). 
+
+ 
+5 | P a g e  
+Copyright © 2025 - oneZero Financial Systems, LLC  
+Confidential and Proprietary 
+ 
+ 
+value_date_rolltime_utc v1 Timestamp The time in UTC at which this 
+position for the far-leg will be 
+rolled/settled. 
+fixing_date_rolltime_utc v1 Timestamp The time in UTC at which the 
+prevailing spot rate will be used 
+to \"fix\" the forward rate for the 
+far-leg. 
+forward_price_delta v1 Number (24,8) The VWAP forward price delta 
+for the far-leg for the owning 
+Broker-to-Maker order 
+(including this fill) at the time 
+when this fill was received at 
+the Hub. 
+taker_forward_price_delta v1 Number (24,8) The last forward price delta (if 
+provided by the maker) for the 
+far-leg that will be reported to 
+the taker. 
+last_ccy2_amount v1 Number (24,8) The last CCY2 denominated 
+amount filled for this execution 
+for the far-leg. 
+last_ccy1_amount v1 Number (24,8) The last CCY1 denominated 
+amount filled for this execution 
+for the far-leg. 
+last_counter_amount v1 Number (24,8) The counter currency amount 
+filled for this execution for the 
+far-leg. 
+taker_last_ccy2_amount v1 Number (24,8) The CCY2 denominated 
+amount for this fill (based on 
+the taker_last_price) for the far-
+leg. 
+taker_last_ccy1_amount v1 Number (24,8) The CCY1 denominated 
+amount for this fill (based on 
+the taker_last_price) for the far-
+leg. 
+taker_last_counter_amount v1 Number (24,8) The counter currency amount 
+filled for this execution (based 
+on the taker_last_ccy2_amount 
+and taker_last_ccy1_amount) 
+for the far-leg. 
+is_trade_aggressor v1 Boolean Only available on some trades. 
+When this is true it means this 
+trade was the aggressor (took 
+liquidity). When this trade is 
+false this trade was not the 
+aggressor (provided liquidity). 

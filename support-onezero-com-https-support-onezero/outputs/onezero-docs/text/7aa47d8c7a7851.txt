@@ -1,0 +1,204 @@
+# Credit Entity Credit Limits
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/CreditLimits/Credit_Limits_CreditEntityCreditLimits.htm
+
+Credit Entity Credit Limits
+
+The Credit Entity Credit Limits section allows you to configure credit limits by Credit Entity.
+
+Note: Credit Entities and Credit Entity Credit Limits are licensed features, contact support at support@onezero.com to learn more.
+
+Setting Description
+
+Credit Entity The Credit Entity that manages credit limits. When you select a credit entity from the dropdown, click the arrow.
+
+Credit Entity
+
+The Credit Entity that manages credit limits. When you select a credit entity from the dropdown, click the arrow.
+
+Setting Description
+
+Credit Entity The Credit Entity that manages credit limits.
+
+Credit Entity
+
+The Credit Entity that manages credit limits.
+
+Credit Limit Name The name of the Credit Group.
+
+Credit Limit Name
+
+The name of the Credit Group.
+
+Core Symbol The core symbol to which the credit group applies. Examples: * Regular expression (ex. regex[.../...]) Specific symbol from the Core Symbols section of the Symbol Settings page (ex. EUR/USD)
+
+Core Symbol
+
+The core symbol to which the credit group applies.
+
+Examples:
+
+*
+
+Regular expression (ex. regex[.../...])
+
+Specific symbol from the Core Symbols section of the Symbol Settings page (ex. EUR/USD)
+
+Symbol Group Path The Symbol Group Path to which the Credit Group applies. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path to which the Credit Group applies.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Enable NOP Limit If enabled, observe NOP limit specified in the NOP Limit setting. If disabled, NOP Limit is not used.
+
+Enable NOP Limit
+
+If enabled, observe NOP limit specified in the NOP Limit setting.
+
+If disabled, NOP Limit is not used.
+
+NOP Limit The NOP limit for the specified Credit Group.
+
+NOP Limit
+
+The NOP limit for the specified Credit Group.
+
+NOP Alert % Percentage of the NOP limit at which the Hub sends an alert. Guideline: Range must be greater than 0%.
+
+NOP Alert %
+
+Percentage of the NOP limit at which the Hub sends an alert.
+
+Guideline: Range must be greater than 0%.
+
+Enable DSL Limit If enabled, observe DSL limits specified in the DSL Limit setting. If disabled, DSL limit is not used.
+
+Enable DSL Limit
+
+If enabled, observe DSL limits specified in the DSL Limit setting.
+
+If disabled, DSL limit is not used.
+
+DSL Limit The DSL limit of the Credit Group.
+
+DSL Limit
+
+The DSL limit of the Credit Group.
+
+DSL Alert % Percentage of the DSL limit at which the Hub sends an alert. Guideline: Range must be greater than 0%.
+
+DSL Alert %
+
+Percentage of the DSL limit at which the Hub sends an alert.
+
+Guideline: Range must be greater than 0%.
+
+Notification List Any email addresses that should be notified if the limits on this credit limit are reached.
+
+Maker Entity Maker Entities included in the Credit Group. Click the field to select a Maker Entity to add to a Credit Group. The available Maker Entities are pulled from the Credit Entity Entity Relationship Mappings.
+
+Maker Entities included in the Credit Group. Click the field to select a Maker Entity to add to a Credit Group. The available Maker Entities are pulled from the Credit Entity Entity Relationship Mappings.
+
+Broker Entity Broker Entities included in the Credit Group. Click the field to select a Broker Entity to add to a Credit Group. The available Broker Entities are pulled from the Credit Entity Entity Relationship Mappings.
+
+Broker Entities included in the Credit Group. Click the field to select a Broker Entity to add to a Credit Group. The available Broker Entities are pulled from the Credit Entity Entity Relationship Mappings.
+
+Global Credit Limits Settings
+
+These settings apply to both Broker Credit Limits and Credit Entity Credit Limits
+
+Do not allow credit limits to prevent filling warehouse volume in Percentage Controlled Warehousing trades. In Percentage Controlled Warehousing trades, allows the warehoused portion of a filled hedge execution to proceed, even if filling the warehouse portion might cause Credit Limits to be violated. Notes: This allows the ratio of hedge to warehouse volume to be preserved even if exposure levels rise in between the time when hedge orders are sent to a Maker and when they arrive back filled. Ignored unless Order Routing Mode is set to Percentage Controlled Warehousing in the order’s corresponding Order Routing Profile.
+
+Do not allow credit limits to prevent filling warehouse volume in Percentage Controlled Warehousing trades.
+
+In Percentage Controlled Warehousing trades, allows the warehoused portion of a filled hedge execution to proceed, even if filling the warehouse portion might cause Credit Limits to be violated.
+
+Notes:
+
+This allows the ratio of hedge to warehouse volume to be preserved even if exposure levels rise in between the time when hedge orders are sent to a Maker and when they arrive back filled.
+
+Ignored unless Order Routing Mode is set to Percentage Controlled Warehousing in the order’s corresponding Order Routing Profile.
+
+Missing broker to maker credit behavior Determines whether the Hub accepts or rejects a broker-to-maker hedge order when the order is credit checked and no applicable broker credit limit, Credit Entity credit limit, or external credit check route is found. Options: Accept: The hedge order passes this credit check. Reject: The Hub rejects the hedge order. Notes: The default is Accept. This is a global setting. It is not configured separately within individual broker or Credit Entity limits.
+
+Determines whether the Hub accepts or rejects a broker-to-maker hedge order when the order is credit checked and no applicable broker credit limit, Credit Entity credit limit, or external credit check route is found.
+
+Options:
+
+Accept: The hedge order passes this credit check.
+
+Reject: The Hub rejects the hedge order.
+
+Notes:
+
+The default is Accept.
+
+The default is Accept.
+
+This is a global setting. It is not configured separately within individual broker or Credit Entity limits.
+
+This is a global setting. It is not configured separately within individual broker or Credit Entity limits.
+
+Missing taker to broker credit behavior Determines how the Hub handles a taker-to-broker order when a credit check finds no applicable broker credit limit, Credit Entity credit limit, or external credit check route. Options: Accept: RFQ and ESP orders pass this credit check. RFQ-Dealer Intervention : ESP-Accept: An RFQ is marked for Dealer Intervention. An ESP order passes this credit check. RFQ-Dealer Intervention : ESP-Reject: An RFQ is marked for Dealer Intervention. The Hub rejects an ESP order. Reject: The Hub rejects RFQ and ESP orders. Notes: The default is Accept. This is a global setting. It is not configured separately within individual broker or Credit Entity limits.
+
+Determines how the Hub handles a taker-to-broker order when a credit check finds no applicable broker credit limit, Credit Entity credit limit, or external credit check route.
+
+Options:
+
+Accept: RFQ and ESP orders pass this credit check.
+
+Accept: RFQ and ESP orders pass this credit check.
+
+RFQ-Dealer Intervention : ESP-Accept: An RFQ is marked for Dealer Intervention. An ESP order passes this credit check.
+
+RFQ-Dealer Intervention : ESP-Accept: An RFQ is marked for Dealer Intervention. An ESP order passes this credit check.
+
+RFQ-Dealer Intervention : ESP-Reject: An RFQ is marked for Dealer Intervention. The Hub rejects an ESP order.
+
+RFQ-Dealer Intervention : ESP-Reject: An RFQ is marked for Dealer Intervention. The Hub rejects an ESP order.
+
+Reject: The Hub rejects RFQ and ESP orders.
+
+Reject: The Hub rejects RFQ and ESP orders.
+
+Notes:
+
+The default is Accept.
+
+The default is Accept.
+
+This is a global setting. It is not configured separately within individual broker or Credit Entity limits.
+
+This is a global setting. It is not configured separately within individual broker or Credit Entity limits.
+
+Interval Between Checks for Credit Limit Violations Caused By Market Movements Determines how frequently all credit limits should be checked to ensure they have not been violated due to market price fluctuations. Note: This does not affect pre-trade credit limit checks. Those will continue to occur immediately prior to approving Taker orders and sending executions to Makers.
+
+Interval Between Checks for Credit Limit Violations Caused By Market Movements
+
+Determines how frequently all credit limits should be checked to ensure they have not been violated due to market price fluctuations. Note: This does not affect pre-trade credit limit checks. Those will continue to occur immediately prior to approving Taker orders and sending executions to Makers.
+
+External Risk Check Timeout If the Hub doesn't receive a response from an external risk check in this amount of time, the check fails.
+
+External Risk Check Timeout
+
+If the Hub doesn't receive a response from an external risk check in this amount of time, the check fails.
+
+Pre-Deal Risk Check Timeout If the pre-deal check on a Fill-or-Kill or Immediate-or-Cancel order isn't followed by a fill or cancel in this amount of time, the Hub generates an alert and send it to the addresses listed in the Notification List.
+
+Pre-Deal Risk Check Timeout
+
+If the pre-deal check on a Fill-or-Kill or Immediate-or-Cancel order isn't followed by a fill or cancel in this amount of time, the Hub generates an alert and send it to the addresses listed in the Notification List.
+
+Maker Suppression Duration On Risk Check Failure If a risk check fails, that Maker is prevented from executing on future trades for that symbol and Taker stream for this amount of time.
+
+Maker Suppression Duration On Risk Check Failure
+
+If a risk check fails, that Maker is prevented from executing on future trades for that symbol and Taker stream for this amount of time.

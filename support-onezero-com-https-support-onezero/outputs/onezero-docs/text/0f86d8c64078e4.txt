@@ -1,0 +1,288 @@
+# Positions File
+Source: https://documentation-external.onezero.com:4434/Reg_Reporting/Content/Output%20Files/Positions%20File.htm
+
+Positions File
+
+The positions file consolidates your trades into one position per symbol/instrument. It's important to remember the following points when configuring and reviewing positions files:
+
+If an MT4 or MT5 connection is included in the report group, those positions are included.
+
+If an MT4 or MT5 connection is included in the report group, those positions are included.
+
+If margin accounts are included in the report group, their positions are calculated from the MarginAccountSymbolState table.
+
+If margin accounts are included in the report group, their positions are calculated from the MarginAccountSymbolState table.
+
+For Taker-side positions to be included, the report group must have either a MetaTrader connection or included margin accounts. Otherwise, no Taker-side positions are calculated for the report group.
+
+For Taker-side positions to be included, the report group must have either a MetaTrader connection or included margin accounts. Otherwise, no Taker-side positions are calculated for the report group.
+
+If Maker-side reporting is included, the Hub: Finds all trades by included Taker margin accounts. Includes a list of taker names from a MetaTrader connection with "Hub Taker Names" set at the broker connection level in addition to included Taker margin accounts from step 1. Runs a Hub position report by Maker for those included Takers and Taker margin accounts. These positions include a prefix "Mx" in the positions file.
+
+If Maker-side reporting is included, the Hub:
+
+Finds all trades by included Taker margin accounts.
+
+Finds all trades by included Taker margin accounts.
+
+Includes a list of taker names from a MetaTrader connection with "Hub Taker Names" set at the broker connection level in addition to included Taker margin accounts from step 1.
+
+Includes a list of taker names from a MetaTrader connection with "Hub Taker Names" set at the broker connection level in addition to included Taker margin accounts from step 1.
+
+Runs a Hub position report by Maker for those included Takers and Taker margin accounts. These positions include a prefix "Mx" in the positions file.
+
+Runs a Hub position report by Maker for those included Takers and Taker margin accounts. These positions include a prefix "Mx" in the positions file.
+
+The following table outlines the CSV fields and mappings in your Positions files:
+
+Column Column Name Description Data Source Example
+
+1 Report_Type Required for repositories Hard-coded A
+
+2 Sequence_Number Not currently in use N/A
+
+3 Counterparty_ID_Type ARMS Input (normally "L" for LEI) See Regulatory Report Details L
+
+4 Counterparty_ID ARMS Input (LEI) See Regulatory Report Details 213800MJA1IYP2ASAN1234
+
+5 Other_Counterparty_ID_Type ARMS Input (normally "C" for Code) MT4 or Hub C
+
+6 Other_Counterparty_ID MT4 Login, Margin Account ID, or LEI of trader MT4, Hub, or LEI Override in ARMS 213800TUQ7N6STKG5555
+
+7 Name_Of_Counterparty Not currently in use N/A
+
+8 Domicile_Of_Counterparty Not currently in use N/A
+
+9 Country_Of_Counterparty ARMS Input See Regulatory Report Details GB
+
+10 Corporate_Sector_Of_Counterparty Not currently in use N/A
+
+11 Nature_Of_Counterparty ARMS Input - (F)inancial See Regulatory Report Details F
+
+12 Broker_ID_Type Not currently in use N/A
+
+13 Broker_ID Not currently in use N/A
+
+14 Reporting_Entity_ID_Type Not currently in use N/A
+
+15 Reporting_Entity_ID Not currently in use N/A
+
+16 Clearing_Member_ID_Type Not currently in use N/A
+
+17 Clearing_Member_ID Not currently in use N/A
+
+18 Beneficiary_ID_Type ARMS Input (normally "L" for LEI) See Regulatory Report Details L
+
+19 Beneficiary_ID ARMS Input (LEI) See Regulatory Report Details 213800MJA1IYP2123456
+
+20 Trading_Capacity ARMS Input - (P)rincipal See Regulatory Report Details P
+
+21 Counterparty_Side MT4 or Margin Account (Buy or Sell) MT4 or Hub S
+
+22 Contract_With_Non_EEA_Counterparty ARMS Input -not currently in use See Regulatory Report Details N
+
+23 Directly_Linked_To_Commercial_Activity Not currently in use N/A
+
+24 Clearing_Threshold Not currently in use N/A
+
+25 Mark_To_Market_Value_Of_Contract MT4 or Margin Account-Positions only MT4 or Hub 768.79
+
+26 Currency_Of_Mark_To_Market_Value_Of_Contract MT4 or Margin Account-Positions only MT4 or Hub USD
+
+27 Valuation_Date Not currently in use N/A
+
+28 Valuation_Time Not currently in use N/A
+
+29 Valuation_Type ARMS Input -"O" Mark to model See Regulatory Report Details O
+
+30 Collateralisation ARMS Input -"(U)"ncollateralised See Regulatory Report Details U
+
+31 Collateral_Portfolio ARMS Input -"N"o See Regulatory Report Details N
+
+32 Collateral_Portfolio_Code Not currently in use-using Collateral file N/A
+
+33 Value_Of_Collateral Not currently in use-using Collateral file N/A
+
+34 Currency_Of_Collateral_Value Not currently in use-using Collateral file N/A
+
+35 Taxonomy_Used ARMS Input -Interim Taxonomy See Regulatory Report Details E
+
+36 Product_ID_1 ARMS Input -Asset Class See Symbol Overrides CO
+
+37 Product_ID_2 ARMS Input -Contract Type See Symbol Overrides CD
+
+38 Underlying_ID_Type ARMS Input -"ISIN" for CFDs See Symbol Overrides ISIN
+
+39 Underlying ARMS Input -ISIN number See Symbol Overrides ES0113699999
+
+40 Country_Of_Underlying ARMS Input -Country Code See Symbol Overrides ES
+
+41 Notional_Currency_1 Far leg of trade See Symbol Overrides JPY
+
+42 Notional_Currency_2 Near leg of trade See Symbol Overrides AUD
+
+43 Deliverable_Currency Far leg of trade See Symbol Overrides JPY
+
+44 Deliverable_Currency2 Near leg of trade See Symbol Overrides AUD
+
+45 Trade_ID Unique ID generated at report compilation Note: The hash is generated using the PHP function called UNIQID, which gets a prefixed unique identifier based on a number of factors including the current time in microseconds. Trades File: YYYYMMDD + ExecutionID + 13-digit random hash 20190508130358445cd3533da302a
+
+Unique ID generated at report compilation
+
+Note: The hash is generated using the PHP function called UNIQID, which gets a prefixed unique identifier based on a number of factors including the current time in microseconds.
+
+Trades File:
+
+YYYYMMDD + ExecutionID + 13-digit random hash
+
+46 Message_ID Unique ID generated at report compilation Positions File: OtherCounterPartyID (aka Taker Login) + x + Symbol 33xEURUSD
+
+Positions File:
+
+OtherCounterPartyID (aka Taker Login) + x + Symbol
+
+47 Record_ID Not currently in use N/A
+
+48 Venue_Of_Execution ARMS Input (coded XXXX) See Regulatory Report Details XXXX
+
+49 Compression Used for positions. Y if a position consists of more than one trade. MT4 or Hub C
+
+50 Price_Rate Taker Reported Price Notes: For MetaTrader-based positions, this is a price taken at EOD from the MT server for the given instrument. This is a midpoint of the bid/ask for that instrument. For margin-based positions, this is the VWAP of the Hub's Taker_Reported_Price taken at EOD for all of the trades contained in that position for the given instrument. MT4 or Hub 1275.6
+
+Taker Reported Price
+
+Notes:
+
+For MetaTrader-based positions, this is a price taken at EOD from the MT server for the given instrument. This is a midpoint of the bid/ask for that instrument.
+
+For MetaTrader-based positions, this is a price taken at EOD from the MT server for the given instrument. This is a midpoint of the bid/ask for that instrument.
+
+For margin-based positions, this is the VWAP of the Hub's Taker_Reported_Price taken at EOD for all of the trades contained in that position for the given instrument.
+
+For margin-based positions, this is the VWAP of the Hub's Taker_Reported_Price taken at EOD for all of the trades contained in that position for the given instrument.
+
+51 Price_Notation Far leg of trade MT4 or Hub USD
+
+52 Notional_Amount Price_Rate * Quantity MT4 or Hub 6377.9
+
+53 Price_Multiplier ARMS Input See Symbol Overrides 1
+
+54 Quantity Filled Volume MT4 or Hub 5
+
+55 Upfront_Payment Not currently in use N/A
+
+56 Delivery_Type (C)ash Hardcoded C
+
+57 Execution_Date Date of trade execution, for Positions equals date of oldest open trade MT4 or Hub 12/22/2017
+
+58 Execution_Time Time of trade execution, for Positions equals time of oldest open trade MT4 or Hub 21:57:28Z
+
+59 Effective_Date Date of trade execution, for Positions equals date of oldest open trade MT4 or Hub 12/22/2017
+
+60 Maturity_Date Value Date Roll Time MT4 or Hub 12/28/2017
+
+61 Termination_Date Not currently in use N/A
+
+62 Date_Of_Settlement Not currently in use N/A
+
+63 Master_Agreement_Type Not currently in use N/A
+
+64 Master_Agreement_Version Not currently in use N/A
+
+65 Confirmation_Date Date of trade execution, for Positions equals date of oldest open trade MT4 or Hub 12/22/2017
+
+66 Confirmation_Time Time of trade execution, for Positions equals time of oldest open trade MT4 or Hub 21:57:28Z
+
+67 Confirmation_Means (E)lectronic Hardcoded E
+
+68 Clearing_Obligation (N)o Hardcoded N
+
+69 Cleared ARMS Input See Symbol Overrides N
+
+70 Clearing_Date Not currently in use N/A
+
+71 Clearing_Time Not currently in use N/A
+
+72 CCP_ID_Type Not currently in use N/A
+
+73 CCP Not currently in use N/A
+
+74 Intragroup (N)o Hardcoded N
+
+75 Fixed_Rate_of_leg1 Not currently in use N/A
+
+76 Fixed_Rate_of_leg2 Not currently in use N/A
+
+77 Fixed_Rate_Day_Count Not currently in use N/A
+
+78 Fixed_Rate_Day_Count2 Not currently in use N/A
+
+79 Fixed_Leg_payment_Frequency Not currently in use N/A
+
+80 Fixed_Leg_Payment_Frequency2 Not currently in use N/A
+
+81 Floating_Rate_Payment_Frequency Not currently in use N/A
+
+82 Floating_Rate_Payment_Frequency2 Not currently in use N/A
+
+83 Floating_Rate_Reset_Frequency Not currently in use N/A
+
+84 Floating_Rate_Reset_Frequency2 Not currently in use N/A
+
+85 Floating_Rate_Day_Count Not currently in use N/A
+
+86 Floating_Rate_Day_Count2 Not currently in use N/A
+
+87 Floating_Rate_Of_Leg1 Not currently in use N/A
+
+88 Floating_Rate_Of_Leg2 Not currently in use N/A
+
+89 Currency_2 Far leg of trade MT4 or Hub CAD
+
+90 Exchange_Rate1 Taker Reported Price MT4 or Hub 0.9859
+
+91 Forward_Exchange_Rate Not currently in use N/A
+
+92 Exchange_Rate_Basis Inverse CCY of symbol being traded MT4 or Hub CAD/AUD
+
+93 Commodity_Base ARMS Input -Commodity Code See Symbol Overrides ME
+
+94 Commodity_Details ARMS Input -Commodity Code See Symbol Overrides PR
+
+95 Delivery_Point_Or_Zone Not currently in use N/A
+
+96 Interconnection_Point Not currently in use N/A
+
+97 Load_Type Not currently in use N/A
+
+98 Delivery_Start_Date_Time Not currently in use N/A
+
+99 Delivery_End_Date_Time Not currently in use N/A
+
+100 Contract_Capacity Not currently in use N/A
+
+101 Quantity_Unit Not currently in use N/A
+
+102 Price_Time_Interval_Quantities Not currently in use N/A
+
+103 Option_Type Not currently in use N/A
+
+104 Option_Style_Exercise Not currently in use N/A
+
+105 Strike_Price_CapFloorRate Not currently in use N/A
+
+106 Action_Type (N)ew for Trade, (P)osition for Position Generated at compilation N
+
+107 Details_Of_Action_Type Not currently in use N/A
+
+108 Reporting_Timestamp Report time Generated at compilation 2017-12-22T23:34:04+00:00
+
+109 Country_Of_Other_Counterparty ARMS Input See Symbol Overrides SC
+
+110 Product_Classification_Type ARMS Input See Symbol Overrides C
+
+111 Product_Classification ARMS Input See Symbol Overrides JTIXCC
+
+112 Price_Notation_Type U for Units Hardcoded U
+
+113 Level (T)rade or (P)osition Generated at compilation T

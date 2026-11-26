@@ -1,0 +1,76 @@
+# Spread Betting Routing Type: Row-Level Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Risk-RelatedSettings/Broker_Stream_Routing/SpreadBet_HedgeTradeStepSize.htm
+
+Spread Betting Routing Type: Row-Level Settings
+
+When you set the routing type for a broker stream to Spread Betting, you have the option to configure the various rounding method settings as well as the Hedge Trade Step Size settings.
+
+Spread Betting Pricing Model Configuration
+
+Use these settings to configure how the taker trade volume is rounded to the volume precision of the spread bet symbol. Rounding is applied when computing the filled volume on a partial fill.
+
+Setting Description
+
+Rounding Method Sets how the taker trade volume is rounded to the volume precision of the spread bet symbol. Options: Round Away From Zero: Round the value away from 0. For example, 0.2 is rounded to 1, and -1.8 is rounded to -2. Round Towards Zero: Round the value towards zero. For example, 0.2 is rounded to 0, and -1.8 is rounded to -1. Round Half Away From Zero: Round to the nearest value at the configured decimal precision, with 0.5 rounding away from zero. For example, -1.5 rounds to -2, 0.49 rounds to 0. Round Half Towards Zero: Round to the nearest value at the configured decimal precision, with 0.5 rounding towards zero. For example, -1.51 rounds to -2, 0.5 rounds to 0.
+
+Sets how the taker trade volume is rounded to the volume precision of the spread bet symbol.
+
+Options:
+
+Round Away From Zero: Round the value away from 0. For example, 0.2 is rounded to 1, and -1.8 is rounded to -2.
+
+Round Away From Zero: Round the value away from 0. For example, 0.2 is rounded to 1, and -1.8 is rounded to -2.
+
+Round Towards Zero: Round the value towards zero. For example, 0.2 is rounded to 0, and -1.8 is rounded to -1.
+
+Round Towards Zero: Round the value towards zero. For example, 0.2 is rounded to 0, and -1.8 is rounded to -1.
+
+Round Half Away From Zero: Round to the nearest value at the configured decimal precision, with 0.5 rounding away from zero. For example, -1.5 rounds to -2, 0.49 rounds to 0.
+
+Round Half Away From Zero: Round to the nearest value at the configured decimal precision, with 0.5 rounding away from zero. For example, -1.5 rounds to -2, 0.49 rounds to 0.
+
+Round Half Towards Zero: Round to the nearest value at the configured decimal precision, with 0.5 rounding towards zero. For example, -1.51 rounds to -2, 0.5 rounds to 0.
+
+Round Half Towards Zero: Round to the nearest value at the configured decimal precision, with 0.5 rounding towards zero. For example, -1.51 rounds to -2, 0.5 rounds to 0.
+
+Never Round to Zero When enabled, if rounding would result in a taker amount of 0, the value is instead rounded away from zero. If disabled, rounding rules function as normal. Example: If Never Round to Zero is enabled and the Rounding Method is set to Round Towards Zero, then: 12.2 rounds to 12 1.8 rounds to 1 0.9 rounds to 1 0.1 rounds to 1 Note: This setting only has a practical effect when the Rounding Method is set to Round Towards Zero or Round Half Towards Zero, as the other modes cannot produce a zero result from a non-zero input.
+
+When enabled, if rounding would result in a taker amount of 0, the value is instead rounded away from zero.
+
+If disabled, rounding rules function as normal.
+
+Example: If Never Round to Zero is enabled and the Rounding Method is set to Round Towards Zero, then:
+
+12.2 rounds to 12
+
+12.2 rounds to 12
+
+1.8 rounds to 1
+
+1.8 rounds to 1
+
+0.9 rounds to 1
+
+0.9 rounds to 1
+
+0.1 rounds to 1
+
+0.1 rounds to 1
+
+Note: This setting only has a practical effect when the Rounding Method is set to Round Towards Zero or Round Half Towards Zero, as the other modes cannot produce a zero result from a non-zero input.
+
+Hedge Trade Step Size
+
+Use these settings to configure the size of broker-to-maker hedge trades which are initiated as a result of spread bet trades. These settings can be used to avoid sending large hedge trades to makers.
+
+Note: These settings are only available for streams set to the Spread Betting type.
+
+Setting Description
+
+Instrument Definition The instrument that the step size applies to.
+
+Step Size Sets size of outgoing hedge trades to a multiple of the value configured. Example: You set the Hedge Trade Step Size Configuration settings to have a step size of 500,000 for AUD/CAD. You default portfolio reaches a long position of 2,600,000 AUD/CAD. The Hub rounds the volume down to the nearest multiple of the step size, and sends out a hedge trade for 2,500,000 AUD/CAD.
+
+Sets size of outgoing hedge trades to a multiple of the value configured.
+
+Example: You set the Hedge Trade Step Size Configuration settings to have a step size of 500,000 for AUD/CAD. You default portfolio reaches a long position of 2,600,000 AUD/CAD. The Hub rounds the volume down to the nearest multiple of the step size, and sends out a hedge trade for 2,500,000 AUD/CAD.

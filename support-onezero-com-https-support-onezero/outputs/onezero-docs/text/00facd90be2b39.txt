@@ -1,0 +1,12 @@
+# How does Target Spread work?
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/Target_Spread_8_7/TargetSpread_TargetSpread_how.htm
+
+How does Target Spread work?
+
+Let’s calculate quotes with just Target Spread applied using the following settings. Here, if the market spread for the Taker Stream is less than or equal to 10, Liquidity Hub adjusts the outgoing price to maintain a consistent spread of 2. If the spread is 11 or over, the Hub takes the quote, adds in the configured core spread, and adjusts the outgoing price.
+
+Core Symbol Symbol Group Bid Spread Ask Spread Target Spread Initial Target Spread Theshold Type Maker Pool
+
+* PacRim -5 5 2 10 Failover MPool-1
+
+As illustrated in the tables below, the first three layers of the market quotes have a spread less than or equal to 10; therefore, the outgoing prices are adjusted to have a consistent spread of 2. The last layer, however, exceeds the Initial Target Spread Threshold of 10 and has the configured core spread applied to the outgoing price.

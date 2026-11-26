@@ -1,0 +1,130 @@
+# MarginPlus Adjustments
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusMonitor/MarginPlusAdjustments.htm
+
+MarginPlus Adjustments
+
+As a MarginPlus Administrator, you can create adjustment entries in the Ticket Log that open new tickets or close Open tickets. Adjustments ensure that you can align a client’s Margin account with the MarginPlus system.
+
+For example, if a client reports an issue with opening or closing a ticket, you can use an adjustment to correct the error.
+
+MarginPlus supports two types of adjustments:
+
+An Open Adjustment creates a new Open ticket.
+
+An Open Adjustment creates a new Open ticket.
+
+A Close Adjustment closes an existing Open ticket.
+
+A Close Adjustment closes an existing Open ticket.
+
+Important: Adjustments are database entries within the MarginPlus system. They do not initiate any executions to a Broker Hub.
+
+Permissions: In order to allow an administrator account to use adjustments, enable the MarginPlus Ticket Operation permission in the User Permission Settings.
+
+To open the Adjustments window:
+
+Navigate to the MarginPlus Ticket Log.
+
+Navigate to the MarginPlus Ticket Log.
+
+Click Add Adjustments on the top right.
+
+Click Add Adjustments on the top right.
+
+Note: REST Specification
+
+To learn more about performing adjustments via REST, see the REST API section of the oneZero client portal.
+
+Performing an Open Adjustment
+
+Navigate to the MarginPlus Ticket Log.
+
+Navigate to the MarginPlus Ticket Log.
+
+Click Add Adjustment to open the MarginPlus Adjustment window.
+
+Click Add Adjustment to open the MarginPlus Adjustment window.
+
+Set Adjustment Type to Open.
+
+Set Adjustment Type to Open.
+
+Enter the following information and click Submit:
+
+Enter the following information and click Submit:
+
+Field Description
+
+Account ID The Account ID of the MarginPlus account that the new ticket is applied to.
+
+Symbol The symbol to be used for the new ticket.
+
+The symbol to be used for the new ticket.
+
+Side The side of the new ticket, either Buy or Sell. Note: This side refers to the open ticket. If the Open is a buy and the Close is a sell, this field remains Buy through the life of the ticket.
+
+The side of the new ticket, either Buy or Sell.
+
+Note: This side refers to the open ticket. If the Open is a buy and the Close is a sell, this field remains Buy through the life of the ticket.
+
+Open Price The price at which the new ticket opens.
+
+Volume The volume of the new ticket.
+
+Take Profit Rate The Take Profit Rate on the new ticket. This field is optional. Note: The validation rules outlined here still apply to a Take Profit Rate added to an open adjustment.
+
+The Take Profit Rate on the new ticket. This field is optional.
+
+Note: The validation rules outlined here still apply to a Take Profit Rate added to an open adjustment.
+
+Stop Loss Rate The Stop Loss Rate on the new ticket. This field is optional. Note: The validation rules outlined here still apply to a Stop Loss Rate added to an open adjustment.
+
+The Stop Loss Rate on the new ticket. This field is optional.
+
+Note: The validation rules outlined here still apply to a Stop Loss Rate added to an open adjustment.
+
+Commission Charge The commission charge applied to the new ticket. This field is optional.
+
+Swap Charge The swap charge applied to the new ticket. This field is optional.
+
+Comment Any additional information about the ticket. This field is optional.
+
+Notes:
+
+MarginPlus performs a margin check before a new ticket is opened by an open adjustment.
+
+MarginPlus performs a margin check before a new ticket is opened by an open adjustment.
+
+All tickets created by open adjustments have an order type of Market.
+
+All tickets created by open adjustments have an order type of Market.
+
+Performing a Close Adjustment
+
+Navigate to the MarginPlus Ticket Log.
+
+Navigate to the MarginPlus Ticket Log.
+
+Click Add Adjustment to open the MarginPlus Adjustment window.
+
+Click Add Adjustment to open the MarginPlus Adjustment window.
+
+Set Adjustment Type to Close.
+
+Set Adjustment Type to Close.
+
+Enter the following information and click Submit:
+
+Enter the following information and click Submit:
+
+Field Description
+
+Account ID The ID of the account that the adjustment is applied to.
+
+Ticket ID The ID of the ticket that you are closing.
+
+Close Price The price at which the ticket is closed.
+
+Comment Any additional information about the ticket. This field is optional.
+
+Result: The ticket is closed at the Close Price. The Audit Log includes a note that the ticket was closed by the broker using a close adjustment.

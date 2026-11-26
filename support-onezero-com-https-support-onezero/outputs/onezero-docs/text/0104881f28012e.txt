@@ -1,0 +1,174 @@
+# ESP Term Currency Conversions
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/ESPTermCurrencyTrading/ESPTermCurrencyTrading.htm
+
+ESP Term Currency Conversions
+
+The Hub supports regular forex trades on ESP streams, as well as term currency trades on ESP streams. Term currency trades are trades placed for the term, or quote currency, which is the CCY2 currency in a CCY1/CCY2 pair. The topic walks through how the Hub finds a price for and fills a term currency order placed on an ESP stream.
+
+The Hub receives a term currency order to buy 50,000 USD in exchange for euros.
+
+The current quotes for EUR/USD are as follows:
+
+CCY1 Ask Volume (EUR) Ask
+
+11,000 1.23451
+
+323 1.23452
+
+18939 1.23453
+
+190 1.23454
+
+7201 1.23455
+
+9 1.23456
+
+800 1.23457
+
+800
+
+The top-of-book mid rate for EUR/USD is 1.3.
+
+Note: For ask and bid rates with spread applied, the conversion rate for the taker to broker trade is calculated as the top-of-book mid rate with the spreads included. For the broker to maker portion of the trade, the conversion rate is calculated as the top-of-book mid rate without spreads included.
+
+Conversion to Base Currency
+
+The Hub converts the order quantity to the base currency quantity using the top-of-book mid-rate for the stream without markup. In this case, the conversion rate is 1.3.
+
+50,000 USD ÷ 1.3 = 38,461.53 EUR
+
+Note: For ask and bid rates with spread applied, the conversion rate for the taker to broker trade is calculated as the top-of-book mid rate with the spreads included. For the broker to maker portion of the trade, the conversion rate is calculated as the top-of-book mid rate without spreads included.
+
+Rounding the Conversion
+
+The Hub rounds the converted quantity half away from zero using the symbol's volume precision. This results in a base currency quantity of:
+
+38,462
+
+Note: Rounding the converted base currency quantity can result in the term currency order being overfilled or underfilled later when the Hub walks the book. If the order is underfilled, the order execution on the quote with the maximum CCY2 amount is expanded. If the trade is overfilled, the execution is reduced on the order execution with the maximum CCY2 amount.
+
+Walking the Book
+
+The Hub walks the book in order to fill the CCY1 amount of 38,461.53 EUR.
+
+The first quote allows it to fill for 11,000 (see the first row's CCY1 Ask Volume in the table above).
+
+This layer has filled 28.599657% of the base amount for the trade. To determine the volume of the term currency that has been filled so far, the Hub multiplies the requested term currency quantity by the percent of the base currency that is filled so far.
+
+.28599657 × 50,000 = 14,299.8284
+
+The Hub rounds this value per the symbol's price precision to 14,300.
+
+The Hub then does this for the rest of the quotes on the book until there is no remaining quantity to fill.
+
+Layer Base Qty (CCY1) Filled % of Base Filled Term * (% of Base) Rounded Term Qty Filled
+
+1 11000 28.599657 14299.8284 14300
+
+2 323 0.8397899 419.8949613 420
+
+3 18939 49.240809 24620.40456 24620
+
+4 190 0.4939941 246.997036 247
+
+5 7201 18.722375 9361.187666 9361
+
+6 9 0.0233997 11.6998596 12
+
+7 800 2.079975 1039.98752 1040
+
+Total 38462 EUR 100% 50000 USD 50000 USD
+
+Note:In this example, there is neither an overfill nor an underfill, as the total rounded term quantity sums up to the requested amount of 50,000 USD. Therefore, the Hub does not need to adjust any of the term quantities, ensuring that the entire requested amount is fulfilled.
+
+Calculating the Price
+
+For each layer, the volume-weighted average price (VWAP) is calculated. This is calculated by taking the quantity filled by the layer, dividing it by the total amount requested in the trade and multiplying the result by the price for the layer. In the case of overfill or underfill, the Hub calculates VWAP based on the adjusted term quantity filled at each layer. Because there has been no overfill or underfill on this trade, the adjusted term quantities would be the same as the rounded term quantities.
+
+VWAP for the rounded term quantity on layer 1 is calculated as follows:
+
+14,300 ÷ 50,000 × 1.23451 = 0.3530699
+
+Note: The price for the layer (1.23451) was shown in the first table.
+
+VWAP is calculated for all layers, as follows:
+
+Rounded Term Quantity Ask Quote VWAP for Rounded Term Quantity
+
+14300 1.23451 0.35307
+
+420 1.23452 0.01037
+
+24620 1.23453 0.607883
+
+247 1.23454 0.006099
+
+9361 1.23455 0.231132
+
+12 1.23456 0.000296
+
+1040 1.23457 0.025679
+
+The total of these VWAPs amounts to a price of 1.2345288 for the order.
+
+Example: Handling Underfill on an ESP Term Currency Conversion
+
+The Hub receives a term currency order to buy 1000 USD in exchange for euros.
+
+There are three layers on the quote book:
+
+CCY1 Ask Volume (EUR) Ask
+
+118 1.23451
+
+118 1.23452
+
+600 1.23453
+
+The top-of-book mid rate for EUR/USD is 1.3.
+
+The Hub converts the order to the base currency quantity using the top-of-book mid-rate for the stream without markup.
+
+1000 USD ÷ 1.3 = 769.23 EUR
+
+The Hub sweeps the book from layer 1 to layer 3 for the CCY1 amount of 769.23 EUR and fills it. However, due to term, the order is underfilled:
+
+Layer Base Qty (CCY1) Filled % of Base Filled Term * (% of Base) Rounded Term Qty Filled Adjusted Term Qty
+
+1 118 EUR 15.34002 153.40002 USD 153 USD 153 USD
+
+2 118 EUR 15.34002 153.40002 USD 153 USD 153 USD
+
+3 533 EUR 69.31997 693.19969 USD 693 USD 694 USD
+
+Total 999 USD 1000 USD
+
+The order is underfilled at 999 USD. The missing 1 USD is added onto the trade execution with the maximum CCY2 amount. In this case it is the execution on layer 3. For layer 3, the adjusted term quantity is 694 USD. The adjusted term quantity is used to calculate the VWAP.
+
+Example: Handling Overfill on an ESP Term Currency Conversion
+
+The Hub receives a term currency order to buy 1000 USD in exchange for euros. The mid rate is 1.3, the same as the example above, and the converted base currency is also 769.23 EUR.
+
+However, the three layers on the quote book are different:
+
+CCY1 Ask Volume (EUR) Ask
+
+222 1.23451
+
+222 1.23452
+
+350 1.23453
+
+The Hub sweeps the book from layer 1 to layer 3 for the CCY1 amount of 769.23 EUR and fills it. This time, due to rounding, the trade is overfilled:
+
+Layer Base Qty (CCY1) Filled % of Base Filled Term * (% of Base) Rounded Term Qty Filled Adjusted Term Qty
+
+1 222 EUR 28.86003 288.60029 USD 289 USD 289 USD
+
+2 222 EUR 28.86003 288.60029 USD 289 USD 289 USD
+
+3 325 EUR 42.27994 422.79942 USD 423 USD 422 USD
+
+Total 1001 USD 1000 USD
+
+The order is overfilled at 1001 USD. The additional 1 USD is subtracted from the trade execution with the maximum CCY2 amount. In this case it is the execution on layer 3. For layer 3, the adjusted term quantity is 422 USD. The adjusted term quantity is used to calculate the VWAP.

@@ -1,0 +1,386 @@
+Market Data Sentinel
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+MarketDataSentinelFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Market Data Sentinel 1
+Legal Information 2
+Table of Contents 3
+Market Data Sentinel 4
+Classifications 6
+Market Data Sentinel Settings 7
+Error Handling 14
+Reports 18
+
+MarketDataSentinelFeatureBooklet
+Market Data Sentinel
+-4-
+
+MarketDataSentinelFeatureBooklet
+Market Data Sentinel (MDS) is an automated data 
+monitoring, reporting, and auditing tool for 
+MetaTrader 5 users. MDS leverages a post-
+greSQL database to query market data usage. 
+Use MDS to monitor your MT5 clients' usage of 
+exchange market data, and automatically gen-
+erate a monthly report for billing purposes. 
+MDS is a licensed feature. It must be purchased as 
+an individual utility or add-on service.
+Notes: 
+ l MDS is available as an add-on to the Hub in 
+versions 7.1 and later. l MDS is a licensed feature. It must be pur-
+chased as an individual utility or add-on ser-
+vice. l For MDS to function correctly, ensure that 
+the manager account which MDS uses has 
+all required permissions enabled. 
+-5-
+
+MarketDataSentinelFeatureBooklet
+Classifications
+The Market Data Sentinel (MDS) Classifications settings track symbol access for MT5 logins 
+over a monthly period. A login can be part of multiple classifications. For every symbol an MT5 
+login accessed, MDS locates the first classification rule to which the login applies.
+Example: Login 2001 may belong to both the "London Stock Exchange" and "CBOE" clas-
+sification rule sets.
+Setting Description
+Classification 
+Name Identifier for this classification rule.
+MT5 Symbol 
+Group Paths
+The group paths of symbols that belong to this classification. You can enter 
+the full symbol name itself, or use a trailing wildcard (*) to include all symbols 
+within an MT5 symbol group.
+Note: If this list is empty, the classification matches all symbols.
+Example: "Equities\*" includes "Equities\US\AAPL" as well as any other sym-
+bols in the Equities group.
+MT5 Group 
+Paths
+Paths of any MT5 groups that belong to this classification. You can enter the 
+group name itself, or use a trailing wildcard (*) to include subgroups and 
+logins within a larger MT5 group.
+Note: If this list is empty, the classification matches all groups.
+Example: "Managers\*" includes "managers\administrators" as well as any 
+other subgroups within the Managers group.
+MT5 Logins MT5 logins to which this classification applies.
+Note: If this list is left empty, the classification matches all logins.
+Monthly Fee Enter the value of the monthly fee charged to all users matched to this clas-
+sification rule.
+Currency The currency in which the monthly fee is applied.
+Capture Inter-
+val
+How often MDS captures the MT5 server's state.
+Value: HH:MM:SS:UUUUUU
+-6-
+
+MarketDataSentinelFeatureBooklet
+Market Data Sentinel Settings
+Market Data Sentinel1 (MDS) is a reporting utility used to monitor and report on the usage of 
+exchange market data in MetaTrader2. It can be used both for tracking market data usage as 
+well as applying necessary fees if you choose to pass exchange fees on to your clients.
+To access:
+ 1. Click Settings on the top navigation bar.
+ 2. Select Market Data Sentinel Settings from the dropdown.
+Notes:
+ l MDS is a licensed feature which can be purchased individually or as an add-on service. To 
+obtain a license, contact oneZero Support. l MDS connects to MT5 using the MT5 Manager API.
+Basic and Miscellaneous Settings
+Use these settings to enable MDS and set the capture interval at which it records the MetaTrader 
+server's state. 
+Setting Description
+Enabled If selected, enables MDS.
+Capture Interval Determines how often MDS captures the MetaTrader server's state.
+Guideline: Capture Interval specified in HHHH:MM:SS.UUUUUU.
+Market Data Sentinel MT4
+Use these settings to configure MDS for MT4. These settings control the following: 
+ l Connections to the database where  MDS records market data usage l Connections to MT4, from which the MDS captures market data usage  l Classification settings that direct MDS to track certain MT4 logins, capture their access to 
+market data, and charge a monthly fee
+Database Connection Settings
+These settings connect MDS to one or more databases, to which market data is recorded.
+Note: The database configured here is separate from the Hub database.
+1MDS
+2As of 8.7.1, MDS is available for both MetaTrader 4 and MetaTrader 5.
+-7-
+
+MarketDataSentinelFeatureBooklet
+Setting Description
+Host Database host.
+Guideline: Database host is 127.0.0.1 by default.
+Port Database port.
+Guideline: Database port is 5432 by default.
+Database Name The name of the database.
+Guideline: Database name is "marketdatasentineldb" by default.
+User ID The Database username.
+Guideline: Username is "postgres" by default.
+Password Database password; set when PGSQL was installed.
+Connection Instances
+Use these settings to create multiple connection instances to the database or databases. Each 
+connection instance configured allows for unique connections to MT4 as well as unique clas-
+sifications for the market data to be captured.
+Setting Description
+Instance 
+Name Identifies this connection instance. 
+Database 
+Name
+Name of the database to which market data usage is recorded.
+Note: Options are auto-filled with databases connected in the Database Con-
+nection Settings.
+Row-Level Settings
+Use the row-level settings for each connection instance to configure a connection to the MT4 
+Manager account from which market data usage is pulled. 
+MT4 Manager Connections
+Most connection settings can be found in the MT4 Administrator application >> Plugins >> 
+OmniGPlugin in the Parameters tab.
+-8-
+
+MarketDataSentinelFeatureBooklet
+Setting Description
+Manager IP The MT4 server IP address. 
+Manager Port MT4 Manager Port found in MT4 OmniPlugin >> Parameters >> ManagerPort. 
+Manager 
+Login
+MT4 Manager Login found in MT4 OmniPlugin >> Parameters >> Vir-
+tualManagerID. 
+Manager 
+Password
+Password for the MT4 Manager found in MT4 OmniPlugin >> Parameters >> 
+VirtualManagerPassword.
+Classifications
+The Classifications settings target groups of securities that are captured by MDS over a monthly 
+period.  For every security an MT4 login accessed, MDS locates the first classification rule to 
+which the login applies.
+Note: An MT4 Manager login can be part of multiple classifications. 
+Example: MT4 login 2001 may belong to both the 'London Stock Exchange' and 'CBOE' clas-
+sifications.
+Setting Description
+Classification 
+Name
+Identifier for this classification rule used for grouping, reporting, and applying 
+a monthly fee.
+Security Types
+Determines the security type (i.e. the symbol or symbol group) belonging to 
+this classification.
+Guideline: You can enter the SecurityType\SymbolName itself, or use a trail-
+ing '*' to match multiple entries. 
+Example: "Forex\*" matches Forex\CCY1CCY2, meaning any symbol in the 
+Forex list, for example Forex\AUDUSD. If the Forex list is empty, this clas-
+sification matches all symbols.
+-9-
+
+MarketDataSentinelFeatureBooklet
+Setting Description
+Group
+Paths of any MT4 groups that belong to this classification. You can enter the 
+group name itself, or use a trailing "*" to include subgroups and logins within a 
+larger MT5 group.
+Guidelines:
+ l You can enter the group name itself, or use a trailing "*" to include sub-
+groups and logins within a larger MT4 group. l If this list entered is empty, the classification matches all groups.
+Example: "Managers\*" includes "managers\administrators" as well as any 
+other subgroups within the Managers group.
+Logins MT4 Logins that belong to this classification. 
+Note: If this list is left empty, the classification matches all logins.
+Monthly Fee Enter the value of the monthly fee charged to all users matched to this clas-
+sification rule.
+Currency The currency in which the monthly fee is applied.
+Market Data Sentinel MT5
+Use these settings to configure MDS for MT5. These settings control the following: 
+ l Connections to the database where  MDS records market data usage l Connections to MT5, from which the MDS captures market data usage  l Classification settings that direct MDS to track certain MT5 logins, capture their access to 
+market data, and charge a monthly fee
+Database Connection Settings
+These settings connect MDS to one or more databases, to which market data is recorded.
+Note: The database configured here is separate from the Hub database.
+Setting Description
+Host Database host.
+Guideline: Database host is 127.0.0.1 by default.
+Port Database port.
+Guideline: Database port is 5432 by default.
+-10-
+
+MarketDataSentinelFeatureBooklet
+Setting Description
+Database Name The name of the database.
+Guideline: Database name is "marketdatasentineldb" by default.
+User ID The Database username.
+Guideline: Username is "postgres" by default.
+Password Database password; set when PGSQL was installed.
+Connection Instances
+Use these settings to create multiple connection instances to the database or databases. Each 
+connection instance configured allows for unique connections to MT5 as well as unique clas-
+sifications for the market data to be captured.
+Setting Description
+Instance Name Identifies this connection instance. 
+Database Name Database to which market data usage is recorded.
+Row-Level Settings
+Use the row-level settings for each connection instance to configure a connection to the MT5 
+Manager account from which market data usage is pulled. 
+MT5 Manager Connections
+Most connection settings can be found in the MT5 Administrator application >> Gateways >> 
+OmniGateway in the Parameters tab.
+Setting Description
+Manager IP MT5 Manager IP address found in MT5 OmniGateway >> Parameters 
+>> ManagerIP.
+Manager Port MT5 Manager port found in MT5 OmniGateway >> Parameters >> 
+ManagerPort.
+Manager Login MT5 Manager Login found in MT5 OmniGateway >> Parameters >> 
+ManagerLogin.
+-11-
+
+MarketDataSentinelFeatureBooklet
+Setting Description
+Manager Password Password for the MT5 Manager found in MT5 OmniGateway >> Para-
+meters >> ManagerPassword.
+MT5 Manager 
+Timeout Seconds
+Timeout seconds for the MT5 Manager found in MT5 OmniGateway 
+Parameters >> ManagerTimeout.
+Classifications
+The Classifications settings target groups of securities that are captured by MDS over a monthly 
+period.  For every security an MT4 login accessed, the MDS locates the first classification rule to 
+which the login applies.
+Note: An MT5 Manager login can be part of multiple classifications. 
+Example: MT5 login 2001 may belong to both the 'London Stock Exchange' and 'CBOE' clas-
+sifications.
+Setting Description
+Classification 
+Name
+Identifier for this classification rule used for grouping, reporting, and applying 
+a monthly fee.
+Security Types
+Determines the security type (i.e. the symbol or symbol group) belonging to 
+this classification.
+Guideline: You may enter the SecurityType\SymbolName itself, or use 
+a trailing '*' to match multiple entries. 
+Example: "Forex\*" matches Forex\CCY1CCY2, meaning any symbol in the 
+Forex list, for example Forex\AUDUSD. If the Forex list is empty, this clas-
+sification matches all symbols.
+Group
+Paths of any MT5 groups that belong to this classification. You can enter the 
+group name itself, or use a trailing "*" to include subgroups and logins within a 
+larger MT5 group.
+Guidelines:
+ l You can enter the group name itself, or use a trailing "*" to include sub-
+groups and logins within a larger MT5 group. l If this list entered is empty, the classification matches all groups.
+Example: "Managers\*" includes "managers\administrators" as well as any 
+other subgroups within the Managers group.
+-12-
+
+MarketDataSentinelFeatureBooklet
+Setting Description
+Logins MT5 Logins that belong to this classification. 
+Note: If this list is left empty, the classification matches all logins.
+Monthly Fee Enter the value of the monthly fee charged to all users matched to this clas-
+sification rule.
+Currency The currency in which the monthly fee is applied.
+-13-
+
+MarketDataSentinelFeatureBooklet
+Error Handling
+Market Data Sentinel (MDS) takes captures of the database's state in order to provide reports. If 
+an error occurs during a capture, it is indicated by an integer found in the MDS Capture Table. 
+The integer for each error corresponds to one of several thrown error instances.
+MDS Capture Table
+The Market Data Sentinel Capture Table requires access to the postgresAdmin account.
+Locating the Market Data Sentinel Capture Table
+ 1. Open and log into your postgresAdmin account.
+ 2. Select Database > Market Data Sentinel database.
+-14-
+
+MarketDataSentinelFeatureBooklet
+  
+ 3. Select Schemas > Tables.
+ 4. Right-click on the MarketDataSentinelCapture table.
+ 5. Select View/Edit Data > All Rows.
+-15-
+
+MarketDataSentinelFeatureBooklet
+  
+ 6. View the MarketDataSentinelCapture table at the bottom of the screen.
+MDS Error Codes
+The Market Data Sentinel's error codes correspond to the integer in the errors column.
+Error Codes
+Error codes can also be found in the Market Data Sentinel Capture Error Flags table.
+Integer Error Description
+0 No error
+1 MT5 Connection
+2 MT5 Permissions
+4 MT5 API Failure
+8 Database failure
+-16-
+
+MarketDataSentinelFeatureBooklet
+Error Codes Example
+-17-
+
+MarketDataSentinelFeatureBooklet
+Reports
+After Market Data Sentinel (MDS) captures the state of the MT51 server database, two logs are 
+generated. These logs can be used for both auditing and reporting purposes.
+Monthly MDS reports are initiated one month after the initial start of market data monitoring 
+based upon the internal pgAdmin calendar.
+Example:
+ l Date of monitoring: 09/07/18 l Date of report: 10/07/18
+Reports generate as text files in the X:\Program Files (x86)\oneZer-
+o\MarketDataSentinel\MarketDataSentinelReports path.
+The reports are labeled as follows
+ l YEAR-MONTH_Summary l YEAR-MONTH_Full
+Summary Log
+The Market Data Sentinel Summary log (YEAR-MONTH_Summary.txt) denotes the total number 
+of "MT5 Logins" on page 6 and total "Monthly Fee" on page 6 per "Classifications" on page 6.
+The output reads:
+Header Description
+Classification 
+"NAME" Classification that incurred charges.
+Total Logins Number of MT5 Logins under this classification that viewed market 
+data.
+Total Monthly Fee Fee incurred by this classification.
+Summary Log Example
+1MetaTrader 5
+-18-
+
+MarketDataSentinelFeatureBooklet
+Full Log
+The Market Data Sentinel Full log (YEAR-MONTH_Full.txt) provides a more substantial audit of 
+the MT5 symbols and logins that accessed data, and the client charges incurred.
+-19-
+
+MarketDataSentinelFeatureBooklet
+The output reads:
+Header Description
+ClassificationThe Classification name and its associated MT5 logins, as well as the 
+monthly fee incurred in the classification's currency.
+MT5 SymbolsComplete return of all Market Data symbols permitted by the MT5 manager, 
+and when they were added.
+Logins Complete return of all MT5 logins that occurred during the previous month.
+MT5 Groups Logins ordered by their MT5 Group Paths.
+Full Log Example
+-20-
+
+MarketDataSentinelFeatureBooklet
+-21-

@@ -1,0 +1,44 @@
+# RFQ Pricing Diagnostic Info
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/DealerIntervention/RFQPricingDiagnosticInfo.htm
+
+RFQ Pricing Diagnostic Info
+
+This tile allows you to inspect how the Hub internally constructs prices for an individual RFQ. To open pricing information in the tile, click a price in the RFQ Stream Watch tile.
+
+The tile organizes pricing data into cards (for example, Bid Spot, Ask Near Leg, Bid Far Leg). Each card displays:
+
+Settlement Date
+
+Settlement Date
+
+Spread Multiplier (for instruments where a spread multiplier has been applied in the RFQ Pricing Settings)
+
+Spread Multiplier (for instruments where a spread multiplier has been applied in the RFQ Pricing Settings)
+
+Tenor
+
+Tenor
+
+The tile indicates whether the price has come from direct pricing, or has been constructed indirectly. For instance, the Hub can indirectly calculate prices from cross-instruments or by interpolating forward rates. See RFQ Pricing Using ESP to RFQ Stream Construction for a list of possibilities, and Calculating Cross Rates for FX Forwards for an example of cross-rate calculations.
+
+Note: This tool is not available for external prices.
+
+Within each card, one or more price-component grids show the underlying inputs used in the calculation:
+
+Column Description
+
+Currency Pair The currency pair (asset name) of the instrument used as an input to the price calculation.
+
+Weight The weighting factor applied to this input's price when combining it into the final calculated price.
+
+Inverted Indicates whether the currency pair's price is inverted (reciprocal) for the calculation. This column is only visible when at least one input requires inversion. Example: If a taker requests JPY/USD but the Hub only has a direct USD/JPY stream, the Hub inverts the USD/JPY price (i.e., computes 1 / USD/JPY) to produce the JPY/USD rate. The Inverted column shows "Yes" for those USD/JPY inputs.
+
+Indicates whether the currency pair's price is inverted (reciprocal) for the calculation. This column is only visible when at least one input requires inversion.
+
+Example: If a taker requests JPY/USD but the Hub only has a direct USD/JPY stream, the Hub inverts the USD/JPY price (i.e., computes 1 / USD/JPY) to produce the JPY/USD rate. The Inverted column shows "Yes" for those USD/JPY inputs.
+
+Tenor The tenor of the input instrument (for example, 1W, 1M, 3M). This column is only visible when at least one input has a non-Spot tenor.
+
+Side The side of the market (Bid, Ask, or Mid) from which this input price is sourced.
+
+Amount The depth-of-book amount available at this price level, displayed in abbreviated notation.

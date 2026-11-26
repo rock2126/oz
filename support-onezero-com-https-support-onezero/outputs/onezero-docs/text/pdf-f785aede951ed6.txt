@@ -1,0 +1,949 @@
+Volume Bands
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to 
+customers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+VolumeBandsFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever 
+resulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this 
+document by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and 
+organization thereof, and documentation are protected by national copyright and other 
+intellectual property laws and international treaty provisions. This document is subject to U.S. 
+and other national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2026 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Volume Bands 1
+Legal Information 2
+Table of Contents 3
+Volume Bands 5
+Price-Per-Size Volume Bands 5
+Volume Weighted Average Price Volume Bands 5
+Volume Bands Graphic Overview 5
+Setting Up Volume Bands 7
+Configure a Volume Band Profile 7
+Liquidity Stream Filter Type Rules and Guidelines 9
+Apply a Volume Band Profile in the Settings Rules 10
+Price-Per-Size Volume Bands 11
+How are Price-Per-Size spreads calculated? 12
+How do Price-Per-Size Volume Bands work? 13
+Use Case | Structured Quote Book 15
+Target Spread Overview 17
+How does Target Spread work? 18
+Use Case | Target Spread Limit Orders 20
+VWAP Volume Bands 23
+How do VWAP Volume Bands work? 24
+How are VWAP spreads calculated? 25
+Use Case | Small Volume - Digital Currency Quotes 27
+Warehouse Liquidity Depletion 28
+How does Warehouse Liquidity Depletion work? 29
+Setting Up Warehouse Liquidity Depletion 31
+
+Implementing Warehouse Liquidity Depletion 31
+Use Case | Warehouse Liquidity Depletion 33
+Depletion with Volume Bands 35
+Use Case | Skew with Depletion 36
+Use Case | Depletion with Volume Bands 39
+Use Case | Depletion with Volume Bands on Order Receipt 42
+
+Volume Bands Feature Booklet
+Volume Bands 
+Volume Bands give you two consolidation types for displaying quotes to Takers with minimal 
+impact to trading on the underlying quotes: Price-Per-Size (PPS) and Volume Weighted Average 
+Price (VWAP) as a volume price per setting. Each type has distinct advantages based on the 
+quote book and types of trades.
+Price-Per-Size Volume Bands
+Price-Per-Size (PPS) Volume Bands are created by identifying layers in the quote book where 
+the configured volume can be filled entirely. The Hub continues to display the layers, as they 
+match up with configured volume bands, until it can no longer find a layer that can be filled 
+entirely. Incoming trade requests on the banded quote book removes the volume and causes the 
+quote book to be reconstructed based on the configured volume bands. For added flexibility, 
+quotes can be used multiple times.
+Unlike VWAP Volume Bands, PPS can support Limit orders because prices are not averaged 
+together to map to one underlying quote. Further, Limit order prices are more likely to execute at 
+the requested price or better.
+Volume Weighted Average Price Volume Bands
+Volume Weighted Average Price (VWAP) Volume Bands are an alternate method for displaying 
+quotes to Takers with minimal impact to trading on the underlying quotes. For example, there are 
+a number of securities that trade at small volumes, which can cause the depth of the book to be 
+hundreds-to-thousands of quotes deep. With volume bands, you can configure custom layers of 
+depth and spreads to create quotes at the volume weighted average price (VWAP), as a volume 
+per price setting. This effectively changes the way quotes are presented to Takers by 
+consolidating them into a manageable number.
+Volume Bands Graphic Overview
+- 5 -
+
+VolumeBandsFeatureBooklet
+Definitions:
+Banded quotes: Quotes based on the defined layer using volume weighted average prices 
+(VWAP) or price-per-size (PPS).
+PPS: Price-per-Size.
+Underlying quotes: Quotes that are used to build the volume bands.
+VWAP: Volume weighted average price. 
+-6-
+
+VolumeBandsFeatureBooklet
+Setting Up Volume Bands
+Volume Bands give you two methods for building a quote book, including Price-Per-Size (PPS) 
+and Volume Weighted Average Price (VWAP). The settings for each method are mostly the 
+same. First you create a Volume Bands Profile in the Symbol Settings, and then you apply the 
+profile to your Settings Rules.
+Set up your Volume Band Profiles in the Hub and then apply to your Settings Rules to 
+implement.
+Configure a Volume Band Profile
+ 1. Open the Hub web-based application.
+ 2. Click Settings > Symbol Settings and scroll to Volume Band Profiles.
+ 3. Configure the settings as follows: 
+Setting Do This...
+Name Type a unique name for the profile. 
+Consolidation Type
+Select the method to use to build the volume banded quotes: 
+ l Price-per-size — The single best quote that completely 
+fills the band is selected and used as the banded quote. l VWAP — Underlying quotes are accumulated starting 
+from the TOB until the band is filled and the final 
+banded quote price is created.
+Maker to Set for Resulting 
+Quotes 
+Type the Maker Stream ID to set for the resulting band 
+quotes. 
+Note: A value is required in this field.
+Provider to Set for Resulting 
+Quotes
+Type the provider to set for the resulting band quotes. 
+Note: A value is required in this field.
+Instant Order Duration Only
+Select to accept IOC orders only. 
+Notes: 
+ l This option is checked by default.  l Clear this option to accept both IOC and GTC orders. 
+-7-
+
+VolumeBandsFeatureBooklet
+Layers
+ 1. Click the arrow to the left of the row to expand the 
+Layers section. 
+ 2. Type in the Bid Spread Points to be applied to the bid 
+for the quotes that make up this volume band layer. 
+ 3. Type in the Ask Spread Points to be applied to the ask 
+for the quotes that make up this volume band layer.
+ 4.  Type in the Target Spread Points to be applied to this 
+layer of the volume banded quote book.
+ 5. Type in the Target Spread Threshold Points to be 
+used to examine the spread for this layer of the volume 
+banded quote book.
+ 6. Select the Liquidity Stream Filter Type from which the 
+quotes to build this layer will be selected (see rules and 
+guidelines here).
+ 7. Type in the Volume that will be used to determine the 
+underlying quotes to build this layer. 
+ 8. Select Allow Partial Volume for VWAP bands 
+(optional). 
+ 9. Continue to add rows and configure settings to add 
+more volume banded layers to the profile. 
+Notes: 
+ l Spreads are applied to the underlying quotes before the 
+Min/Max spread for the Taker Stream is applied. l VWAP quotes are aggregated by volume starting from 
+the top of the book (volume per price) for each layer.  l The final band price is a VWAP of the underlying quotes 
+and their volume contribution to the layer.  l For VWAP bands, use the Allow Partial Volume option 
+to offer a partial quote when the entire band cannot be 
+filled. 
+-8-
+
+VolumeBandsFeatureBooklet
+Overflow Layer Bid and Ask 
+Spread Points 
+Type in the Overflow Layer Bid Spread and Ask Spread 
+Points in their respective fields.
+ Notes: 
+ l The overflow layer captures all of the volume from the 
+quote book to build the final volume band.  l Overflow layers do not have a volume limit.  l Leave this option disabled Price-Per-Size bands. 
+Target Spread Points Type in the Target Spread Points to be applied to the 
+overflow layer of the volume banded quote book. 
+Target Spread Threshold 
+Points
+Type in the Target Spread Threshold Points to be used to 
+examine the spread for this layer of the volume banded quote 
+book.
+Liquidity Stream Filter Type
+Select the Liquidity Stream Filter Type from which the quotes 
+to build this layer will be selected (see rules and guidelines 
+below).
+Overflow Layer Enabled Select to add the overflow layer to the quote book (optional). 
+Note: The Overflow Layer is available for VWAP bands only.
+Click Save and Apply Dynamic Settings.
+Result: The Volume Band Profile is configured and can be applied in the Settings Rules.
+Liquidity Stream Filter Type Rules and Guidelines
+The Liquidity Stream filter allows quote from all Makers, sweepable Makers, or Makers who can 
+fill the full amount of the order as follows:
+Options Rules and Guidelines
+None  l Quotes from all Makers are used to create the band.  l Must be used for all Volume Bands in the series.
+Sweepable
+ l Quotes from sweepable Makers are used to create the 
+band.  l Only one transition is allowed from sweepable to full 
+amount.  l Cannot transition back to sweepable. Once transitioned, 
+all of the remaining bands must be indicated as full 
+amount.
+-9-
+
+VolumeBandsFeatureBooklet
+Options Rules and Guidelines
+Full Amount
+ l Quotes from Makers who can fill the full amount of the 
+order are used to create the Volume Band. l No transitions allowed to either sweepable or none for 
+the remaining bands.
+Apply a Volume Band Profile in the Settings Rules
+Volume bands work in concert with configured Taker Streams and symbols. When quotes are 
+received in the Hub for the indicated symbol or symbols, they are banded using the configuration 
+in the selected Volume Band Profile. The banded quotes are then distributed to the Takers 
+configured for the Taker Stream. Settings Rules give you enormous flexibility and precision in 
+terms of the way volume bands are implemented.
+To apply a Volume Band Profile:
+ 1. Click Settings > Symbol Settings and scroll to Settings Rules.
+ 2. Locate the rule in the dropdown table under Advanced and select a Volume Band Profile 
+from the dropdown.
+ 3. Click Save and Apply Dynamic Settings.
+Result: The Volume Band Profile is added to the rule for the symbol or groups of symbols and 
+corresponding Taker Stream.
+Note: Supported Types for VWAP include Failover, Exchange, and Advanced Aggregation.
+-10-
+
+VolumeBandsFeatureBooklet
+Price-Per-Size Volume Bands
+Price-Per-Size bands are created by identifying layers in the quote book where the configured 
+volume can be filled entirely. The Hub continues to display the layers, as they match up with 
+configured volume bands, until it can no longer find a layer that can be filled entirely. Incoming 
+trade requests on the banded quote book removes the volume and causes the quote book to be 
+reconstructed based on the configured volume bands. For added flexibility, quotes can be used 
+multiple times.
+-11-
+
+VolumeBandsFeatureBooklet
+How are Price-Per-Size spreads calculated?
+All spreads, including Volume Band spreads, are applied to the underlying quotes and are 
+bounded by the Min / Max spreads. The following example illustrates how spreads are applied at 
+each stage and then adjusted, as needed, when the Min and Max spreads are applied to the 
+quote. Once all of the spreads have been calculated, prices are defined based on the volume to 
+fill the configured band entirely.
+Resulting Volume Bands and Core Book
+Once all of the spreads have been applied, along with the Min / Max spreads, the resulting 
+volume bands are created. From the volume bands, the resulting quotes make up the Core Book 
+that is presented to Takers.
+-12-
+
+Volume Bands Feature Booklet
+How do Price-Per-Size Volume Bands work?
+1. Quotes are received in the Hub, in this case using the sample settings in the table below.
+Setting Sample Values
+Volume Band Profile PPS-Bands
+Layers
+1. 100,000
+2. 250,000
+3. 500,000
+4. 800,000
+5. 1,000,000
+Symbol EUR/USD
+Taker Stream SixforSix
+2. The defined spreads are calculated using the underlying quotes with the Min / Max spread
+applied last.
+3. The layers in the quote book are examined to determine if the configured volume bands can
+be filled in their entirety. Starting at the top of the quote book, each band is configured based
+on the available quotes in the book. Retracing the book for each band, if one cannot be filled,
+it is dropped. There is no overflow layer.
+4. Banded quotes are sent to the Takers associated with the selected Taker Stream in the
+Settings Rules.
+5. Trades executed against the banded quotes use the pricing of the underlying quotes.
+Notes:
+l Only bands with the full volume (based on the underlying volume in the quote book) are
+shown to Takers.
+l Quotes can be used multiple times.
+- 13 -
+
+Volume Bands Feature Booklet
+l Any order type is accepted.
+l The example to the right shows the Volume Bands for Ask quotes only.
+- 14 -
+
+Volume Bands Feature Booklet
+Use Case | Structured Quote Book
+Quote books to your clients can sometimes be confusing with prices and volumes that aren’t 
+neatly aligned in ascending order. Price-Per- Size Volume Bands allow you to present neat, 
+structured quote books with prices and volumes shown in a more linear fashion based on the 
+configured volume bands, while also allowing you to execute on Limit orders. This means that 
+pricing is better aligned with what the client is expecting when the trade is placed.
+Example: You have clients requesting a more structured quote book to assist in their trading 
+activities. To accommodate them, you configure Price-Per-Size Volume Bands that you can 
+assign in the Settings Rules to the affected Taker Streams and corresponding symbols. You 
+configure the following settings:
+Volume Band Profile 
+Settings
+Values Settings 
+Rules
+Values
+Name PPS-Bands Symbol *
+Layers 250K 500K 1mio 5mio Symbol 
+Group MAJORS
+Spreads 0/0 5/5 10/10 20/20
+Taker Stream SixforSix
+Explanation
+1. Taker places a Limit Sell (GTC) order for 2,500,000 at the requested price of 0.75103 on
+symbol AUD/USD against the following Volume-Banded quote book:
+Bid Volume Bid Ask Volume Ask
+250,000 0.75127 250,000 0.75128
+500,000 0.75122 500,000 0.75137
+1,000,000 0.75108 1,000,000 0.75142
+5,000,000 0.75090 5,000,000 0.75152
+2. The Hub identifies the 5 mio layer to fill the requested 2.5 mio volume.
+3. The Hub removes the Volume Band spread from the requested price: 0.75103 - (-0.00020) =
+0.75123.
+4. The Hub walks the underlying book in an attempt to fill the order as follows:
+- 15 -
+
+VolumeBandsFeatureBooklet
+Layer Requested Price Volume Status
+0 0.75123 < 0.75127 750,000 Accepted
+1 0.75123 < 0.75126 225,000 Accepted
+2 0.75123 < 0.75126 250,000 Accepted
+3 0.75123 < 0.75124 450,000 Accepted
+4 0.75123 = 0.75123 500,000 Accepted
+5 0.75123 > 0.75118 1,500,000 Rejected
+ 5. The order is partially filled for 2,175,000.
+ 6. The Taker decides to cancel the remainder of the order and receives partial fill.
+Result
+The quote book presented to your clients is structured in an ascending order by volume based 
+on your configured volume bands. The order placed against the banded quote for 5 mio is 
+partially filled based on the underlying quotes. In this example, your client received a better price 
+on the order: 0.75105 > 0.75103, while the requested price was maintained.
+-16-
+
+VolumeBandsFeatureBooklet
+Target Spread Overview
+Target Spread has been added to the Volume Band settings on a per-layer (band) basis. With 
+Target Spreads you can specify a Target Spread Threshold in Points for each volume band, up 
+to and including the Overflow Layer (when using with VWAP bands). If the spread for a layer is 
+less than or equal to the configured threshold, the prices in the Volume Banded quote book are 
+examined. If the spread for a layer is within the threshold limit (less than or equal to), the quote 
+prices for that layer are adjusted to match the configured Target Spread. These adjustments 
+cause the quote book to reconfigure prior to being advanced to Takers. As such, orders placed 
+against quotes that have the Target Spread applied are often filled at matched price.
+Target Spreads allow you to offer better prices to your clients—at any layer of depth in the 
+Volume Banded quote book.
+-17-
+
+VolumeBandsFeatureBooklet
+How does Target Spread work?
+ 1. In this example, let’s use the Price-Per-Size Volume Banded quote book which has all of the 
+spreads—from Core to Min/Max—applied.
+ 2. Here are the Target Spread settings per layer:
+Volume Band Target Spread Threshold Points Target Spread
+100,000 10 10
+250,000 16 12
+500,000 20 14
+1,000,000 22 16
+ 3. As shown in the tables below, the spreads for the first and second layers of the Volume 
+Banded quote book were greater than the Target Spread Threshold Points. There is no 
+change to the banded prices.
+ 4. The third and last layers of the quote book, however, show spreads that are less than or 
+equal to the Target Spread Threshold Points; and are therefore, subject to the Target Spread 
+and price changes.
+Volume Banded Quote Book
+Bid Volume Bid Spread Ask  
+100,000 1.4994 12 1.5006
+>> Spread 
+> Target 
+Spread 
+Threshold
+250,000 1.4991 18 1.5009
+>> Spread 
+> Target 
+Spread 
+Threshold
+-18-
+
+VolumeBandsFeatureBooklet
+Bid Volume Bid Spread Ask  
+500,000 1.4990 20 1.5010
+>> Spread 
+= Target 
+Spread 
+Threshold
+1,000,000 1.4990 20 1.5010
+>> Spread 
+< Target 
+Spread 
+Threshold
+Outgoing Quotes
+Bid Volume Bid Spread Ask  
+100,000 1.4994 12 1.5006
+>> No 
+change in 
+price
+250,000 1.4991 18 1.5009
+>> No 
+change in 
+price
+500,000 1.4993 14 1.5007 >> Price 
+change
+1,000,000 1.4992 16 1.5008 >> Price 
+change
+ 5. The resulting Outgoing Quotes are presented to Takers with all of the spread applied, 
+including Target Spread which is applied last.
+-19-
+
+VolumeBandsFeatureBooklet
+Use Case | Target Spread Limit Orders
+One of the great advantages to using Price-Per-Size Volume Bands is the ability to process Limit 
+orders. Using Target Spread on a per-layer basis allows you to offer better pricing to your best 
+clients.
+Example: You have clients that you want to offer better pricing, but are finding that once all of 
+the spreads are calculated on your Volume Bands, the pricing is further from the matched price. 
+You decide to use Target Spread on your Volume Banded quote book to bring prices into better 
+alignment with the matched price. You configure the following settings:
+Volume Band Profile 
+Settings Values Settings 
+Rules Values
+Name PPS-Bands Symbol *
+Layers 250K 500K 1mio 5mio Symbol 
+Group MAJORS
+Spreads 5/5 10/10 15/15 25/25 Target 
+Stream SixforSix
+Threshold 20 30 50 70  Target Spread 20 30 50 70
+Explanation
+ 1. Taker places a Limit Sell (GTC) order for 1,000,000 at the requested price of 0.75085 on 
+symbol AUD/USD against the following Volume-Banded quote book:
+Bid VolumeBid Ask VolumeAsk
+250,000 0.75118 250,000 0.75138
+500,000 0.75113 500,000 0.75143
+1,000,000 0.75098 1,000,000 0.75148
+5,000,000 0.75082 5,000,000 0.75155
+ 2. The Hub identifies the 1 mio layer to fill the order request.
+ 3. The Hub removes the Volume Band Target Spread from the requested price: 0.75085 - (-
+0.00025) = 0.75110.
+-20-
+
+Volume Bands Feature Booklet
+4. The Hub removes the Volume Band spread from the adjusted requested price: 0.75110 - (-
+0.00015) = 0.75125.
+5. The Hub checks for Core or Target Spread configurations before sending the order to market
+as follows:
+Layer Target Spread Adj Requested Price Volume
+0 -0.00002 0.75125 - (-0.00002) = 0.75127 750,000
+1 -0.00001 0.75125 - (-0.00002) = 0.75126 225,000
+2 -0.00000 0.75120 - (-0.00002) = 0.75125 25,000
+6. The Hub walks the underlying book in an attempt to fill the order as follows:
+Layer Requested Price Volume Status
+0 0.75127 < 0.75127 750,000 Accepted
+1 0.75126 < 0.75126 225,000 Accepted
+2 0.75125 < 0.75125 25,000 Accepted
+7. The order is executed and filled for 1,000,000 @ 0.75127.
+8. The Taker executed prices with the Target Spread applied are:
+Layer Matched Price Volume
+0 0.75125 750,000
+1 0.75125 225,000
+2 0.75125 25,000
+9. The Hub adds spreads back into prices prior to report to the Taker: 0.75125 - 0.00015 -
+0.00025 = 0.75085
+Result
+The order placed against the banded quote for 1 mio is fully filled based on the underlying 
+quotes. In this example, your client received the matched price of 0.75085 using the Target 
+- 21 -
+
+VolumeBandsFeatureBooklet
+Spread calculation after the Volume Banded quote book was compiled and reviewed for Target 
+Threshold Points.
+-22-
+
+VolumeBandsFeatureBooklet
+VWAP Volume Bands
+Volume Bands are a new way to display quotes to Takers with minimal impact to trading on the 
+underlying quotes. There are a number of securities that trade at small volumes, which can 
+cause the depth of the book to be thousands of quotes deep. With volume bands, you can 
+configure custom layers of depth and spreads to create quotes at the volume weighted average 
+price (VWAP), as a volume per price setting. This effectively changes the way quotes are 
+presented to Takers by consolidating them into a manageable number.
+-23-
+
+Volume Bands Feature Booklet
+How do VWAP Volume Bands work?
+1. Quotes are received by the Hub, in this case using the sample settings in the table below.
+Settings Sample Values
+Volume Band Profile SampleBands
+Layers
+1. 250,000
+2. 500,000
+3. 750,000
+Symbol CryptoVB
+Taker Stream FiveforFive
+2. The defined spreads are calculated on the underlying quotes with the Min / Max spread 
+applied last.
+3. Quotes are then aggregated into the defined volume bands based on the volume 
+weighted average prices (VWAP) of the underlying quotes, retracing the book for each 
+band (see image).
+4. Banded quotes are sent to the Taker associated with the Taker Stream.
+5. Trades executed against the banded quotes use the pricing of the underlying quotes. 
+Notes:
+l The Overflow Layer is the total sum of all the underlying volume in the quote book.
+l Only bands with volume (based on the underlying volume in the quote book) are shown to
+Takers.
+l The example to the right shows the Volume Bands for Ask quotes only.
+- 24 -
+
+VolumeBandsFeatureBooklet
+How are VWAP spreads calculated?
+All spreads, including Volume Band spreads, are applied to the underlying quotes and are 
+bounded by the Min / Max spreads. The following example illustrates how spreads are applied at 
+each stage and then adjusted, as needed, when the Min and Max spreads are applied to the 
+quote. Once all of the spreads have been calculated, prices are aggregated by volume to create 
+the bands.
+The example below shows all of the spread calculations based on settings in Liquidity Hub. The 
+final column (5) shows the Min / Max spreads applied to each of the underlying quotes after all of 
+the configured spreads have been applied. The highlighted prices in the fifth column are the 
+adjusted quotes based on the Min / Max spread allowed.
+Once all of the spreads have been applied, along with the Min / Max spreads, the resulting 
+volume bands are created. From the volume bands, the resulting quotes make up the Core Book 
+that is presented to Takers. The following example illustrates the creation of the resulting volume 
+bands and core quote book.
+-25-
+
+VolumeBandsFeatureBooklet
+Important: All of the volume from the original quote book is collected into the Overflow Layer. 
+This layer is also subject to the band spread indicated in the Volume Band Profile and Min / Max 
+spreads on the underlying quotes.
+-26-
+
+VolumeBandsFeatureBooklet
+Use Case | Small Volume - Digital Currency 
+Quotes
+Because digital currencies are often quoted for a fraction of the security, your quote books can 
+run thousands of quotes deep. Volume Bands are the perfect solution for consolidating quotes to 
+your clients while preserving the benefit of trading on the underlying quotes.
+Example: You do a large business in digital currency with several Takers that you’ve set up in a 
+Taker Stream in your Hub settings. You set up your Volume Band Profile to capture smaller 
+quotes into larger bands in order to consolidate numerous quotes in the book. In the Settings 
+Rules, you select the Volume Band Profile for the corresponding Taker Stream and the CryptoA 
+symbol. You configure the following settings:
+Volume Band Profile Settings Values Settings Rules Values
+Name CryptoA-VolBand Symbol CryptoA
+Layers .26 .5 .75 Symbol Group *
+Spreads 2/4 4/6 6/8 Taker Stream FireforFive
+Overflow Layer Spreads 8/10 Type Failover
+Result:
+ 1. A Market IOC order comes in for CryptoA for 0.5 units at the price of 150.124.
+ 2. Quotes for the security are aggregated by volume and spreads are applied based on the 
+configured layers in the Volume Band Profile (see settings above). The Core book of resulting 
+volume-banded quotes is presented to Takers.
+ 3. The order is filled and executed using the underlying quotes in the corresponding Volume 
+Band.
+Note: For the purposes of the example, this is a small sampling of quotes for the fictional 
+currency. Many cryptocurrencies can well have hundreds to even thousands of quotes in the 
+feed.
+-27-
+
+VolumeBandsFeatureBooklet
+Warehouse Liquidity Depletion 
+Warehouse Liquidity Depletion is a practical solution for managing the risk on your warehoused 
+trades. Enabled by Taker Streams, warehouse trades are executed against the quote book, 
+thereby depleting the tradable liquidity, much in the same way hedge liquidity depletion 
+functions. To ensure that the quote book for the Taker Stream is kept closely in line with the 
+market, the Warehouse Quotes (Liquidity) have their tradable liquidity synced up with the Maker 
+Quotes (Liquidity), at a configurable frequency or when a quote update refreshes the warehouse 
+quote book.
+These measures help you to manage your risk against traders or robots reading execution report 
+signals and then rapidly replicating trades, or against traders executing small lot “machine gun” 
+trades with the goal of filling a large amount of liquidity at the TOB price. Warehouse Liquidity 
+Depletion also helps to ensure that positions built up in the warehouse more accurately reflect 
+what is available in the market when liquidating warehoused positions.
+Important: Taker Streams using Warehouse Liquidity Depletion must have Order Routing 
+Profiles set to 100% Warehoused.
+-28-
+
+VolumeBandsFeatureBooklet
+How does Warehouse Liquidity Depletion work?
+Similarly to the way liquidity is depleted when hedged trades are executed against the quote 
+book, warehoused liquidity can also be depleted. The following example shows both 
+warehoused and hedge liquidity depleted by trades executed against the quote books by Taker 
+400 on Taker Stream 10 (as enabled in the Settings Rules for Warehouse Liquidity Depletion).
+Taker Stream Quote Book
+Layer Price Hedge Liquidity WH Liquidity
+1 1.1 1M 1M
+2 1.2 2M 2M
+3 1.3 3M 3M
+4 1.4 4M 4M
+5 1.5 5M 5M
+Taker Stream Quote Books: synchronous hedging and warehouse
+q
+Taker Stream Quote Book
+Layer Price Hedge Liquidity WH Liquidity
+1 1.1 1M DEPLETED
+2 1.2 2M DEPLETED
+3 1.3 3M 3M
+4 1.4 4M 4M
+5 1.5 5M 5M
+Warehouse Execution Depletes Warehouse Liquidity (based on settings for Taker Stream 10)
+Warehouse Tradable Liquidity Taker Stream 10—Taker 400: Trades 3M
+-29-
+
+VolumeBandsFeatureBooklet
+q
+Taker Stream Quote Book
+Layer Price Hedge Liquidity WH Liquidity
+1 1.1 DEPLETED DEPLETED
+2 1.2 DEPLETED DEPLETED
+3 1.3 1M 1M
+4 1.4 4M 4M
+5 1.5 5M 5M
+Hedge Trade Depletes from Maker/Hedge Liquidity Trade sweeps through Maker Quote layers 
+(same Taker Stream 10 and Taker)
+Hedge Tradable Liquidity Taker Stream 10—Taker 400: Trades 5M
+-30-
+
+VolumeBandsFeatureBooklet
+Setting Up Warehouse Liquidity Depletion
+To configure Warehouse Liquidity Depletion settings in the Settings Rules on the Hub:
+ 1. Click Settings > Symbol Settings and scroll to Settings Rules.
+ 2. Locate the rule in the table scheduled for Warehouse Volume Depletion and configure as 
+follows:
+Setting Do this...
+Enable Warehouse 
+Liquidity Depletion
+Select to deplete the quote volume on this Taker Stream’s quote 
+book as a result of Warehouse executions.
+Warehouse Liquidity 
+Replenishment Interval
+Indicate in milliseconds how often the available warehouse 
+volume should be resynced to match the available hedge volume.
+Guidelines: The default is 1 second; the minimum allowed is 100 
+milliseconds.
+ 3. Click Save and Apply Dynamic Settings.
+Result: The Warehouse Liquidity Depletion Settings for the symbol or symbols and 
+corresponding Taker Stream are configured and saved.
+How does the Warehouse Liquidity Replenishment Interval work?
+The liquidity depleted, due to Warehouse executions, refreshes when either:
+ l There is a quote update from the Maker that would normally update the synchronous 
+hedge tradable volume. l The configured Warehouse Refresh Interval timer hits.
+Result: This causes the warehouse tradable quote liquidity to resynchronize to the hedge 
+tradable quote liquidity.
+Implementing Warehouse Liquidity Depletion
+To implement Warehouse Liquidity Depletion, the Order Routing Profile in the Warehouse 
+settings must be configured to be 100% Warehoused. Apply the Order Routing Profile (from the 
+Order Routing Mappings) for the corresponding Taker.
+To configure Warehouse settings: 
+-31-
+
+Volume Bands Feature Booklet
+1. Click Settings > Warehouse and scroll to Order Routing Profiles.
+2. Add or modify a profile with the following configuration:
+l Order Routing Mode > Warehouse
+l Percent for Hedge > 0
+3. Scroll to Order Routing Mappings and add or modify to have the following configuration:
+l Core Symbol > * (wildcard), regular expression, or symbol value.
+l Symbol Group Path > * (wildcard), regular expression, or symbol group.
+l Order Routing Profile Name > Profile with 100% Warehoused.
+4. Click Save and Apply Dynamic Settings.
+Result: The Warehouse settings for implementing Warehouse Liquidity Depletion are 
+configured and saved.
+Tip: A Maker Quotes tab for Taker Quotes on the Status page lets you compare the liquidity in 
+the Warehouse (Quotes tab) with available Maker liquidity.
+- 32 -
+
+VolumeBandsFeatureBooklet
+Use Case | Warehouse Liquidity Depletion 
+Traders and/or robots reading execution report signals can implement rapid trading against the 
+warehouse for TOB pricing. Because the warehouse doesn’t deplete liquidity the way hedged 
+tradable liquidity does, traders can take advantage of choice pricing on warehoused trades. 
+Warehouse Liquidity Depletion provides an elegant solution to the problem of incurring losses 
+due to toxic traders.
+Example: You do a large part of your trading activity through your warehoused liquidity. Lately 
+you have suffered some losses because of what’s called “machine-gunning,” that is, high 
+liquidity, small lot trades that are submitted at a very rapid pace for TOB prices. In order to 
+mitigate your risk on your warehoused trades, you perform an analysis of trading activity against 
+your warehouse in order to identify the traders in question. Once identified, you add them to a 
+Taker Stream in the Hub. In the Settings Rules, you enable Warehouse Liquidity Depletion for 
+the Taker Stream.
+-33-
+
+VolumeBandsFeatureBooklet
+Explanation:
+ 1. Trade from Taker 400 for 1M depletes the first layer of the quote book at TOB price.
+ 2. Takers 450 and 500 both submit trades for 1M each to deplete layer 2 of the quote book.
+ 3. Takers 100 - 375 read execution price signals and submit several smaller trades between 1K 
+and 5K a rapid pace (within milliseconds), hoping to obtain choice TOB pricing.
+ 4. The warehouse implements volume depletion which executes the rapid-fire trades at layer 3 
+pricing of the quote book.
+Result: 
+Liquidity in the warehouse was depleted as trades were received, mitigating your risk and 
+protecting against losses.
+-34-
+
+VolumeBandsFeatureBooklet
+Depletion with Volume Bands 
+When volume bands are configured for a taker stream, smaller orders are sent in rapid 
+succession and the top-of-book band is selected. This results in the taker always receiving the 
+best price. Ideally, these type of orders should be pushed further down the taker stream to 
+capture the increased markup. For example, a taker should pay the same price for a single trade 
+of 1 million as they would for five trades of 200,000 executed in rapid succession. 
+When orders are placed against a volume banded book with a depletion pool instance, the Hub 
+selects the band with a volume that can fill the entire requested volume, plus the current 
+depletion value for the quote depletion instance. 
+Quotes available for execution are determined by the order-side depletion systems. If the order 
+is warehoused, the taker order depletion system is used. If the order is synch hedged or 
+percentage controlled warehouse, the order fills as standard.
+-35-
+
+VolumeBandsFeatureBooklet
+ Use Case | Skew with Depletion 
+To understand how skew with depletion works for Volume Bands, let's take a look at the 
+following business case and configuration.
+Maker Quotes XAU/USD.CFD
+Bid MakerBid VolumeBid Price Spread Ask Price Ask VolumeAsk Maker
+Maker A 200 2657.27 0.16 2657.43 250 Maker A
+Maker A 250 2657.22 0.23 2657.45 500 Maker A
+Maker A 500 2657.20 0.32 2657.52 200 Maker A
+Volume Band Configuration
+Type: VWAP 
+Bid Volume Spread Ask 
+100 0.06 -0.06
+200 -0.01 0.01
+500 -0.04 0.04
+Taker Stream
+Bid Volume Bid Price Spread Ask Price Ask Volume
+100 2657.33 0.04 2657.37 100
+200 2657.26 0.18 2657.44 200
+500 2657.20 0.28 2657.48 500
+Depletion Settings
+Depletion Decay Amount 1000
+Depletion Decay Period 0:00:10
+Depletion Step Size 10
+Tracking Mode Combined
+-36-
+
+Volume Bands Feature Booklet
+Final Layer Offset --
+Order Routing Mapping
+Order Routing Mode Synch Hedge
+Portfolio FX-Metals
+Skew Profile
+Core Symbol XAU/USD
+Type one-sided
+Minimum Position 0
+Maximum Position 2500
+Maximum Applied Spread 2
+Spread Percentage Check 50%
+Skew Position 205
+Taker Stream
+Bid Volume Bid Price Spread Ask Price Ask Volume
+100 2657.33 0.05 2657.38 100 Skewed
+200 2657.26 0.19 2657.45 200 Skewed
+500 2657.20 0.28 2657.48 500
+Example:   The following example is set up as two buys of 100.
+Market Buy 100 - Order #1 
+Result:
+l The Hub attempts to find the Taker quote where the quote volume is equal to or greater
+than the requested volume plus depletion.
+l The Hub use the ToB quote of 100 = Requested of 100 + Depletion of 0.
+l The order matches the layer offering of 100 @ 2657.38.
+l The order should be Synch Hedged Based on Order Routing Mapping.
+l This quote is marked as skewed and the Hub snapshots the Skew Markup: 0.01.
+l The Hub snapshots the VB markup: -0.06.
+- 37 -
+
+VolumeBandsFeatureBooklet
+ l The Skew Position is 210 and VWAM for skew is calculated. l Applied Skew: 0.01 l Skewed Volume 200 l Total Order Quantity 100 l Percentage Skewed 100.00% l Skew Markup 0.01 l Applied Skew 0.01 l The applied skew is greater than 0 and Synch Hedge is changed to warehouse. l The Hub attempts to execute in the maker quotes: 100 @ 2657.43. l The order is filled by the warehouse. l The Hub adds in the VB markup: 2657.43 + (0.01) = 2657.44. l The Hub adds the skew markup: 2657.44 - 0.06 = 2657.38. l The taker receives the fill of 100 @ 2657.38 and the Taker Pool Depletion value is updated 
+to 100. l The Warehouse Position changes to 105 and the Risk module does not update the quotes. l The ToB and Layer 1 are still flagged as skewed.
+Example: 
+Market Buy 105 - Order #2
+Result:
+ l The Hub attempts to find the Taker quote where the quote volume is equal to or greater 
+than the  requested volume plus depletion. l The   ToB quote is skipped. The quote of 100 is less than the request of 105 + depletion of 
+100.  l The  2nd layer quote is skipped; quote of 200 is less than the request of 105 + depletion of 
+100.  l The  3rd layer quote can be used: quote of 500 is greater than the request of 105 + 
+depletion of 100.    l The order matches the layer offering of 500 @ 2657.48.  l The order should be Synch Hedged based on order routing mapping.   l The quote is not marked as skewed and no change are made to order routing. l The  Hub snapshots the VB markup: 0.04.  l The Hub attempts to execute in maker quotes: 105 @ 2657.43. l The order is filled by Maker A. l Hub adds in the VB Markup: 2657.43 + 0.04 = 2657.47. l The taker receives the fill: 105 @ 2657.47. l The taker pool depletion value is updated: 205.    l The warehouse position remains unchanged: 105. 
+ l Eventually the Risk Module updates the quotes. 
+-38-
+
+VolumeBandsFeatureBooklet
+Use Case | Depletion with Volume Bands 
+To understand how depletion with Volume Bands works, let's take a look at the following 
+business case and configuration.
+Maker Quotes XAU/USD.CFD
+Bid MakerBid VolumeBid Price Spread Ask Price Ask VolumeAsk Maker
+Maker A 200 2657.27 0.16 2657.43 250 Maker A
+Maker A 250 2657.22 0.23 2657.45 500 Maker A
+Maker A 500 2657.20 0.32 2657.52 200 Maker A
+Volume Band Configuration
+Type: VWAP 
+Bid Volume Spread Ask 
+100 0.06 -0.06
+200 -0.01 0.01
+500 -0.04 0.04
+1000 -0.07 0.07
+5000 -0.20 0.20
+10000 -0.40 0.40
+Taker Stream
+Bid Volume Bid Price Spread Ask Price Ask Volume
+100 2657.33 0.04 2657.37 100
+200 2657.26 0.18 2657.44 200
+500 2657.20 0.28 2657.48 500
+950 2657.15 0.38 2657.53 950
+Depletion Settings
+-39-
+
+Volume Bands Feature Booklet
+Depletion Decay Amount 1000
+Depletion Decay Period 0:00:10
+Depletion Step Size 10
+Tracking Mode Combined
+Final Layer Offset --
+Note:  Depletion is used to select a quote in the taker stream that has been volume banded. It is 
+not used when selecting quotes to execute the order. Standard maker side depletion is used.
+Order Routing Mapping
+Order Routing Mode Synch Hedge
+Portfolio FX-Metals
+Example: The following example is set up as two buys of 100.
+Market IOC Buy 100 - Order #1
+Result:
+l The Hub attempts to find the taker quote where quote volume is equal to or greater than
+the requested volume.
+l The Hub selects ToB quote and snapshots the VB marker: -0.06.
+l The Hub attempts to execute 100 @ 2657.43.
+l Maker A fills 100 @ 2657.43 and the Hub adds in the VB markup: 2657.43 + (-0.06).
+l The taker fills 100 @ 2657.37.
+l The current depletion is 100.
+l STP depletion updates quote 1 from Maker A: 250 - 100 = 150.
+l The taker stream updates.
+Taker Stream 
+Bid Volume Bid Price Spread Ask Price Ask 
+Volume
+100 2657.33 0.04 2657.37 100
+200 2657.26 0.19 2657.45 200
+500 2657.20 0.28 2657.48 500
+Example: 
+- 40 -
+
+Volume Bands Feature Booklet
+Market IOC Buy for 100 - Order #2
+Result:
+l The Hub attempts to find a Taker Quote where the quote volume is equal to or greater than
+the requested volume plus depletion.
+l The Hub skips the ToB quote and selects the 2nd quote: 200 @ 2657.45.
+l The Hub snapshots VB Marker: 0.01 and attempts to execute 100 @ 2657.43.
+l Maker A fills 100 @ 2657.43 and the Hub adds in the VB markup: 2657.43 + 0.01.
+l The taker fills 100 @ 2657.44 and the current depletion is 200.
+l STP depletion updates quote 1 from Maker A: 150 - 100 = 50.
+l The taker stream updates.
+Taker Stream 
+Bid Volume Bid Price Spread Ask Price Ask 
+Volume
+100 2657.33 0.05 2657.38 100
+200 2657.26 0.20 2657.46 200
+500 2657.20 0.29 2657.49 500
+950 2657.15 0.39 2657.54 750
+Example:
+Market IOC Buy for 100 
+Result:
+l The Hub attempts to find the taker quote where the quote volume is equal to or greater
+than the requested volume plus depletion.
+l The Hub skips both the ToB quote and the layer 2 quote.
+l The Hub selects the 3rd quote: 500 @ 2657.49  and snapshots the VB marker: 0.04.
+l The Hub attempts to execute  50 @ 2657.43 and  50 @ 2657.45.
+l Maker A fills 100 @ 2657.44 and the Hub adds in the VB markup: 2657.44 + 0.04.
+l The taker fills 100 @ 2657.48.
+- 41 -
+
+VolumeBandsFeatureBooklet
+Use Case | Depletion with Volume Bands on 
+Order Receipt
+To understand how depletion with Volume Bands on Order Receipt works, let's take a look at the 
+following business case and configuration.
+Maker Quotes XAU/USD.CFD
+Bid MakerBid VolumeBid Price Spread Ask Price Ask VolumeAsk Maker
+Maker A 200 2657.27 0.16 2657.43 250 Maker A
+Maker A 250 2657.22 0.23 2657.45 500 Maker A
+Maker A 500 2657.20 0.32 2657.52 200 Maker A
+Volume Band Configuration
+Type: VWAP 
+Bid Volume Spread Ask 
+100 0.06 -0.06
+200 -0.01 0.01
+500 -0.04 0.04
+1000 -0.07 0.07
+5000 -0.20 0.20
+10000 -0.40 0.40
+Taker Stream
+Bid Volume Bid Price Spread Ask Price Ask Volume
+100 2657.33 0.04 2657.37 100
+200 2657.26 0.18 2657.44 200
+500 2657.20 0.28 2657.48 500
+950 2657.15 0.38 2657.53 950
+-42-
+
+VolumeBandsFeatureBooklet
+Depletion Settings
+Depletion Decay Amount 1000
+Depletion Decay Period 0:00:10
+Depletion Step Size 10
+Tracking Mode Combined
+Final Layer Offset --
+Note:  Depletion is used to select a quote in the taker stream that has been volume banded. It is 
+not used when selecting quotes to execute the order. Standard maker side depletion is used.
+Order Routing Mapping
+Order Routing Mode Synch Hedge
+Portfolio FX-Metals
+Example: The following example is set up as four buys of 100.
+Market Buy 100 - Order A
+Depletion Increments: 100
+Result:
+ l The Hub attempts to find the taker quote where quote volume is equal to or greater than 
+the requested volume + depletion. l ToB can be used: quote of 100 = requested of 100 + depletion of 0. l The Hub snapshots the VB marker: -0.06.
+ 
+Market Buy 200 - Order B
+Depletion Increments: 300
+Result:
+ l The Hub attempts to find the taker quote where quote volume is equal to or greater than 
+the requested volume + depletion. l Layer 3 can be used: quote of 500 = requested of 200 + depletion of 100. l The Hub snapshots the VB marker: 0.04. 
+ 
+Market Buy 300 - Order C
+-43-
+
+Volume Bands Feature Booklet
+Depletion Increments: 600
+Result:
+l The Hub attempts to find the taker quote where quote volume is equal to or greater than
+the requested volume + depletion.
+l Layer 4 can be used: quote of 950 = requested of 300 + depletion of 300.
+l The Hub selects ToB quote and snapshots the VB marker: 0.07.
+l The Hub attempts to execute 100 @ 2657.43.
+l The Hub attempts to execute 150 @ 2657.43.
+l The Hub attempts to execute 300 @ 2657.45.
+l Maker fills 100 @ 2657.43 and the Hub adds in the VB markup: 2657.43 + (-0.06).
+l Taker fills 100 @ 2657.37.
+l Maker fills 200 @ 2657.44 and the Hub adds in the VB markup: 2657.44 + 0.04.
+l Taker fills 200 @ 2657.48.
+l Maker rejects 300 @ 2657.45.
+l No VB markup is added, the Taker gets Rejected and Depletion decreases: 600 - 300 =
+300.
+Market Buy 400 - Order D
+Result:
+l The Hub attempts to find the Taker quote where quote volume is equal to or greater than
+the requested volume + depletion.
+l Layer 4 is used: Quote of 950 equals requested of 400 + depletion of 300.
+l The Hub snapshots VB markup: 0.07 and attempts to execute.
+l The Maker fills 400 @ 2657.44 + 0.07.
+l The Taker fills 400 @ 2657.51.
+l Depletion increments to 700.
+- 44 -

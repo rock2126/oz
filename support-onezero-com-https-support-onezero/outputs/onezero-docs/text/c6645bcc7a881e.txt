@@ -1,0 +1,62 @@
+# Taker Order-Side Depletion Examples
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/TakerOrderSideDepletion_Examples.htm
+
+Taker Order-Side Depletion Examples
+
+Three Depletion Pool Instance Rules are set up for the Hub. A Taker Entity trader places multiple orders into the Hub for different symbols.
+
+In the example below, the first two rules are skipped because the trader is not part of the group or login configured. The orders match the final rule because of the Taker Entity. The trader places orders on different symbols and a separate pool instance is created for each that tracks depletion.
+
+Result
+
+The depletion is not combined across symbols.
+
+Rule Matching
+
+Orders are placed via the Taker Entity using the same set of Depletion Pool Instance Rules.
+
+The first order does not contain a configured group or login, so it matches the final rule. The second order skips the first rule, as it uses the Standard Taker Group, but matches the second rule because of Taker Login matching. Between the second and third order, the broker switches the Taker Group that Login “123” belongs to from Standard to EA-Takers.
+
+Result
+
+When the Taker Login (123) has a defined rule and its Taker Group (EA-Takers), the Hub uses the Standard rule matching process to find the first best match (Taker Group) and selects the first matching Depletion Pool Instance Rule. This creates a distinct Pool Instance for the order as each rule represents an instance.
+
+The pool instance created from Order #2 remains active until the instance is fully decayed.
+
+No Matches
+
+A broker may decide certain trades should not contribute to or use depletion. When an order comes in from MetaTakerEntity, and there are no matching rules for the parameters, it does not generate an instance.
+
+Re-use of Groups / Logins
+
+The broker may re-use TakerEntity and MetaTakerEntity so that orders from different entities are combined for order routing. The EA-Taker’s order contributes to the same pool instance even though they originate from different entities.
+
+Use Cases
+
+Use Case | Simple
+
+Use Case | Simple
+
+Use Case | Switching Signs
+
+Use Case | Switching Signs
+
+Use Case | Decay
+
+Use Case | Decay
+
+Use Case | Independent
+
+Use Case | Independent
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Last Layer Behavior with Offset
+
+Use Case | Last Layer Behavior with Offset
+
+Use Case | Add or Remove Last Layers with Offset
+
+Use Case | Add or Remove Last Layers with Offset

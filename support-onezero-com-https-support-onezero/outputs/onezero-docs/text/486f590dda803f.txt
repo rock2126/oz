@@ -1,0 +1,32 @@
+# Snapshot | How does a Single Maker Stream Filter work?
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/QuoteFilters/SingleMaker/Snapshot_how_does_singleMakerfilter_work.htm
+
+Snapshot | How does a Single Maker Stream Filter work?
+
+The primary Quote Filtering settings for a Single Maker Stream identify the symbol or symbols on which to filter incoming quotes to the Hub. The filter is based on the moving average of the quotes contained in the quote window. When a quote enters the Hub and is greater than the points or percentage delta, it is deactivated.
+
+Quotes that pass through the primary filter settings can have additional filtering options applied including one-sided quote deactivation, which deactivates the TOB quote if only the bid or ask side of the quote is accepted. Further, the accepted quote can be tested against the specified minimum and maximum spread ranges. If the TOB spread for a quote is less than the minimum value or greater than the maximum value, the quote is deactivated.
+
+A deactivated quote is still averaged in with the other quotes. This ensures that the filter will adapt to market movement—as an outlier quote can be indicative of either gradual or abrupt movement in pricing.
+
+What happens to a deactivated quote?
+
+The quote is prevented from entering the quote books. The quote is still used in filter calculations; however, it cannot be traded on and is not factored into exposure or margin calculations. A quote that is deactivated due to a Single Maker Filter is not factored into a related Benchmark Filter.
+
+A deactivated quote is:
+
+used in filter calculations
+
+used in filter calculations
+
+not used in Risk Management calculations
+
+not used in Risk Management calculations
+
+not sent to Taker Streams / Takers
+
+not sent to Taker Streams / Takers
+
+not able to be warehoused
+
+not able to be warehoused

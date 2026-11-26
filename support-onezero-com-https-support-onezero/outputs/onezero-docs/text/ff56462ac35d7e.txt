@@ -1,0 +1,40 @@
+# Use Case 2 - Tracking Overall Warehouse Position in MetaTrader
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TradeCapturePlugin/TradeCapture_UseCase2.htm
+
+Use Case 2 - Tracking Overall Warehouse Position in MetaTrader
+
+You manage Warehouse risk using the Hub. However, you want to see Warehouse positions and risk reflected in MetaTrader as well. You configure the following settings on the FIX Post Trade Reporter Adapter Page in the Hub web application.
+
+1. Identify Warehouse positions
+
+Go to theOrder Classification Settings and configure the following settings:
+
+Taker ID Taker Login Taker Group Taker Symbol Symbol Group Path Classification ID
+
+MT4_1 * * * * Meta-Warehouse
+
+Note: This configuration collects all trades made in the Hub via your MetaTrader server.
+
+2. Route orders to MetaTrader account
+
+Go to theTrade Capture Settingssection, route the Classification ID to the target Taker Login, and change Trade Direction to "Opposite Side."
+
+Classification ID Maker ID Target Taker Login Price Reporting Type Trade Direction Quantity Adjustment Price Markup Points
+
+Meta-Warehouse Warehouse 789 Executed w/ All Spreads Client Side 100% 0
+
+Note: This takes all orders made via your MetaTrader server (Taker ID MT4_1), and directs the opposite side of the orders to Taker Login 789, reflecting the broker taking the other sides of these orders.
+
+Use Case 2 Explanation
+
+Let's say that Taker Login 6698, part of Taker Group RFT, places an order to buy 100,000 EUR/USD at 1.16428. The following process occurs:
+
+The order is filled at the Warehouse, and the Hub records the order in the database.
+
+The FIX PTR identifies that the order matches the Meta-Warehouse Classification ID, and routes the order through the appropriate Trade Capture Settings.
+
+This generates a new Trade Capture Report to sell 100,000 EUR/USD at 1.16428, which is sent to the Trade Capture Plugin. Note: The Trade Capture Report records a sell because the Trade Capture Settings >> Trade Direction is set to "Opposite Side."
+
+The Trade Capture Plugin receives the Trade Capture Report and books a new order record in MetaTrader Account 789 for a sell of 1.0 EUR/USD at 1.16428.
+
+Result: You have replicated orders filled at the Warehouse into a MetaTrader account, where you can now view Warehouse positions and risk.

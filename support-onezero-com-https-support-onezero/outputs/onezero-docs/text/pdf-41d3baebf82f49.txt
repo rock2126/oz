@@ -1,0 +1,245 @@
+Trade Capture
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+TradeCaptureFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Trade Capture 1
+Legal Information 2
+Table of Contents 3
+Trade Capture Plugin 4
+OZ FIX Post Trade Reporter 5
+Use Case 1 - Tracking P&L of Traders Managed by Internal Brokers 10
+Use Case 2 - Tracking Overall Warehouse Position in MetaTrader 12
+
+TradeCaptureFeatureBooklet
+Trade Capture Plugin
+The Trade Capture Plugin works with the OZ FIX Post Trade Reporter Adapter (FIX PTR) to rep-
+licate orders to a specific MetaTrader account and can be used to: 
+ l track the orders that internal brokers are responsible   l keep a record of your overall Warehouse position l monitor FIX positions—all within MetaTrader
+-4-
+
+TradeCaptureFeatureBooklet
+OZ FIX Post Trade Reporter
+The Trade Capture Plugin works in concert with the OZ FIX Post Trade Reporter Adapter to rep-
+licate orders to a specific MetaTrader account. This can be useful in many ways: you can track 
+the orders for which internal brokers are responsible, keep a record of your overall Warehouse 
+position, and monitor FIX positions—all within MetaTrader.
+Order Classification Settings
+Use the order classification settings to filter trade records into Classification groups. Use the 
+Classification ID in the Order Capture Settings replicate trades on a Taker login. 
+-5-
+
+TradeCaptureFeatureBooklet
+Setting Description
+Taker ID Identifier for the Taker to which this fil-
+ter applies.
+Taker Login Taker Login to which this filter applies. 
+Taker Group Taker Group to which this filter applies.
+Taker Symbol Symbol traded on by the Taker to 
+which this filter applies. 
+Symbol Group The Symbol Group this filter applies to 
+when Taker Symbol is set to all (*). 
+Classification ID Identifier used to apply Order Capture 
+Settings to the orders that match this fil-
+ter.
+-6-
+
+TradeCaptureFeatureBooklet
+Trade Capture Settings
+The Trade Capture Settings allow you to book orders filtered by the Order Classification Settings 
+to a specific Taker Login using the Trade Capture Plugin. Use these settings to make changes to 
+the Trade Capture Report before it is sent to the Trade Capture Plugin; trades made by the Tar-
+get Taker Login can be flipped, have quantity adjustments compared to the original trade, or 
+have price markup points added. 
+-7-
+
+TradeCaptureFeatureBooklet
+Setting Description
+Classification ID The classification identifier assigned in 
+the Order Classification Settings. 
+Maker ID Filter for orders sorted in the Clas-
+sification ID that were booked against 
+a particular liquidity provider. 
+Target Taker Login The Taker Login to which the Trade 
+Capture Report is routed and booked. 
+Price Reporting Type Determines the price type used in the 
+Trade Capture Report sent to the 
+Trade Capture Plugin. 
+Trade Direction Flip the direction of the Trade Capture 
+Report before it is sent to the Trade 
+Capture Plugin. 
+ l Same Side: No change from the 
+original trade. A buy is sent as a 
+buy in the trade capture report.  l Opposite Side: The direction of 
+the trade is flipped. A buy is sent 
+as a sell in the trade capture 
+report.
+Quantity Adjustment Change the order quantity in the Trade 
+Capture Report to the percentage con-
+figured here. 
+Example: An order in the database 
+with a filled quantity of 100,000 is sub-
+ject to a quantity adjustment of 30%. 
+The resulting Trade Capture Report 
+has a quantity of 30,000.
+Price Markup Points Change the price in the Trade Capture 
+Report by the value configured here, in 
+points. 
+-8-
+
+TradeCaptureFeatureBooklet
+Setting Description
+ l A positive value moves the price 
+away from the market. For buys, 
+the markup is added to the price. 
+For sells, the markup is sub-
+tracted from the price.  l A negative value moves the price 
+into the market. For buys, the 
+markup is subtracted from the 
+price. For sells, the markup is 
+added to the price. 
+-9-
+
+TradeCaptureFeatureBooklet
+Use Case 1 - Tracking P&L of Traders Managed 
+by Internal Brokers
+You have several internal brokers who are responsible for managing a number of traders on your 
+MetaTrader server. You pay internal brokers based on the profit and loss of the traders they man-
+age.
+Internal Broker 1 controls Taker Group ABC and Internal Broker 2 controls Taker Group XYZ. 
+You want to replicate the orders from these Taker Groups to the correct manager's Taker login in 
+MetaTrader. You configure the following settings on the FIX Post Trade Reporter Adapter Page 
+in the Hub web application:
+1. Identify orders for which the internal brokers are responsible
+Go to the Order Classification Settings section and configure the following settings:
+Taker ID Taker LoginTaker GroupTaker SymbolSymbol Group 
+Path Classification ID
+MT4_1 * ABC * * Meta-ABC
+MT4_1 * XYZ * * Meta-XYZ
+Note: This configuration maps orders from Taker Group ABC to a Classification ID "Meta-ABC" 
+and orders from Taker Group XYZ to "Meta-XYZ."
+2. Route Orders to MetaTrader Accounts
+Go to the Trade Capture Settings, and route the Classification IDs to the target Taker Logins.
+Classification 
+ID
+Maker 
+ID
+Target 
+Taker 
+Login
+Price Report-
+ing Type
+Trade Dir-
+ection
+Quantity 
+Adjustment
+Price 
+Markup Points
+Meta-ABC * 124 Executed w/ 
+All Spreads
+Broker 
+Side 100% 0
+Meta-XYZ * 456 Executed w/ 
+All Spread
+Broker 
+Side 100% 0
+Note: All orders in Classification ID Meta-ABC are routed to Taker Login 124. All orders in Clas-
+sification ID Meta-XYZ are routed to Taker Login 456.
+Explanation
+Let's say that Taker Login 577, which is part of Taker Group XYZ, places an order to buy 
+100,000 EUR/USD at 1.16428. The following process occurs:
+-10-
+
+TradeCaptureFeatureBooklet
+ 1. The Hub fills the order and records the order in the database.
+ 2. The FIX PTR identifies that the order matches the Meta-XYZ Taker Group, and routes the 
+order through the appropriate Trade Capture Settings.
+ 3. This generates a new Trade Capture Report to buy 100,000 EUR/USD at 1.16428, which is 
+sent to the Trade Capture Plugin.
+ 4. The Trade Capture Plugin receives the Trade Capture Report and books a new order record 
+in MetaTrader Account 456 for a buy of 1.0 EUR/USD at 1.16428.
+Result
+You have replicated the orders each broker is responsible for into separate MetaTrader 
+accounts, and can now track the broker's net P&L in MetaTrader.
+-11-
+
+TradeCaptureFeatureBooklet
+Use Case 2 - Tracking Overall Warehouse Pos-
+ition in MetaTrader
+You manage Warehouse risk using the Hub. However, you want to see Warehouse positions 
+and risk reflected in MetaTrader as well. You configure the following settings on the FIX Post 
+Trade Reporter Adapter Page in the Hub web application.
+1. Identify Warehouse positions
+Go to theOrder Classification Settings and configure the following settings:
+Taker IDTaker LoginTaker GroupTaker SymbolSymbol Group PathClassification ID
+MT4_1 * * * * Meta-Warehouse
+Note: This configuration collects all trades made in the Hub via your MetaTrader server.
+2. Route orders to MetaTrader account
+Go to theTrade Capture Settingssection, route the Classification ID to the target Taker Login, 
+and change Trade Direction to "Opposite Side."
+Classification 
+ID Maker ID
+Target 
+Taker 
+Login
+Price Report-
+ing Type
+Trade Dir-
+ection
+Quantity 
+Adjustment
+Price 
+Markup 
+Points
+Meta-Ware-
+house Warehouse789 Executed w/ All 
+Spreads
+Client 
+Side 100% 0
+Note: This takes all orders made via your MetaTrader server (Taker ID MT4_1), and directs the 
+opposite side of the orders to Taker Login 789, reflecting the broker taking the other sides of 
+these orders.
+Use Case 2 Explanation
+Let's say that Taker Login 6698, part of Taker Group RFT, places an order to buy 100,000 
+EUR/USD at 1.16428. The following process occurs:
+ 1. The order is filled at the Warehouse, and the Hub records the order in the database.
+ 2. The FIX PTR identifies that the order matches the Meta-Warehouse Classification ID, and 
+routes the order through the appropriate Trade Capture Settings.
+ 3. This generates a new Trade Capture Report to sell 100,000 EUR/USD at 1.16428, which is 
+sent to the Trade Capture Plugin. Note: The Trade Capture Report records a sell because the 
+Trade Capture Settings >> Trade Direction is set to "Opposite Side."
+-12-
+
+TradeCaptureFeatureBooklet
+ 4. The Trade Capture Plugin receives the Trade Capture Report and books a new order record 
+in MetaTrader Account 789 for a sell of 1.0 EUR/USD at 1.16428.
+Result: You have replicated orders filled at the Warehouse into a MetaTrader account, where 
+you can now view Warehouse positions and risk.
+-13-

@@ -1,0 +1,1020 @@
+  
+oneZero FIX 4.4 Maker API 
+Confidential and Proprietary  
+All information contained in this document is proprietary information of oneZero Financial Systems LLC and 
+should only be distributed, shared, or otherwise made available to customers and partners of oneZero 
+Financial Systems under an existing NDA agreement. 
+Versio n 1. 8.0 – September  2, 2024  revision  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+1 
+Contents 
+Version History ........................................................................................................................................................... 3 
+Introduction ................................................................................................................................................................ 4 
+Connectivity ................................................................................................................................................................ 4 
+System Overview Diagram ..................................................................................................................................... 4 
+Initial Connection Sequence................................................................................................................................... 4 
+Credentials.............................................................................................................................................................. 4 
+Verification ............................................................................................................................................................. 5 
+Usage Notes ............................................................................................................................................................... 6 
+FIX Version .............................................................................................................................................................. 6 
+Specification Version .............................................................................................................................................. 6 
+Non-standard Fields ............................................................................................................................................... 6 
+“Required” Column in Message Definitions ........................................................................................................... 6 
+FIX Field Order ........................................................................................................................................................ 6 
+Connection Keep-Alive Requirements ................................................................................................................... 7 
+UTCTimestamp ....................................................................................................................................................... 7 
+FIX Messaging ............................................................................................................................................................. 8 
+Standard Header .................................................................................................................................................... 8 
+Logon ...................................................................................................................................................................... 8 
+Heartbeat ............................................................................................................................................................... 9 
+Test Request ........................................................................................................................................................... 9 
+Resend Request ...................................................................................................................................................... 9 
+Sequence Reset .................................................................................................................................................... 10 
+Reject .................................................................................................................................................................... 10 
+Business Message Reject ...................................................................................................................................... 11 
+Logout ................................................................................................................................................................... 11 
+Quoting ..................................................................................................................................................................... 12 
+Overview .............................................................................................................................................................. 12 
+Full Refresh ....................................................................................................................................................... 12 
+Incremental Refresh ......................................................................................................................................... 12 
+Quote Cancelling .............................................................................................................................................. 13 
+Quote IDs .......................................................................................................................................................... 13 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+2 
+Market Data Request ........................................................................................................................................... 13 
+Market Data Request Reject ................................................................................................................................ 14 
+Market Data Snapshot Full Refresh ..................................................................................................................... 14 
+Market Data Incremental Refresh ........................................................................................................................ 15 
+Quote Cancel ........................................................................................................................................................ 16 
+Trading ...................................................................................................................................................................... 17 
+Overview .............................................................................................................................................................. 17 
+Messaging Sequence ............................................................................................................................................ 17 
+Order Type and Time-In-Force Behavior Matrix .............................................................................................. 18 
+New Order Single ................................................................................................................................................. 18 
+Execution Report .................................................................................................................................................. 20 
+Order Cancel Request........................................................................................................................................... 22 
+Order Cancel Reject .............................................................................................................................................. 22 
+Corporate Actions .................................................................................................................................................... 24 
+Security Status ...................................................................................................................................................... 24 
+ 
+  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+3 
+Version History 
+This document has been altered as detailed below: 
+Date API 
+Version 
+Synopsis of Change  Hub 
+Version 
+ <= 1.8.0 Changes for legacy API versions available upon request. <= 
+9.1.41, 
+9.5.17, 
+9.6.4 
+2024-09-02 1.8.0 Execution Report (35=8): 
+• Clarified that LastPx <32> and LastQty <32> are required if ExecType <150> = F 
+(Trade)  
+9.1.41, 
+9.5.17, 
+9.6.4 
+ 
+  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+4 
+Introduction 
+This document outlines the rules of engagement for interfacing with oneZero Financial Systems via the Financial 
+Information eXchange (FIX) protocol.  
+More information on oneZero Financial Systems, LLC and the oneZero Financial Systems Gateway can be found 
+at our website: www.onezero.com 
+Documentation and standards for the FIX Protocol are available from the FIX Protocol Limited organization via 
+their website: www.fixprotocol.org 
+Connectivity 
+System Overview Diagram 
+ 
+Initial Connection Sequence 
+Prior to connecting to oneZero, permission must be made to adjust the oneZero Firewall to permit the IP from 
+which the client will be connecting. 
+Connecting to the oneZero FIX 4.4 API: 
+1. Client opens socket connection to oneZero FIX Server on pre-defined port. 
+2. Client sends FIX Logon message (35=A) 
+3. oneZero sends FIX Logon response (35=A) 
+4. oneZero / Client exchange Heartbeat message (35=0) 
+Credentials 
+Customers connecting to the oneZero FIX API will receive the following information from oneZero, which should 
+remain configurable within their FIX Engine: 
+FIX Session (separately configurable for the Quote session and Trade session) 
+IP Address  
+Port  
+SenderCompID  
+TargetCompID  
+
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+5 
+Password  
+ 
+Verification 
+Prior to testing FIX API conformance all clients connecting to oneZero via FIX should run a network connectivity 
+test using TELNET, as shown: 
+ 
+telnet <IP Address> <Port> 
+A blank screen indicates success. For any error, please contact oneZero Support.  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+6 
+Usage Notes 
+FIX Version 
+This specification is based primarily on the FIX 4.4 standard. However, to accommodate newer regulatory and 
+other requirements in a standards-conforming manner, some additional fields have been taken from FIX 5.0 SP2 
+including extension packs up to FIX 5.0 SP2 EP284.  
+Unless otherwise indicated, field numbers, names, and data types are as published by the FIX Trading 
+Community. Customers should refer to the FIX Trading Community for a full understanding of the protocol prior 
+to and while reading this specification.  
+Specification Version 
+To minimize disruption to external makers due to the evolution of this specification, oneZero requires that the 
+sender and target agree upon the version of the API to be used in all communications. For a description of each 
+API version, see the Version History table in this document. 
+The client specifies the desired API version number in the Logon (35=A) request message field 
+OZExternalFIXSpecVersion <33000>. This must be a string in the format “#.#.#” and must match one of the API 
+Versions in the Version History table (e.g., “1.8.0”). 
+When the Logon request is received, oneZero will check if the requested version is compatible with the 
+configured version of the oneZero host’s FIX engine. A Reject (35=3) message will be sent if the versions are not 
+compatible. If the versions are compatible, then the version in use by the host will be added to the Logon 
+response.   
+Non-standard Fields 
+Some custom fields and field values have been added by oneZero to accommodate additional reporting needs. 
+Where possible these will be indicated by a field or value name that begins with the characters “OZ”. 
+“Required” Column in Message Definitions 
+Message specifications contain a column titled “Req”, which indicates if the associated field is required to be 
+present (“Y” for required, “N” for non-required). If the presence of the field is conditional, this will be denoted as 
+“C” and the Notes column will detail the conditions under which the tag is expected to be present.  
+FIX Field Order 
+Fields must always be in the specified message section (header, body, or trailer). 
+Unless otherwise specified, fields in messages sent by oneZero may appear in an order that differs from the 
+order shown in the specification. The exception to this is the first field specified in the definition of a repeating 
+group, which will always appear first in each group entry within a transmitted message.  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+7 
+Connection Keep-Alive Requirements 
+Clients connected to oneZero are required to send a Heartbeat (35=0) message to oneZero, on each 
+connected FIX session, at least once every 30 seconds. Sessions that do not fulfill this requirement may 
+be disconnected for lack of communication. 
+UTCTimestamp 
+UTCTimestamp fields sent from oneZero to the client may be in UTCTimestamp milliseconds format 
+(YYYYMMDD-HH:MM:SS.sss) or microseconds format (YYYYMMDD-HH:MM:SS.ssssss).  
+UTCTimestamp fields sent from the client to oneZero must be in UTC milliseconds format.  
+  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+8 
+FIX Messaging 
+Standard Header 
+The standard header included on all FIX Messages sent/received by oneZero. 
+Tag Name Req Type Notes 
+8 BeginString Y String Always first field in message. Must be “FIX.4.4”. 
+ 
+Valid values: 
+• “FIX.4.4” 
+9 BodyLength Y int Always second field in message. 
+35 MessageType Y String Always third field in message. 
+34 MsgSeqNum Y int The sequence number of the message, can be embedded 
+outside of header. 
+49 SenderCompID Y String The SenderCompID supplied to the client by oneZero. 
+52 SendingTime Y UTCTimestamp UTC time message was sent, including milliseconds. 
+56 TargetCompID Y String The TargetCompID supplied to the client by oneZero. 
+ 
+Logon 
+A logon message is sent by the client to initiate a FIX session. The oneZero FIX implementation includes the 
+Password for authentication purposes in the original Logon message. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = A 
+98 EncryptMethod Y int Indicates method of message encryption. 
+ 
+Valid values: 
+• 0 = None 
+108 HeartBtInt Y int How often the client would like to receive a periodic 
+heartbeat from oneZero, in seconds.  
+ 
+This value should be 60 or less. 
+141 ResetSeqNumFlag C Boolean Forces automatic reset of sequence # for both sides. 
+ 
+Must be set to Y for quoting sessions 
+554 Password Y String The password supplied to the client by the broker. 
+33000 OZExternalFIXSpecVersion Y String The oneZero maker API specification version in use by the 
+sender (see the Specification Version section of this 
+document for details).  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+9 
+ 
+Heartbeat 
+A Heartbeat message is sent by oneZero to the client, or the client to oneZero, as a keep-alive and means of 
+verifying FIX connectivity. A Heartbeat is sent in response to a Test Request (35=1). 
+NOTE: see Connection Keepalive Requirements section above for additional heartbeat requirements oneZero 
+places on client sessions. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 0 
+112 TestReqID N String If responding to a Test Request, will contain the value of 
+TestReqID <112> from the associated Test Request. 
+ 
+Test Request 
+A Test Request message is sent by oneZero to the client, or the client to oneZero as a means of verifying two-
+way FIX connectivity. A Heartbeat (35=0) is sent in response to a Test Request. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 1 
+112 TestReqID N String The identifier to be returned in the TestReqID <112> field 
+of the resulting HeartBeat message. 
+ 
+Resend Request 
+The receiving application sends a resend request to initiate the retransmission of messages. This function is 
+utilized if a sequence number gap is detected, if the receiving application loses a message, or as part of the 
+initialization process. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 2 
+7 BeginSeqNo Y int The first sequence number from this session to resend. 
+16 EndSeqNo Y int The last sequence number from this session to resend.  
+ 
+Set to 0 to resend all message following the BeginSeqNo 
+<7>. 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+10 
+ 
+Sequence Reset 
+Either oneZero or the client sends a sequence reset to specify the value of the next sequence number that the 
+recipient should expect immediately following this message, and/or sequence numbers that are skipped. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 4 
+123 GapFillFlag N Boolean If present and set to Y then gap fill mode will be used for 
+the reset; otherwise, reset mode will be used. 
+36 NewSeqNo Y int The value of the next sequence number to be expected by 
+the message recipient immediately following the messages 
+and/or sequence numbers being skipped. 
+ 
+Reject 
+A reject message is sent in response to an unsupported, misconfigured, or badly formed admin-level FIX 
+message from the client to oneZero. 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 3 
+371 RefTagID N int The FIX tag of the field which caused the reject. 
+372 RefMsgType N String The MsgType <35> of the message that caused the FIX 
+Reject. 
+373 SessionRejectReason N int An enumerated reason for the FIX Reject.  
+ 
+Valid values: 
+• 0 = Invalid Tag Number 
+• 1 = Required Tag Missing 
+• 2 = Tag Not Defined For This Message Type 
+• 3 = Undefined Tag 
+• 4 = Tag Specified Without a Value 
+• 5 = Value is Incorrec 
+• 6 = Incorrect Data Format For Value 
+• 7 = Decryption Problem 
+• 8 = Signature Problem 
+• 9 = CompID Problem 
+• 10 = SendingTime Accuracy Problem 
+• 11 = Invalid MsgType 
+• 12 = XML Validation Error 
+• 13 = Tag Appears More Than Once 
+• 14 = Tag Specified Out Of Required Order 
+• 15 = Repeating Group Fields Out Of Order 
+• 16 = Incorrect NumInGroup Count for Repeating 
+Group 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+11 
+• 17 = Non-data Value Includes Field Delimiter 
+• 99 = Other 
+45 RefSeqNum Y int The MsgSeqNum <34> of the message causing the reject. 
+58 Text N String Text explaining the rejection, if available. 
+ 
+Business Message Reject 
+Either oneZero or the client sends a business message reject message in response to an unsupported or 
+malformed application-level FIX message.  
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = j 
+45 RefSeqNum N int The MsgSeqNum <34> of the message causing the reject. 
+372 RefMsgType Y int The MsgType <35>of the message that caused the reject. 
+379 BusinessRejectRefID N int If present, represents the value of the corresponding ‘ID’ 
+field from the message identified by RefSeqNum <45>. The 
+‘ID’ field differs depending on the RefMsgType <372>; see 
+the standard FIX Protocol specification for more 
+information.  
+380 BusinessRejectReason Y int Code to identify the reason for the reject. 
+ 
+Valid values: 
+• 0 = Other 
+• 1 = Unknown ID 
+• 2 = Unknown Security 
+• 3 = Unsupported Message Type 
+• 4 = Application Not Available 
+• 5 = Conditionally Required Field Missing 
+• 6 = Not Authorized 
+• 7 = DeliverTo Firm Not Available At This Time 
+58 Text N String Text explaining the reject, if available. 
+ 
+Logout 
+A logout message is sent by oneZero to the client, or the client to oneZero, to terminate a FIX session. When 
+applicable, the oneZero FIX engine will provide a reason for the Logout in the Text <58> field. 
+ 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 5 
+58 Text N String Reason for the logout, if available 
+ 
+  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+12 
+Quoting 
+Overview 
+Once connected to the oneZero External FIX API Quote Session, oneZero will subscribe to streaming quote 
+updates from the client using a Market Data Request (35=V) message. If a Market Data Request (35=V) contains 
+invalid symbols, the client should respond with a Market Data Request Reject (35=Y). 
+For a valid Market Data Request (35=V), the client should respond with a Market Data - Snapshot / Full Refresh 
+(35=W) or Market Data - Incremental Refresh (35=X) for each symbol and continue streaming quote updates for 
+the duration of the FIX session. The oneZero host will cancel streaming for one or more symbols by sending a 
+Market Data Request (35=V) with SubscriptionRequestType <263> = 2 (Disable Previous Snapshot Plus Updates).  
+oneZero supports two methods for streaming quotes: Full Refresh and Incremental Refresh. The desired method 
+for the session will be sent in the first Market Data Request (35=V) in the MDUpdateType <265> field. The 
+requested method must be the same for subsequent requests within the session. 
+Full Refresh 
+For any valid Market Data Request (35=V) with an MDUpdateType <265> = 0 (Full Refresh), the client should 
+respond with a Market Data - Snapshot / Full Refresh (35=W) for each symbol and continue streaming quote 
+updates for the duration of the FIX session. 
+Messaging Sequence 
+1. oneZero sends Market Data Request (35=V) Message(s) 
+2. Client responds with  
+o Market Data Request Reject (35=Y) if the request was invalid 
+o or streaming Market Data - Snapshot / Full Refresh (35=W) messages (if <263> = 1) 
+3. oneZero optionally sends Market Data Request (35=V) with 2 to cancel streaming (if <263> = 2) 
+4. All streaming stops upon Client Logout 
+ 
+Incremental Refresh 
+For a valid Market Data Request (35=V) with an MDUpdateType <265> = 1 (Incremental Refresh), the client 
+should respond with a Market Data - Incremental Refresh (35=X) with MDUpdateAction <279> = 0 (New). The 
+client should send any changes regarding a subscribed symbol to the client via a Market Data - Incremental 
+Refresh (35=X) with MDUpdateAction <279> = 1 (Change). If the client deletes the symbol, then it should send a 
+Market Data - Incremental Refresh (35=X) with MDUpdateAction <279> = 2 (Delete) will be sent to oneZero. 
+Market Data Request Reject (35=Y) 
+OR 
+Market Data - Snapshot / Full Refresh (35=W) 
+ 
+Market Data Request (35=V) Subscribe 
+Client FIX Engine 
+oneZero 
+Gateway 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+13 
+Messaging Sequence 
+1. oneZero sends a Market Data Request (35=V) with <263> = 1 (Snapshot Plus Updates) and <265> = 1 
+(Incremental Refresh) for each desired Symbol <55>.  
+2. For each Market Data Request (35=V), the client responds with: 
+a. Market Data Request Reject (35=Y) if the symbol is invalid. 
+b. Market Data - Incremental Refresh (35=X) with <279> = 0 (New) for each valid symbol. 
+3. For subscribed symbols, the client sends: 
+a. Market Data - Incremental Refresh (35=X) with <279> = 1 (Change) for changes to symbols. 
+b. Market Data - Incremental Refresh (35=X) with <279> = 2 (Delete) for rescinded prices. 
+4. All streaming stops upon Client Logout. 
+ 
+Quote Cancelling 
+A quote sent by the client to oneZero can be canceled by the client using the QuoteCancel (35=Z) message. 
+Please note that quotes can only be canceled by referencing the symbol, and this will cancel all outstanding 
+quotes on that symbol. Canceling a specific individual quote by an ID is not currently supported. 
+Quote IDs 
+All quotes for a given symbol must have a unique ID, and IDs for both the Bid and Offer sides must be unique 
+with respect to each other. The uniqueness must be guaranteed for, at a minimum, the duration of the session. 
+The field(s) designated for the quote ID will be QuoteEntryID (299), MDEntryID (278), or QuoteID (117) for the 
+MarketDataSnapshotFullRefresh (35=W), MarketDataIncrementalRefresh (35=X), or NewOrderSingle (35=D) 
+messages, respectively. 
+ 
+Market Data Request 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = V 
+262 MDReqID Y String A unique (per session) ID for the Market Data Request. It’s recommended a 
+timestamp is included in this field to ensure uniqueness per request.  
+263 SubscriptionRequestType Y char Request type enumeration.  
+ 
+Market Data - Incremental Refresh (35=X), <279> = 2 (Delete) 
+Market Data - Incremental Refresh (35=X), <279> = 1 (Change) 
+OR 
+Market Data Request Reject (35=Y) 
+Market Data Request (35=V) Subscribe 
+Market Data - Incremental Refresh (35=X), <279> = 0 (New) 
+oneZero 
+Gateway 
+ Client FIX Engine 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+14 
+Valid values: 
+• 1= Snapshot Plus Updates (Subscribe) 
+• 2 = Disable previous Snapshot + Update Request (Unsubscribe) 
+264 MarketDepth Y int The depth of market (number of price layers) requested. 
+265 MDUpdateType Y int Type of update requested. 
+ 
+Valid values: 
+• 0 = Full Refresh 
+• 1 = Incremental Refresh 
+267 NoMDEntryTypes Y int Number of MDEntryTypes (269) requested.  
+ 
+Valid values: 
+• Must be 2 
+>269 MDEntryType Y char Side of quote requested. 
+ 
+Valid values: 
+• 0 = Bid 
+• 1 = Offer 
+146 NoRelatedSym Y int Number of Symbols <55> requested. 
+ 
+Valid values: 
+• Must be 1 
+>55 Symbol Y String Instrument symbol to be quoted 
+ 
+Market Data Request Reject 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = Y 
+262 MDReqID Y String The MDReqID of the Market Data Request (35=V) being 
+rejected. 
+281 MDReqRejReason N char An enumerated reason for the rejection of the Market Data 
+Request (35=V).  
+58 Text N String Additional reason for the rejection, if available. 
+ 
+Market Data Snapshot Full Refresh 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = W 
+262 MDReqID Y String Must contain the MDReqID <262> of the originating 
+Market Data Request message. 
+55 Symbol Y String The symbol of the instrument being updated. 
+268 NoMDEntries Y NumInGroup Number of MDEntries following. 
+>269 MDEntryType C char Type of quote. 
+ 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+15 
+Valid values: 
+• 0 = Bid 
+• 1 = Offer 
+>270 MDEntryPx Y Price The price for the market data entry. 
+>271 MDEntrySize N Qty The quantity of the market data entry. 
+>276 QuoteCondition N MultipleValueString Conditions describing the quote. 
+ 
+Valid values: 
+• A = Tradeable Quote 
+• B = Closed Quote 
+• I = Indicative Quote  
+>282 MDEntryOriginator N String Originator of the market data entry 
+>299 QuoteEntryID Y String Unique ID for the market data entry.  
+ 
+For a given symbol, QuoteEntryID <299> values 
+representing different quotes must be unique for at least 
+the duration of the session. A new ID should be sent only if 
+the message is describing a completely new quote. If a 
+message is canceling a pre-existing quote, or merely 
+relaying a change to one or more of the quote's 
+components that were communicated via an earlier 
+message (example: a change in quote price, but not 
+volume), then the same QuoteEntryID <299> must be used 
+in the associated subsequent messages so that the 
+receiver can identify the quote that is being updated. 
+ 
+Market Data Incremental Refresh 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = X 
+262 MDReqID Y String Must contain the MDReqID <262> of the originating 
+Market Data Request message. 
+268 NoMDEntries Y int Number of MDEntries following. 
+ 
+Valid values: 
+• Must be greater than zero. 
+>279 MDUpdateAction Y char The type of change to the market data entry: 
+ 
+Valid values: 
+• 0 = New 
+• 1 = Change 
+• 2 = Delete 
+ 
+>269 MDEntryType Y char Type of the market data entry: 
+ 
+Valid values: 
+• 0 = Bid 
+• 1 = Offer 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+16 
+>55 Symbol Y String The symbol of the instrument being updated. 
+>278 MDEntryID C String Unique ID for this market data entry.  
+ 
+Required when MDEntryType <269> is 0 or 1. 
+>270 MDEntryPx N Price The price for the MDEntry. 
+>271 MDEntrySize N Qty The quantity of the market data entry. 
+>276 QuoteCondition N MultipleValueString Conditions describing the quote. 
+ 
+Valid values: 
+• A = Tradeable Quote 
+• I = Indicative Quote  
+>282 MDEntryOriginator N String The originator of the quote. 
+ 
+Quote Cancel 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = Z 
+117 QuoteID Y String Unique Quote ID in ref to the Cancel msg 
+298 QuoteCancelType Y int Valid values: 
+• 4 = Cancel All Quotes 
+• 1 = Cancel Symbol 
+295 NoQuoteEntries C NumInGroup Required if QuoteCancelType <298> = 1 (Cancel Symbol). 
+>55 Symbol C String Symbol to cancel. 
+ 
+Required if NoQuoteEntries <295> is > 0 
+ 
+  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+17 
+Trading 
+Overview 
+Once connected to the oneZero External FIX API Trade Session, oneZero may request a trade by sending a New 
+Order Single (35=D) message. The client should respond immediately with an Execution Report (35=8) with 
+ExecType <150> = A (PendingNew).  
+An order that was never transitioned to a working state due to credit or other failures should result in an 
+Execution Report (35=8) with ExecType <150> = 8 (Rejected).  
+If an in-progress order is partially filled, individual Execution Reports should be sent for each partial fill with 
+OrdStatus <39> = 1 (Partially Filled).  Once the order is completely filled, an Execution Report (35=8) with 
+ExecType <150> = 2 (Fill) must be sent.  
+In a case where the order times out, or is canceled by oneZero, an Execution Report (35=8) with ExecType <150> 
+= 4 (Canceled) must be sent; the CumQty <14> field in that report must reflect any partial fills that occurred for 
+the canceled order. 
+If oneZero wishes to cancel the processing of a trade, an Order Cancel Request <35>= F message will be sent to 
+the client. If the order cannot be canceled, the client must send an Order Cancel Reject (35=9) in response. If the 
+order was able to be canceled, the client must send an Execution Report (35=8) with ExecType <150> = 4 
+(Canceled) as soon as the cancellation is complete (with any filled quantity indicated as described above).  
+Messaging Sequence 
+• oneZero sends New Order Single (35=D) to the client. 
+• The client responds with Execution Report (35=8) with ExecType <150> set to PendingNew (A). 
+• The client responds with 0 or more Execution Report(s) with OrdStatus <39> set to PartiallyFilled (1) and 
+ExecType <150> set to Trade (F). 
+• The client responds with a final Execution Report (35=8) with ExecType <150> set to: 
+o Trade (F) for a completed order. 
+o Canceled (4) for a canceled order. 
+o Rejected (8) for a rejected order. 
+ 
+ 
+ 
+ 
+ 
+Execution Report: 
+Trade/Canceled/Rejected 
+Execution Report: PartiallyFilled 
+Execution Report: PendingNew 
+New Order Single 
+oneZero 
+Gateway 
+Client FIX 
+Engine 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+18 
+Order Type and Time-In-Force Behavior Matrix 
+ 
+ IOC GTC FOK 
+Market Only makes 1 pass to fill the order. 
+ 
+Will use best price for volume 
+requested. 
+Will attempt to fill the order until the 
+Bridge market timeout value is 
+reached. 
+ 
+Will use best price for volume 
+requested. 
+Only makes 1 pass to fill the order. 
+ 
+Must match a quote whose volume 
+that meets or exceeds the requested 
+volume; will not sweep the book. 
+Limit Only makes 1 pass to fill the order. 
+ 
+Must match a quote whose price is as 
+good or better than requested price. 
+Will attempt to fill the order until the 
+Bridge market timeout value is 
+reached. 
+ 
+Must match a quote whose price is as 
+good or better than requested price. 
+Only makes 1 pass to fill the order. 
+ 
+Must match a volume that meets or 
+exceeds the requested volume; will 
+not sweep the book. 
+ 
+Must match a quote whose price is as 
+good or better than requested price. 
+Previously 
+Quoted 
+Only makes 1 pass to fill the order. 
+ 
+Order must specify a specific quote 
+that was previously received from the 
+maker; if that quote is unknown or no 
+longer valid the order will be 
+canceled. 
+<not supported> Only makes 1 pass to fill the order. 
+ 
+Must match a quote whose volume 
+that meets or exceeds the requested 
+volume; will not sweep the book. 
+ 
+Order must specify a specific quote 
+that was previously received from the 
+maker; if that quote is unknown or no 
+longer valid the order will be 
+canceled. 
+ 
+New Order Single 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = D 
+1 Account N String Client-defined account name.  
+ 
+For retail systems, should be a unique identifier for the 
+underlying trader. For individual traders, can be set to any 
+value or omitted. 
+11 ClOrdID Y String Client-provided identifier for the trade.  
+ 
+Must be universally unique across all prior trading sessions. 
+21 HandlInst N char Allowed values: 
+• 1 = Automated execution order, private, no 
+Broker intervention 
+55 Symbol Y String Instrument symbol 
+54 Side Y char The side of the request. 
+ 
+Valid values: 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+19 
+• 1 = Buy 
+• 2 = Sell 
+38 OrderQty Y Qty Order amount (for FX orders, this is the CCY1 amount) 
+40 OrdType Y char Type of order.  
+ 
+Valid values: 
+• 1 = Market 
+• 2 = Limit 
+• D = Previously Quoted 
+44 Price C Price Price for the order. 
+ 
+Required if OrdType <40> = 2 (to set the limit price) or D 
+(must match the price from the quote specified in QuoteID 
+<117>).   
+58 Text N String Taker-supplied optional comment field.  
+59 TimeInForce Y char Enumeration of order duration. 
+• 1 = Good Till Cancel (GTC) 
+• 3 = Immediate Or Cancel (IOC) 
+• 4 = Fill Or Kill (FOK) 
+ 
+Value of 1 (GTC) is not supported when OrdType <40> = D 
+(Previously Quoted). 
+60 TransactTime Y UTCTimestamp Time of order creation in UTC format. 
+117 QuoteID C String Unique Quote ID for the specific quote being traded on.  
+ 
+Required only for PREVIOUSLY QUOTED (40=D) orders.  
+453 NoPartyIDs N int Used to identify and convey underlying trader information 
+related to the order. 
+ 
+Note: supported for API version 1.4.0 and later.   
+ 
+Valid values: 
+• When specified, must have a value of 1.  
+=> 448 PartyID Y String Identifies the underlying trader. 
+=> 447 PartyIDSource Y String Identifies the category of the underlying trader.  
+ 
+Valid values: 
+• D = Proprietary.  
+=> 452 PartyRole Y int Identifies the role of the party ID. 
+  
+Valid values: 
+• 3 = Client ID.  
+ 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+20 
+Execution Report 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 8 
+1 Account N String Client-defined account name.  
+11 ClOrdID Y String The unique ID sent by the client in ClOrdID <11> of the 
+corresponding order message. 
+37 OrderID Y String A unique order ID assigned to the original order by the 
+maker-side FIX Engine. 
+17 ExecID Y String A unique ID assigned to the specific Execution Report by 
+the maker-side FIX engine. 
+ 
+ExecIDs are only guaranteed to be unique within a single 
+session, and only for the duration of that session’s 
+connection. IDs may repeat after a session reconnects, and 
+IDs are not guaranteed to be unique across multiple 
+simultaneously connected sessions.  
+39 OrdStatus Y char Describes the current state of the order corresponding to 
+this execution report. 
+ 
+Valid values: 
+• A=Pending New (Received) 
+• 1=Partially Filled (Open, with some fills but is not 
+completely filled) 
+• 2=Fill (Completely Filled) 
+• 4=Canceled (Cancelled, can have fills but is not a 
+complete fill.) 
+• 8=Rejected (Rejected, no fills) 
+150 ExecType Y char The enumerated type of this ExecutionReport: 
+ 
+Valid values: 
+• A=Pending New (Received) 
+• 4=Canceled (Cancelled, can have fills but is not a 
+complete fill.) 
+• 8=Rejected (Rejected, no fills) 
+• F = Trade (this report indicates a full or 
+notification of partial filled volume) 
+55 Symbol Y String The instrument symbol from the original order request. 
+54 Side Y char The side (buy or sell) of the original request. 
+ 
+Valid values: 
+• 1 = Buy 
+• 2 = Sell 
+38 OrderQty Y Qty Original order quantity. Does not indicate a filled amount, 
+only for reference. 
+40 OrdType Y char OrdType <40> from the original order.  
+ 
+Valid values: 
+• 1 = Market 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+21 
+• 2 = Limit 
+• D = Previously Quoted 
+44 Price N Price The original requested price for the order. 
+59 TimeInForce Y char Enumeration of order duration for the original request. 
+ 
+Valid values: 
+• 1 = Good Till Cancel (GTC) 
+• 3 = Immediate Or Cancel (IOC) 
+• 4 = Fill Or Kill (FOK) 
+31 LastPx C Price If ExecType <150> = F (Trade), this will be set to the price of 
+the fill being reported. 
+ 
+Required if ExecType <150> is F (Trade) 
+32 LastQty C Qty If ExecType <150> = F (Trade), this will be set to the 
+quantity that was bought or sold in the fill being reported. 
+ 
+Required if ExecType <150> is F (Trade) 
+151 LeavesQty Y Qty The remaining quantity to fill from the original requested 
+amount.  
+14 CumQty Y Qty The total quantity filled so far for the corresponding order. 
+6 AvgPx Y Price The average price of all fills for the corresponding order.  
+ 
+This will be 0 if ExecType <150> = A (Pending New). 
+64 SettlDate N LocalMktDate If ExecType <150> is Trade, this will be set to the UTC 
+Settlement Date for the fill in YYYYMMDD format. 
+75 TradeDate N LocalMktDate If ExecType <150> is Trade, this will be set to the UTC Trade 
+Date for the fill in YYYYMMDD format.  
+103 OrdRejReason N int The reason the order was rejected, if ExecType <150> = 8 
+(Rejected). 
+58 Text N String If present, and if ExecType <150> is 8 (Rejected) or 4 
+(Canceled), will contain an explanation if one is available. 
+60 TransactTime N UTCTimestamp Time of the original order creation in UTC Format.  
+ 
+Not sent when ExecType <150> = A (Pending New) 
+382 NoContraBrokers N NumInGroup Number of ContraBroker repeating instances to follow. 
+ 
+If specified, must be > 0. 
+>375 ContraBroker C String Name of the underlying trade counterparty.  
+ 
+Required if NoContraBrokers <382> > 0, in which case it 
+must be first field in the repeating group. 
+>437 ContraTradeQty N Qty Quantity of the trade attributable to ContraBroker <375>. 
+>655 ContraLegRefID N String The trade ID of the trade attributable to ContraBroker 
+<375>. 
+>8890 OZContraTradePrice N Price Price of the trade attributable to ContraBroker <375>. 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+22 
+ 
+Order Cancel Request 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = F 
+1 Account N String Client-defined account name.  
+41 OrigClOrdID Y String The value of ClOrdID <11> from the order that the taker 
+wishes to cancel. 
+11 ClOrdID Y String A client-specified unique ID identifying this cancel request. 
+54 Side Y char The value of Side <55> from the order request that the 
+taker wishes to cancel. 
+ 
+Valid values: 
+• 1 = Buy 
+• 2 = Sell 
+60 TransactTime Y UTCTimestamp Time this order request was initiated/released by the 
+trader or trading system. 
+ 
+Order Cancel Reject 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = 9 
+1 Account N String Client-defined account name.  
+37 OrderID Y String A unique order ID assigned to the original accepted order 
+by the FIX Engine. Will be a generic identifier (e.g. ‘NONE’) 
+if CxlRejReason <102> = 1 (Unknown Order). 
+41 OrigClOrdID Y String Value of OrigClOrdID <41> from the Order Cancel Request 
+message being rejected. 
+11 ClOrdID Y String The value of ClOrdID <11> from the Order Cancel Request 
+message being rejected. 
+39 OrdStatus Y char Enumeration indicating the status of the order that was 
+unable to be canceled. 
+ 
+Valid values:  
+• See valid values documented in OrdStatus <39> 
+in an Execution Report message.  
+102 CxlRejReason Y char Enumeration indicating the reason why the cancel was 
+rejected. 
+ 
+Valid values: 
+• 0 = Too Late To Cancel  
+• 1 = Unknown Order 
+• 3 = Order Already in Pending Cancel or Pending 
+Replace Status 
+• 99 = Other 
+434 CxlRejResponseTo Y char Indicates the type of request this reject is in response to. 
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+23 
+ 
+Valid values: 
+• 1 = Order Cancel Request 
+60 TransactTime Y UTCTimestamp The time the last action on the order was transacted. 
+  
+
+ 
+ 
+ 
+A U S T R A L I A   |   C Y P R U S   |   S I N G A P O R E   |   U N I T E D  K I N G D O M   |   U N I T E D  S T A T E S  
+ 
+ 
+24 
+ 
+Corporate Actions 
+The oneZero External FIX API supports Corporate Actions notifications received from the client within a Trade 
+Session. 
+Security Status 
+Tag Name Req Type Notes 
+ <Standard Header>  Y  MsgType <35> = f 
+55 Symbol Y String The instrument for the corporate action. 
+292 CorporateAction Y MultipleValueString Identifies the type of corporate action. 
+ 
+Valid values: 
+• A = Dividend 
+• J = Split 
+15 Currency C Currency Currency of the dividend. 
+ 
+Required for CorporateAction <292>= A 
+332 HighPx C Price Long dividend. 
+ 
+Required for CorporateAction <292>= A 
+333 LowPx C Price Short dividend. 
+ 
+Required for CorporateAction <292>= A 
+31 LastPx C Price Post-split price for the symbol. 
+ 
+Required for CorporateAction <292>= J 
+330 BuyVolume C Qty Resulting shares for a split. 
+ 
+Required for CorporateAction <292>= J 
+331 SellVolume C Qty Initial shares for a split. 
+ 
+Required for CorporateAction <292>= J 
+10001 Liquidate Fractional Shares C Boolean Indicates how fractional shares were handled for a split. 
+ 
+Valid values: 
+• 0 = Rounded (i.e. 1.4 -> 1.0, 1.5 -> 2.0) 
+• 1 = Liquidated (i.e. 1.6 -> 1.0 and 0.6 was paid 
+out at top of book prices from the side the client 
+executed on). 
+ 
+Required for CorporateAction <292>= J 
+58 Text N String Comment about the corporate action 
+ 

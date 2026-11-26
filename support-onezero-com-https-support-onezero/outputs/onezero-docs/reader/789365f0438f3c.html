@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Use Case 4: Applying Different Risk Tolerances to Long and Short Positions</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Use Case 4: Applying Different Risk Tolerances to Long and Short Positions</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Layered%20Systematic%20Hedge/LayeredSysHedge_UseCase4.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Layered%20Systematic%20Hedge/LayeredSysHedge_UseCase4.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Use Case 4: Applying Different Risk Tolerances to Long and Short Positions</h1>
+                                        <p><a name="kanchor2085"></a><a name="kanchor2086"></a>You want long and short EUR/USD positions to follow different hedge tolerances. When <strong>Asymmetric</strong> is not selected, equal long and short positions follow the same rule ranges, which is not the behavior you need. When <strong>Asymmetric</strong> is selected, long positions use <strong>Long Rules</strong> and short positions use <strong>Short Rules</strong>, allowing you to create the rule sets necessary for  EUR/USD.</p>
+                                        <h4 id="configure-independent-long-and-short-rules">Configure Independent Long and Short Rules</h4>
+                                        <p>You go to <b>Systematic Hedge Settings &gt; Profiles</b>. In the EUR/USD <strong>Layered Position Hedging</strong> entry for one of the profiles, you select <strong>Asymmetric</strong>. The <strong>Rules</strong> table is displayed as <strong>Long Rules</strong>, and <strong>Short Rules</strong> becomes available.</p>
+                                        <p>You configure the following example rule ladders. The long side uses narrower ranges and a 250k step size, while the short side uses wider ranges and a 500k step size.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Position Side</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Rule 1 Range</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Rule 2 Range</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Rule 3 Range</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Step Size</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Long</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0 to 1m</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1m to 2m</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2m to 3m</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">250k</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Short</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0 to 1.5m</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.5m to 4m</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">4m to 6m</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">500k</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>Enter the ranges in both tables as positive distances from flat. For example, the 0 to 1.5m range in <strong>Short Rules</strong> applies to short positions between 0 and -1.5m. The step size is configured in the <strong>Step Size Rules</strong> of the referenced <strong>Layered Hedge Trade Method Profile</strong>; this means you would connect the <b>Short Rules</b> to one L<b>ayered Hedge Trade Method Profile</b>, and the <b>Long Rules</b> to a different one.</p>
+                                        <blockquote>
+                                            <p><strong>Warning:</strong> When <strong>Asymmetric</strong> is selected, the Hub does not mirror rules between the two sides. If <strong>Long Rules</strong> or <strong>Short Rules</strong> is empty, positions on that side do not get hedged.</p>
+                                            <p><strong>Note:</strong> <strong>Asymmetric</strong> is not selected by default. If you later clear <strong>Asymmetric</strong>, the Hub retains <strong>Long Rules</strong> as <strong>Rules</strong> and removes the configured <strong>Short Rules</strong>.</p>
+                                        </blockquote>
+                                        <p>Because <strong>Asymmetric</strong> is configured at the rule-set level, the default rule set and each Event Rule can independently use symmetric or asymmetric rules.</p>
+                                        <h4 id="workflow-and-result">Workflow and Result</h4>
+                                        <ol>
+                                            <li value="1">
+                                                <p><strong><a name="kanchor2087"></a>Long Exposure:</strong><a name="kanchor2088"></a> When a taker buys 2.5m EUR/USD, the position moves to +2.5m. The Hub selects <strong>Long Rules</strong>. The position falls within the 2m to 3m long-side range, and the applicable rules create SELL hedge orders using the long-side trade method profiles with a step size of 250k.</p>
+                                            </li>
+                                            <li value="2">
+                                                <p><strong>Position Crosses Flat:</strong> While the long-side hedge orders are still working, a taker sells 5m EUR/USD, moving the position from +2.5m to -2.5m. The Hub requests cancellation of the orders associated with <strong>Long Rules</strong> and selects <strong>Short Rules</strong> on the same evaluation cycle. It does not wait for the previous orders’ cancellation confirmations before evaluating the short side, so orders from both sides can briefly be working while the long-side cancellations complete.</p>
+                                            </li>
+                                            <li value="3">
+                                                <p><strong>Short Exposure:</strong> The Hub evaluates the -2.5m position as a 2.5m distance from flat. Under <strong>Short Rules</strong>, this falls within the 1.5m to 4m range. The short-side rules create BUY hedge orders using the applicable profiles and 500k step size.</p>
+                                            </li>
+                                        </ol>
+                                        <p>The +2.5m and -2.5m positions therefore produce different hedge behavior even though they are the same distance from flat. The Hub changes sides automatically as the position crosses flat; no settings change or service restart is required.</p>
+                                        <p>The same pattern applies to <strong>Layered Currency Hedging</strong>: positive currency positions use <strong>Long Rules</strong>, and negative currency positions use <strong>Short Rules</strong>.</p>
+                                    </div>
+                                    </article></html>

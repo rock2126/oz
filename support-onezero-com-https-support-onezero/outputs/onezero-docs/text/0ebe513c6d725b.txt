@@ -1,0 +1,148 @@
+# Core Stream Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SwapCurveManagerSettings/Swap_Curve_CoreStream.htm
+
+Core Stream Settings
+
+Core Stream Settings define the SCM-managed core stream used by the Swap Curve Manager tile. The Hub applies core stream settings before applying taker stream settings.
+
+These settings determine the core stream’s enabled state, Max Tenor, Spread Multiplier, Max Amount, and tenor-level pricing-model selection. Core stream pricing also affects related taker-stream pricing because taker pricing is derived from the effective core configuration before taker-specific settings are applied.
+
+Configure the following Core Stream Settings:
+
+Field Description
+
+Taker Stream ID The Taker Stream ID of the output Taker Stream.
+
+The Taker Stream ID of the output Taker Stream.
+
+Spot Taker Stream ID The spot taker stream used by this taker stream. Note: This must reference Taker Stream IDs associated through Market Data Price Channel Rules. Symbol Settings do not create Taker Stream IDs.
+
+Note: This must reference Taker Stream IDs associated through Market Data Price Channel Rules. Symbol Settings do not create Taker Stream IDs.
+
+Input Taker Stream ID The ID of the input Taker Stream whose prices are displayed as the input reference alongside the output stream's prices. Note: This is not the actual input stream and does not affect pricing. This setting only controls what appears on the left side of the Swap Curve Manager tile. This must reference Taker Stream IDs associated through Market Data Price Channel Rules. Symbol Settings do not create Taker Stream IDs.
+
+The ID of the input Taker Stream whose prices are displayed as the input reference alongside the output stream's prices.
+
+Note: This is not the actual input stream and does not affect pricing. This setting only controls what appears on the left side of the Swap Curve Manager tile. This must reference Taker Stream IDs associated through Market Data Price Channel Rules. Symbol Settings do not create Taker Stream IDs.
+
+Enabled Enables the taker stream definition for the core stream. If disabled, entries are ignored in pricing.
+
+Enables the taker stream definition for the core stream. If disabled, entries are ignored in pricing.
+
+Symbol Settings
+
+Symbol Settings are located in the Core Stream Settings when you expand a row.
+
+Symbol Settings allow you to define symbol-level pricing controls for the core stream. These settings are combined with stream-level and core-stream settings to determine the effective taker stream output.
+
+Configure the following Symbol Settings:
+
+Field Description
+
+Symbol Symbol or currency pair to which the core stream pricing rule applies.
+
+Enabled Enables or disables the SCM pricing definition for the symbol settings.
+
+Enabled
+
+Note: Removing a symbol from Swap Curve Manager Settings disables pricing for the affected core-symbol and SCM-stream combination. Takers on the affected SCM stream no longer receive prices for that symbol. Other taker streams for the same symbol that are not managed by this SCM configuration continue pricing normally.
+
+How the Hub Evaluates Core Max Tenor
+
+The effective core Max Tenor is the earlier of:
+
+The Max Tenor configured for the core stream.
+
+The Max Tenor configured for the core stream.
+
+The Max Tenor configured for the core symbol.
+
+The Max Tenor configured for the core symbol.
+
+Only configured caps participate in the calculation. The Hub converts each configured Max Tenor to its date equivalent and compares it with the settlement date of each tenor or fixed-date row.
+
+A row whose settlement date is later than the effective core Max Tenor is not used for active pricing. The row can therefore be inactive because of Max Tenor even when its Enabled setting remains selected.
+
+This calculation applies to standard tenors, fixed settlement dates, and broken or odd dates.
+
+Example: If the core-stream Max Tenor is 2Y and the core-symbol Max Tenor is 1Y, the effective core Max Tenor is 1Y.
+
+Tenor Settings
+
+Expand a Symbol Settings row to configure per-tenor overrides. Each tenor/settlement date combination must be unique within a symbol. Tenor Settings configured here override the corresponding symbol-level values.
+
+Setting Description
+
+Setting
+
+Description
+
+Tenor The standard tenor this row applies to (for example, 1W, 1M, 1Y). Notes:IMM tenors are excluded from the available options.Either Tenor or Settlement Date must be set, but not both.
+
+Notes:
+
+IMM tenors are excluded from the available options.
+
+Either Tenor or Settlement Date must be set, but not both.
+
+Settlement Date A specific settlement date this row applies to. Use this instead of Tenor when configuring a broken (non-standard) date. Notes:Either Tenor or Settlement Date must be set, but not both. The settlement date must not be earlier than today.
+
+Notes:
+
+Either Tenor or Settlement Date must be set, but not both.
+
+Either Tenor or Settlement Date must be set, but not both.
+
+The settlement date must not be earlier than today.
+
+The settlement date must not be earlier than today.
+
+Spread Multiplier Multiplier applied to the spread for this tenor. Overrides the symbol-level Spread Multiplier.
+
+Max Amount The maximum notional amount (in base currency) for this tenor. Note: If set at multiple levels (stream, symbol, tenor), the smallest applicable value is used.
+
+Note: If set at multiple levels (stream, symbol, tenor), the smallest applicable value is used.
+
+Enabled If selected, this tenor is active. If cleared, no prices are published for this tenor. Note: Selected by default.
+
+Note: Selected by default.
+
+Default
+
+The default settings (pricing model, spread multiplier, and max amount) applied when there is no matching event rule.
+
+Configure the Default settings for the specific tenor or settlement-date row:
+
+Setting Description
+
+Default The pricing model used when there isn't a match for an event rule.
+
+The pricing model used when there isn't a match for an event rule.
+
+Spread Multiplier The spread multiplier override for the default rule. 1.0 leaves spread unchanged. Values below 1 tighten spread, above 1 widen it.
+
+Max Amount The maximum notional amount override for the default rule.
+
+Event Rules
+
+Event Rules are a list of event-based overrides. The first rule that matches the active events is used instead of the default.
+
+Note: When no event rule applies, the tenor or settlement-date row uses its Default Rule.
+
+Configure the following Event Rules for the specific tenor or settlement-date row:
+
+Setting Description
+
+Rule Expression A Boolean expression over event-schedule event names. The first matching rule wins.
+
+A Boolean expression over event-schedule event names. The first matching rule wins.
+
+Model Name The pricing model name used when this event rule matches.
+
+Spread Multiplier The spread multiplier override for this event rule. Note: A value of 1.0 leaves the spread unchanged. Values below 1 tighten the spread. Values above 1 widen the spread.
+
+The spread multiplier override for this event rule.
+
+Note: A value of 1.0 leaves the spread unchanged. Values below 1 tighten the spread. Values above 1 widen the spread.
+
+Max Amount The maximum notional amount override for this event rule.

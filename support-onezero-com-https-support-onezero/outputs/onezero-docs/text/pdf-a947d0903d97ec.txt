@@ -1,0 +1,239 @@
+Order Strategies
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+OrderStrategiesFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Order Strategies 1
+Legal Information 2
+Table of Contents 3
+Order Strategies 4
+TWAP Trade Strategy Instances Settings 5
+Placing TWAP Order Strategies in the New Order Window 8
+
+OrderStrategiesFeatureBooklet
+Order Strategies
+Order strategies are algorithmic strategies for placing orders. Instances of these strategies are 
+configured on the Algo Trading settings page. You can trade using an order strategy by selecting 
+from the Order Type dropdown in the New Order window.
+-4-
+
+OrderStrategiesFeatureBooklet
+TWAP Trade Strategy Instances Settings
+A time-weighted average price (TWAP) strategy divides large orders into a configured number of 
+slices and submits the smaller "sliced" trades to market over a configured duration of time. This 
+strategy can be used to execute large orders without significantly affecting the market price. 
+The strategies set up in this section are available as default order strategies in the New Order 
+window.
+-5-
+
+OrderStrategiesFeatureBooklet
+Setting Description
+Instance Name A unique name for this instance 
+of the TWAP strategy.
+Note: The name entered in this 
+field can be selected as an 
+Order Type in the New Order 
+window.
+Behavior if Not Completed If an order submitted using this 
+strategy instance is not filled 
+before the Timeout value, the 
+option selected here determines 
+whether the order is canceled or 
+the remainder is filled.
+Options:
+ l Cancel: If the Timeout 
+value is reached,  all 
+unfilled pending orders 
+are canceled. l Fill Remainder: If the 
+Timeout value is reached, 
+the Hub walks the book 
+and submits a market 
+order for the value of the 
+unfilled pending orders.
+Timeout Determines the maximum 
+amount of time that orders sub-
+mitted via this strategy instance 
+can remain pending without a 
+fill. 
+Num Slice Determines how many smaller 
+orders the original order is 
+broken into.
+Notes: 
+ l For each strategy 
+instance, you can set 
+either Number of Slices or 
+-6-
+
+OrderStrategiesFeatureBooklet
+Setting Description
+Size of a Slice. Entering a 
+number here removes any 
+value entered in Size of a 
+Slice. l Any TWAP order with 
+Number of Slices set to 1 
+is rejected by the Hub.
+Slice Size Determines the order volume 
+for each slice that the original 
+order is broken into.
+Notes: 
+ l For each strategy 
+instance, you can set 
+either Size of a Slice or 
+Number of Slices. Enter-
+ing a number here 
+removes any value 
+entered in Number of 
+Slices. l Any TWAP Order with 
+Size of a Slice set to a 
+value greater than the 
+notional amount of the 
+order is rejected by the 
+Hub.
+Duration Sets the interval of time over 
+which sliced orders are sent to 
+market.
+-7-
+
+OrderStrategiesFeatureBooklet
+Placing TWAP Order Strategies in the New 
+Order Window
+Use TWAP trading strategies to break up large orders into smaller "slices" that are sent to mar-
+ket over over a configured duration of time. This strategy can be used to execute large orders 
+without significantly affecting the market price.
+Default TWAP Trading Strategies are configured in the TWAP Trade Strategy Instances settings 
+on the Algo Trading settings page. When you select one of these strategies from the Order Type 
+dropdown in the New Order window, the default values in the window match those configured for 
+that TWAP Trade Strategy Instance on the Algo Trading settings page. You can make changes 
+to the strategy by editing the order parameters in the New Order window. To place an order 
+using the TWAP trading strategy:
+ 1. Configure a trade montage for the asset, instrument, tenor, and value date you would like to 
+trade.
+ 2. Click  to open the New Order window.
+ 3. Select a TWAP trading strategy from the Order Type dropdown.
+Note: The default values in the New Order window are configured in the TWAP Trade 
+Strategy Instance settings.
+ 4. Configure either the Number of Slices or the Slice Size parameter.
+ 5. Configure the Duration of time over which sliced orders will be sent, and the Start Time.
+ 6. Configure a Side, Dealt Unit, and Quantity for the order.
+ 7. Click Submit.
+Result: Sliced orders are sent to market beginning at the Start Time specified and continue to be 
+sent until the Duration for the strategy has elapsed.
+-8-
+
+OrderStrategiesFeatureBooklet
+Trade Parameter Description
+Order Type Select a TWAP trading strategy 
+instance from this dropdown.
+Number of Slices Enter the number of smaller orders the 
+order should be broken into.
+Notes: 
+ l Only Number of Slices or Slice 
+Size can be set for a strategy 
+instance. Entering a number here 
+removes any value entered in 
+Slice Size. l Any TWAP order with Number of 
+Slices set to 1 is rejected by the 
+Hub.
+Slice Size Enter the order volume for each slice 
+that the order should be broken into.
+Notes: 
+ l Only Number of Slices or Slice 
+Size can be set for a strategy 
+instance. Entering a number here 
+removes any value entered in 
+Number of Slices. l Any TWAP Order with Slice Size 
+set to a value greater than the 
+notional amount of the order is 
+rejected by the Hub.
+Start Time Enter the start time when TWAP orders 
+generated by this instance begin to be 
+sent to the market.
+Notes: 
+ l Time zone defaults to the time on 
+your local PC. l The value defaults to now unless 
+a different default value was set 
+in the TWAP Trade Strategy 
+Instances on the Algo Trading 
+-9-
+
+OrderStrategiesFeatureBooklet
+Trade Parameter Description
+settings page. l Orders are rejected if the start 
+time is in the past or occurs after 
+the roll time for the  requested 
+instrument.
+Duration Set the interval of time over which 
+sliced orders are sent to market.
+Randomization Parameter Sets a value that randomly adjusts the 
+time at which sliced orders are sent to 
+market. 
+Notes:
+ l The value set here functions as a 
+percentage of the amount of time 
+between order slices determined 
+by the algorithm. Order slice 
+times are adjusted by a random 
+positive or negative percentage 
+up to the value you enter. l The value entered here must be 
+greater than or equal to 0 and 
+less than 100. 
+Instrument The order's instrument.
+Note: This value cannot be edited. It is 
+selected directly in the trade montage, 
+not the New Order window.
+Asset The order's asset.
+Note: This value cannot be edited. It is 
+selected directly in the trade montage, 
+not the New Order window.
+Tenor The order's tenor.
+Note: This value cannot be edited. It is 
+selected directly in the trade montage, 
+not the New Order window.
+-10-
+
+OrderStrategiesFeatureBooklet
+Trade Parameter Description
+Value Date The order's value date.
+Note: This value cannot be edited. It is 
+selected directly in the trade montage, 
+not the New Order window.
+Market Rate The market rate for the order. 
+Note: This value cannot be edited. 
+Side Select whether the order strategy is for 
+a buy or a sell.
+Dealt Unit Select whether the order strategy is for 
+the base currency or the term cur-
+rency.
+Quantity Enter the total quantity for the order.
+Note: The value entered here is sliced 
+according to either the Number of 
+Slices parameter or the Slice Size para-
+meter.
+-11-

@@ -1,0 +1,1500 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Orders View Schema</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Orders View Schema</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/OrdersView/OrdersView_Schema.htm">https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/OrdersView/OrdersView_Schema.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Orders View Schema</h1>
+                                        <p>The following table shows the database schema for the external Orders View:</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p><span>Field</span>
+                                                        </p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                        <p><span>Type</span>
+                                                        </p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                        <p><span>Description</span>
+                                                        </p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Version</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>order_id</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>integer</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>B-tree indexed primary key.<br><b>Example:</b> 1</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>is_order_finalized</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>booleanliquidity</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Is the order completely finalized?</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>If false, order-related data in this row is still subject to change.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If true, the value of all columns in this row may be considered final and no longer subject to change.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <p><b>Example:</b> True</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p><a name="kanchor64"></a>taker_requested_volume</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>numeric(24,8)</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b> 1000.0000</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p><a name="kanchor65"></a>core_symbol</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>character varying</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b><a name="kanchor66"></a><a name="kanchor67"></a> EUR/USD</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>taker_requested_price</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>numeric(24,8)</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b> 1.12345</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>taker_order_id</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>character varying</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b> OZ-1</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>taker_mt_order_type</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>integer</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Database/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Values</a></span>
+                                                            <div class="MCDropDownBody dropDownBody">
+                                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                                    <colgroup>
+                                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                                    </colgroup>
+                                                                    <thead>
+                                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                                <p>Value</p>
+                                                                            </th>
+                                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                                <p>Description</p>
+                                                                            </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>0</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>None</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>1</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>IE Open</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>2</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Req Open</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>3</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Mk Open</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>4</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Pending Open</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>5</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>IE Close</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>6</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Req Close</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>7</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Mk Close</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>8</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Modify</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>9</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Delete</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>10</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Close By</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>11</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Close All</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>12</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Entry Limit</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>13</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Activate SL</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>14</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Activate TP</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>15</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Activate SO</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>16</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Activate STOPLIMIT</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>17</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Activate Close</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>18</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Broker Open</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>19</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Broker Close</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>20</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Broker Modify</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>21</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Broker Delete</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>22</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Broker Activate</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>23</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Entry Stop</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>24</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Exchange Only (MT5 only)</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                                <p>25</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                                <p>Exchange Close (MT5 only)</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>taker_symbol</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>character varying</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b> “EURUSD-fix”</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p><a name="kanchor68"></a>maker_filled_volume</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>numeric(24,8)</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b> 1000.0000</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>taker_avg_executed_price</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>numeric(24,8)</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b> 1.12345<br><b>Note:</b> This average is not computed until all other executions in an order are completed, so it may not be available immediately.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>core_order_side</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>integer</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Database/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Values</a></span>
+                                                            <div class="MCDropDownBody dropDownBody">
+                                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                                    <colgroup>
+                                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                                    </colgroup>
+                                                                    <thead>
+                                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                                <p>Value</p>
+                                                                            </th>
+                                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                                <p>Description</p>
+                                                                            </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>0</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>None</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>1</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Buy</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                                <p>2</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                                <p>Sell</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>core_order_type</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>integer</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Database/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Values</a></span>
+                                                            <div class="MCDropDownBody dropDownBody">
+                                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                                    <colgroup>
+                                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                                    </colgroup>
+                                                                    <thead>
+                                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                                <p>Value</p>
+                                                                            </th>
+                                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                                <p>Description</p>
+                                                                            </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>0</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>None</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>1</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Market</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>2</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Limit</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>3</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Stop</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                                <p>4</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                                <p>Previously Quoted</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>core_created_time</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>timestamp(6) without time zone</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b> 2016-04-15 19:15:19.45323</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>order_result</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>integer</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Database/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Values</a></span>
+                                                            <div class="MCDropDownBody dropDownBody">
+                                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                                    <colgroup>
+                                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                                    </colgroup>
+                                                                    <thead>
+                                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                                <p>Value</p>
+                                                                            </th>
+                                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                                <p>Description</p>
+                                                                            </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>0</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>None</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>1</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Approve</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>2</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Reject</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>3</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Requote</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>4</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p><a name="kanchor69"></a>Out Trade</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                                <p>5</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                                <p>Partial Fill</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                        <p><b>Note:</b> This value is not known until an order is completed, and may be None initially.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p class="strikethrough">taker_name</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p class="strikethrough">character varying</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p class="strikethrough"><b>Example:</b> Taker_12345</p>
+                                                        <p>This field was renamed to taker_connection_name starting in Orders View Version 1.7</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p class="strikethrough">1.0 - 1.6</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>taker_login</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>character varying</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b> TestUser</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>taker_mt_group</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>character varying</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b> Group1</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>request_type</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>integer</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Database/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Values</a></span>
+                                                            <div class="MCDropDownBody dropDownBody">
+                                                                <table class="TableStyle-NoMargin" cellspacing="0">
+                                                                    <colgroup>
+                                                                        <col class="TableStyle-NoMargin-Column-Column1">
+                                                                        <col class="TableStyle-NoMargin-Column-Column2">
+                                                                    </colgroup>
+                                                                    <thead>
+                                                                        <tr class="TableStyle-NoMargin-Head-Header1">
+                                                                            <th class="TableStyle-NoMargin-HeadE-Column1-Header1">
+                                                                                <p>Value</p>
+                                                                            </th>
+                                                                            <th class="TableStyle-NoMargin-HeadD-Column2-Header1">
+                                                                                <p>Description</p>
+                                                                            </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>0</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>None</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>1</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>Taker Adapter</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>2</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>Adjustment</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>3</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>Broker</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>4</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>Auto Liquidation</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>5</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>Swap</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyB-Column1-Body1">
+                                                                                <p>6</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyA-Column2-Body1">
+                                                                                <p>Taker API</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>core_volume</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>numeric(24,8)</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b> 10000.0000</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>request_new_id</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>integer</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>B-Tree indexed.<br><b>Example:</b> 1</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>taker_order_type</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>integer</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Database/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Values</a></span>
+                                                            <div class="MCDropDownBody dropDownBody">
+                                                                <table class="TableStyle-NoMargin" cellspacing="0">
+                                                                    <colgroup>
+                                                                        <col class="TableStyle-NoMargin-Column-Column1">
+                                                                        <col class="TableStyle-NoMargin-Column-Column2">
+                                                                    </colgroup>
+                                                                    <thead>
+                                                                        <tr class="TableStyle-NoMargin-Head-Header1">
+                                                                            <th class="TableStyle-NoMargin-HeadE-Column1-Header1">
+                                                                                <p>Value</p>
+                                                                            </th>
+                                                                            <th class="TableStyle-NoMargin-HeadD-Column2-Header1">
+                                                                                <p>Description</p>
+                                                                            </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>0</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>None</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>1</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>Market</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>2</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>Limit</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>3</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>Stop</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyB-Column1-Body1">
+                                                                                <p>4</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyA-Column2-Body1">
+                                                                                <p>Previously Quoted</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p><a name="kanchor70"></a>taker_spread</p>
+                                                        <p> </p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>numeric(24,8)</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b> 0.00001</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>core_spread</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>numeric(24,8)</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b> 0.00002</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.0+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>last_modified</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>timestamp(6) without time zone</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Last time this row was modified. <br><b>Example:</b> 2016-04-15 19:15:19.878650</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.1+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>core_comment</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>character varying</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Comments on the order</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.1+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>order_reject_reason</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>integer</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>See <a href="48ae666f82cc02.html">Reject Reason Values</a></p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.1+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>core_taker_type</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>integer</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Database/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Values</a></span>
+                                                            <div class="MCDropDownBody dropDownBody">
+                                                                <table class="TableStyle-NoMargin" cellspacing="0">
+                                                                    <colgroup>
+                                                                        <col class="TableStyle-NoMargin-Column-Column1">
+                                                                        <col class="TableStyle-NoMargin-Column-Column2">
+                                                                    </colgroup>
+                                                                    <thead>
+                                                                        <tr class="TableStyle-NoMargin-Head-Header1">
+                                                                            <th class="TableStyle-NoMargin-HeadE-Column1-Header1">
+                                                                                <p>Value</p>
+                                                                            </th>
+                                                                            <th class="TableStyle-NoMargin-HeadD-Column2-Header1">
+                                                                                <p>Description</p>
+                                                                            </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>0</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>None</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>1</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>MetaTrader 4</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>2</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p><a name="kanchor71"></a>FIX API</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>3</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>Warehouse</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>4</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>Native API</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyE-Column1-Body1">
+                                                                                <p>5</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyD-Column2-Body1">
+                                                                                <p>MetaTrader 5</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-NoMargin-Body-Body1">
+                                                                            <td class="TableStyle-NoMargin-BodyB-Column1-Body1">
+                                                                                <p>6</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-NoMargin-BodyA-Column2-Body1">
+                                                                                <p>Trade Capture</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.2+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p class="strikethrough">matched_auto_hedge_group_id</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p class="strikethrough">bigint</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p class="strikethrough">Ex: -9223372036854775808</p>
+                                                        <p class="strikethrough">Ex: 9223372036854775807</p>
+                                                        <p>This field was renamed to matched_systematic_hedge_group_id starting in Orders View Version 1.7</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.2 to 1.6</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p><a name="kanchor72"></a>taker_margin_account_id</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>bigint</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Examples:</b>
+                                                        </p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>-1</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>2</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.2+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>taker_comment</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>character varying</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b> "Comment about the order"</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.2+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>core_volume_band_spread</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>numeric (24,8)</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>The volume band spread to be applied to the order.</p>
+                                                        <p><b>Example</b>: 0.00003</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.3+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p class="strikethrough">pricing_taker_id</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p class="strikethrough">Character</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p class="strikethrough">Taker ID used to determine Price Channel that applied to the order. Same as taker_name except in some special cases.</p>
+                                                        <p>This field was renamed to pricing_taker_connection_name starting in Orders View Version 1.7</p>
+                                                        <p>This field was renamed to pricing_tkaer_connection_name starting in Orders View Version 1.7</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p class="strikethrough">1.3 to 1.6</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>order_annotation_flags</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>integer</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Annotation flags for the order.</p>
+                                                        <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Database/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Values</a></span>
+                                                            <div class="MCDropDownBody dropDownBody">
+                                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                                    <colgroup>
+                                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                                    </colgroup>
+                                                                    <thead>
+                                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                                <p>Value</p>
+                                                                            </th>
+                                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                                <p>Flag</p>
+                                                                            </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>0</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>None</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>1</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Order created by a systematic hedge bucket tip.</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>2</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Order created by a systematic hedge cross-rate bucket being locked with "Rout to Hedge" routing.</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>4</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Order created as response to asynchronous hedge warehouse fill execution.</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>8</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Order created from a direct REST trade request (i.e. authenticated by a REST access token)</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                                <p>16</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                                <p>Order created from a WebUI-originated trade request (i.e. authenticated by a Web UI cookie).</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.4+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>core_order_time_in_force</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>integer</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>The time in force detail for the order.</p>
+                                                        <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Database/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Value</a></span>
+                                                            <div class="MCDropDownBody dropDownBody">
+                                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                                    <colgroup>
+                                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                                    </colgroup>
+                                                                    <thead>
+                                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                                <p>Value</p>
+                                                                            </th>
+                                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                                <p>Flag</p>
+                                                                            </th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>0</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>None</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>1</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Good 'til Canceled (GTC)</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                                <p>2</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                                <p>Immediate or Cancel (IOC)</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                                <p>3</p>
+                                                                            </td>
+                                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                                <p>Fill or Kill (FOK)</p>
+                                                                            </td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.4+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>linked_order_id</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>integer</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><b>Example:</b>
+                                                            <br> -1 (if no linked order)</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.5+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>order_reject_reason_details</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>string</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Further details about why an order was rejected.<br><b>Example</b>: <br>Market price: 1.23456, point gap between requested and market prices: 5, allowed point gap: 3</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>1.6+</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_connection_name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: “Taker_12345”</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.7+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">pricing_taker_connection_name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><span>The taker id that was used to determine the price channel that applies to the order. Except in some special cases this will be the same as taker_name</span>
+                                                        </p>
+                                                        <p>This field was removed starting in Orders View Version 1.8</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.7+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">matched_systematic_hedge_group_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">bigint</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Ex: -9223372036854775808
+</p>
+                                                        <p>Ex: 9223372036854775807</p>
+                                                        <p>This field was removed, starting with Trades View version 1.9</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.7+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_portfolio_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">bigint</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Portfolio Id of the maker</p>
+                                                        <p>Ex: 3 or NULL</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.9+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_portfolio_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">bigint</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Portfolio Id of the taker</p>
+                                                        <p>Ex: 12 or NULL</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.9+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_requested_secondary_price</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">numeric(24,8)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Ex: 1.12345
+ or NULL
+</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.10+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+order_secondary_status
+</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>0 - None</p>
+                                                        <p>
+1 - Stop-Limit Monitored</p>
+                                                        <p>
+2 -	Stop-Limit Suspended</p>
+                                                        <p>
+3	- Stop-Limit Triggered
+</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.10+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">taker_entity_id
+</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">uuid</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The taker entity identifier.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.10+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_entity_id
+
+</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">uuid</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The maker entity identifier.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.11+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">trade_date</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">date</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: 2024-01-05</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.11+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">value_roll_time_utc</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">timestamp(6) without time zone</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>The UTC time at which this trade’s value date (i.e. settlement date) has been reached.
+
+</p>
+                                                        <p>The date portion of this field is most accurate representation of the “value date” for this trade. For example, this will contain a calculated valid value date even if the maker did not supply one.
+
+</p>
+                                                        <p><b>Note</b>: this may be “1970-1-1 00::00:00” if the trade did not execute successfully; e.g. if the trade was rejected with no volume filled, or if an internal error was encountered during processing.
+
+</p>
+                                                        <p>Ex: 2024-01-09 21:00:00
+</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.11+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">fixing_roll_time_utc</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">timestamp(6) without time zone</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex: 2024-01-09 21:00:00</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.11+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">resulting_mt_taker_order_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The MT4/5 taker order ID, if any.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.11+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">maker_name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">The maker stream ID.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.12+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">order_status</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>0 - None</p>
+                                                        <p>
+1 - Pending</p>
+                                                        <p>
+2 -	Working</p>
+                                                        <p>
+3	- In-Process
+</p>
+                                                        <p>4- Executed-Waiting-For-Taker-Notification-Ack</p>
+                                                        <p>5 - Executed</p>
+                                                        <p>6 - Unexpectedly Interrupted</p>
+                                                        <p>7 - Executed-Waiting-For-Taker-To-Connect</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.12+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><a name="kanchor73"></a>instrument_asset_base_currency</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex. EUR</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.12+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">instrument_asset_term_currency</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex. USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.12+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">term_currency</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">character varying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Ex. USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">peg_distance</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">numeric(24,8)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.00000000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.13+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">peg_type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">integer</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p><a name="kanchor74"></a>0 -	Bid
+</p>
+                                                        <p><a name="kanchor75"></a>1 -	Ask
+</p>
+                                                        <p>2 - 	Mid
+</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.13+</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">specific_trade_makers_to_use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">character varying[]</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Ex. [“Maker1”, “Maker2”, “Maker3” ]</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">1.13+</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>.</p>
+                                    </div>
+                                </article></html>

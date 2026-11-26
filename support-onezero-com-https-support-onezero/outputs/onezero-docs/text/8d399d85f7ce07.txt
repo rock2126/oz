@@ -1,0 +1,62 @@
+# Add Symbols and Tenors
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SwapCurveManager/Example%20Setup/SCM_SettingUp_AddTenors.htm
+
+Add Symbols and Tenors
+
+Now that the core stream has been created, you can set up the Swap Curve Manager's initial configuration. To populate the Swap Curve Manager tile with your EUR/USD currency:
+
+Expand the Core Stream Settings row.
+
+Expand the Core Stream Settings row.
+
+In the Symbol Settings section of the row, add EUR/USD. SymbolMax TenorSpread MultiplierMax AmountEnabledEUR/USD TrueNote: You can apply Max Tenor, Spread Multiplier, and Max Amount to EUR/USD at this time, which surfaces these settings into a dashboard with real-time rates.
+
+SymbolMax TenorSpread MultiplierMax AmountEnabled
+
+EUR/USD True
+
+Note: You can apply Max Tenor, Spread Multiplier, and Max Amount to EUR/USD at this time, which surfaces these settings into a dashboard with real-time rates.
+
+In the Tenor Settings section of the row, add EUR/USD and the tenors you created in the Symbol Settings after configuring your instruments. TenorSettlement DateSpread MultiplierMax AmountEnabled1W True2W True1M True2M True1Y True March 21, 2027 True
+
+TenorSettlement DateSpread MultiplierMax AmountEnabled
+
+1W True
+
+2W True
+
+1M True
+
+2M True
+
+1Y True
+
+March 21, 2027 True
+
+Note: You can apply Settlement Date, Spread Multiplier, and Max Amount to the tenor at this time, which surfaces these settings into a dashboard with real-time rates.
+
+Result: EUR/USD and its configured tenors are available in the CORE tab of Swap Curve Manager.
+
+Configuring Default Rules
+
+After adding the tenors and fixed settlement date, configure the Default Rule for each row. The Default Rule determines the pricing model and rule-level values used when no Event Rule matches.
+
+Expand each tenor or settlement-date row and configure the following Default Rule: Setting Value Pricing Model Standard Forward Pricing Spread Multiplier 1.0 Max Amount Leave unset when no additional rule-level limit is required, or enter the required maximum notional amount.
+
+Expand each tenor or settlement-date row and configure the following Default Rule:
+
+Setting Value
+
+Pricing Model Standard Forward Pricing
+
+Standard Forward Pricing
+
+Spread Multiplier 1.0
+
+Max Amount Leave unset when no additional rule-level limit is required, or enter the required maximum notional amount.
+
+Repeat the configuration for the 1W, 2W, 1M, 2M, 1Y, and March 21, 2027 rows.
+
+If event-dependent pricing is required, add the applicable ordered Event Rules after configuring the Default Rule. Each Event Rule must identify its rule expression and pricing model. The first matching Event Rule is used; when no Event Rule matches, the Default Rule applies.
+
+Result: Every configured tenor and settlement date has a pricing model available for normal pricing. When an applicable event becomes active, the first matching Event Rule replaces the Default Rule.

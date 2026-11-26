@@ -1,0 +1,90 @@
+Hub 10.2.0 Release Notes
+August 2024
+Release Summary
+
+The oneZero 10.2.0 release provides you with support for Swaps and several Request for Quotes (RFQ) updates, along with a number of other enhancement. Read on to find out more.
+Release Details
+
+
+NEW | The Hub now supports swaps. A new Swap instrument type has been added to the Hub to support symbols with an RFQ stream type. Swaps are done through a Request for Quote ( RFQ) request.
+
+ 
+
+NEW | Added support for RFQ swaps to the following adapters: 
+
+JP Morgan
+Deutsche Bank
+UBS
+LSEG FXAll Multi Dealer
+
+NEW | Added three new columns to the RFQ Monitor tile:
+
+Taker Entity: the entity or on-behalf-of Taker Entity that placed the request for quote.
+Taker Login: the trader who submitted the request.
+Venue Name: the taker entity that the RFQ was submitted on behalf of.
+
+NEW | Added RFQ Spot and Forwards support to the DeutscheBank Maker adapter.
+NEW | Added instrument support for Price Channels to the Hub.
+NEW | Added New Change FX Spot feed support to capture real-time spot data for FX and Precious Metals.
+NEW | Trade Cutoff settings have been added to the Currencies section of the Symbol settings page. These settings can be used to ensure accounts are not overdrawn by rejecting trades with specific time stamps and tenor values based on the currency.
+
+ 
+
+Updates & Improvements
+
+UPDATED | Added dynamic Symbol Mappings to the Quanthouse Maker Adapter. 
+UPDATED | The Hub now automatically generates User IDs when users are onboarded via CSV file upload and the User ID field is empty.
+UPDATED | The Institutional Post Trade Reporter has been updated to include maker and taker portfolio names when the Include Portfolio Names setting in the OZInstitutionalPostTradeReporter is enabled.
+UPDATED | Added a new Force View Only Access setting to Groups in the User Permissions settings, which allows any user group to be restricted to read-only access on all permissions enabled for the group.
+UPDATED | Optimized performance on the Market Watch tile.
+UPDATED | Updated the oneZero MT4 OmniPlugin to API build 1420.
+UPDATED | Cost and charge calculations have been updated to use mid-rate from a maker.
+UPDATED | Validation has been added to Tenor settings to allow a new interpolation option to calculate markup for dates that fall between a tenor range.
+UPDATED | Added a new Core Symbol filter to the Post Trade Reporter Adapter Maker/Taker Overrides to configure output on a per-symbol basis.
+
+ 
+
+Fixes
+
+FIXED | Fixed an issue in the Hub’s trade recording system that could cause stability issues.
+FIXED | Fixed a rounding issue with the Trade Capture Plugin that caused it to report incorrect trade volumes.
+FIXED | Fixed an issue that prevented the Risk Management Order Log and Margin Order Log from displaying trades.
+FIXED | Fixed an issue that could cause the RFQ montage to display incorrect settlement dates after the symbol’s value date roll time.
+FIXED | Fixed an isolated issue with the Fix Post Trade Reporter Adapter that prevented database changes from being applied dynamically.
+FIXED | Fixed a Hub stability issue caused by validation errors after core symbols were removed that still had open positions.
+FIXED | Fixed an issue that could cause alert emails to be sent to old email configurations after SMTP settings were updated via the Hub UI.
+FIXED | Fixed a licensing issue that could cause the Portfolios tile to be unavailable in the Hub.
+FIXED | Fixed an issue that caused the Thomson Reuters Maker Adapter to disconnect/reconnect when Market by Price was set on certain symbols.
+FIXED | Fixed an isolated issue with the OZSBE Risk Taker Adapter that caused the Hub to crash when receiving a specific pattern of unsolicited data.
+FIXED | Fixed an isolated issue with the BAML Maker Adapter that could cause a quote cancel error immediately following a quote cancel reject during daily roll times.
+FIXED | Fixed a validation issue that caused duplicate symbol IDs in some adapters.
+
+What's new in this release?
+
+
+NEW | Support for Swaps 
+NEW | Added three new columns to the RFQ Monitor tile 
+NEW | Support for RFQ Spot and Forwards
+NEW | Added instrument support for Price Channels 
+NEW | Support for Change FX Spot feed
+NEW | Added Trade Cutoff settings to Symbol Settings
+
+Related Hotfixes
+
+Hub 10.2.40 Release Notes - December 2024
+Hub 10.2.32 Release Notes - December 2024
+Hub 10.2.31 Release Notes - November 2024
+Hub 10.2.30 Release Notes - November 2024
+Hub 10.2.23 Release Notes - November 2024
+Hub 10.2.22 Release Notes - October 2024
+Hub 10.2.21 Release Notes - October 2024
+Hub 10.2.20 Release Notes - October 2024
+Hub 10.2.13 Release Notes - October 2024
+Hub 10.2.12 Release Notes - September 2024
+Hub 10.2.11 Release Notes - September 2024
+Hub 10.2.10 Release Notes - September 2024
+Hub 10.2.1 Release Notes - September 2024
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

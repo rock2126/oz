@@ -1,0 +1,642 @@
+Margin System
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+MarginSystemFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Margin System 1
+Legal Information 2
+Table of Contents 3
+Margin System 4
+Monitor Margin Accounts 5
+Margin Accounts Summary 6
+Margin Account Details 10
+Viewing Account Details - Instruments 11
+Viewing Account Details - Cash and Credit Options 15
+Margin Ledger 16
+Margin Reports 20
+Margin Account Current State 21
+Margin Account Statement 22
+Scheduling Recurring Reports 23
+Grid Reports 25
+Report Explanation 28
+
+MarginSystemFeatureBooklet
+Margin System
+The oneZero margin system provides you with a comprehensive system for configuring, man-
+aging, and monitoring your clients’ margin accounts within the Hub. Additionally, the ARMS 
+(Advanced Report and Monitoring System) application provides you with a detailed reporting 
+mechanism for analyzing the daily reconciliation on each account, among several other critical 
+reporting functions.
+-4-
+
+MarginSystemFeatureBooklet
+Monitor Margin Accounts
+Once your margin account is configured, you can view and monitor executions, for the Takers or 
+Makers attached to the account, using the corresponding Margin tiles on the Hub. 
+A detailed view of the margin accounts shows the current summary for the accounts, account 
+details including net open positions by symbol, and a ledger by transaction and currency bal-
+ances. You further have options to extend or withdraw credit and deposit or withdraw cash by 
+account.
+-5-
+
+MarginSystemFeatureBooklet
+Margin Accounts Summary
+The Margin Accounts summary provides you with a detailed view of each account and its cor-
+responding balances, unrealized profit and loss, margin percentages and other important 
+details. 
+To access and review the Margin Accounts Summary:
+ 1. Open the Hub web-based application.
+ 2. Select a Dashboard from the sidebar.
+ 3. Click Add Tile to open the services menu.
+ 4. Select the Account Summary tile from the Margin menu.
+Result: The tile is added to the Dashboard. The summary overview is provided in the following 
+table.
+Column 
+Name Description
+ID An automatically assigned numeric identifier for the account.
+Name The name assigned to the margin account in the settings.
+Cash Bal-
+ance
+The balance of cash in the margin account in the deposit currency.
+ 
+Cash Balance = Initial margin deposit + Settled P&L - Cash Withdrawals
+ 
+Note: Denomination is based on the Deposit Currency configured in the Margin 
+Account settings.
+-6-
+
+MarginSystemFeatureBooklet
+Column 
+Name Description
+Credit
+The amount of credit extended to the account. This amount can be based on 
+funds in the transit to the account (pending).
+ 
+Note: Denomination is based on the Deposit Currency configured in the Margin 
+Account settings.
+Unrealized 
+P&L
+The sum of profit and loss (P&L) for all positions that have yet to setting across 
+all future value dates.
+This value includes closed positions for value dates where P&L is locked in but 
+has yet to settle, and P&L on open positions for future value. The P&L remains 
+unrealized until the value date is reached and all executions for that value date 
+are settled.
+ 
+Unrealized P&L = SUM (Floating P&L of all open positions) + SUM 
+(UnrealizedP&L by Value Date)
+ 
+Example open positions:
+EURUSD
+Floating: 1.00
+Value date X: 2.50
+Value date Y: -1.00
+SUM: 2.50
+ 
+CADUSD
+Floating: 5.10
+Value date X: 7.00
+SUM: 12.10
+ 
+Total Unrealized P&L: 14.60
+Equity
+The sum of all the cash and credit balances plus the sum of all the unrealized 
+P&L. 
+Note: The equity balance fluctuates as the unrealized P&L moves in concert 
+with the market. 
+ 
+Equity = Cash + Credit + SUM(All CCY Unrealized P&L) 
+ 
+Example negative P&L: 110,000.00 + (-7,787.76) = 102,212.24 
+Example positive P&L: 110,000.00 + 3,000.45 = 113,000.45
+-7-
+
+MarginSystemFeatureBooklet
+Column 
+Name Description
+Margin
+The amount of funds required to support open positions. This amount is the sum 
+of the margin requirement for each open position held on the margin account.
+Note: The margin requirements fluctuate as each open position is revalued 
+against the current market price.
+Free Margin
+The amount of equity available which can be used as future margin for opening 
+new positions or increasing existing exposures on opened positions. 
+ 
+Free Margin = Equity - Margin 
+ 
+Note: Free margin fluctuates as each open position is revalued against the cur-
+rent market price.
+Margin Call
+The benchmark for the percentage of margin requirement against available 
+equity in use before triggering a margin call on the account. 
+ l A margin call is a notification that an account has reached the designated 
+margin call threshold. Regardless of the margin call level, new positions 
+that increase the margin requirement cannot be opened once the margin 
+level reaches 100%. 
+ l Reducing the margin level below 100% requires that the account holder 
+either close some open positions to return funds to the account, makes a 
+cash deposit, or adds a credit entry to bring the margin requirement as a 
+percentage of equity down to a level that is less than 100%. 
+Note: The Margin Call Pct is configured in Margin Account settings.
+-8-
+
+MarginSystemFeatureBooklet
+Column 
+Name Description
+Auto Liquid-
+ation
+The benchmark percentage of the margin requirement against available equity 
+before automatically liquidating all of the open positions on the margin account. 
+ 
+Auto Liquidation occurs when Margin Utilization % > = Auto Liquidation % 
+ 
+Example: 
+Margin: 200,000
+Equity: 125,000
+Margin Utilization: 160%
+Auto Liquidation: 150%
+ 
+Result: Once the Auto Liquidation level is reached, the Hub automatically liquid-
+ates all open positions in the margin account. 
+Notes:
+ l The Auto Liquidation Level Pct is configured in the Margin Account set-
+tings. l The Auto Liquidation process cannot be terminated once it’s started.
+Margin Util-
+ization
+The percentage of the margin balance in use.
+Note: The percentage of utilization fluctuates as each open position is revalued 
+against the current market price.
+ 
+Margin Utilization = Margin / Equity
+ 
+Example:
+Margin: 2,500
+Equity: 125,000
+Margin Utilization: 2%
+SNAPSHOT: What happens when the auto liquidation percentage threshold is met?
+The Hub:
+ l Prevents further trading on the account and attempts to cancel any in-flight trades.
+ l TAKER Margin Accounts: Routes auto-liquidation trades based on the Order Routing Pro-
+file matching the Taker. The Auto Liquidation Taker Login / Group settings can be used to 
+map to a different profile, if needed.
+ l MAKER Margin Accounts: Forces auto-liquidation trades to market to the account’s Maker.
+ l Notifies the email designees on the Account Status Notification List of the liquidation event.
+-9-
+
+MarginSystemFeatureBooklet
+Margin Account Details
+The Account Details provide you with two different views of individual margin accounts. To the 
+left, there is a highlighted summary of the balances and usage percentages for the selected 
+account. In the Instruments panel on the right, you can review details on net open positions by 
+symbol and individual adapter (Taker or Maker). 
+Reviewing the Account Details - Summary 
+The Summary information replicates the information in the overview  for an individual account. 
+To review the Summary:
+ 1. Add the Account Detail tile to your Dashboard. 
+ 2. Select the margin account to be viewed from the dropdown. The account details and cor-
+responding open positions by instrument are displayed and described in this topic.
+-10-
+
+MarginSystemFeatureBooklet
+Viewing Account Details - Instruments
+In-depth information on net open positions by instrument, for the selected account, is available in 
+the Account Details.
+ 
+Instruments
+Column 
+Name Description
+Symbol The symbol for the net open position.
+Margin %
+The margin requirement for this symbol expressed as a percentage.
+ l The percentage is defined by the Margin Pct configured for the relevant 
+Margin Profile in the Margin Accounts settings. l If the instrument uses multi-tier margin, this field displays Tiered. Click the 
+Multi Tier Margin tab to see margin details for that instrument.
+Position The net open position held on the instrument.
+-11-
+
+MarginSystemFeatureBooklet
+Column 
+Name Description
+VWAP
+The volume weighted average price. 
+VWAP defaults to the net value mode. The net value of a symbol position is the 
+sum of the amount paid for all unsettled Buys (- value) and Sells (+ value) in that 
+symbol. VWAP is then calculated using the net value as the total price paid for 
+the current net position. 
+ 
+Example:
+Buy: 100,000 @ 1.21977 : 100,000 x 1.21977 = -121,977
+ 
+Sell: 100,000 @ 1.21953 : 100,000 x 1.21953 = 121,953
+ 
+SUM: -121,977 + 121,953 = -24.
+ 
+Buy: 100,000 @ 1.21977 : 100,000 x 1.21977 = -121.977
+ 
+SUM: -121,977 + 121,953 -121,977 = -122,001
+ 
+VWAP: 1.22001 (-122,001 / 100,000)
+ 
+Note: It’s not unusual to have VWAP that is far from the current market rates. 
+This is because the VWAP represents the rate for which the open position is 
+either long or short.
+Floating 
+P&L
+Profit and Loss associated with an open position. Displays the P&L in both the 
+account and symbol (CCY2) currency.
+ 
+Example:
+Original Position: GBP/USD 100,000 @ 1.6240
+ 
+The price moves up 10 pips to 1.6250
+ 
+Floating P&L: 100,000 x .0010 = $100
+-12-
+
+MarginSystemFeatureBooklet
+Column 
+Name Description
+Unrealized 
+P&L (Pos-
+ition Level)
+The floating profit and loss (P&L) plus the unrealized P&L for each unsettled 
+value date. Displays the P&L in both the account and symbol (CCY2) currency.
+ 
+Unrealized P&L (Position Level) = Floating P&L + SUM(Unrealized P&L by 
+Value Date)
+ 
+Example open position:
+ 
+AUDUSD
+Floating: 8.56
+Value date X: 7.30
+Value date Y: -5.00
+Total Unrealized P&L: 10.86
+Symbol Dropdown
+Column Name Description
+Adapter
+The taker or maker with the net open position. 
+ 
+Notes:
+ l A margin account can be configured with multiple 
+takers or makers.  l An individual taker or maker can only be attached to 
+a single margin account. l If a taker or maker is removed from the account, all 
+of their previous trades remain on the account and 
+accessible in the reports.
+Position (Value Date Level) The net open position for an instrument for a specific value 
+date.
+Market Price The price at which the instrument is currently trading.
+-13-
+
+MarginSystemFeatureBooklet
+Column Name Description
+Settlement
+The settlement date for the associated net open position.
+ 
+Notes:
+ l The value date continues to roll over until there is a 
+flat position at the end of the day (EOD). l Value date changes take place during EOD swaps 
+processing.
+Unrealized P&L (Value Date 
+Level)
+Profit and loss broken down by value dates. Displays the 
+P&L in both the account and symbol (CCY2) currency.
+ 
+Notes:
+ l If there is no position associated with a value date, 
+the Unrealized P&L is what can be expected to be 
+realized on that value date. l The symbol currency (CCY2) P&L does not change 
+once the roll has moved the open position forward. l The P&L in the account currency may change as the 
+term's currency amount is revalued at current market 
+rates from the Hub risk management pricing. l If there is an open position associated with a value 
+date, the Unrealized P&L = Floating P&L.
+-14-
+
+MarginSystemFeatureBooklet
+Viewing Account Details - Cash and Credit 
+Options
+You have the ability to process cash and credit entries, which update the associated balances 
+shown on the Account Details tile. 
+To process cash or credit entries:
+ 1. Select the margin account to be managed from the dropdown.
+ 2. Click Extend to open the Credit - Extend box.
+ 3. Enter the amount of credit to be extended in the account currency.
+ 4. Enter a Comment for the transaction (optional).
+ 5. Click Submit. 
+Result: The amount of credit to be extended is added to the Credit balance for the account.
+ 
+Cash option: Click Deposit to open the Cash - Deposit box. Enter the amount to be added to the 
+Cash Balance for the account in the account currency.
+Reverse option: Click Withdraw to open either the Credit or Cash Withdraw box. Enter the 
+amount to be subtracted from the Credit or Cash Balance for the account.
+-15-
+
+MarginSystemFeatureBooklet
+Margin Ledger
+The Ledger provides you with two different views of recorded entries for an individual account: 
+ l Transactions  l Currency Balances
+Use the Type filter to view transactions by type. 
+Transactions 
+The Transactions ledger displays recorded transactions on the selected account. Use the filter to 
+view transactions by type. 
+To review the Transactions ledger: 
+ 1. Select the margin account to be reviewed from the dropdown on the Account Details tile.
+ 2. Click the Transactions tab in the Ledger (if not already selected). 
+Transactions for the selected account are displayed.
+Note: Historical data in the ledger is maintained until the Hub is restarted. The Margin Account 
+Ledger Grid report  in ARMS contains the historical record on your margin accounts.
+Column 
+Name Description
+TimestampDate and time of the transaction in UTC.
+-16-
+
+MarginSystemFeatureBooklet
+Column 
+Name Description
+Type
+The type of ledger entry for the transaction, as follows:
+ l Cash  l Deposits and withdrawals to and from the account.
+  l Cash Sweep l All non-account currency P&L converted to the account currency 
+during the cash sweep process. l The conversion rate is based on the Risk Management price feed at 
+the time the cash sweep takes place, plus any conversion rate pro-
+file adjustments to the cash sweep rate. 
+ 
+Notes on Cash Sweeps: l The default time for cash sweeps is 5:00 PM ET. l Conversion Rate Profiles are configured in the Margin Account set-
+tings. l The account currency is designated in the Margin Accounts set-
+tings. l The time to perform cash sweeps can be configured in the Margin 
+Accounts settings. 
+  l Commission l Fee charged per transaction. l Commission Rate Profiles are configured in the Margin Accounts 
+settings. 
+  l Credit l Amount of credit either extended to, or withdrawn from the account 
+in the account currency. 
+  l Settled P&L l Settled profit or loss in the symbol currency (CCY2).
+  l Swap Charge l Charge to the account for open positions held at the daily cash 
+sweep time. l Swap charges take place when swap mode is set to ledger. l Swap charges can be configured in the Margin Accounts settings. 
+Note: Use the drop-down to Filter ledger entries. 
+ 
+-17-
+
+MarginSystemFeatureBooklet
+Column 
+Name Description
+Recommendation: Historical data in the ledger is maintained until the Hub is 
+restarted. Use the Margin Account Ledger Grid report  in ARMS to view his-
+torical data on your Margin Accounts as needed.
+Amount The amount of the transaction.
+Conversion 
+Rate
+The rate used to convert the value to the account currency. Only set if the trans-
+action involved a currency conversion.
+Comment Details for the transaction.
+Currency Balances
+The Currency Balances tab on the Ledger shows collateral by currency and the value of those 
+balances when converted to the account currency.
+To review the Currency Balances ledger:
+ l Click the Currency Balances tab.
+The balances for the selected account by currency are displayed and described in the fol-
+lowing table.
+Column Name Description
+Currency The currency in which there is a balance.
+Cash Balance The cash balance held in the currency listed under Currency.
+Cash Balance 
+(Account Cur-
+rency)
+The cash balance converted to the account currency. The FX conversion 
+rate is based on the current Risk Management price feed.
+Multi Tier Margin
+The Multi Tier Margin tab on the Ledger shows margin details for symbols that are configured to 
+use multi-tier margin.
+To review the Multi Tier Margin ledger:
+ l Click the Multi Tier Margin tab. 
+The symbols that use multi-tier margin are displayed. Columns and dropdowns are 
+described in the following table.
+-18-
+
+MarginSystemFeatureBooklet
+Column Name Description
+Symbol The underlying symbol for the instrument.
+Position The volume of the net open position for this instrument.
+Position (Account 
+Currency)
+The balance held in the symbol, converted to the account deposit cur-
+rency.
+Margin The margin amount taken up by the instrument, converted to the 
+account deposit currency.
+Symbol Dropdown
+Column Name Description
+Margin % The margin required to hold this position at the given tier percentage 
+requirement.
+Position Within Tier 
+(Account Currency)
+The position of the symbol broken down by tier.
+Note: Tiers apply to the amount within each tier. 
+ l In the image, the total position is 350,000, with tiers set up at USD 
+0-200,000 (1% margin) and USD 200,001 - 500,000 (2% margin). l Only the amount above USD 200,000, in this case 150,000, 
+required 2% margin.
+Margin The margin amount taken up by the given tier for the instrument, con-
+verted to the account deposit currency.
+-19-
+
+MarginSystemFeatureBooklet
+Margin Reports
+In order to review and analyze data from your margin accounts, a full complement of reports is 
+included in the ARMS application. You can review the current state of your account, several 
+grids like Trades and Ledger, along with a detailed account statement. All of the reports can be 
+accessed in the Margin Account Portal in ARMS.
+-20-
+
+MarginSystemFeatureBooklet
+Margin Account Current State
+The Margin Account Current State report is a synchronized snapshot of your account. If you 
+were to look at your account on the Margin page in the Hub, the positions and account balances 
+would be nearly identical, as the P&L balances change in real-time with market movement. 
+To access the report 
+ 1. Open the ARMS web-based application.
+ 2. Click Margin Account Portal >> Margin Account State on the top menu.
+ 3. Select the Database Connection.
+ 4. Select the Margin Account. 
+Result: The Margin Account Current State report opens. The current state of the selected margin 
+account is displayed. 
+Tip: You have the option to Auto-refresh the information on the report by interval.
+-21-
+
+MarginSystemFeatureBooklet
+Margin Account Statement
+The Margin Account Statement report is an EOD (end-of-day) report on your account in two 
+formats: Consolidated and Detailed. As their titles indicate, the Consolidated report displays a 
+consolidated view of the end-of-day positions for the selected date, while the Detailed report dis-
+plays a more detailed view. Both reports are exported as PDFs and can be downloaded. You 
+also have the option to schedule recurring reports. 
+Related topic: Margin Ledger
+To access the report:
+ 1. Open the ARMS web-based application. 
+ 2. Click Margin Account Portal >> Margin Account Statement from the top menu.
+ 3. Select the Database Connection.
+ 4. Select the Margin Account.
+ 5. Select the Time Period: 
+ l Static - Allows for the selection of a specific date for the report.
+ l Current Day - Runs a report for the current day up to the time the report is generated 
+(not recommended).
+ 6. Select a Date for the report (required when Static is selected).
+ 7. Select the Margin Account from the dropdown.
+ 8. Select the report Detail Level: Detailed or Consolidated. 
+ 9. Click Generate Report.
+Result: The report is queued up and generated. The resulting link to the PDF is displayed and 
+can be clicked on to view and/or download the report.
+Recommendation: Use the Static option to run your reports. For a report on the current day, use 
+the scheduling recurring reports.
+-22-
+
+MarginSystemFeatureBooklet
+Scheduling Recurring Reports
+The Schedule Recurring Report option is highlighted when you select the Current Day for the 
+Time Period. 
+To schedule a recurring report 
+ 1. Click Schedule Recurring Report to open the Schedule Margin Account Statement dialog 
+box.
+ 2. Type a Name for the report.
+ 3. Select one of the following options for the delivery method:
+ l Email - Type in the email address for delivery
+-23-
+
+MarginSystemFeatureBooklet
+ l FTP - Select an FTP option.
+ 4. Select the Report Days check boxes as needed.
+ 5. Click Schedule Report.
+Result: The report is scheduled based on the selected report days and delivery method.
+-24-
+
+MarginSystemFeatureBooklet
+Grid Reports
+There are five Margin Account reports which are displayed in a grid (or table) format. Along with 
+the global filters at the top of each grid, you can filter every column based on its data type. The 
+grid reports are flexible and provide a wealth of information about your margin account. 
+To access the grid reports: 
+ 1. Open the ARMS web-based application.
+ 2. Click Margin Account Portal on the top menu.
+ 3. Select one of the five grid reports from the menu as follows:
+Rep-
+ort 
+Nam-
+e
+Description
+Trad-
+es 
+Grid
+A detailed view of the trades executed against the margin account.
+Ledg-
+er 
+Grid
+An itemized list of all historical transactions executed against the margin account, to 
+include cash sweeps, profit and loss settlements, dividends, and more.
+-25-
+
+MarginSystemFeatureBooklet
+Rep-
+ort 
+Nam-
+e
+Description
+Acco-
+unt 
+State 
+Grid
+An overview of the state of the margin account as it’s recorded at various times. 
+Note: Data is recorded once per day usually during the end-of-day process, or at the 
+time configured in the Margin Account Settings in the Hub.
+Acco-
+unt 
+Sym-
+bol 
+State 
+Grid
+Detailed report on the state of each symbol related to the margin account. Data 
+includes the position, VWAP, margin rate, unrealized profit and loss, and more.
+Mark 
+to 
+Mar-
+ket 
+Rate-
+s 
+Grid
+An end-of-day snapshot of all the rates used by the Margin system to include, Risk Man-
+agement rates for currency conversions and Taker / Maker rates for profit and loss cal-
+culations.
+How are the rates determined on the Mark to Market Rates Grid?
+Provider = Risk Management: The rate used to convert settled profit and loss back into the 
+account currency. The rate used by the Margin system also includes the value in the markup 
+field. This rate is the end-of-day Risk Management feed TOB quote.
+-26-
+
+MarginSystemFeatureBooklet
+Provider = Taker / Maker rates: The rates used to determine the profit and loss on a position. 
+This rate includes any spread configured in the Hub, but doesn’t include the value in the markup 
+field. This rate is based on the Price Channel associated with the Taker / Maker of the margin 
+account.
+-27-
+
+MarginSystemFeatureBooklet
+Report Explanation
+The Margin Account Statement—Detailed, which is accessed in ARMS, provides an in-depth 
+look at account executions for the selected account on a specific date. We’ll examine data in 
+each of four sections.
+Read more about the Margin Account Statement, and other reports, in the ARMS User Guide.
+1. Account Summary
+The Account Summary is the first table in the Detailed version of the Margin Account Statement.
+2. Cash Balances
+Cash Balances is the second table in the report showing the cash balances of the account by cur-
+rency.
+3. Open Positions
+Open Positions is the fourth table in the Detailed version of the Margin Account Statement.
+-28-
+
+MarginSystemFeatureBooklet
+Note: As most setups have rolls completed at EOD just prior to the Margin Account Statement, 
+the value date with the open position usually has just one execution. This is the far leg of the 
+swap which rolled the position, meaning the VWAP rate is the far leg of the swap. Swaps are 
+rolled at the mid-point of the Risk Management rate and open positions for the Taker are reval-
+ued at the Taker rate, which is why the Unrealized P&L rates for current positions are usually 
+negative.
+4. Journals and Cash Sweeps
+Journals and Cash Sweeps is the  final table in the Detailed version of the Margin Account State-
+ment.
+Note: This table can also include any of the following Transaction Types:
+ l Cash Withdrawals
+ l Cash Deposits
+ l Credit Extensions
+ l Credit Withdrawals
+ l Swap Charges
+ l CFD Dividends
+ l CFD Split Fractional Share Liquidation
+Important: The rate used to calculate the Settled P&L into the account currency is the Risk Man-
+agement Rate, which can be found in the Margin Account Mark-to-Market Rates Grid, where the 
+Provider is set to Risk Management.
+-29-

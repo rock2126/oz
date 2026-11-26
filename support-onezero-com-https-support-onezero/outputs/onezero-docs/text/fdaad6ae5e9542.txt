@@ -1,0 +1,12 @@
+# Depletion with Volume Bands
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/Depletion/VolumeBands_Depletion_Overview.htm
+
+Depletion with Volume Bands
+
+When volume bands are configured for a taker stream, smaller orders are sent in rapid succession and the top-of-book band is selected. This results in the taker always receiving the best price. Ideally, these types of orders should be pushed further down the taker stream to capture the increased markup. For example, a taker should pay the same price for a single trade of 1 million as they would for five trades of 200,000 executed in rapid succession.
+
+When orders are placed against a volume banded book with a depletion pool instance, the Hub selects the band with a volume that can fill the entire requested volume, plus the current depletion value for the quote depletion instance.
+
+Depletion is used to select the appropriate volume-banded quote in the taker stream. It is not used to select maker quotes for execution; standard maker-side depletion is used for maker execution. If skew changes a Synch Hedge order to warehouse routing, the warehouse execution path applies.
+
+What do you want to do?

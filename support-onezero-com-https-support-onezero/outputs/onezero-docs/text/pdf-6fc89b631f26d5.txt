@@ -1,0 +1,652 @@
+  
+Pricing Algo Module 
+Developers 
+Application 
+Documentation 
+Confidential and Proprietary  
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared or otherwise made available to 
+customers and partners of oneZero Financial Systems under an existing NDA agreement. 
+Version 1.3.0  – March 23 , 2023  
+
+
+1 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Contents 
+Introduction ................................................................................................................................................. 3 
+Overview ................................................................................................................................................... 3 
+References ................................................................................................................................................ 3 
+Concepts ....................................................................................................................................................... 4 
+Step-by-Step Processing .......................................................................................................................... 4 
+Plugin Testing ............................................................................................................................................... 5 
+Installing the Dev App .............................................................................................................................. 5 
+Files Installed ............................................................................................................................................ 6 
+Configuring the Dev App: Before Starting the Dev App .......................................................................... 7 
+Settings Files and Test Subdirectories ................................................................................................ 7 
+Symbol Settings File ............................................................................................................................. 8 
+Create a CSV File with the Input Quotes .............................................................................................. 9 
+Timestamps in the CSV File ................................................................................................................ 10 
+Configuring the Dev App: After Starting the Dev App ........................................................................... 11 
+Starting The Dev App.......................................................................................................................... 11 
+Pre-run Configuration ........................................................................................................................ 11 
+Application Config: Edit ......................................................................................................................... 12 
+Tests ........................................................................................................................................................ 13 
+Test Name Pulldown Menu ................................................................................................................ 13 
+Edit ...................................................................................................................................................... 13 
+New ..................................................................................................................................................... 14 
+Edit Adapter Configs .............................................................................................................................. 15 
+Maker .................................................................................................................................................. 15 
+Taker ................................................................................................................................................... 16 
+Running a Test ........................................................................................................................................ 17 
+The Replay Button .............................................................................................................................. 17 
+Test Results ............................................................................................................................................ 18 
+Requirements for Plugins ...................................................................................................................... 18 
+Headless Mode ....................................................................................................................................... 18 
+Headless Mode Output ....................................................................................................................... 19 
+
+2 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Upgrade Notes ........................................................................................................................................ 19 
+Versions 9.6.17, 9.7.2 .......................................................................................................................... 19 
+Versions 9.6.18, 9.7.2 .......................................................................................................................... 21 
+Version 9.7.3 ....................................................................................................................................... 21 
+Version 9.9.0 ....................................................................................................................................... 22 
+ 
+
+3 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Versions  
+Documentation 
+Version 
+Number 
+Date Changes  Introduced In 
+Build 
+1.0.0 2022-12-16 Initial Version 9.1.49 
+1.1.0 2023-1-6 Added data flow description and 
+visualization 
+No change 
+1.2.0 2023-2-1 Updated for the new major features in 
+9.6.17, 9.6.18. 9.6.19, 9.7.2, 9.7.3 
+9.6.17 
+1.3.0 2023-3-23 Updated for External Maker Spread 9.9.0 
+ 
+Introduction 
+Overview 
+The oneZero Pricing Algo Module Developers Application (Dev App) allows you to load a 
+plugin, send it a defined set of quotes, and observe and record the quotes that it publishes. 
+This document outlines how to install the Dev App and how to use it to test and debug 
+customer-developed plugins for the Pricing Algo Module.  
+The Dev App and the Hub communicate with plugins in a similar way. A pair of adapters are 
+loaded into the Dev App and configured within the UI. Both adapters are configured to load 
+the DLL of the plugin. 
+Note: Both plugins should point to the same DLL. 
+References 
+More information on oneZero Financial Systems, LLC and the oneZero Financial Systems 
+Gateway can be found at our website: www.onezero.com 
+  
+
+4 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Concepts 
+Step-by-Step Processing 
+The Dev App operates according to the following diagram and steps: 
+ 
+This diagram is simplified for ease of explanation, some complications will be explained later.   
+1. Select the test to be run, and optionally edit the configurations of the test or the Maker and 
+Taker adapters it uses. 
+2. Click Play to begin the test run. 
+a. The Dev App loads the input quotes from the data file. 
+b. The Dev App loads the Maker and Taker adapters (each of which loads the plugin). 
+c. The Dev App subscribes to all output symbols and waits for the plugin to subscribe to 
+all input symbols.  It does not move forward until the plugin subscriptions are 
+completed. 
+Result: The Dev App both publishes the input quotes to the plugin and writes to file the quotes 
+published by the plugin. The first input quote is published immediately, and the others are delayed 
+relative to that quote according to their relative timestamps in the input file.  
+Note: The Dev App continues to listen for quotes from the plugin until it is shut down; there is no 
+timeout after which it stops listening. 
+ 
+ 
+
+
+5 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Plugin Testing 
+Installing the Dev App 
+To install the Dev App, do the following: 
+1. Run OZPricingAlgoDevAppSetup.exe. Unless you are sure that you have the package already 
+installed, leave selected the option to install the Microsoft Visual C++ 2015-2109 
+Redistributable Package.  
+Note: If you get an error indicating that the package is already installed, you can continue 
+with the installation. 
+Important:  There is a bug in Microsoft's installer code that might report "The Microsoft Visual 
+C++ 2015-2019 Redistributable Package installation failed with error code: 1638."  If you get 
+this error, run the installer again, but deselect the option to install this package. 
+2. Go to the next page and select all components to install.  
+ 
+3. Go to the next page and accept the default directory or select a new one to install the Dev App.  
+Note: In either case, make note of the directory used; this Installation Directory is needed to 
+complete the configuration. 
+ 
+ 
+
+
+6 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Files Installed 
+The installed directory contains the following files and folders: 
+(root install directory) 
+OZPricingAlgoDevApp (shortcut) This shortcut starts the Dev App.  
+Important: Do not run the .exe file directly.  
+OZMachineIdentifierApp (shortcut) This shortcut runs the the machine identifier app, 
+if needed. 
+CommonAppSettingsConfig.xml This file contains settings which are used by all 
+programs in the install. Notably, the log level of 
+the loaded plugin is controlled by the LogLevel 
+setting in this file. 
+DiagnosticsMonitorConfig.xml This file configures the settings used to report 
+diagnostic events to the oneZero support staff. 
+OZFScheduledSettingsConfig.xml This configuration is required by the application, 
+and best left alone. 
+OZFPricingAlgoDevAppConfig.xml This file configures the top-level settings for the 
+Dev App. You can edit the settings in this file from 
+within the Dev App. 
+OZFPricingAlgoDevAppSymbolSettingsConfig.xml This file configures the symbols used by the Dev 
+App. See Symbol Settings.  
+ 
+ 
+ 
+ 
+ 
+base: This directory contains the programs, libraries, and resource files which make up the 
+application. It includes the following: 
+Resources >> README.txt This file has the basic instructions on how to run 
+the Dev App. It’s akin to a quick start guide. 
+PricingAlgoPlugins This is the directory in which plugin libraries 
+(DLLs) must be placed in order for them to be 
+loaded by the Dev App. 
+Note: During installation, some of the oneZero 
+example DLLs are populated here. To test your 
+own DLLs, copy them into this folder.  
+Uninstallers 
+UninstallOZPricingAlgoDevApp.exe This uninstaller deletes the folder that the 
+installer created. 
+diagnostics: Any core dumps or other diagnostics created by the Dev App are placed here. 
+licenses: This is the directory where your license file must be placed. 
+logs: Log files created by the Dev App are placed in this directory. 
+
+7 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Configuring the Dev App: Before Starting the Dev App 
+Follow these steps to configure your Dev App before running it: 
+1. Obtain a license file from oneZero Support at support@onezero.com. Place it in the /licenses 
+subdirectory of the Installation Directory. 
+2. Once the plugin has been built, copy the DLL into the PricingAlgoPlugins directory within the 
+base directory of the installation. 
+<InstallationDirectory>\base\PricingAlgoPlugins\<PluginName>.dll 
+Settings Files and Test Subdirectories 
+The Dev App requires a few baseline configuration files which are created by the installer and rarely 
+modified after installation:  
+• CommonAppSettingsConfig.xml 
+• DiagnosticsMonitorConfig.xml 
+• OZFScheduledSettingsConfig.xml. 
+There are other required files which must be created or modified: 
+• Application-level configuration file (OZFPricingAlgoDevAppConfig.xml). 
+• Symbol settings config file (OZFPricingAlgoDevAppSymbolSettingsConfig.xml) 
+• Test case configuration files (various names) 
+• Configuration files for the Pricing Algo Maker and Taker Adapters (various names) 
+• Input quote CSV file 
+Of these files, all of them except for OZFPricingAlgoDevAppConfig.xml should be in subdirectories of 
+the working directory. 
+The Install Directory, The Working Directory, and Test Subdirectories 
+Unless you are an advanced user, the working directory is the same as the installation directory.  See 
+the Headless Mode section for more information. 
+Each subdirectory can hold more than one test case. All test cases sharing a subdirectory must share 
+the symbol settings config file.  They do not need to share the input quote CSV file and the adapter 
+configuration files, but we recommend that you organize your subdirectories so that all the tests in a 
+subdirectory share the input quote CSV file and use the same maker and taker adapters (and thus 
+share the adapter configuration files).  
+Note: These subdirectories are referred to as “Test Subdirectories” going forward. 
+Using the GUI to create a new configuration seamlessly puts all these configuration files in the same 
+subdirectory (other than the application-level configuration file, which does not belong in a 
+subdirectory). To create a new configuration, click Tests → New to choose a directory location and 
+
+8 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+file name for a new test, save the test config, then use the buttons to edit the symbol settings and 
+adapter configs.  
+After the files are created, you can edit them by hand, or overwrite them with files copied from 
+another location. 
+Important: After selecting Tests → New, a file dialog asks you where you want to save your new test 
+configuration.  You must save it in a different directory than the working directory.  In 9.6.19, 9.7.3, and 
+later releases, the user interface prevents the user from saving a new test configuration into the 
+working directory.   
+Legacy Mode Workaround: If you need to create a new test configuration in the working directory 
+(see “Legacy Mode” notes in the Release Notes section for versions 9.6.17, 9.7.2), edit the application-
+level config, and manually add a new Test Case with the desired path; you can then select that test 
+case and edit its test configuration as usual. 
+ 
+ 
+Symbol Settings File 
+The symbol settings must be edited in the file OZPricingAlgoDevAppSymbolSettingsConfig.xml. 
+This file can be edited in a text editor, or in the UI by selecting Symbol Settings → Edit.  
+In this file, you must define every symbol that your plugin subscribes to or publishes.  The file must be 
+located in a Test Subdirectory and is used by all the tests in that subdirectory. 
+When a Pricing Algo Module plugin subscribes to a symbol from the Hub, it often uses a different 
+symbol name than the core symbol name. This is because the Hub’s adapters, when publishing FX 
+symbols like USD/CAD, publish them under shortened names like USDCAD. The Hub may also use the 
+TakerSymbol setting for a core symbol or apply a taker stream suffix to the symbol.   
+The Pricing Algo Module uses only the exact symbol name found in its Symbol Settings file.  So, its 
+Symbol Settings file must have the symbol name that the plugin uses in its subscription request, 
+which often differs from the core symbol name. This applies to both the symbol names used in the 
+CSV Input File, and those used in the Input Symbol settings. 
+ 
+ 
+ 
+ 
+ 
+
+9 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+File Format: When configuring the Symbol Settings file, use the format below, where EURUSD is an 
+example of an Input Symbol and GBP/JPY is an example of an Output Symbol. A Denomination must 
+be defined for any symbol that is not an FX symbol formatted like USD/CAD. 
+<?xml version=”1.0” encoding=”utf-8”?> 
+<MinimalTestSymbolInfoVector GlobalVersion=”194”> 
+ <entry type=”MinimalTestSymbolInfo”> 
+  <Symbol>EURUSD</Symbol> 
+  <PricePrecision>5</PricePrecision> 
+  <VolumePrecision>5</VolumePrecision> 
+  <Denomination>USD</Denomination> 
+  <ReferenceCurrency>USD</ReferenceCurrency> 
+ </entry> 
+ <entry type=”MinimalTestSymbolInfo”> 
+  <Symbol>GBP/JPY</Symbol> 
+  <PricePrecision>5</PricePrecision> 
+  <VolumePrecision>5</VolumePrecision> 
+  <Denomination/> 
+  <ReferenceCurrency>USD</ReferenceCurrency> 
+ </entry> 
+</MinimalTestSymbolInfoVector> 
+ 
+Example: If a plugin wants to use the symbol EUR/USD as both an input symbol and an output symbol, 
+then two entries would be required in this file: EURUSD for the Input Symbol, and EUR/USD for the 
+Output Symbol. 
+ 
+Create a CSV File with the Input Quotes 
+Input Quotes are used as input by the plugin to be tested. The Dev App reads these quotes from a CSV 
+file that you create, and then sends them to the plugin during a test run.  
+The file should be placed in Test Subdirectory. It can be named anything; the name will be an option 
+in the Dev App test configuration. 
+To create the input quotes file: 
+1. Create a CSV file. 
+2. Designate the first row of the file as the header, and format it as follows: 
+a. Symbol,TimeReceived,BidPrice0,BidSize0,BidPrice1,BidSize1,BidPrice2,BidSize2,BidP
+rice3,BidSize3,BidPrice4,BidSize4,BidPrice5,BidSize5,BidPrice6,BidSize6,BidPrice7,Bi
+dSize7,BidPrice8,BidSize8,BidPrice9,BidSize9,AskPrice0,AskSize0,AskPrice1,AskSize1,
+AskPrice2,AskSize2,AskPrice3,AskSize3,AskPrice4,AskSize4,AskPrice5,AskSize5,AskPric
+e6,AskSize6,AskPrice7,AskSize7,AskPrice8,AskSize8,AskPrice9,AskSize9 
+3. Fill out each line of the file with a single quote transaction, with up to 10 bids and 10 asks. 
+ 
+
+10 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Example: A transaction in the file with 5 bids and 5 asks would look like this: 
+EURUSD,2022-07-26 03:02:17.725988UTC,1.03955,1000000,1.03954,2000000,1.03953,3000000, 
+1.03952,4000000,1.03951,5000000,,,,,,,,,,,1.06013,1000000,1.06014,2000000,1.06015,3000000,1.06016, 
+4000000,1.06017,5000000,,,,,,,,,, 
+Note: As noted above in Symbol Settings File, you should use the USDCAD symbol form when using FX 
+symbol names in the CSV file. 
+Timestamps in the CSV File 
+The first quote in the file is sent immediately when the test is started with the actual UTC time of the 
+test, rather than the timestamp given in the file. Each subsequent quote in the file is sent after time 
+has elapsed equal to that quote’s time offset from the first quote, and with the current UTC timestamp 
+at that moment.  
+Example: If the first two lines of the file are  
+EURUSD,2022-07-26 03:00:00.000000UTC,1.03955,1000000,,,,,,,,,,,,,,,,,,1.06013,1000000,,,,,,,,,,,,,,,, 
+EURUSD,2022-07-26 03:00:00.050000UTC,1.04055,1000000,,,,,,,,,,,,,,,,,,1.06113,1000000,,,,,,,,,,,,,,,, 
+and the Dev App is run at 2023-10-31 11:59:00.500000UTC, then the timestamp of the first quote sent 
+by the Dev App to the plugin will be that time, and the second quote will be sent .05 seconds later, 
+timestamped when it is sent, at 2023-10-31 11:59:00.550000UTC. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+11 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Configuring the Dev App: After Starting the Dev App 
+Starting The Dev App 
+Run the Dev App using the OZPricingAlgoDevApp shortcut created in the Installation Directory.  
+Note: Advanced users may want to use the command line instead. See the Headless Mode section.  
+Pre-run Configuration 
+When you run the shortcut, the Dev App opens. There are several items that must be configured 
+before the first test can be run. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+12 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Application Config: Edit 
+Click Edit to open the PricingAlgoAppConfig window to modify application options, which include the 
+following: 
+Setting Description 
+PricingAlgoDevTestCases Each entry in this list defines a single test case, 
+with both a name for the test case and the path to 
+its configuration file. If you use Tests → New to 
+create a new test case, an entry is added to this 
+setting automatically. 
+QuoteUpdateIntervalForUI This is the interval at which quote data is updated 
+in the user interface. A value of 0 indicates 
+continuous updates. 
+AutoRunEnabled If this value is true, the DevApp runs the named 
+tests on startup. 
+AutoRunIsHeadless If this value is true, any AutoRun tests are run in 
+Headless Mode with no user interface. If it is false, 
+the UI is started normally. 
+AutoRunTestCases The name of the tests to run if AutoRun is 
+enabled. 
+AutoRunDelayBetweenTests The time delay between completing one AutoRun 
+test and starting the next one. 
+ 
+ 
+
+
+13 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Tests 
+ 
+Test Name Pulldown Menu 
+If there are any defined Tests, this pulldown menu is populated with the names of the tests. Selecting 
+an item from the pulldown does nothing by itself; the currently selected test name is used by other 
+buttons as follows:  
+Setting Description 
+Tests >> Edit Edits the configuration of the selected test. 
+Edit Adapters Configs >> Maker Edits the adapter configuration for the Maker 
+Adapter used in the selected test. 
+Edit Adapter Configs >> Taker Edits the adapters configuration for the Taker 
+Adapter used in the selected test. 
+Play Runs the selected test in the Dev App. 
+Edit 
+Selecting Edit in the Tests section brings up a window with the settings for the selected test name. 
+Editing these settings allows you to define a test procedure. The available settings are as follows: 
+Setting Description 
+QuoteTickInterval Defines how frequently the Dev App checks to see 
+if quotes should be sent to the plugin. 
+SourceMakerID Defines the Maker ID that is presented by the Dev 
+App to the plugin. 
+MakerAdapterName When starting the test, the Dev App loads this 
+Maker adapter, which must be configured to load 
+the plugin to be tested. 
+TakerAdapterName When starting the test, the Dev App loads this 
+Taker adapter, which must be configured to load 
+the plugin to be tested. 
+InputCSVQuoteFilename The name of the CSV file that the Dev App loads, 
+which contains the quotes to be sent to the 
+plugin. 
+OutputCSVQuoteFilename The name of the CSV file that the Dev App writes, 
+which contains the quotes that plugin sends to it. 
+InputSymbols The names of the symbols that the Dev App 
+publishes to the plugin.  
+• Click > in the left margin to expand the list 
+of symbols.  
+• Click + to add a new symbol.  
+• Click x to delete a symbol. 
+Note: The plugin must subscribe to all the 
+symbols in this list. No quotes are sent until it 
+
+
+14 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Setting Description 
+does. 
+OutputSymbols The names of the symbols for which the plugin 
+publishes quotes. The Dev App subscribes to only 
+these symbols from the plugin. It writes any 
+quotes it receives to the Output CSV Quote File. 
+ 
+Tests >> Edit menu 
+New  
+Selecting New in the Tests section opens the same window as Edit; however, the Test Config Name is 
+empty and must be filled in before selecting OK to save the test config. 
+ 
+ 
+ 
+ 
+ 
+
+
+15 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Edit Adapter Configs 
+ 
+These two options allow you to edit the configuration of the Maker Adapter and Taker Adapter for the 
+currently selected test configuration. 
+Example: When you select the Maker button, it reads the test configuration selected in the Test Name 
+Pulldown Menu, looks up the Maker Adapter Name in that config, and then brings up a dialog that 
+allows you to edit the configuration file for that adapter.  
+The Taker button is similar. 
+Maker 
+Selecting Maker in the Edit Adapter Configs section opens the full config editor for a Pricing Algo 
+Maker Adapter. The settings which are relevant to the Dev App include: 
+Setting Description 
+Enable Should always be set to True. 
+Module Name Should be the name of the plugin you are testing. 
+TradingEnabled Should always be set to True. 
+ 
+ 
+Edit Adapter Configs >> Maker menu 
+
+
+16 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Taker 
+Selecting Taker in the Edit Adapter Configs section opens the full config editor for a Pricing Algo 
+Taker Adapter. The settings which are relevant to the Dev App include: 
+Setting Description 
+EnableQuoteThrottlingAndLatentQuoteDropping Should always be set to False. 
+DefaultConnection >> Enabled Should always be set to True. 
+DefaultConnection >> TradingEnabled Should always be set to True. 
+Module Name Should be the name of the plugin you are testing. 
+ 
+ 
+Edit Adapter Config >> Taker menu 
+ 
+ 
+ 
+ 
+
+
+17 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Running a Test 
+Click Play to start a test.  
+Note: Each time you click Play, the application reloads settings and the Maker and Taker adapters. 
+Each adapter also loads the plugin that it is configurated to load. Both adapters must be configured to 
+load the same plugin, or the test cannot proceed.  
+Result:  
+• If both adapters load successfully, the application waits for the plugin to subscribe to the 
+input symbols. It does not send any quotes until it receives a subscription request from the 
+plugin for ALL of the input symbols.  
+• The quotes in the CSV file are sent to the plugin.  
+The Input Quotes panel in the UI displays the current quote book for the quotes that have been sent 
+to the plugin. This does not show every quote sent to the plugin, just the current quote book. 
+Similarly, the Output Quotes panel shows the quote book of the latest quotes sent by the plugin. 
+A successful test run results in the user display looking like the screenshot below: 
+ 
+The Replay Button 
+ 
+If you click Replay after you have started a test with the Play button, the quotes are sent again to the 
+plugin, starting with the first quote, timestamped at the current time. 
+If you click Replay but have not started a test, this is an error. 
+ 
+
+
+18 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Test Results 
+The Output CSV file is created in the Working Directory, and contains each quote transaction received 
+from the plugin, one transaction per line. 
+The logs created by the application are written to the /logs subdirectory of the Working Directory. 
+Requirements for Plugins 
+Plugins must be installed in the \base\PricingAlgoPlugins subdirectory of the Working directory. 
+For more information on how to implement a plugin, please see oneZero Pricing Algo Module Plugin 
+SDK Documentation on the documentation portal.  
+Headless Mode 
+Headless Mode is designed for advanced users who wish to run the Dev App from the command line, 
+usually because they want to invoke it programmatically.   
+Headless Mode is supported starting with 9.7.3.  It uses a new setting (AutoRunIsHeadless), and a 
+couple of command line options. It is possible to run in Headless Mode without using the command 
+line options by simple changing the setting, but the new settings allow more flexible configuration. 
+These command line options are –config and –working-dir. 
+The –config option 
+The --config option is used to specify a different filename for the application-level config file.  The Dev 
+App then starts with that app config file.  The file path passed to this option should be relative to the 
+working directory.  Normally, the working directory is set to the installation directory, and that is the 
+easiest configuration to work with. 
+Example:   --config="TestCases\SimpleCFDTestsAppConfig.xml" 
+The –working-dir option 
+Often, Headless Mode users want to use a different working directory and application config file.  
+Remember, the working directory normally defaults to the installation directory.  If you want to run 
+with a different working directory, there are three ways to start the app:  
+• make a new shortcut with --config added and –working-dir pointing to the desired working 
+directory 
+• start the old shortcut from powershell with --config added on the command line, if you do not 
+need to change the working directory 
+• run from the command line and pass the --working-dir flag as well as the --config flag. 
+Example: .\OZPricingAlgoDevApp.exe --working-dir="C:\Program 
+
+19 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Files\oneZero\OZPricingAlgoDevApp 9.6.13.1" --
+config="SimpleCFDTests\StressTestAppConfig.xml" 
+Important:   
+• Until version 9.7.3, the application is limited to running a single test, so AutoRunTestCases 
+should have at most one entry if you are running a previous version. 
+• The Dev App expects the /base and /licenses subdirectories to be placed underneath the 
+working directory.  The Test Subdirectories should be there, too, unless you are using Legacy 
+Mode. 
+Headless Mode Output 
+The app writes its output CSV file to the working directory, and other output to the /logs and 
+/diagnostics subdirectories of the working directory.  
+ 
+Upgrade Notes 
+Versions 9.6.17, 9.7.2 
+Changes: Major changes were made to support a workflow where test configurations can be defined 
+in different subdirectories of the working directory.  A "Legacy Mode" is still supported where the test 
+configurations are defined in the working directory rather than in its subdirectories.  Legacy Mode 
+cannot be safely mixed with the new "Subdirectory Mode"; this will lead to losing your legacy mode 
+configuration files. 
+Subdirectory Mode is intended to allow one install directory to house multiple different test 
+configurations.  It works as follows: most of the configuration files now live in subdirectories of the 
+working directory.  Each of these subdirectories contains config files for the symbol settings, the 
+maker and taker adapters, input quotes file, and one or more test cases.  The application-level 
+configuration file (OZPricingAlgoDevAppConfig.xml) still lives in the working directory.   
+The main body of this document is written assuming the use of Subdirectory Mode. 
+Important:  When a test configuration is loaded and run, the various configuration files that live in the 
+subdirectory for the test being run, these files will be copied into the working directory and loaded 
+from there by the program.  It is possible to overwrite valuable configuration files in this way.  This is 
+why Legacy Mode and Subdirectory Mode are incompatible, and why migration from Legacy Mode to 
+Subdirectory Mode must be complete before running any tests in Subdirectory Mode.  The migration 
+procedure is described below. 
+Configuration File Differences 
+To support Subdirectory Mode, a couple of new fields have been added to the application-level config.  
+First is PricingAlgoDevTestCases.  This is a list of the defined test cases; each entry consists of a name 
+
+20 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+for the test and its test definition file path.  When a test is run, the configurations for symbol settings 
+and maker/taker adapters will be used from the same directory that the test definition file is in.  The 
+second new field is AutoRunTestCases, which is a list of the test case names to run if autorun is 
+enabled.  An example of this new format is shown below, with the detailed instructions for migrating 
+your legacy configuration. 
+When the app is started with this config, if the test SimpleIndexBasicTest is selected and played, then 
+the following happens: 
+1. The SimpleIndexTest.xml file is copied from the TestCases subdirectory into the working 
+directory. 
+2. The application looks up the names of the input CSV file and the maker and taker adapters 
+from SimpleIndexTest.xml. 
+3. It copies the input CSV file and the adapter config files from the TestCases subdirectory into 
+the working directory. 
+4. It proceeds as if Play were selected in Legacy Mode 
+To support these added fields in the application-level config, the test configuration New button has 
+been changed.  Now it immediately brings up a file dialog which asks for the location you would like to 
+save your new test configuration to*.  Then it will display the dialog to edit the test settings.  When you 
+click OK, it will save the new test configuration, and it will add the configuration's name and file path 
+to the PricingAlgoDevTestCases field in the application-level config. 
+*Note: a suffix of .xml will be added to the name you choose, do not add it yourself.   
+Migrating To Subdirectory Mode 
+Important Migration Steps:  If you are using Legacy Mode and want to switch to Subdirectory Mode, 
+take the following steps: 
+1. Create backup copies of all configuration files. 
+2. Create a subdirectory of the working directory. Ex: LegacyTests. 
+3. Move the input quote CSV file and the symbol, adapter, and test case configuration files from 
+the working directory to LegacyTests. 
+4. If your application-level config has an AutoRunTestConfig value, make a note of it. 
+5. Delete the AutoRunTestConfig line from the app level config. 
+6. Start the application, select Application Config →Edit, select OK to save the application-level 
+config, exit the application. 
+7. For each test you have defined, add an entry to PricingAlgoDevTestCases with the test name 
+and the new config path. 
+8. If there is an AutoRunTestConfig value, add it as an entry to AutoRunTestCases. 
+Example application-level configuration file: 
+
+21 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+<?xml version="1.0" encoding="utf-8"?> 
+<PricingAlgoDeveloperApplicationSettings type="PricingAlgoDeveloperApplicationSettings" 
+Version="8.8=246;9.1=23;9.4=17;9.5=19;9.6=23"> 
+ <WindowTitle>Pricing Algo Module Developer Application</WindowTitle> 
+ <AutoRun>0</AutoRun> 
+ <PricingAlgoDevTestCases> 
+  <entry type="PricingAlgoTestCaseConfigSettings"> 
+   <TestCaseName>SimpleIndexBasicTest</TestCaseName> 
+   <ConfigPath>TestCases\SimpleIndexTest.xml</ConfigPath> 
+  </entry> 
+ </PricingAlgoDevTestCases> 
+ <AutoRunTestCases> 
+  <entry>SimpleIndexBasicTest</entry> 
+ </AutoRunTestCases> 
+</PricingAlgoDeveloperApplicationSettings> 
+Versions 9.6.18, 9.7.2 
+Changes: Added Headless Mode, and the --config command line argument to support it.   
+See the Headless Mode section for more details. 
+Version 9.7.3 
+Changes: Added support for running multiple tests in a single session and a Replay button to replay 
+quotes.  The Replay button replays quotes beginning immediately, if a test case is underway.  It is 
+ignored if no test case has been started. 
+Important:  To support multiple tests, the output CSV file is no longer opened as a new empty file at 
+the start of a test.  The Dev App now appends to the existing output CSV file.  A delimiter line is printed 
+at the beginning of each test case being run. 
+To run multiple tests in an autorun session, specify more than one test name in AutoRunTestCases, all 
+of them are run. 
+To run multiple tests in a non-autorun session, run your first test case as usual.  Once it has finished, 
+select another test case from the pulldown menu, and hit Play again. 
+
+22 | P a g e  
+Copyright © 2023 – oneZero Financial Systems, LLC. Confidential and Proprietary. 
+Version 9.9.0 
+Changes: Quotes output by a plugin can now contain a markup known as the External Maker Spread.  
+To record this in the output file, the output file format has changed.  The input file format is not 
+changed; quotes incoming to the plugin do not have this field (it would be already figured into the 
+price, though currently only the Pricing Algo Maker can add such a spread to any quotes). 
+The output CSV file used to show quote transactions as one pair of (price, volume) for each bid or ask, 
+it now shows them as tuples of (price, volume, external maker spread). 
+The UI display of output quotes now shows the bid and ask External Maker Spread as the final two 
+columns. 
+Important:  In Version 9.9.0, the base API has been updated to version 3.0.  See the API 
+documentation for details.   

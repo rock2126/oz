@@ -1,0 +1,50 @@
+# Snapshot | Trade Dispensation with Locked Buckets
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/SystematicHedge/Use%20Cases/Snapshot_TradeDispensationLocked%20Buckets.htm
+
+Snapshot | Trade Dispensation with Locked Buckets
+
+Buckets in your Systematic Hedge system can either be locked manually or automatically when there is a group tip. The following table details the ways in which an incoming trade request is handled when the target bucket is “locked.”
+
+Further, when you are using cross rates in your Systematic Hedge system, each of the two cross-rate sides are handled independently. The following describes what happens to a single cross-rate side of the trade when the targeted cross-rate bucket is “locked.”
+
+Condition Standard Bucket Cross-Rate Mapped Bucket
+
+Condition
+
+Standard Bucket
+
+Cross-Rate Mapped Bucket
+
+Lock Routing = Hedge The original trade bypasses the warehouse and executes as a non-bucketed hedge trade. The cross-rate component of the original trade does not go into a bucket. A non-bucketed Risk Management (hedge) trade is placed for the cross-rate amount.
+
+Lock Routing = Hedge
+
+The original trade bypasses the warehouse and executes as a non-bucketed hedge trade.
+
+The cross-rate component of the original trade does not go into a bucket.
+
+A non-bucketed Risk Management (hedge) trade is placed for the cross-rate amount.
+
+Lock Routing = Hedge —AND— Some volume does not meet Minimum Order Quantity (Hedge) or Step Size requirements The portion of the original trade that meets the Minimum Order Quantity (Hedge) and Step Size requirements bypasses the warehouse and executes as a non-bucketed hedge trade. Any remaining volume executes as a bucketed warehouse trade and goes into the locked bucket. For the portion of the cross-rate amount that meets Minimum Order Quantity (Hedge) and Step Size requirements, a non-bucketed Risk Management (hedge) trade is placed. Any remaining cross-rate volume goes into the locked cross-rate bucket.
+
+Lock Routing = Hedge
+
+—AND—
+
+Some volume does not meet Minimum Order Quantity (Hedge) or Step Size requirements
+
+The portion of the original trade that meets the Minimum Order Quantity (Hedge) and Step Size requirements bypasses the warehouse and executes as a non-bucketed hedge trade.
+
+Any remaining volume executes as a bucketed warehouse trade and goes into the locked bucket.
+
+For the portion of the cross-rate amount that meets Minimum Order Quantity (Hedge) and Step Size requirements, a non-bucketed Risk Management (hedge) trade is placed.
+
+Any remaining cross-rate volume goes into the locked cross-rate bucket.
+
+Lock Routing = Warehouse The original trade executes as a non-bucketed warehouse trade. The cross-rate component of the original trade does not go into a bucket.
+
+Lock Routing = Warehouse
+
+The original trade executes as a non-bucketed warehouse trade.
+
+The cross-rate component of the original trade does not go into a bucket.

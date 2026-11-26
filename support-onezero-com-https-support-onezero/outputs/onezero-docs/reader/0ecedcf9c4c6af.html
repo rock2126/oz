@@ -1,0 +1,280 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>SNMP Monitoring</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>SNMP Monitoring</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/CommonSettings/Common_Settings_SNMPMonitoring.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/CommonSettings/Common_Settings_SNMPMonitoring.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>SNMP Monitoring</h1>
+                                        <p>You may configure SNMP (Simple Network Management Protocol) monitoring to acquire performance metrics for the <span class="mc-variable Variables.ProductName variable">Hub</span>. SNMP communication with the <span class="mc-variable Variables.ProductName variable">Hub</span> is set up by configuring a Master Agent, which can be run alongside the <span class="mc-variable Variables.ProductName variable">Hub</span>, or as an external service.</p>
+                                        <p><b>Note:</b> Contact <span class="mc-variable Variables.OZ variable">oneZero</span> Support to obtain a license. </p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Enabled</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Enable to monitor the <span class="mc-variable Variables.ProductName variable">Hub</span> using SNMP. </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Service Mode</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Choose how the SNMP service Master Agent should connect with the <span class="mc-variable Variables.ProductName variable">Hub</span>. </p>
+                                                        <h5>Settings:</h5>
+                                                        <ul>
+                                                            <li><b>Attach to an external SNMP service:</b> Connect to a SNMP Master Agent running on this or another host. In this configuration, the Master Agent runs on a single machine, and one or more <span class="mc-variable Variables.ProductName variable">Hub</span>s connect to it. The Master Agent is always available to connect to the <span class="mc-variable Variables.ProductName variable">Hub</span> and does not shut down upon <span class="mc-variable Variables.ProductName variable">Hub</span> shutdown. <br><br><b>Important:</b> When you select <b>Attach to an external SNMP service</b>, you must fill the <b>External Master Agent</b> fields outlined below. <br><br></li>
+                                                        </ul>
+                                                        <ul>
+                                                            <li><b>Run SNMP service only with Hub:</b> Run an SNMP Master Agent only on this host. In this configuration, the Master Agent is private to the  <span class="mc-variable Variables.ProductName variable">Hub</span> that starts it; additional <span class="mc-variable Variables.ProductName variable">Hub</span>s cannot connect to it. The Master Agent shuts down when the <span class="mc-variable Variables.ProductName variable">Hub</span> shuts down.<br><br><b>Important:</b> When you select <b>Run SNMP service only with <span class="mc-variable Variables.ProductName variable">Hub</span></b>, you must fill the <b>Master Agent</b> fields outlined below. </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a class="MCDropDownHotSpot dropDownHotspot dropDownHotspotSecondLevel MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" href="#" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">External SNMP Service</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>Provide connection details for your SNMP service. These settings are only used for attaching the <span class="mc-variable Variables.ProductName variable">Hub</span> to an external SNMP service. For standalone SNMP services running alongside the <span class="mc-variable Variables.ProductName variable">Hub</span>, fill out the Master Agent section. </p>
+                                                <p><b>Note:</b> If SNMP monitoring is not enabled and licensed, the settings are not used.</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Host</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The IP Address of the system running the external SNMP service.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                <p>Port</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                <p>The TCP port on the host where this <span class="mc-variable Variables.ProductName variable">Hub</span> connects to the SNMP service.<br>The default value for this field is 7161/TCP. Changing this value is not recommended.<br><b>Note:</b> If Master Agent is on a separate host, 7161/TCP must be open on that host's firewall.</p>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a class="MCDropDownHotSpot dropDownHotspot dropDownHotspotSecondLevel MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" href="#" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Master Agent</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>Provide connection details for the standalone Master Agent of your SNMP service. These settings are only used for an SNMP service running alongside the Hub. For external SNMP services, fill out the External SNMP Service section detailed above.</p>
+                                                <h5>Guidelines:</h5>
+                                                <ul>
+                                                    <li><b>When attaching to an external SNMP service:</b> These settings need to be copied to the host where the Master Agent is run.</li>
+                                                    <li><b>When running SNMP service only with Hub:</b> These settings are used directly when the Hub and SNMP service start-up. </li>
+                                                </ul>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>SNMP Listening Port</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The UDP port where the SNMP service receives incoming requests. The selection must be an otherwise unused port. The default is 161/udp. </p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                <p>SNMP Notification Port</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                <p>The UDP port opened by the SNMP service when sending Trap or Inform notifications. The selection must be an otherwise unused port. If set to 0, an ephemeral port will be used. </p>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a class="MCDropDownHotSpot dropDownHotspot dropDownHotspotSecondLevel MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" href="#" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">MIB-II System Group</a></span>
+                                                    <div class="MCDropDownBody dropDownBody">
+                                                        <p>Enter identification information for the <span class="mc-variable Variables.ProductName variable">Hub</span>'s Management Information Base (MIB). </p>
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Contact</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Contact information for persons responsible for the SNMP device.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Description</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Description of this device or its role.<br><b>Example:</b> XYZBrokerage <span class="mc-variable Variables.ProductName variable">Hub</span></p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Location</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p> The location of this device.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                        <p>Hostname</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                        <p>Administrative name of this device.<br>When left empty, the system's hostname is used.</p>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                                <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a class="MCDropDownHotSpot dropDownHotspot dropDownHotspotSecondLevel MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" href="#" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Management Communities</a></span>
+                                                    <div class="MCDropDownBody dropDownBody">
+                                                        <p>SNMP Communities to poll this host and <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Community</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Identifier for the community. The <span class="mc-variable Variables.ProductName variable">Hub</span> only responds to SNMP queries for the value entered here.<br>This field cannot be empty, and must be a different value for each row in this table. </p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>IP Address</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>IP Address of management systems permitted to use and send queries to this Community.<br>An empty value or entry of 0.0.0.0 means anyone may use this Community.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                        <p>MIB View</p>
+                                                                        <p> </p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                        <p>When <span class="mc-variable Variables.ProductName variable">Hub</span> SNMP data is queried by SNMP management systems already filtered by Community and IP Address, this setting limits the range of data available to them.<br></p>
+                                                                        <h5>Options:</h5>
+                                                                        <ul>
+                                                                            <li><b>System:</b> MIB-II system group data for the host running the SNMP service.</li>
+                                                                            <li><b>MIB-II:</b> General host platform data for the host running the SNMP service, includes system data.</li>
+                                                                            <li><b>oneZero:</b> oneZero <span class="mc-variable Variables.ProductName variable">Hub</span> data.</li>
+                                                                            <li><b>All:</b> Unrestricted access to all data.</li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                                <div class="MCDropDown MCDropDown_Closed dropDown dropDownSecondLevel"><span class="MCDropDownHead dropDownHead dropDownHeadSecondLevel"><a class="MCDropDownHotSpot dropDownHotspot dropDownHotspotSecondLevel MCDropDownHotSpot_ MCDropDownHotSpot_SecondLevel SecondLevel MCHotSpotImage" href="#" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Notification Settings</a></span>
+                                                    <div class="MCDropDownBody dropDownBody">
+                                                        <p>Destinations for SNMP Traps and Informs sent from the <span class="mc-variable Variables.ProductName variable">Hub</span> Master Agent.</p>
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Community</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Community value used for notifications.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>IP Addresses </p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>IPv4 Addresses of hosts in this community receiving notifications.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Port</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Desination UDP. </p>
+                                                                        <p>Default is 162/UDP. It is not recommended to change this value. </p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Version</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>The level of SNMP notification that recipients will receive.<br></p>
+                                                                        <h5>Options:</h5>
+                                                                        <ul>
+                                                                            <li>SNMPv1</li>
+                                                                            <li>SNMPv2c</li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                        <p>Type</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                        <p>Recipients receive this type of SNMP notification.</p>
+                                                                        <h5>Options:</h5>
+                                                                        <ul>
+                                                                            <li>Trap</li>
+                                                                            <li>Inform</li>
+                                                                        </ul>
+                                                                        <p> When the level of SNMP notification is set to SNMPv1, then Trap is the only option. When the level is set to SNMPv2c, then either Trap or Inform can be selected. <br></p>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </article></html>

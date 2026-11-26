@@ -1,0 +1,24 @@
+# Use Case 2: Hedging by Currency Instead of by Currency Pair
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Layered%20Systematic%20Hedge/LayeredSysHedge_UseCase2.htm
+
+Use Case 2: Hedging by Currency Instead of by Currency Pair
+
+You want to hedge portfolio exposure by currency, so a EUR/JPY trade is decomposed into EUR and JPY exposure and each currency is evaluated against its own layered hedge strategy.
+
+Configuring Settings
+
+You configure Layered Currency Hedging entries for EUR and JPY:
+
+Position Currency Hedge Symbol Limit Currency Strategy
+
+EUR EUR/USD USD Configured EUR currency-level layered strategy (such as a Layered Hedge Trade Profile executing using an external algo strategy)
+
+JPY USD/JPY USD Configured JPY currency-level layered strategy (such as a Layered Hedge Trade Profile executing using an external algo strategy)
+
+Each currency entry includes layered hedge rules. The rules define the notional bands where the Hub creates hedge orders, and each rule references a Layered Hedge Trade Method Profile that determines how those hedge orders are placed.
+
+Monitoring Hedge Trades
+
+When a taker buys 5m EUR/JPY, the Hub decomposes the trade into EUR and JPY exposure. The EUR currency hedge configuration evaluates the EUR exposure and uses EUR/USD as the hedge symbol. The JPY currency hedge configuration evaluates the JPY exposure and uses USD/JPY as the hedge symbol.
+
+Monitoring: In the Portfolio tile’s Layered Currency tab, the user sees the relevant currency exposure for EUR and JPY. The user can drill into each currency row to view the configured hedge rules, the active strategy layers, and the hedge orders created from those rules.

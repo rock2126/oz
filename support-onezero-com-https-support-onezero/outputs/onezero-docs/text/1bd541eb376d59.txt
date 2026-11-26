@@ -1,0 +1,90 @@
+# CFD Index Pricing Module Configuration
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Risk-RelatedSettings/Broker_Stream_Routing/CFD_Index_Pricing_Module_Config.htm
+
+CFD Index Pricing Module Configuration
+
+Configure additional settings related to how volume is published for broker streams with the CFD Index routing type.
+
+Note: These settings are only available for streams set to the CFD Index type.
+
+Setting Description
+
+Setting
+
+Description
+
+Always Publish Top of Book Price If enabled, and the top-of-book volume for incoming quotes is less than the minimum value set in the notional bands, then the top-of-book volume is published at the lower volume. If disabled under the same circumstances, the top-of-book volume is not published. Note: When top-of-book volume is greater than the smallest notional band, the smallest notional band is published at the top-of-book price. Example: Your lowest notional band volume is set to 1,000 for a FANG custom index. Incoming quotes from the input taker stream price 1,000 FANG at 138.02. However, the top-of-book quote is for 500 FANG at 137.09. With Always Publish Top of Book Price enabled, your outgoing quote book prices FANG as follows: Volume Price 500 137.09 1000 138.02 With Always Publish Top of Book Price disabled, your outgoing quote book prices FANG as follows: Volume Price 1000 138.02
+
+If enabled, and the top-of-book volume for incoming quotes is less than the minimum value set in the notional bands, then the top-of-book volume is published at the lower volume.
+
+If disabled under the same circumstances, the top-of-book volume is not published.
+
+Note: When top-of-book volume is greater than the smallest notional band, the smallest notional band is published at the top-of-book price.
+
+Example:
+
+Your lowest notional band volume is set to 1,000 for a FANG custom index.
+
+Incoming quotes from the input taker stream price 1,000 FANG at 138.02. However, the top-of-book quote is for 500 FANG at 137.09.
+
+With Always Publish Top of Book Price enabled, your outgoing quote book prices FANG as follows:
+
+Volume Price
+
+500 137.09
+
+1000 138.02
+
+With Always Publish Top of Book Price disabled, your outgoing quote book prices FANG as follows:
+
+Volume Price
+
+1000 138.02
+
+CFD Index Price Stream Notional Band Configurations
+
+Notional volume bands can be configured for the CFD Index routing type. Configure notional volume bands as follows:
+
+Setting Description
+
+Setting
+
+Description
+
+Instrument Definition Select the instrument that you are configuring notional bands for. Note: This field supports * (wildcard) and regex.
+
+Select the instrument that you are configuring notional bands for.
+
+Note: This field supports * (wildcard) and regex.
+
+Notional Bands Configure the notional volumes used at each band of the quote book when constructing custom index CFD streams. To set up notional bands: Click this field to open the Editing: Notional Bands window. Click Add Row to add a notional volume band. Enter the value for each band. Close the window when you are done configuring the bands.
+
+Configure the notional volumes used at each band of the quote book when constructing custom index CFD streams.
+
+To set up notional bands:
+
+Click this field to open the Editing: Notional Bands window.
+
+Click this field to open the Editing: Notional Bands window.
+
+Click Add Row to add a notional volume band.
+
+Click Add Row to add a notional volume band.
+
+Enter the value for each band.
+
+Enter the value for each band.
+
+Close the window when you are done configuring the bands.
+
+Close the window when you are done configuring the bands.
+
+Liquidity Type Select the liquidity type offered to takers for each volume band. Options: Full Amount: A taker order can only be filled on this volume band if the entire order can be filled by it. Sweepable: A taker order can be filled using the entirety of this volume band in addition to other volume bands (e.g. the taker order can "sweep" the book).
+
+Select the liquidity type offered to takers for each volume band.
+
+Options:
+
+Full Amount: A taker order can only be filled on this volume band if the entire order can be filled by it.
+
+Sweepable: A taker order can be filled using the entirety of this volume band in addition to other volume bands (e.g. the taker order can "sweep" the book).

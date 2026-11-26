@@ -1,0 +1,48 @@
+# Use Case 1 - Tracking P&L of Traders Managed by Internal Brokers
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/TradeCapturePlugin/TradeCapture_UseCase1.htm
+
+Use Case 1 - Tracking P&L of Traders Managed by Internal Brokers
+
+You have several internal brokers who are responsible for managing a number of traders on your MetaTrader server. You pay internal brokers based on the profit and loss of the traders they manage.
+
+Internal Broker 1 controls Taker Group ABC and Internal Broker 2 controls Taker Group XYZ. You want to replicate the orders from these Taker Groups to the correct manager's Taker login in MetaTrader. You configure the following settings on the FIX Post Trade Reporter Adapter Page in the Hub web application:
+
+1. Identify orders for which the internal brokers are responsible
+
+Go to the Order Classification Settings section and configure the following settings:
+
+Taker ID Taker Login Taker Group Taker Symbol Symbol Group Path Classification ID
+
+MT4_1 * ABC * * Meta-ABC
+
+MT4_1 * XYZ * * Meta-XYZ
+
+Note: This configuration maps orders from Taker Group ABC to a Classification ID "Meta-ABC" and orders from Taker Group XYZ to "Meta-XYZ."
+
+2. Route Orders to MetaTrader Accounts
+
+Go to the Trade Capture Settings, and route the Classification IDs to the target Taker Logins.
+
+Classification ID Maker ID Target Taker Login Price Reporting Type Trade Direction Quantity Adjustment Price Markup Points
+
+Meta-ABC * 124 Executed w/ All Spreads Broker Side 100% 0
+
+Meta-XYZ * 456 Executed w/ All Spread Broker Side 100% 0
+
+Note: All orders in Classification ID Meta-ABC are routed to Taker Login 124. All orders in Classification ID Meta-XYZ are routed to Taker Login 456.
+
+Explanation
+
+Let's say that Taker Login 577, which is part of Taker Group XYZ, places an order to buy 100,000 EUR/USD at 1.16428. The following process occurs:
+
+The Hub fills the order and records the order in the database.
+
+The FIX PTR identifies that the order matches the Meta-XYZ Taker Group, and routes the order through the appropriate Trade Capture Settings.
+
+This generates a new Trade Capture Report to buy 100,000 EUR/USD at 1.16428, which is sent to the Trade Capture Plugin.
+
+The Trade Capture Plugin receives the Trade Capture Report and books a new order record in MetaTrader Account 456 for a buy of 1.0 EUR/USD at 1.16428.
+
+Result
+
+You have replicated the orders each broker is responsible for into separate MetaTrader accounts, and can now track the broker's net P&L in MetaTrader.

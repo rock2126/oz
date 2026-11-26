@@ -1,0 +1,201 @@
+Hub 10.3.0 Release Notes
+November 2024
+Release Summary
+
+
+The oneZero 10.3.0 release provides several new settings to support Enhanced Volume Band Quote Matching. Updates to RFQ Price Channel settings were made, and support for Custom index support and TWAP trading strategies along with other enhancements, have also been made. 
+
+Release Details
+
+
+NEW | Enhanced Volume Band Quote Matching and Execution
+
+ 
+
+Added several new settings to overall Volume Band quote matching, execution, and price reporting.
+
+ 
+
+A new taker price reporting type, VB Matched Price, has been added to price channel settings. When enabled, the taker reported executed price will be the Volume Band quoted price of the matched Volume Band quote.
+Added a new config setting to the Volume Band Profile, Allow VB Match Price Type Override, which dynamically applies Volume Band Match Price reporting on orders that match against a Volume Band max spread affected quote.
+Added a new setting, Enable Fallback Order Volume Matching, to improve fill behavior of Volume Bands. When enabled, a match will only occur if a taker quote has enough quantity to fill the entire requested quantity of an order. If a quote cannot be found, the order is canceled or enqueued based on time-in-force. When disabled, the order will be allowed to fall back to a smaller band to fill the order. This requires the new Volume Band Quote Matching feature to be licensed.
+For limit order matching against VB quotes, Enable Volume Band Matching Based On Taker Requested Price was added to fine-tune when that order should be executed. When disabled, a limit order is matched against the underlying quotes used to build the band if those quotes satisfy the requested limit price, even if the VB band price does not. However, when enabled, execution of the order is prevented until the VB quote price satisfies the limit requested price first. This requires the new Volume Band Quote Matching feature to be licensed.
+
+
+Note: Volume Band Quote Matching is a licensable feature. Contact oneZero support for more information.
+
+ 
+
+NEW | Custom Index Support
+
+ 
+
+Added custom index instrument support to the Hub. Custom indexes are instruments built from multiple underlying component assets that can now be configured in the new Index Instrument Definitions section on the Instruments Settings page. 
+
+Notional bands can also be configured for custom index instruments. You can view the risk for the instrument as a whole, or per-component, from the new Component Risk view of the Portfolio tile.
+
+ 
+
+NEW | TWAP Trading Strategies
+
+ 
+
+Added support for TWAP (time-weighted average price) trading strategies to the Hub. You can now configure default settings for a TWAP trading strategy on the new Algo Trading settings page.
+
+A TWAP strategy for trading divides large orders into a configured number of slices and submits the smaller "sliced" trades to market over a configured duration of time. Place TWAP orders by selecting the TWAP strategy instance from the Order Type drop-down on the New Order window.
+
+ 
+
+Note: This feature is available as part of the Algo Trading Framework license. Contact oneZero support for more information.
+
+ 
+
+NEW | Liquidity Provider
+
+ 
+
+Added Standard Chartered as a liquidity provider for RFQ-based pricing and trading Spot, Forwards, Swaps, NDFs, and NDSwaps.
+
+ 
+
+NEW | REST API Endpoints
+
+ 
+
+Added two new REST API endpoints to retrieve and modify order routing mapping scheduled profiles.
+
+ 
+
+NEW | RFQ Price Channel Settings
+
+ 
+
+Added the following columns to RFQ Price Channel settings:
+
+Reference Currency
+
+Min Volume
+
+Max Volume
+
+These new settings allow you to configure price channels based on the notional limit.
+
+ 
+
+NEW | Added a new Component Risk tab to the Portfolio tile. Use this tab to assess risk on the underlying positions for custom index instruments. 
+
+ 
+
+NEW | Added Standard Chartered as a liquidity provider for pricing and trading RFQs.
+
+ 
+
+Updates & Improvements
+
+UPDATED | Renamed the following settings in Scheduled Settings:
+
+Market Data Price Channel Rules to Market Data Symbol Settings Rules
+
+RFQ Price Channel Rules to RFQ Symbol Settings Rules
+
+UPDATED | Added support for latest IG FIX OTC RoE, including price ladder support.
+
+UPDATED | Added support for NDF and forward instruments to the Goldman maker adapter.
+
+UPDATED | Added support to the Lume FX Maker adapter to include milliseconds in FIX message timestamps.
+
+UPDATED | Added support to allow the Hub to include milliseconds in the Timestamp column of the Order Log.
+
+UPDATED | Added HSBC as a liquidity provider for pricing and trading RFQs.
+
+UPDATED | Added new statuses to the RFQ Monitor that describe why a maker is not pricing in greater detail.
+
+UPDATED | Added an option to expand and collapse all rows to the Risk Order Log for both standard and institutional Hubs. 
+
+UPDATED | Converted the Goldman maker adapter to Nano.
+
+UPDATED | Converted the Barclays maker adapter to Nano.
+
+UPDATED | Updated the Bloomberg Taker adapter to support market data streaming using FX FixBook API.
+
+UPDATED | Updated the Activ Maker adapter so that Symbol Settings can now be applied dynamically.
+
+UPDATED | Updated the Hub to reject NDFs that settle in non-deliverable currency when an RFQ has been rejected due to a mismatch between the Taker-requested settlement currency and the actual settlement currency.
+
+UPDATED | Updated the Maker tab on the RFQ Monitor tile to show the Maker’s status of each RFQ, if prices are not available. 
+
+UPDATED | Changed a Liquidity Stream Type validation warning to a Hub log warning on the Binance maker adapter.
+
+Fixes
+
+FIXED | Fixed a FIX Post Trade Reporter issue that caused a custom view to fail validation upon upgrade to 9.9.70.
+
+FIXED | Fixed a memory leak that caused stability issues in the Hub.
+
+FIXED | Fixed a Post Trade Reporter adapter issue that caused Trades View rows to be skipped due to a missing Taker Name field.
+
+FIXED | Fixed an isolated upgrade issue with the TT Maker adapter that caused the name of the dictionary file not to match the resources folder name.
+
+FIXED | Fixed an issue that caused the RFQ Monitor to show an incorrect Nothing Done status for RFQs that were rejected due to a credit limit breach.
+
+FIXED | Fixed an isolated issue that caused the Hub to reject trade requests for NDF-RFQ core symbols.
+
+ 
+
+What's new in this release?
+
+Enhanced Volume Band Quote Matching and Execution
+Custom index support
+TWAP trading strategies support
+New liquidity providers for pricing and trading RFQs
+New REST API endpoints
+Updates to RFQ Price Channel settings
+Related Hotfixes
+
+Hub 10.3.86 Release Notes - January 2026
+Hub 10.3.85 Release Notes - December 2025
+Hub 10.3.84 Release Notes - December 2025
+Hub 10.3.83 Release Notes - November 2025
+Hub 10.3.80 Release Notes - November 2025
+Hub 10.3.75 Release Notes - September 2025
+Hub 10.3.74 Release Notes - September 2025
+Hub 10.3.73 Release Notes - September 2025
+Hub 10.3.70 Release Notes - August 2025
+Hub 10.3.69 Release Notes - August 2025
+Hub 10.3.68 Release Notes - August 2025
+Hub 10.3.67 Release Notes - July 2025
+Hub 10.3.66 Release Notes - July 2025
+Hub 10.3.65 Release Notes - July 2025
+Hub 10.3.64 Release Notes - July 2025
+Hub 10.3.63 Release Notes - June 2025
+Hub 10.3.62 Release Notes - June 2025
+Hub 10.3.61 Release Notes - June 2025
+Hub 10.3.60 Release Notes - June 2025
+Hub 10.3.59 Release Notes - May 2025
+Hub 10.3.58 Release Notes - May 2025
+Hub 10.3.57 Release Notes - May 2025
+Hub 10.3.55 Release Notes - May 2025
+Hub 10.3.54 Release Notes - May 2025
+Hub 10.3.52 Release Notes - April 2025
+Hub 10.3.51 Release Notes - April 2025
+Hub 10.3.50 Release Notes - April 2025
+Hub 10.3.43 Release Notes - March 2025
+Hub 10.3.42 Release Notes - March 2025
+Hub 10.3.41 Release Notes - March 2025
+Hub 10.3.40 Release Notes - March 2025
+Hub 10.3.33 Release Notes - February 2025
+Hub 10.3.31 Release Notes - February 2025
+Hub 10.3.30 Release Notes - February 2025
+Hub 10.3.22 Release Notes - January 2025
+Hub 10.3.21 Release Notes - January 2025
+Hub 10.3.20 Release Notes - January 2025
+Hub 10.3.11 Release Notes - January 2025
+Hub 10.3.10 Release Notes - December 2024
+Hub 10.3.4 Release Notes - December 2024
+Hub 10.3.3 Release Notes - November 2024
+Hub 10.3.2 Release Notes - November 2024
+Hub 10.3.1 Release Notes - November 2024
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

@@ -1,0 +1,64 @@
+# Quote Trade Rejection Rules
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Maker%20Related%20Settings/Quote_Trade_Rejection_Rules.htm
+
+Quote Trade Rejection Rules
+
+Rejected quotes, by default, are marked indicative The risk that a change in laws or regulations will negatively impact a particular instrument, business, sector, or market. . Using Quote Trade Rejection Rules, you can prevent a rejected quote from being marked indicative and allow it to circulate the quote book for future trading.
+
+SettingDescriptionValue / Examples
+
+Setting
+
+Description
+
+Value / Examples
+
+Trade Maker Stream IDMaker processing the trade request.Examples:regex[<expr>]*<value>
+
+Trade Maker Stream ID
+
+Maker processing the trade request.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Core SymbolThe core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table.Examples:regex[<expr>]*<value>
+
+Core Symbol
+
+The core symbol that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Symbol Group PathThe Symbol Group Path that the rule applies to. Examples:* = matches all groups and sub-groupsFOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groupsFOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path that the rule applies to.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Mark IndicativeIf enabled, the quote resulting in the rejected trade is marked as indicative. If disabled, the quote is not modified as a result of the reject. This will most likely generate duplicate executions on the same quote. These rejected executions consume volume from the quote, so the quote eventually is depleted. Boolean
+
+Mark Indicative
+
+If enabled, the quote resulting in the rejected trade is marked as indicative. If disabled, the quote is not modified as a result of the reject. This will most likely generate duplicate executions on the same quote. These rejected executions consume volume from the quote, so the quote eventually is depleted.
+
+Boolean

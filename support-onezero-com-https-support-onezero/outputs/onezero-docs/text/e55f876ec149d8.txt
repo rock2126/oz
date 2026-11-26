@@ -1,0 +1,158 @@
+# Setting Up a Single Maker Stream Filter
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/QuoteFilters/SingleMaker/SingleMaker_FilterSettings.htm
+
+Setting Up a Single Maker Stream Filter
+
+For each Maker, you can configure multiple quote filter settings. Settings can be applied to one core symbol or to a symbol group path to cover multiple symbols. The remaining settings identify the filter configuration.
+
+Note: Settings are arranged in a hierarchy, which means that they are executed from the top (or first row) down.
+
+The symbol USD/MXN is included in the symbol group: BAMLMinors.
+
+To apply a filter to USD/MXN independent of the filter applied to the BAMLMinors group, a filter was configured for BAMLPESO and arranged before the filter for BAMLMinors in the settings
+
+Open the Hub web-based application.
+
+Click Settings >> Symbol Settings from the dropdown menu.
+
+Scroll to Quote Filtering Settings and expand the section.
+
+Click Add Row and configure the settings as follows: SettingDescriptionMaker Stream IDSelect the Maker, on which to apply quote filtering, from the dropdown.Core SymbolSelect the core symbol on which to apply quote filtering, from the dropdown.Guideline: regex and wildcard (*) are supported.Symbol Group PathSelect the Symbol Group Path on which to filter.Guideline: Wildcard (*) is supported by itself, or within the path, e.g. BAML/MAJORS/*.Filter NameType a unique and descriptive name for the filter.Guidelines:Alphanumeric characters are supported.Spaces are not supported.EnabledSelect to enable quote filtering.Filter StyleSelect the option for determining how the delta is measured:Points: Current quotes are compared to the moving average based on points.Percentage: Current quotes are compared to the moving average based on a percentage.Filter ValueIndicate the numeric value for measuring the delta for deactivating a quote.Guideline: When the Filter Style is points, each point reflects a change in the value of the last digit as defined per symbol in Price Precision Decimal Places in the settings. For example 10 points applied to a symbol configured with 3 precision decimal places is interpreted as 0.010.Example: The Filter Style is points and the value = 10. When the moving average is calculated, based on the quotes currently residing in the quote window, any quote with a delta > 10 points is deactivated.Example: The Filter Style is set to percentage and the value = 5. Based on the moving average, any quote with a delta > 5% is deactivated.Quote WindowIndicate the maximum number of quotes on which to calculate the moving average.Quotes are not compared to the moving average until the window is full.As quotes come into full window, the oldest quote is removed.Guideline: A minimum value of 2 is required with a maximum of 200 quotes.Max Age of QuoteIndicate the time in milliseconds to specify how long a quote can remain active in the quote window.A quote is removed from the quote window when it reaches the max age; however, it is not removed from the Taker Stream.Note: High liquidity instruments may not require a value as quotes come into the Hub with great frequency; however, lower liquidity instruments can benefit from placing a value to avoid retaining stale quotes in the moving average.Deactivation Alert ThresholdIndicate the number of filtered quotes, which, when exceeded, triggers an alert message.Guideline: Disabled if set to 0.One-Sided Quote FilteringSelect to deactivate TOB one-sided quotes (bid or ask).One-sided quotes are deactivated whether they received that way, or if only one side was accepted after having gone through the primary filter.Impacts TOB quotes.Minimum / Maximum Spread RangeIndicate a minimum and/or maximum spread range in points.If the TOB spread for a quote is less than the minimum value, the quote is deactivated.If the TOB spread for a quote is greater than the maximum value, the quote is deactivated.Leave field or fields blank to disable.Guideline:You can enable or disable one or both fields.Once quotes have passed through the primary filter, accepted quotes can have additional filtering options applied, including the test for both minimum and maximum spread ranges.Quotes that are deactivated after passing through the primary filter are not subjected to the spread ranges. Maximum Spread Range Should Test All LayersSelect the checkbox to enable test.Explanation: When enabled, all the layers of the quote book are tested to see if the Maximum Spread Range has been exceeded. When quotes within a layer have exceeded the range, they are deactivated.Note: The Maximum Spread Range field must have a value for this filter to work.
+
+SettingDescription
+
+Setting
+
+Description
+
+Maker Stream IDSelect the Maker, on which to apply quote filtering, from the dropdown.
+
+Maker Stream ID
+
+Select the Maker, on which to apply quote filtering, from the dropdown.
+
+Core SymbolSelect the core symbol on which to apply quote filtering, from the dropdown.Guideline: regex and wildcard (*) are supported.
+
+Core Symbol
+
+Select the core symbol on which to apply quote filtering, from the dropdown.
+
+Guideline: regex and wildcard (*) are supported.
+
+Symbol Group PathSelect the Symbol Group Path on which to filter.Guideline: Wildcard (*) is supported by itself, or within the path, e.g. BAML/MAJORS/*.
+
+Symbol Group Path
+
+Select the Symbol Group Path on which to filter.
+
+Guideline: Wildcard (*) is supported by itself, or within the path, e.g. BAML/MAJORS/*.
+
+Filter NameType a unique and descriptive name for the filter.Guidelines:Alphanumeric characters are supported.Spaces are not supported.
+
+Filter Name
+
+Type a unique and descriptive name for the filter.
+
+Guidelines:
+
+Alphanumeric characters are supported.
+
+Spaces are not supported.
+
+EnabledSelect to enable quote filtering.
+
+Enabled
+
+Select to enable quote filtering.
+
+Filter StyleSelect the option for determining how the delta is measured:Points: Current quotes are compared to the moving average based on points.Percentage: Current quotes are compared to the moving average based on a percentage.
+
+Filter Style
+
+Select the option for determining how the delta is measured:
+
+Points: Current quotes are compared to the moving average based on points.
+
+Percentage: Current quotes are compared to the moving average based on a percentage.
+
+Filter ValueIndicate the numeric value for measuring the delta for deactivating a quote.Guideline: When the Filter Style is points, each point reflects a change in the value of the last digit as defined per symbol in Price Precision Decimal Places in the settings. For example 10 points applied to a symbol configured with 3 precision decimal places is interpreted as 0.010.Example: The Filter Style is points and the value = 10. When the moving average is calculated, based on the quotes currently residing in the quote window, any quote with a delta > 10 points is deactivated.Example: The Filter Style is set to percentage and the value = 5. Based on the moving average, any quote with a delta > 5% is deactivated.
+
+Filter Value
+
+Indicate the numeric value for measuring the delta for deactivating a quote.
+
+Guideline: When the Filter Style is points, each point reflects a change in the value of the last digit as defined per symbol in Price Precision Decimal Places in the settings. For example 10 points applied to a symbol configured with 3 precision decimal places is interpreted as 0.010.
+
+Example: The Filter Style is points and the value = 10. When the moving average is calculated, based on the quotes currently residing in the quote window, any quote with a delta > 10 points is deactivated.
+
+Example: The Filter Style is set to percentage and the value = 5. Based on the moving average, any quote with a delta > 5% is deactivated.
+
+Quote WindowIndicate the maximum number of quotes on which to calculate the moving average.Quotes are not compared to the moving average until the window is full.As quotes come into full window, the oldest quote is removed.Guideline: A minimum value of 2 is required with a maximum of 200 quotes.
+
+Quote Window
+
+Indicate the maximum number of quotes on which to calculate the moving average.
+
+Quotes are not compared to the moving average until the window is full.
+
+As quotes come into full window, the oldest quote is removed.
+
+Guideline: A minimum value of 2 is required with a maximum of 200 quotes.
+
+Max Age of QuoteIndicate the time in milliseconds to specify how long a quote can remain active in the quote window.A quote is removed from the quote window when it reaches the max age; however, it is not removed from the Taker Stream.Note: High liquidity instruments may not require a value as quotes come into the Hub with great frequency; however, lower liquidity instruments can benefit from placing a value to avoid retaining stale quotes in the moving average.
+
+Max Age of Quote
+
+Indicate the time in milliseconds to specify how long a quote can remain active in the quote window.
+
+A quote is removed from the quote window when it reaches the max age; however, it is not removed from the Taker Stream.
+
+Note: High liquidity instruments may not require a value as quotes come into the Hub with great frequency; however, lower liquidity instruments can benefit from placing a value to avoid retaining stale quotes in the moving average.
+
+Deactivation Alert ThresholdIndicate the number of filtered quotes, which, when exceeded, triggers an alert message.Guideline: Disabled if set to 0.
+
+Deactivation Alert Threshold
+
+Indicate the number of filtered quotes, which, when exceeded, triggers an alert message.
+
+Guideline: Disabled if set to 0.
+
+One-Sided Quote FilteringSelect to deactivate TOB one-sided quotes (bid or ask).One-sided quotes are deactivated whether they received that way, or if only one side was accepted after having gone through the primary filter.Impacts TOB quotes.
+
+One-Sided Quote Filtering
+
+Select to deactivate TOB one-sided quotes (bid or ask).
+
+One-sided quotes are deactivated whether they received that way, or if only one side was accepted after having gone through the primary filter.
+
+Impacts TOB quotes.
+
+Minimum / Maximum Spread RangeIndicate a minimum and/or maximum spread range in points.If the TOB spread for a quote is less than the minimum value, the quote is deactivated.If the TOB spread for a quote is greater than the maximum value, the quote is deactivated.Leave field or fields blank to disable.Guideline:You can enable or disable one or both fields.Once quotes have passed through the primary filter, accepted quotes can have additional filtering options applied, including the test for both minimum and maximum spread ranges.Quotes that are deactivated after passing through the primary filter are not subjected to the spread ranges.
+
+Minimum / Maximum Spread Range
+
+Indicate a minimum and/or maximum spread range in points.
+
+If the TOB spread for a quote is less than the minimum value, the quote is deactivated.
+
+If the TOB spread for a quote is greater than the maximum value, the quote is deactivated.
+
+Leave field or fields blank to disable.
+
+Guideline:
+
+You can enable or disable one or both fields.
+
+Once quotes have passed through the primary filter, accepted quotes can have additional filtering options applied, including the test for both minimum and maximum spread ranges.
+
+Quotes that are deactivated after passing through the primary filter are not subjected to the spread ranges.
+
+Maximum Spread Range Should Test All LayersSelect the checkbox to enable test.Explanation: When enabled, all the layers of the quote book are tested to see if the Maximum Spread Range has been exceeded. When quotes within a layer have exceeded the range, they are deactivated.Note: The Maximum Spread Range field must have a value for this filter to work.
+
+Maximum Spread Range Should Test All Layers
+
+Select the checkbox to enable test.
+
+Explanation: When enabled, all the layers of the quote book are tested to see if the Maximum Spread Range has been exceeded. When quotes within a layer have exceeded the range, they are deactivated.
+
+Note: The Maximum Spread Range field must have a value for this filter to work.

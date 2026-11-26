@@ -1,0 +1,56 @@
+# Configuring Instruments
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SwapCurveManager/Example%20Setup/SCM_SettingUp_Instruments.htm
+
+Configuring Instruments
+
+Any currency pair you want to manage in the Swap Curve Manager must have one instrument set up for spot pricing and for one instrument set up for forward point pricing. The forward point instrument is then used in the Symbol Settings to create various tenors.
+
+To set up these instruments:
+
+Go to the Instrument Settings page. In the Assets table, create an asset for EUR/USD, as follows: NameAsset ClassSub Asset ClassIs IndexBase CurrencyTerm CurrencyEUR/USDFXNADisabledEURUSD
+
+NameAsset ClassSub Asset ClassIs IndexBase CurrencyTerm Currency
+
+EUR/USDFXNADisabledEURUSD
+
+In the Instrument Definitions table, create two EUR/USD instruments: one for outrights and one for forwards, as shown in the table below. The EUR/USD instrument with the Outright type is later used for sourcing spot rates, and the Fwd Pts type is used for pricing forward points (see the Configuring Taker Streams section).NameAsset NameTypePrice Precision Decimal PlacesVolume Precision Decimal PlacesEUR/USDEUR/USDOutright50EUR/USD_FWDEUR/USDFwd Pts50Note: Several columns in the Instrument Definitions table are not relevant to this example, and have been omitted from the table.
+
+NameAsset NameTypePrice Precision Decimal PlacesVolume Precision Decimal Places
+
+EUR/USDEUR/USDOutright50
+
+EUR/USD_FWDEUR/USDFwd Pts50
+
+Go to the Symbol Settings page, and add the EUR/USD to the Symbol settings with the tenors you intend to offer to takers.Core SymbolInstrument DefinitionStream TypeTenor ValueSymbol Group PathReference CurrencyEUR/USDEUR/USDMarket DataNAMarketDataUSDEUR/USDFP_1WEUR/USD_FWDMarket Data1WFWDUSDEUR/USDFP_2WEUR/USD_FWDMarket Data2WFWDUSDEUR/USDFP_1MEUR/USD_FWDMarket Data1MFWDUSDEUR/USDFP_2MEUR/USD_FWDMarket Data2MFWDUSDEUR/USDFP_1YEUR/USD_FWDMarket Data1YFWDUSDEUR/USDFP_March21EUR/USD_FWDMarket DataNA*FWDUSD*Note: EUR/USDFP_March21 is a Broken Date symbol. For Broken Date symbols, set the tenor to NA and the Settlement Date to the date required.
+
+Core SymbolInstrument DefinitionStream TypeTenor ValueSymbol Group PathReference Currency
+
+EUR/USDEUR/USDMarket DataNAMarketDataUSD
+
+EUR/USDFP_1WEUR/USD_FWDMarket Data1WFWDUSD
+
+EUR/USDFP_2WEUR/USD_FWDMarket Data2WFWDUSD
+
+EUR/USDFP_1MEUR/USD_FWDMarket Data1MFWDUSD
+
+EUR/USDFP_2MEUR/USD_FWDMarket Data2MFWDUSD
+
+EUR/USDFP_1YEUR/USD_FWDMarket Data1YFWDUSD
+
+EUR/USDFP_March21EUR/USD_FWDMarket DataNA*FWDUSD
+
+*Note: EUR/USDFP_March21 is a Broken Date symbol. For Broken Date symbols, set the tenor to NA and the Settlement Date to the date required.
+
+Result: You now have your settings configured to receive spot/outright rates for EUR/USD, as well as forward points for the following tenors:
+
+1 week
+
+2 weeks
+
+1 month
+
+2 months
+
+1 year
+
+March 21, 2027

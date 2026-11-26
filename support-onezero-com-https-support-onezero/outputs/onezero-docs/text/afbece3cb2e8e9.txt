@@ -1,0 +1,212 @@
+# How does Warehouse Liquidity Depletion work?
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Warehouse%20Liquidity%20Depletion/How_does_WarehouseLiquidityDepletion_work.htm
+
+How does Warehouse Liquidity Depletion work?
+
+Similarly to the way liquidity is depleted when hedged trades are executed against the quote book, warehoused liquidity can also be depleted. The following example shows both warehoused and hedge liquidity depleted by trades executed against the quote books by Taker 400 on Taker Stream 10 (as enabled in the Settings Rules for Warehouse Liquidity Depletion).
+
+Taker Stream Quote Book
+
+Taker Stream Quote Book
+
+Layer Price Hedge Liquidity WH Liquidity
+
+Layer
+
+Price
+
+Hedge Liquidity
+
+WH Liquidity
+
+1 1.1 1M 1M
+
+1
+
+1.1
+
+1M
+
+1M
+
+2 1.2 2M 2M
+
+2
+
+1.2
+
+2M
+
+2M
+
+3 1.3 3M 3M
+
+3
+
+1.3
+
+3M
+
+3M
+
+4 1.4 4M 4M
+
+4
+
+1.4
+
+4M
+
+4M
+
+5 1.5 5M 5M
+
+5
+
+1.5
+
+5M
+
+5M
+
+Taker Stream Quote Books: synchronous hedging and warehouse
+
+q
+
+Taker Stream Quote Book
+
+Taker Stream Quote Book
+
+Layer Price Hedge Liquidity WH Liquidity
+
+Layer
+
+Price
+
+Hedge Liquidity
+
+WH Liquidity
+
+1 1.1 1M DEPLETED
+
+1
+
+1.1
+
+1M
+
+DEPLETED
+
+2 1.2 2M DEPLETED
+
+2
+
+1.2
+
+2M
+
+DEPLETED
+
+3 1.3 3M 3M
+
+3
+
+1.3
+
+3M
+
+3M
+
+4 1.4 4M 4M
+
+4
+
+1.4
+
+4M
+
+4M
+
+5 1.5 5M 5M
+
+5
+
+1.5
+
+5M
+
+5M
+
+Warehouse Execution Depletes Warehouse Liquidity (based on settings for Taker Stream 10)
+
+Warehouse Tradable Liquidity Taker Stream 10—Taker 400: Trades 3M
+
+q
+
+Taker Stream Quote Book
+
+Taker Stream Quote Book
+
+Layer Price Hedge Liquidity WH Liquidity
+
+Layer
+
+Price
+
+Hedge Liquidity
+
+WH Liquidity
+
+1 1.1 DEPLETED DEPLETED
+
+1
+
+1.1
+
+DEPLETED
+
+DEPLETED
+
+2 1.2 DEPLETED DEPLETED
+
+2
+
+1.2
+
+DEPLETED
+
+DEPLETED
+
+3 1.3 1M 1M
+
+3
+
+1.3
+
+1M
+
+1M
+
+4 1.4 4M 4M
+
+4
+
+1.4
+
+4M
+
+4M
+
+5 1.5 5M 5M
+
+5
+
+1.5
+
+5M
+
+5M
+
+Hedge Trade Depletes from Maker/Hedge Liquidity Trade sweeps through Maker Quote layers (same Taker Stream 10 and Taker)
+
+Hedge Tradable Liquidity Taker Stream 10—Taker 400: Trades 5M

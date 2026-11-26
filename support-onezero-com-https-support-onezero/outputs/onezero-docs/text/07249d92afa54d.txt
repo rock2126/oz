@@ -1,0 +1,80 @@
+# Use Case | Target Spread Limit Orders
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Volume%20Bands/TargetSpread/VB_TargetSpreadLimitOrders.htm
+
+Use Case | Target Spread Limit Orders
+
+One of the great advantages to using Price-Per-Size Volume Bands is the ability to process Limit orders. Using Target Spread on a per-layer basis allows you to offer better pricing to your best clients.
+
+Example: You have clients that you want to offer better pricing, but are finding that once all of the spreads are calculated on your Volume Bands, the pricing is further from the matched price. You decide to use Target Spread on your Volume Banded quote book to bring prices into better alignment with the matched price. You configure the following settings:
+
+Volume Band Profile Settings Values Settings Rules Values
+
+Name PPS-Bands Symbol *
+
+Layers 250K 500K 1mio 5mio Symbol Group MAJORS
+
+Spreads 5/5 10/10 15/15 25/25 Target Stream SixforSix
+
+Spreads
+
+Threshold 20 30 50 70
+
+Target Spread 20 30 50 70
+
+Explanation
+
+Taker places a Limit Sell (GTC) order for 1,000,000 at the requested price of 0.75085 on symbol AUD/USD against the following Volume-Banded quote book:Bid VolumeBidAsk VolumeAsk250,0000.75118250,0000.75138500,0000.75113500,0000.751431,000,0000.750981,000,0000.751485,000,0000.750825,000,0000.75155
+
+Bid VolumeBidAsk VolumeAsk
+
+250,0000.75118250,0000.75138
+
+500,0000.75113500,0000.75143
+
+1,000,0000.750981,000,0000.75148
+
+5,000,0000.750825,000,0000.75155
+
+The Hub identifies the 1 mio layer to fill the order request.
+
+The Hub removes the Volume Band Target Spread from the requested price: 0.75085 - (-0.00025) = 0.75110.
+
+The Hub removes the Volume Band spread from the adjusted requested price: 0.75110 - (-0.00015) = 0.75125.
+
+The Hub checks for Core or Target Spread configurations before sending the order to market as follows:LayerTarget SpreadAdj Requested PriceVolume0-0.000020.75125 - (-0.00002) = 0.75127750,0001-0.000010.75125 - (-0.00002) = 0.75126225,0002-0.000000.75120 - (-0.00002) = 0.7512525,000
+
+LayerTarget SpreadAdj Requested PriceVolume
+
+0-0.000020.75125 - (-0.00002) = 0.75127750,000
+
+1-0.000010.75125 - (-0.00002) = 0.75126225,000
+
+2-0.000000.75120 - (-0.00002) = 0.7512525,000
+
+The Hub walks the underlying book in an attempt to fill the order as follows:LayerRequested PriceVolumeStatus00.75127 < 0.75127750,000Accepted10.75126 < 0.75126225,000Accepted20.75125 < 0.7512525,000Accepted
+
+LayerRequested PriceVolumeStatus
+
+00.75127 < 0.75127750,000Accepted
+
+10.75126 < 0.75126225,000Accepted
+
+20.75125 < 0.7512525,000Accepted
+
+The order is executed and filled for 1,000,000 @ 0.75127.
+
+The Taker executed prices with the Target Spread applied are:LayerMatched PriceVolume00.75125750,00010.75125225,00020.7512525,000
+
+LayerMatched PriceVolume
+
+00.75125750,000
+
+10.75125225,000
+
+20.7512525,000
+
+The Hub adds spreads back into prices prior to report to the Taker: 0.75125 - 0.00015 - 0.00025 = 0.75085
+
+Result
+
+The order placed against the banded quote for 1 mio is fully filled based on the underlying quotes. In this example, your client received the matched price of 0.75085 using the Target Spread calculation after the Volume Banded quote book was compiled and reviewed for Target Threshold Points.

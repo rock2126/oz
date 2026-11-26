@@ -1,0 +1,426 @@
+Data Source DNA
+USER GUIDE
+MARCH 2023
+
+
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the 
+information will ensure correct and faultless operation of the relevant services. oneZero, its 
+agents and employees, shall not be held liable to or through any user for any loss or damage 
+whatsoever resulting from reliance on the information contained herein.
+This document contains information that is confidential and proprietary to oneZero and 
+may not be reproduced, disclosed, or used in whole or in part without the express written 
+permission of oneZero. If oneZero approves a disclosure, then this document can only be 
+shared or otherwise made available as approved by oneZero and under a reasonable non-
+disclosure agreement (NDA), and you shall be responsible for any breaches of confidentiality in 
+relation to this document by the persons to whom you disclose this document.
+Any software, including but not limited to, the code, screen, structure, sequence, and 
+organization thereof, and documentation are protected by national copyright and other 
+intellectual property laws and international treaty provisions. This document is subject to U.S. 
+and other national export regulations.
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities 
+or relationship between yourself and oneZero as set out in any written contract(s) existing 
+between us.
+© 2023 oneZero Financial Systems, LLC . All Rights Reserved.
+455 Grand Union Blvd
+Somerville, MA 02145
+www.onezero.com
+Rev 1 / Mar 2023
+
+i
+Contents
+Overview .....................................................................................................1
+DNA Setup ..................................................................................................2
+Overview ...............................................................................................2
+Amazon AWS Account ..........................................................................3
+Amazon AWS User ................................................................................3
+Amazon AWS Permissions ....................................................................4
+Accessing DNA Data .............................................................................5
+S3 Browser......................................................................................5
+AWS Command Line Interface .......................................................7
+Example Commands ............................................................................7
+Entity Mapping ...............................................................................7
+Integration ..................................................................................................8
+Integration Overview ...........................................................................8
+Integration Requirements....................................................................9
+Filename Version Changes .............................................................9
+Additional Columns ........................................................................9
+
+Contents
+iiInstruments User Guide | Contents
+Connecting to DNA via Python ..........................................................10
+Required Installs ..........................................................................10
+Navigating S3 ......................................................................................11
+Listing existing buckets ...............................................................11
+List files within a bucket ..............................................................11
+List files in a bucket with a specific string ...................................12
+Download the top file from a bucket ...........................................12
+List files in a bucket with a certain prefix ....................................13
+Check the file list for a file name ................................................. 14
+Combine All Downloaded Files ....................................................14
+Loading Files to a Local Database .....................................................15
+One Zip Data File ..........................................................................15
+Multiple Zip Data Files ..................................................................15
+
+1
+1
+Overview
+Data Source DNA provides you with access to your Hub’s trade, quote, 
+and margin data. It pulls the data from your Hub’s data centers and 
+stores it in the cloud. You can then easily access your data as an internal 
+user, or work with third-party vendors to analyze it. 
+This guide shows you how to set up Data Source DNA and connect with 
+Amazon Web Services (AWS), and then how to integrate the data into 
+your local database to analyze, store for historical archiving, and more. 
+
+2
+2
+DNA Setup
+Overview
+This chapter covers the steps necessary to connect DNA to Amazon Web 
+Services (AWS) and view your DNA Data.
+Covered in this chapter are the following sections:
+ z Creating an AWS Account and User
+ z Setting up AWS Permissions
+ z Accessing Your Data using S3 Browser
+ z Accessing Your Data using AWS CLI
+
+DNA Setup
+3Data Source DNA User Guide | DNA Setup
+Amazon AWS Account
+Data SourceDNA requires the use of Amazon Web Services (AWS). If you 
+don’t already have an AWS account, click here to learn how to create 
+one. 
+Amazon AWS User
+Create a user: Once you have created or logged into your AWS account, 
+create an Identity and Access Management (IAM) user to be used to 
+access your oneZero DNA data. To learn how to create an IAM user, click 
+here.
+Connect a user : Upon creation, your AWS User receives an Amazon 
+Resource Name (ARN). Make note of this ARN and provide it to oneZero 
+Support to finish connecting AWS to Data Source DNA. 
+Note: This ID is required to access DNA data. 
+AWS Identity and Access Management >> Dashboard >> Access Management >> Users
+Result: You have an AWS account with a oneZero specific user, and 
+have shared that user’s ARN with oneZero.
+
+DNA Setup
+4Data Source DNA User Guide | DNA Setup
+Amazon AWS Permissions
+Your new user needs a permission policy set in AWS that allows access 
+to the paths in the oneZero DNA Remote bucket. Follow these steps to 
+add the required policy:
+1. Log into AWS and navigate to AWS Identity and Access Management 
+>> Access Management >> Users. 
+2. Click the Permissions tab on your configured oneZero user’s page.
+AWS Identity and Access Management >> Access Management >> Users >> Permissions
+Result: Your configured user can now access oneZero DNA data in the  
+DNA Remote bucket.
+Note: If you already have an S3 infrastructure, and don’t want this 
+IAM user to have open access to your S3 data, your Internal AWS 
+Administrator should contact support@onezero.com.
+{
+ “Version”: “2012-10-17”,
+ “Statement”: [
+  {
+   “Effect”: “Allow”,
+   “Action”:[
+    “s3:Get*”
+    “s3:List*”
+   ],
+   “Resource”: “*”
+  }
+ ]
+}
+3. Click Add Permissions and enter the following code:
+
+DNA Setup
+5Data Source DNA User Guide | DNA Setup
+Accessing DNA Data
+S3 Browser
+The free S3 Browser allows you to list and retrieve files from S3 buckets 
+in a UI. In order to use S3 browser to access your DNA data, do the 
+following:
+1. Install S3 Browser using this link.
+2. Click Accounts >> Add New Account.
+3. Enter an account name in the first box, then add the Access Key ID 
+and Secret Access Key provided by AWS for your oneZero user.
+Accounts >> Add New Account window
+
+DNA Setup
+6Data Source DNA User Guide | DNA Setup
+Result: You can now view and download your DNA data files through 
+S3 Browser.
+         Support: If you receive an access denied error when you try to   
+     list, view, or download your files, see Amazon’s help topic here. If   
+         the steps in that guide are not working, reach out to oneZero             
+          support at support@onezero.com.
+4. Click Buckets >> Add External Bucket and add the path given to you 
+by oneZero Support.
+5. Click the new bucket. A pop-up appears denying access. Click Yes to 
+try Requester Pays access.
+
+DNA Setup
+7Data Source DNA User Guide | DNA Setup
+AWS Command Line Interface
+You can also access your DNA data using the AWS Command Line 
+Interface (CLI). You can write a script using Windows batch, powershell, 
+or linuxshell, then schedule a daily file sync with Windows Scheduler or 
+Linux CRON.
+To learn more about AWS CLI and for install instructions, click here.
+Example Commands
+The following are some example commands for use once you have the 
+AWS CLI installed.
+• Listing a bucket path:  
+aws s3 ls s3://data-repository-test/TestBroker/TestMachine-Hub-1/                                     
+TRADES/2020/09/17/ --request-payer --profile test
+• Downloading all files in a bucket path: 
+aws s3 cp s3://data-repository-test/TestBroker/TestMachine-Hub-1/
+TRADES/2020/09/17/ c:\bin\foo\ --recursive --request-payer--profile 
+test
+• Syncing from a DNA bucket to your own bucket in S3: 
+aws s3 sync s3://data-repository-test/TestBroker/TestMachine-
+Hub-1/TRADES s3://MYBUCKET/Trades/ --request-payer --profile test
+Entity Mapping
+To learn more about mapping your Entity IDs to Entity Names and LEIs, 
+see the Entity Mapping QRC on the oneZero Client Portal.
+        Important: RequestPayer Error
+If you run into a 403 error related to RequestPayer, see the AWS help 
+page here.
+
+3
+8
+Integration
+ z Integration Requirements
+ z Connecting to DNA via Python
+ z Navigating S3
+ z Loading Files to a Local Database
+Integration Overview
+Now that you have set up access to your DNA data, you can import this 
+data into your back office, build your own analytics, store it for historical 
+archiving, and much more. 
+This chapter provides some examples of integrating DNA data using 
+Python, the boto3 library, and a PostGres local database. You can use 
+any database, library, or language when you integrate your data to your 
+system. Depending on your DNA license, you may have a variety of data 
+types at your disposal. This chapter uses Trade data as an example, but 
+you can use the same examples for Quote data as well.
+Covered in this chapter are the following sections:
+
+Integration
+9Data Source DNA User Guide | Integration
+Integration Requirements
+Your integration should be able to handle the following scenarios. If it 
+can’t, you may run into errors in the integration process.
+Filename Version Changes
+20230214-00’00’00_to_20230214-00’15’02_BR_Quotes_v3.csv.gz
+changed to
+20230214-00’00’00_to_20230214-00’15’02_BR_Quotes_v4.csv.gz
+Additional Columns
+Your integration should be able to handle additional columns appended 
+to the end of DNA CSV files.
+The only changes on a regular basis are additional columns added. 
+In the event of a column rename, oneZero specifies the changes in 
+advance.
+You can download Python files with all of the following code examples 
+here: 
+Navigating S3
+Loading a Single File to a Local Database
+Loading Multiple Files to a Local Database
+Tip: All code examples on the following pages can be copied and                                          
+pasted from the guide.
+
+Integration
+10Data Source DNA User Guide | Integration
+Connecting to DNA via Python
+Use the libraries described here to access your data in DNA, use the 
+libraries described here.  
+Note: As a general reference, the Amazon boto3 documentation 
+contains in-depth information on all S3-related methods. The following 
+examples demonstrate how to configure boto3 to be used with Data 
+Source DNA.
+Required Installs
+To begin this process, run the following commands in your Command 
+Prompt:
+To install boto3:
+To install pandas:
+pip install pandas
+To install sqlalchemy:
+pip install sqlalchemy
+pip install boto3
+More information on the tools used in these examples:
+pandas: https://pandas.pydata.org/
+sqlalchemy: https://www.sqlalchemy.org/
+
+Integration
+11Data Source DNA User Guide | Integration
+List Files Within a Bucket
+In addition to your existing buckets, you can return a list of the files 
+within one bucket. 
+Note: This function returns up to 1000 keys. If you need to see past 1000 
+keys, use StartAfter = [number] to start at a point after 1000.
+Listing Existing Buckets
+This example returns all of the existing buckets that you own in S3.
+import boto3
+s3 = boto3.client(‘s3’)
+#list_buckets()--> return all owned buckets
+response = s3.list_buckets()
+print(‘Existing buckets:’)
+for bucket in response[‘Buckets’]:w
+    print(f’  {bucket[“Name”]}’)
+#client.list_objects_v2(
+#     Bucket=’string’,
+#     Delimiter=’string’,
+#     EncodingType=’url’,
+#     MaxKeys=123,
+#     Prefix=’string’,
+#     ContinuationToken=’string’,
+#     FetchOwner=True|False,
+#     StartAfter=’string’,
+#     RequestPayer=’requester’
+# )--> Bucket is required, return upto 1000 keys. if need 
+more uses StartAfter=’Key’
+list_obj=s3.list_objects_v2(Bucket=’data-repository-
+client-1’)
+print(f’  {list_obj[“Name”]}’)
+for obj in list_obj[‘Contents’]:
+    print(f’  {obj[“Key”]}’)
+Navigating S3
+The following examples show you how to navigate through S3. You can 
+list files and buckets, search for a file name, combine your files, and 
+more.
+         Python file: Navigating S3
+
+Integration
+12Data Source DNA User Guide | Integration
+List Files in a Bucket with a Specific String
+You can return a list of files that have a specific string in their name. In 
+this example, the string is 20220624.
+Note: The print (counter) line adds a line to the bottom of the output 
+showing you how many files matched your query.
+from datetime import date
+from re import search
+today = date.today()
+date = today.strftime(“%Y%m%d”)
+# print(“Today’s date:”, d1)
+my_bucket=’data-repository-client-1’
+list_obj=s3.list_objects_v2(Bucket=my_bucket)
+counter=0
+for obj in list_obj[‘Contents’]:
+        if search(“20220624”, obj[“Key”]):
+            print(obj[“Key”])
+            counter += 1
+print(counter)
+Download the Top File From a Bucket
+You can see a sample file from a bucket by running this code, which 
+downloads the top file from the bucket.
+my_bucket=‘data-repository-client-1’
+list_obj=s3.list_objects_v2(Bucket=my_bucket)
+obj_key=list_obj[‘Contents’][0][‘Key’]
+s3.download_file(my_bucket,obj_key,‘tmp.gz’)
+
+Integration
+13Data Source DNA User Guide | Integration
+List Files in a Bucket with a Certain Prefix
+You can search one bucket for files that share a certain prefix. At the 
+bottom of the output, you can see the number of files that match your 
+search and have been downloaded.
+Note: This search is limited to 2000 results. 
+from datetime import date
+from re import search
+import boto3
+import os
+s3 = boto3.client(‘s3’)
+today = date.today()
+date = today.strftime(“%Y/%m/%d”)
+pf=“BrokerName/BrokerHubName/TRADES/”
+# TRADES can be changed to QUOTES for Quote data
+my_bucket=‘data-repository-client-1’
+counter=0
+file_list=[]
+start_num=len(pf+date)+1
+# Create a reusable Paginator
+paginator = s3.get_paginator(‘list_objects’)
+# Create a PageIterator from the Paginator
+page_iterator = paginator.paginate(Bucket=my_
+bucket,PaginationConfig={‘MaxItems’: 2000},Prefix=pf+date)
+for page in page_iterator:
+    for obj in page[‘Contents’]:
+# Download the file and using obj[“Key”][start_num:] as 
+file name
+        s3.download_file(my_bucket,obj[“Key”],obj[“Key”]
+[start_num:])
+# Add the file name to file_list to keep track.
+        file_list.append(obj[“Key”][start_num:])
+        counter += 1
+# Uncomment to show full path name with the counter
+# print(obj[“Key”])
+# Uncomment to show full file names with the counter
+# print(obj[“Key”][start_num:])
+#show summary after finish
+print(“downloaded: ” + str(counter))
+
+Integration
+14Data Source DNA User Guide | Integration
+Combine All Downloaded Files
+Once you have your files downloaded, you can combine them into one 
+gzip file, making it easier to work with or load into your database.
+Note: The first time you run this code, allfile.csv.gz is created. If you run 
+it again after creation, the file is updated with any newly downloaded 
+files.
+import gzip
+import shutil
+with open (‘allfile.csv.gz’, ‘wb’) as f_out:
+    for fn in file_list:
+ with open(fn, ‘rb’) as f_in:
+   shutil.copyfileobj(f_in, f_out)
+Check the File List for a File Name
+You can check your list of files for a particular file name using this code.
+for i in file_list:
+   print(i)
+
+Integration
+15Data Source DNA User Guide | Integration
+Loading Files to a Local Database
+Use the following examples to load data to a local database. These 
+examples uses Trades Data and PostGres, but they works for other data 
+types and databases as well.
+Note: When you run this code for the first time, if the file you’re 
+uploading does not exist, it is auto-created. If you then try to upload a 
+file with a larger size than the currently uploaded file, you may get an 
+error message. 
+         Python files: One File and Multiple Files
+One Zip Data File
+If you have one gzip file containing all data you want to upload, use the 
+following code:
+Multiple Zip Data Files
+If you have multiple zip files containing the data you want to upload, use 
+the following code. This example loads data from the files in the file_list 
+from the examples on p. 13.
+import pandas as pd
+from sqlalchemy import create_engine
+# Instantiate sqlachemy.create_engine object
+engine = create_engine(‘postgresql://test:testing123@localhost:5432/test’)
+#need compression=’gzip’ since we using gz as compression type.
+chunksize=1000 is optional 
+for df in pd.read_csv(“20221221-02’06’14_to_20221221-02’06’19_Trades_
+v6.csv.gz”, compression=‘gzip’,chunksize=1000):
+  df.to_sql(
+    ‘Trades’, 
+    engine,
+    index=False,
+    if_exists=‘append’ # if the table already exists, append this data
+  )
+import pandas as pd
+from sqlalchemy import create_engine
+# Instantiate sqlachemy.create_engine object
+engine = create_engine(‘postgresql://test:testing123@localhost:5432/test’)
+for i in file_list:
+    for df in pd.read_csv(str(i), compression=‘gzip’,chunksize=1000):
+      df.to_sql(
+        ‘Trades’, 
+        engine,
+        index=False,
+        if_exists=‘append’ # if the table already exists, append this data
+      )

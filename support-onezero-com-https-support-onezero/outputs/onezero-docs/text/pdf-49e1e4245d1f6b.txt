@@ -1,0 +1,3587 @@
+                                                                          1 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ARMS 
+User Guide 
+ 
+ 
+This document contains confidential and 
+proprietary information for configuring and 
+administering the oneZero Financial 
+Systems, LLC ARMS reporting system. 
+ 
+ 
+ 
+  
+
+
+                                                                          2 
+ 
+Legal Information  
+ 
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever 
+resulting from reliance on the information contained herein.  
+ 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this 
+document by the persons to whom you disclose this document.  
+ 
+Any software, including but not limited to, the code, screen, structure, sequence, and 
+organization thereof, and documentation are protected by national copyright and other 
+intellectual property laws and international treaty provisions. This document is subject to U.S. 
+and other national export regulations.  
+ 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.  
+ 
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved. 
+  
+
+                                                                          3 
+ 
+Table of Contents 
+Overview ................................ ................................ ................................ ................................ ................  6 
+Logging into the System ................................ ................................ ................................ .............................  6 
+Managing Your Profile ................................ ................................ ................................ ................................  7 
+IP User Restrictions ................................ ................................ ................................ ................................ .... 7 
+Working with Grids ................................ ................................ ................................ ................................ ..... 8 
+Managing Database Connections ................................ ................................ ................................ ............  8 
+Managing Profiles ................................ ................................ ................................ ................................ ... 9 
+Displaying Results ................................ ................................ ................................ ................................  12 
+Applying Global Filters................................ ................................ ................................ ...........................  13 
+Organizing Columns................................ ................................ ................................ ..............................  13 
+Filters ................................ ................................ ................................ ................................ ...................  14 
+Time-Based Filters ................................ ................................ ................................ ................................  15 
+Exporting Trades ................................ ................................ ................................ ................................ .. 15 
+Recurring Exports ................................ ................................ ................................ ................................ . 16 
+Refreshing Grids ................................ ................................ ................................ ................................ ... 18 
+Grid URLs ................................ ................................ ................................ ................................ ............  18 
+Working with Global Filters and Permission Groups ................................ ................................ ...................  19 
+MT4 Options ................................ ................................ ................................ ................................ ............  22 
+MT4 Users................................ ................................ ................................ ................................ ............  22 
+MT4 User Details ................................ ................................ ................................ ................................ .. 24 
+MT4 Trades ................................ ................................ ................................ ................................ .......... 25 
+MT4 Open Trades ................................ ................................ ................................ ................................  27 
+MetaTrader Positions Report ................................ ................................ ................................ ................  28 
+MT4 Summary Report ................................ ................................ ................................ ...........................  30 
+MT4 Closed Trades Report................................ ................................ ................................ ....................  31 
+MT4 Closed Trades Profitability Report ................................ ................................ ................................ . 33 
+MT4 Profitability by Taker Login ................................ ................................ ................................ ............  34 
+MT4 Real Time P/L Report ................................ ................................ ................................ ....................  35 
+MT4 Client Analysis Reports ................................ ................................ ................................ ..................  36 
+MT5 Options ................................ ................................ ................................ ................................ ............  39 
+MT5 Users................................ ................................ ................................ ................................ ............  39 
+MT5 Orders ................................ ................................ ................................ ................................ .......... 39 
+
+                                                                          4 
+ 
+MT5 Deals ................................ ................................ ................................ ................................ ............  39 
+MT5 Positions ................................ ................................ ................................ ................................ ....... 39 
+MT5 Summary Report ................................ ................................ ................................ ...........................  39 
+Hub Options ................................ ................................ ................................ ................................ .............  41 
+Hub Orders ................................ ................................ ................................ ................................ ........... 42 
+Order Details ................................ ................................ ................................ ................................ ........ 44 
+Hub Trades ................................ ................................ ................................ ................................ .......... 45 
+Hub Positions ................................ ................................ ................................ ................................ ....... 49 
+Hub Execution Statistics Report ................................ ................................ ................................ .............  52 
+Spread Markup Revenue Report ................................ ................................ ................................ ........... 53 
+Hub Execution Slippage Statistics ................................ ................................ ................................ ......... 55 
+Hub Symbol EOD Price History ................................ ................................ ................................ .............  60 
+Hub Number of Trades per Taker Login ................................ ................................ ................................ . 60 
+Quote Filter Report ................................ ................................ ................................ ...............................  61 
+Systematic Hedge Trades ................................ ................................ ................................ .....................  63 
+Systematic Hedge EOD Price History ................................ ................................ ................................ .... 63 
+Systematic Hedge Summary Report ................................ ................................ ................................ ...... 64 
+Broker Options ................................ ................................ ................................ ................................ ......... 65 
+Manage Symbol Overrides ................................ ................................ ................................ ....................  65 
+Manage MT4 Group Deposit Currency Settings ................................ ................................ ......................  69 
+Manage Users ................................ ................................ ................................ ................................ ...... 70 
+Manage MT4 Group Settings ................................ ................................ ................................ .................  76 
+Manage MT4 Securities List ................................ ................................ ................................ ..................  79 
+Manage MT4 Symbol Pricing and Calculation Settings ................................ ................................ ........... 79 
+Manage MT4 Manager Settings ................................ ................................ ................................ .............  80 
+Manage MT5 Settings ................................ ................................ ................................ ..............................  81 
+Margin Account Statement Display Preferences ................................ ................................ ......................  82 
+Reports ................................ ................................ ................................ ................................ ....................  83 
+Volume Report................................ ................................ ................................ ................................ ...... 84 
+Recurring Reports ................................ ................................ ................................ ................................ . 89 
+Margin Account Portal ................................ ................................ ................................ ..............................  90 
+Margin Account Current State ................................ ................................ ................................ ................  90 
+Margin Account Statement................................ ................................ ................................ .....................  91 
+
+                                                                          5 
+ 
+Margin Account Trades Grid ................................ ................................ ................................ ..................  95 
+Margin Account Ledger Grid ................................ ................................ ................................ ..................  97 
+Margin Account State Grid ................................ ................................ ................................ .....................  99 
+Margin Account Symbol State Grid ................................ ................................ ................................ ....... 100 
+Margin Account Mark to Market Rates Grid ................................ ................................ ...........................  102 
+MarginPlus ................................ ................................ ................................ ................................ ......... 103 
+Data Dictionaries ................................ ................................ ................................ ................................ ... 105 
+MT5 Group Settings ................................ ................................ ................................ ...............................  110 
+MT5 Symbol Settings ................................ ................................ ................................ .............................  111 
+MT5 Manager Settings ................................ ................................ ................................ ...........................  114 
+MT5 Options ................................ ................................ ................................ ................................ .......... 115 
+ 
+ 
+ 
+
+                                                                          6 
+ 
+Overview 
+The Advanced Reporting and Monitoring System (ARMS) is a web portal that provides reporting 
+tools and data analysis for oneZero Hub systems, MetaTrader 4, and MetaTrader 5.  
+ 
+The system provides recurring reports, risk analysis, easy access to trade details, and more. 
+This document serves as a high-level overview of ARMS components and functionality. 
+ 
+Logging into the System 
+To access the ARMS system, navigate to http://arms3.onezero.com and log in. 
+ 
+Note: ARMS requires two-factor authentication to log in. Broker admin users can reset their 
+two-factor authentication in ARMS and can trust a device for 24 hours to avoid excessive login 
+requests. 
+The following screen appears when you log into the system for the first time. The options in the 
+navigation bar depend on the permissions assigned to your user profile. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          7 
+ 
+ 
+Managing Your Profile 
+Click the Manage Profile option at the top of the user options list to change basic information 
+related to your account (name, email, and password): 
+ 
+On this screen, you can change the First Name, Last Name, Email, or Password associated with the account. 
+Click Keep me logged in to prevent the ARMS system from logging you out after a prolonged 
+period of inactivity.  
+NOTE: This is not recommended when working on a shared computer. 
+If grids are taking a long time to load, click Reset All Grids to Default Profile. 
+This function:  
+• Resets the sorting on the user’s profiles to the default setting 
+• Switches the grids to load the Default profile 
+• Clears filters on the default profile  
+The only change to the custom profiles is the sorting. 
+ 
+IP User Restrictions 
+Users can be restricted from accessing their accounts using pre-specified IP address ranges. To 
+restrict a user, please contact your oneZero representative or support@onezero.com with an IP 
+address range(s). 
+ 
+ 
+
+
+                                                                          8 
+ 
+ 
+Working with Grids 
+The following sections of ARMS display data in a grid or blotter: 
+• MT4 Users 
+• MT4 Trades 
+• Hub Orders 
+• Hub Trades 
+• Other miscellaneous sections  
+You can customize grids to display data tailored to your preferences. You can also save profiles 
+to quickly access their views later. 
+ 
+Managing Database Connections 
+The Connection dropdown allows you to switch between multiple database connections, if 
+applicable. Click the dropdown menu to toggle between different Hub or MT4 database 
+connections. 
+
+
+                                                                          9 
+ 
+ 
+Managing Profiles 
+The Manage Profiles dropdown allows you to configure which fields appear on the Hub Orders or Hub Trades 
+reporting pages, with the option to save those changes to a profile. 
+ 
+ 
+ 
+Click Add New Profile to specify a name for the profile. Click Save to finalize. 
+ 
+To configure the reporting fields, click Select Visible Columns. The Grid Column Settings window opens. 
+This window contains a list of all fields not listed in the report table, and a Visible column that lists all 
+currently visible columns. To hide or show a field, check the box next to the corresponding column: 
+ 
+ 
+
+
+                                                                          10 
+ 
+ 
+To change profiles, select one from the Profile dropdown menu on the Hub Orders or Hub 
+Trades pages: 
+ 
+ 
+Click Delete Current Profile to delete the profile: 
+ 
+ 
+You can also rename profiles with Rename Current Profile in the Manage Profiles dropdown. 
+
+
+                                                                          11 
+ 
+ 
+Enter a new name in the Profile Name input box and click Save to rename the current profile. 
+ 
+Note: The default profile provided by ARMS at first login cannot be used to schedule a recurring 
+report. The following help text displays if a user attempts to schedule a recurring report on the default 
+profile: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          12 
+ 
+Displaying Results 
+When large tables of Hub or platform trades are available, it can slow down the performance to 
+show all trades. The ARMS 3 system provides an option to hide the number of results, allowing 
+for faster performance when loading large tables of trades. Click Display Number of Results 
+(Grid Loads Slower) from the Manage Profiles menu to show the total number of results in the 
+top trade table menu. 
+ 
+ 
+Click Hide Number of Results (Grid Loads Faster) to hide the number of results, providing faster loading 
+times. 
+ 
+ 
+ 
+The number of results is hidden. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          13 
+ 
+Applying Global Filters 
+Global filters can be applied to any blotter using the Global Filter dropdown. You can toggle 
+between different filters and apply the selection by clicking Apply Filters. Click Clear Filters to 
+clear all filters applied to the table. 
+ 
+Click Manage Global Filters to redirect to the Global Filters page, where filters can be added 
+or removed. 
+ 
+Organizing Columns 
+Grid columns can be moved by simply dragging and dropping any desired column onto another. 
+ 
+The grid system swaps the position of any column that is dropped onto another column. In the 
+following screenshot, the Filled Volume column is being swapped with the Taker Order ID 
+column using the drag-and-drop method: 
+ 
+ 
+ 
+ 
+
+
+                                                                          14 
+ 
+Filters 
+Filters can be applied to the trade database based on any of the available database columns. 
+ 
+You can click an option from the dropdown menu below each field and select the filters you 
+would like to apply: 
+ 
+ 
+A text box is available below the dropdown menu to input values for data comparison. The 
+example below filters for all trades with a Hub symbol of USDJPY: 
+ 
+ 
+ 
+To apply changes, either press Enter or click Apply Filters, which highlights whenever a new 
+filter is added. Click Clear Filters to remove all filters applied to the current view. 
+ 
+Once a filter has been applied, it is outlined in green to indicate that the field is in use: 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          15 
+ 
+Time-Based Filters 
+All time columns have the option to apply filters based on a static range or a time interval, like Last 5 Minutes. 
+This function is designed to work in conjunction with the Recurring Exports feature described on page 13. 
+These interval settings display the time interval based on when the grid is loaded or refreshed.  
+Example: You apply the Last Hour filter, and the grid is loaded at 18:14:00. The grid displays data 
+for the time range between 17:14:01 and 18:14:00. 
+ 
+Exporting Trades 
+The results in the table can be exported to a CSV file using the Export button. Select the CSV 
+format from the Export dropdown menu and click Export. 
+The Export Grid window opens. In this window, name the export file and select whether the file is 
+sent via FTP (an ARMS Premium feature) when the export is completed, as all exports occur in 
+the background. 
+ 
+
+
+                                                                          16 
+ 
+After clicking Export, a prompt appears with a link to the Exported Reports section, where you 
+can download the file. 
+ 
+Note: Exports can only be run in the background on a one-at-a-time basis. Before scheduling 
+another export, any currently running export must be completed. This process does not affect 
+Nightly Grid exports. 
+ 
+ 
+Recurring Exports 
+The Recurring Export option allows you to export grid results automatically at the end of each 
+trading day or at a specified time interval. Click Recurring Export to open a window to configure 
+this feature. A link to the report is sent via email or directly to your FTP server (ARMS Premium 
+feature). 
+ 
+You can select intervals and days to receive the report. 
+ 
+
+
+                                                                          17 
+ 
+ 
+Interval exports run at specific times of day. For example, a 30-minute interval always generates 
+a report exactly at 00:00:00, 00:30:00, 01:00:00, 01:30:00, et cetera. Six-hour and twelve-hour 
+exports are generated based on the end of the trading day on six-hour or twelve-hour intervals, 
+such as 22:00:00, 04:00:00, 10:00:00, and 16:00:00. These times are shifted by one hour to 
+21:00:00, 03:00:00, 09:00:00, and 15:00:00 depending on the daylight saving time observation 
+of the New York session. 
+Recommendation: Set an export interval equal to the filter setting on the time column 
+in the grid you are exporting. For example, if you export the Last 5 Minute Interval, you should set 
+the time filter on the grid to Last 5 Minutes. While it is possible to export the entire day’s trades 
+every five minutes, usually this creates redundant reporting and wastes storage space. 
+
+                                                                          18 
+ 
+Refreshing Grids 
+Any page on which a grid is displayed can be automatically refreshed. To enable the auto-refresh 
+feature, a Current Day or other interval filter must be applied to a filter (Close Time, Open Time, 
+etc.) on the grid. The grid can be manually refreshed by clicking Refresh. 
+It can also be set to automatically refresh every 5, 10, 15, or 30 seconds. 
+ 
+ 
+Grid URLs 
+The URL for each grid in the address bar of the web browser contains detailed information 
+regarding the grid view. Sharing the link for a grid view can allow oneZero support to view the 
+grid with applied filters to review the current settings. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          19 
+ 
+Working with Global Filters and Permission Groups 
+The Manage Global Filters and Manage Permission Groups options allows you to create filters that isolate 
+specific information on grids and reports using various parameters such as Agent Account, Core Symbol, Feed 
+Type, and more. These filters can be applied to all database connections or a specific connection. 
+ 
+To use a Global Filter: 
+1. Navigate to Reports > Manage Global Filters, or click Manage Global Filters from any report or grid 
+that allows the application of global filters. 
+2. Click Add Filter to add a new filter.  
+3. Name the filter, specify either all connections or a specific connection from the Database Connection 
+dropdown menu, select the field from the Field dropdown, and specify the value to filter. 
+ 
+Tips:  
+• If you are limiting data based on a permission group, it’s best practice to preview any reports and data 
+using that permission group as the global filter. This process ensures that you are filtering the correct 
+data. 
+• Use All Connections unless there is a specific need to filter information differently for two different 
+database connections. 
+ 
+The value box can use the wildcard (*) or is not (!) logical expressions for evaluation. The following screenshot 
+example filters for all groups that end in ‘-STP’ across all database connections:
+ 
+ 
+Clicking the tag icon under Actions creates a new row with identical settings, which can be 
+changed. Double-clicking the X icon deletes the row. 
+ 
+ 
+Global Filters may be applied as an “AND” rule or an “OR” rule, depending on the fields being filtered.  
+• If the same field is being filtered, like Taker Group, the rules are applied as an “OR”. For example, 
+Taker Group “*-STP” OR Taker Group “*-ECN”.  
+• If different fields are being filtered, such as Taker Group and Core Symbol, the rules are applied as an 
+“AND.” For example, Taker Group “*-STP” AND Core Symbol “EUR/USD”. 
+
+
+                                                                          20 
+ 
+ 
+ 
+ 
+Click Save Global Filter to save the filter rules. Once the filter has been saved, it can be 
+accessed in any grid or reports page. These filters are applied to the grid or report output on-
+screen or in exported reports. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          21 
+ 
+Supported Filters by Report Type: 
+ 
+Trades: 
+• Maker Adapter 
+• Taker Login 
+• Taker Symbol 
+• Maker Name 
+• Maker Entity 
+• Request Source 
+• Taker Name 
+• Taker Entity 
+• Feed Type 
+• Core Symbol 
+• Maker Symbol 
+• Margin Account 
+• Margin Account Name 
+• Term CY 
+• Ref CY 
+ 
+Orders: 
+• Taker Login 
+• Taker Symbol 
+• Request Source 
+• Taker Name 
+• Taker Entity 
+• Core Symbol 
+• Order Annotation 
+ 
+Quote: 
+• Maker Name 
+ 
+Margin Account Settings, Margin Account States, Margin Mark to Market Rates, Margin Ledger: 
+• Margin Account 
+• Margin Account Name 
+ 
+Symbol Price History: 
+• Core Symbol 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          22 
+ 
+MT4 Options 
+The MT4 section contains options for grids and reports, covered in more detail below. 
+ 
+ 
+MT4 Users 
+The MT4 Users grid provides an overview of all traders and links to detailed information 
+regarding each taker login. 
+ 
+Heading Definition 
+Taker Login The login ID of the front-end trader 
+Name Name of the account 
+Taker Group The group to which the trader belongs 
+Leverage Leverage applied to the account 
+Balance Current account balance 
+Equity Current equity available on the account 
+Margin Level Current margin level of the account 
+Last Month-End Balance Balance as of the end of the previous month 
+Last End-Of-Day Balance Balance as of the end of the previous day 
+Agent Account Account number of the Agent associated with 
+the user record 
+Free Margin Amount of free margin available to the account 
+
+
+                                                                          23 
+ 
+Country Country for the trader 
+Phone Phone number for the trader 
+Email Email address for the trader 
+Registration Date Date the account was created 
+Credit Indicates if the line item is a credit to the trader 
+account 
+Address Address for the trader 
+City City for the trader 
+State State (location) for the trader 
+Zip Code Zip code for the trader 
+Last Login Date Last date and time the taker ID logged in to 
+their account 
+Comment Any notation made in the comments field of the 
+account 
+Margin Required Total margin required on the account’s 
+current positions 
+ID Number Identification number associated with the 
+account 
+Enabled Indicates whether the account is enabled for 
+trading (yes/no) 
+Read Only Indicates whether the account is read-only 
+(yes/no) 
+Phone Password Phone password associated with the account 
+Status Status of the account (resident/non-resident) 
+Interest Rate Interest rate being applied to the account 
+Tax Rate Tax rate being applied to the account 
+Send Reports Indicates whether the account is enabled to 
+receive reports 
+Click the ID in the Taker Login column for a shortcut to the MT4 User Details page for that 
+user. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          24 
+ 
+  MT4 User Details 
+  The MT4 User Details page can be used to search for individual user details by login. 
+ 
+ 
+Toggling the Auto Refresh option allows you to specify whether the page is updated every 5, 
+15, or 30 seconds or is not refreshed at all. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          25 
+ 
+MT4 Trades 
+The MT4 Trades grid provides an overview of all requested and executed taker trades.  
+ 
+ 
+Heading Definition 
+Taker Order ID Order ID as assigned by the taker 
+Taker Login Login of the user initiating the trade 
+Order Type Direction of the trade (buy/sell) 
+Taker Symbol Symbol as it appears on the taker terminal 
+Volume Total volume for the trade (in lots) 
+Open Time Time the opening trade was executed 
+Open Price Price at which the trade was opened 
+Stop Loss Price set as the stop loss for the order 
+Take Profit Price set as the take profit for the order 
+Close Time Time the trade was closed 
+Close Price Price at which the trade was closed  
+Note: If 0, the trade is still open 
+Commission Commission applied to the account for the trade 
+Agent Commission Agent commission allocated from the trade 
+Swaps Swaps applied to the trade (updates at the end of the day for 
+each day the trade is open) 
+Profit (in Deposit CCY) Total profit accrued in terms of the deposit currency to which 
+the account is assigned 
+Taker Group Group to which the taker login is assigned 
+Expiration Expiration date of a pending order 
+Conv. Rate (Open) Rate used to convert the opening contract to the taker 
+deposit currency 
+Conv. Rate (Close) Rate used to convert the closing contract to the taker deposit 
+currency 
+Taxes Taxes applied to the order 
+Comment Comment associated with the trade ID 
+Last Modification Time Last time the trade was modified in the MySQL database 
+
+                                                                          26 
+ 
+Reason Reason or source of the order (Client, Expert Advisor, Dealer, 
+etc.) 
+
+                                                                          27 
+ 
+MT4 Open Trades 
+The MT4 Open Trades report is a grid-based report on the status of MT4 Open Trades. Based on MT4 
+Connections, it allows filtering on Connection, Global Filters, and each of the Open Trades grid fields. The 
+fields are listed below. For more details, go to the MT website https://www.metaquotes.net/. For other 
+questions, visit http://support.metaquotes.net/. 
+ 
+Taker Order ID 
+Taker Login 
+Taker Group 
+Order type 
+Taker Symbol 
+Volume 
+Open Time 
+Open Price 
+Stop Loss 
+Take Profit 
+Commission 
+Agent Commission 
+Swaps 
+Profit (in Deposit CCY) 
+Expiration 
+Conv. Rate (Open) 
+Taxes 
+Comment 
+Last Modification Time 
+Reason 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          28 
+ 
+MetaTrader Positions Report 
+The MetaTrader Positions Report provides an overview of positions from the taker with two 
+options that can be configured in combination. 
+ 
+The page provides an overview of Positions by Symbol with Base Exposure, Notional 
+Exposure in USD, Position VWAP, and Current Bid/Ask Price. The Auto Refresh dropdown 
+allows you to adjust the refresh rate (30, 15, 10, 5 seconds and 1 second). Results can be filtered 
+by database connection (if multiple database connections are available) and by pre-configured 
+Global Filters. 
+ 
+ 
+ 
+Consolidate Symbols provides the same view but combines currency pair positions without 
+including extensions (ex. —EURUSD and EURUSDoz are consolidated into EURUSD). 
+ 
+View By Group provides a view of positions by group rather than a total view. 
+ 
+Watch List 
+You can click the star icon next to each instrument listed in the report to have it added to the 
+Watch List at the top of the report. The Watch List provides an isolated view of each starred 
+instrument. 
+ 
+ 
+
+
+                                                                          29 
+ 
+This feature is also an available option on the following reports: 
+• MT4 Currency Positions 
+• MT4 Real Time P/L Report 
+• Hub Positions MT4 Currency Positions 
+The MT4 Currency Positions Report provides a high-level overview of exposure by individual 
+currencies as reported by the MetaTrader platform. Results can also be filtered by the pre-
+configured Global Filters. 
+ 
+ 
+ 
+ 
+You can choose how often the report is refreshed by toggling the Auto Refresh option: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          30 
+ 
+MT4 Summary Report 
+The MT4 Summary Report provides statistics regarding the overall status of users on the 
+MetaTrader platform. Information includes Deposits, Withdrawals, Volume, Commission, Taxes, 
+Agent Commissions, Swaps, P/L and Current Balances. 
+ 
+ 
+Global Filters can be applied to the report. Filters at the Group and Login level are also available 
+and can use wildcards (*) to capture a series of logins or groups (ex. Test-A-* or 1029*). 
+Additionally, time periods can be selected by toggling the Time Period dropdown box, which 
+includes options such as Current Day, Static, Previous Day, Current Month, Previous Month, 
+Current Year to Date Last N Days, and other intervals. 
+Recurring reports can be scheduled by clicking the Schedule Recurring Report option and 
+choosing a name for the report. Checking the Email option will send the report via email, 
+otherwise the report is available in the Export Reports section. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          31 
+ 
+MT4 Closed Trades Report 
+The MT4 Closed Trades report provides information related to trades that have been closed 
+within a specified time period. Available information includes Order ID, Login, Open/Close Times, 
+Type (buy/sell), Symbols, Volume, Open/Closed Price, Commissions, Agent Commissions, 
+Swaps, P/L and any comments, if applicable. 
+ 
+ 
+As with all reports, Global Filters can be applied, and filtering at the Group and Login levels is 
+available with the wildcard inclusive option (*). 
+ 
+ 
+ 
+Filtering by Time Period offers options to view the report by Current Day, Static, Previous Day, 
+Current Month, Previous Month, Current Year to Date, and other intervals. 
+Recurring reports can be scheduled by clicking the Schedule Recurring Report option and 
+selecting a name for the report. Selecting Email sends the report via email, otherwise the report 
+is available in the Export Reports section. 
+
+
+                                                                          32 
+ 
+ 
+ 
+Note: The MT4 Closed Trades Report has a limit of 10,000 rows. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          33 
+ 
+MT4 Closed Trades Profitability Report 
+The MT4 Closed Trades Profitability Report helps you to evaluate client hold times, or the amount of time that 
+a client holds a trade between buying and selling, and the profitability of closed trades. The fields are listed 
+below. 
+ 
+ 
+ 
+• Login 
+• Min Average Hold Time 
+• Number of Trades (Filtered) 
+• USD Volume (Filtered) 
+• Percentage of Trades (Filtered) 
+• Average Profit (Filtered) 
+• Total Profit (Filtered) 
+• Average Hold Time (All) 
+• Number of Trades (All) 
+• Average Profit (All) 
+• Total Profit (All) 
+• USD Volume (All) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          34 
+ 
+MT4 Profitability by Taker Login 
+The MT4 Profitability by Taker Login Report helps you to evaluate client hold times, or the amount of time that 
+a client holds a trade between buying and selling, and the profitability of closed trades by Taker Login. The 
+fields are listed below. 
+ 
+ 
+ 
+• Login 
+• Total USD Volume 
+• Count of All Trades 
+• Closed P/L 
+• Open P/L 
+• Net P/L 
+• Commission 
+• Agt Commission 
+• Swaps 
+• Deposits/Withdrawals 
+• Count of Winning Trades 
+• USD Volume Winning Trades 
+• Percentage of Winning Trades 
+• Count of Losing Trades 
+• USD Volume Losing Trades 
+• Count of Open Trades 
+• USD Volume Open Trades 
+ 
+ 
+ 
+ 
+
+
+                                                                          35 
+ 
+MT4 Real Time P/L Report 
+The MT4 Real Time P/L Report provides an aggregate net position across all servers, including 
+client buy and sell averages and floating profit and loss. If multiple database connections are 
+available, the report uses all connections by default.  
+Filters: 
+- The report can be filtered by disabling connections in the Connections column.  
+- Global filters can be applied by toggling the Global Filters dropdown. 
+ 
+ 
+ 
+ 
+Clicking Expand All expands each section, breaking down positions by MT4 suffix 
+(ex. EURUSD v. EURUSDf): 
+ 
+ 
+Clicking Collapse All returns the report to the summarized state. 
+
+
+                                                                          36 
+ 
+MT4 Client Analysis Reports 
+MT4 Client Analysis consists of two reports: Client Equity Change and Average Hold Time. 
+These reports analyze one or more MT4 database connections and list clients with the highest 
+profits and losses. If multiple database connections are available, the reports include all 
+connections by default. They can be filtered by unchecking each connection in the Connections 
+column. 
+ 
+ 
+The reports can be altered to provide data for a specific group or all groups using a wildcard (*). 
+The reports can provide information revolving around several date ranges, including a static 
+range (between two dates), the current trade day, the previous trade day, the current month, the 
+previous month, the current year, and other intervals. 
+ 
+Toggling Rows per report allows you to specify the number of rows the report uses.
+
+
+                                                                          37 
+ 
+ 
+ 
+The Global Filter dropdown can be toggled to apply pre-configured global filters. 
+ 
+ 
+The MT4 Client Equity Change report provides a table reporting the starting/ending equity of 
+each client, deposits and withdrawals, as well as the change in trade equity by dollar amount 
+and percentage. 
+ 
+The MT4 Average Hold Time report provides you with a high-level overview of the average time 
+(in seconds) a client holds a position before offsetting, along with the average and total profits: 
+ 
+
+
+                                                                          38 
+ 
+Selecting Positive Total Profit Only only shows  clients with positive profits. Choosing a  
+Minimum Number of Trades only shows clients who have more or equal to the number of 
+trades specified. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          39 
+ 
+ 
+MT5 Options 
+ARMS can connect to external MetaTrader 5 report databases and offers the following grids and 
+reports. All grids follow the same functionality as described in the Working with Grids section 
+of this guide. 
+ 
+For more details, go to the MT5 website https://www.metaquotes.net/. For other questions, visit 
+http://support.metaquotes.net/.  
+ 
+ 
+MT5 Users 
+This grid shows the personal and account details for MetaTrader 5 customers. 
+MT5 Orders 
+This grid shows all outstanding/unfilled orders resting on a MetaTrader 5 server. 
+MT5 Deals 
+This grid shows all deals completed on a MetaTrader 5 server. 
+MT5 Positions 
+This grid shows all positions on the MetaTrader 5 server. A position is a consolidation of all deals 
+for a user on a specific symbol. 
+MT5 Summary Report 
+This report shows a summarized view of activity for each MT5 login during the time period 
+selected. The report includes: 
+• Login 
+• Name 
+• Currency 
+• Deposits 
+• Withdrawals 
+• Net Deposits 
+• Credits 
+• Volume 
+• Commission 
+• Swaps 
+
+
+                                                                          40 
+ 
+• Additional 
+• Profit/Loss 
+• Balance 
+• Floating Profit/Loss 
+• Equity 
+This report can be exported to a CSV on demand or scheduled for a recurring report interval. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          41 
+ 
+Hub Options 
+The Hub options contain the sub-options Hub Orders, Hub Trades, Hub Positions and Hub 
+Execution Statistics, and Spread Markup Revenue Report, each of which are discussed in more 
+detail below. All grids follow the same functionality as described in the Working with Grids 
+section of this guide. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          42 
+ 
+Hub Orders 
+The Hub Orders grid acts as an order blotter, providing detailed information for each trade sent 
+to the Hub. By default, the table is sorted in reverse chronological order, starting with the latest 
+order. 
+ 
+ 
+ 
+ 
+Heading Definition 
+OZ Order ID ID assigned by the Hub when an order is placed 
+OZ Request New ID The Request New ID assigned by the Hub 
+Taker Name Name of the taker initiating the trade 
+Taker Order ID Order ID assigned by the taker 
+Taker Login User ID from the taker initiating the order 
+Taker Group Taker group to which the taker login is assigned 
+Core Time Time logged by the Hub at the time of execution 
+Taker MT Order Type The order type from the taker (if the taker is MT4), 
+(None, IE Open, Req Open, Mk Open, Pending Open, IE 
+Close, Modify, Delete, Close By, Close all, etc.) 
+Taker Order Type General taker order type (market, limit, stop) 
+Core Side Trade buy/sell as executed by the Hub with the maker 
+Taker Symbol Symbol as it appears on the taker front-end terminal 
+(EURUSD, EURUSDoz, etc.) 
+Core Symbol Symbol as it appears on the Hub (EUR/USD, GBP/USD, 
+etc.) 
+Core Volume Total volume of orders requested over the Hub 
+Core Bid Price Bid price at the time of request, as received from the maker 
+by the Hub 
+Core Ask Price Ask price at the time of request, as received from the 
+maker by the Hub 
+
+
+                                                                          43 
+ 
+Taker Spread Spread assigned to the instrument via the taker 
+Core Spread Spread assigned to the instrument via the Hub 
+Taker Requested Price Price initially requested by the trader/taker 
+Taker Average Executed Price VWAP of all executions as reported to the taker 
+Reject Reason If an order was rejected, this field provides the rejection 
+explanation. 
+Last Modified The time at which the order was last modified. 
+UPI The Unique Product Identifier (UPI) is a 12-character 
+reference code to uniquely identify any OTC derivative 
+reported to trade repositories.  
+ 
+UTI A Unique Transaction Identifier (UTI), alternatively called 
+Unique Swap Identifier (USI), is a globally unique identifier 
+for individual transactions in financial markets. The UTI is 
+mandatory for regulatory reporting under REMIT.  
+ 
+TVTIC Trading Venue Transaction Identification Code (TVTIC) is a 
+number generated by trading venues and disseminated to 
+both the buying and the selling parties. 
+ 
+RTN The Report Tracking Number (RTN) under the EMIR 
+reporting format is a unique number assigned to a trade 
+execution and common among a group of reports related to 
+the same execution. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          44 
+ 
+Order Details 
+The Hub Order Details page provides all details of a trade between taker, Hub, and maker. Any 
+Order ID can be clicked as a shortcut to the Hub Order Details page. Using the OZ Order ID 
+(which can also be found on the Hub Orders and Hub Trades grids), this page opens a window 
+that reports some of the following features: 
+• total execution duration 
+• spreads at the time of execution 
+• taker requested price versus taker reported price 
+• order type and order result 
+ 
+ 
+ 
+Quote Book 
+The Order Details page displays an added column under Executions, Quote Book, with a link 
+to Show Quote Book. 
+ 
+ 
+Clicking the link displays two columns, bid and ask, of all quotes that were on the quote book at 
+the time of execution, as well as the time the quote was sent and received. The exact quote that 
+was matched to a particular order is highlighted in yellow. 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          45 
+ 
+Hub Trades 
+The Hub Trades grid provides an overview of all trades executed in the Hub. Trades can be 
+sorted or filtered by any one of the columns. By default, the table is sorted in reverse 
+chronological order, starting with the last trade executed.  
+ 
+ 
+ 
+Heading Explanation 
+OZ Order ID ID assigned by the Hub when the order is created 
+OZ Execution ID ID assigned by the Hub when the order is executed 
+Taker Name Name of the taker 
+Taker Order ID Order ID assigned by the taker at the time of the request 
+Taker MT Order Type The order type from the taker (if the taker is MT4), 
+(None, IE Open, Req Open, Mk Open, Pending Open, IE 
+Close, Modify, Delete, Close By, Close all, etc.) 
+Request Source Source of the trade on the Hub. Ex: Taker Adapter or 
+Warehouse 
+Provider Displays additional information about the executing 
+maker of a transaction (This will only be shown if the 
+counterparty provides this information) 
+Taker Login Taker login initiating the trade 
+Taker Group Group to which the taker login is assigned on the taker 
+Executed Time Time recorded by the Hub at the moment of execution 
+Core Side Direction of the trade as executed by the Hub with the 
+maker 
+Taker Symbol Symbol as it appears on the maker (EURUSD, EURUSDoz) 
+Core Symbol Symbol as it appears on the Hub (EUR/USD, GBP/USD) 
+
+
+                                                                          46 
+ 
+Maker Symbol Symbol as it is subscribed to by the Hub from the maker       
+(|DKXH) 
+Filled Volume Total volume of the execution filled by the maker 
+Taker Requested Price Price initially requested by the taker 
+Maker Executed Price Price executed by the Hub with the maker 
+Taker Rate Price reported to the taker at the time of execution 
+Taker Spread Spread applied to the price at the taker 
+Core Spread Spread applied to the price at the Hub 
+Maker Spread Maker spread applied to an execution as set in the "Maker 
+Rules" section of the Symbol Settings 
+Maker Name Name of the maker/liquidity provider executing the fill 
+Maker Trade ID Trade ID as assigned by the maker/LP at the time of 
+execution 
+Maker Comment Comment, FIX tag 58, made by the maker at the time of 
+execution (“Filled”, “Too late to cancel”, etc.) 
+Execution Duration The period between when the Hub releases the order to a 
+maker for execution and when it receives a response from 
+the maker. 
+If a trade times out with no response from the maker, this 
+field will be reported as N/A. 
+Trade Date Date of the execution as defined in the Execution Report 
+received from the Maker 
+Value Date Value date of the trade 
+Warehouse (Boolean) Indicates whether the trade was warehoused or 
+executed against the maker 
+Volume in USD Total calculated, notional USD volume of the trade 
+Feed Type Feed type associated with the order. This can contain one 
+or more of the following flags. 
+• Margin = Trade is associated with a Margin 
+account. 
+• Failover = Trade was executed with a 
+Failover price setting in the hub. 
+• SmpAgg = Trade was executed with a Simple 
+Aggregation price setting in the hub. 
+• AdvAgg = Trade was executed with an 
+Advanced Aggregation price setting in the hub. 
+• RiskMgmt = Trade originated from the Risk 
+Management portal in the hub. 
+• Warehouse = Trade maker was Warehouse. 
+• OZFIX = Trade maker was connected via an 
+OZFIXMakerAdapter. 
+Exchange = Trade was executed against an Exchange. 
+ 
+Example Outputs: “MarginAdvAggWarehouse”, 
+“FailoverOZFIX”, “SmpAgg” 
+
+                                                                          47 
+ 
+Filters applied to this column show all results that have the 
+flag entered. If “Warehouse” is entered as the feed type, all 
+Warehouse trades appear. 
+This field accepts asterisks (*) as wildcards and 
+exclamation points (!) as omissions. “!Warehouse” would 
+show all non-Warehouse trades 
+Order Result Indicates the result of the order – Approved, rejected, etc 
+Provider Name of the underlying maker provider (if 
+supported by the maker and provided at time of 
+execution). Marked 'N/A' if this field is left blank 
+Reject Reason If a trade was rejected, this field provides the rejection 
+explanation 
+Maker Stream Name The name of the Maker Stream 
+Maker Entity The Maker entity identifier 
+Core Comment Taker-to-Broker: Hub-generated comment 
+Broker-to-Maker: Comment from maker's final trade 
+response 
+Taker Requested Price The price originally requested by the taker 
+Ref CY The reference currency used for base rates 
+Ref CY Conv Ratio The conversion ratio for converting the base currency to the 
+symbol's configured reference currency 
+Term CY The currency used for term rates 
+Term CY Conv Ratio The conversion ratio for converting the term currency to the 
+symbol's configured reference currency 
+Portfolio The name of the associated portfolio 
+Portfolio ID The identifier of the portfolio 
+Core Volume Band Spread The volume band spread applied to the order, determined 
+by the Volume Band Pricing type 
+Target Spread The target spread applied to the order 
+Decouple Quote and Trade 
+VWAM Spread 
+The Volume Weighted Average Markup (VWAM) applied to 
+the order 
+Requested Skew Spread The skew spread applied to the quote at the time of an order 
+Core Total Spread The taker, core, maker, applied min, applied max, and 
+volume band spreads 
+Applied Volume Band Target 
+Spread 
+Taker-to-Broker: The volume band target spread applied 
+when the order was received 
+Broker-to-Maker: Determined by the volume-banded quote 
+book spread that the owning order is executing against 
+Order Time In Force The order's Time In Force (TIF). 
+Asynchronous Hedge Linked 
+Order ID 
+Links Taker-to-Broker and Broker-to-Maker orders that were 
+filled using Asynchronous Hedging 
+Core Taker Type The taker type code 
+Trade Request ID The identifier for this trade used by the Hub and the maker 
+Maker Credit Entity The maker's credit entity identifier 
+Taker Credit Entity The taker's credit entity identifier 
+
+                                                                          48 
+ 
+Taker RFQ Request ID The taker RFQ Request identifier, as supplied by the taker 
+Requested Tenor The tenor value, as requested 
+Requested Settlement Date The settlement date, as requested in the order. If the 
+settlement date is not supplied, it is calculated based on the 
+Requested Tenor 
+Effective Tenor The tenor value, as computed 
+Effective Settlement Date The settlement date, as computed in the order. If the 
+settlement date is not supplied, it is calculated based on the 
+Effective Tenor 
+Maker Portfolio Name The maker portfolio name 
+Maker Slippage Maker slippage derived from the matched_price and 
+maker_executed_price 
+Client Slippage Client slippage derived from the taker_requested_price, 
+taker_spread, and taker_reported_price 
+Taker Portfolio Name The taker portfolio name 
+Taker Depletion Value The depletion value that is applied to the taker order when 
+selecting which quote(s) to use for execution.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          49 
+ 
+ 
+ 
+Hub Positions 
+The Hub Positions report presents a report of all total positions by symbol, generated by trading 
+activity through the Hub. Positions are presented by Symbol, Total Position, and Quantity. The 
+table can be sorted by any column by clicking the column header. Sorting by position is based 
+on the absolute value of the position. 
+ 
+ 
+ 
+The Auto Refresh dropdown menu provides options to set the elapsed time until the page 
+refreshes. Clicking Group By allows you to filter by Taker Group, Taker ID, or Maker ID.
+
+
+                                                                          50 
+ 
+The Report Time dropdown menu provides options to view by Real-Time 
+Position, End of Current Day, End of Previous Day, or a specific time: 
+ 
+ 
+Selecting End of Current Day provides an additional option to schedule a 
+Recurring Report, which can be delivered via email or retrieved in the Exported 
+Reports section under Reports. 
+ 
+ 
+ 
+
+
+                                                                          51 
+ 
+ 
+Enabling Show Value Date provides a breakdown of positions by value date: 
+ 
+ 
+ 
+Enabling Show VWAP shows VWAP positions and corresponding value dates: 
+The View Positions by Taker Symbol and View Positions by Netted CCY2 checkboxes allow 
+for additional filtering on the Hub Positions report. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          52 
+ 
+Hub Execution Statistics Report 
+The Hub Execution Statistics report shows detailed, maker-side execution data including the 
+number of attempts to execute per maker, percent filled volume, and average fill latency. 
+ 
+ 
+The report also provides a graphical representation of volume in USD and average fill latency 
+and filled volume comparison between makers. This report is available as a recurring report 
+over several time periods including previous day, current day, current month, previous month, 
+year to date, and static (between two days). 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          53 
+ 
+Spread Markup Revenue Report 
+The Spread Markup Revenue report calculates spread revenue generated from takers (such 
+as MT4 group spreads), and  from the bridge core and maker spread markup. Revenue is 
+calculated as a function of filled volume by weighted average spread, converted to USD. 
+ 
+ 
+Spread revenue can be viewed by either core symbol (Hub) or taker symbol 
+(platform) by using the radio buttons in the left-hand menu. 
+ 
+ 
+Note: When View As = Core Symbol, ARMS uses the Symbol column from the Symbol 
+Overrides section. When View As = Taker Symbol, ARMS uses the Taker Symbol column from 
+the Symbol Overrides section. 
+ 
+The top table provides a summary by currency. It reports markup spread revenue 
+for the listed currency, the revenue in USD, and the conversion rate used.  
+ 
+The summary below provides a breakdown by currency pair or CFD instrument. It 
+provides information related to the number of fills, filled volume, average core 
+spread markup, average taker spread markup, markup spread revenue in terms of 
+the counter currency, the USD revenue and conversion rate used, as well as the 
+volume in USD, and yield per million USD based on USD spread revenue per 
+million USD traded. 
+
+
+                                                                          54 
+ 
+ 
+ 
+Note: When target spread is applied for order execution, the value is presented in both the Avg 
+Max Spread Markup and Avg Target Spread Markup columns. However, the total Markup 
+Spread is only calculated for the target spread. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          55 
+ 
+Hub Execution Slippage Statistics 
+The Hub Execution Slippage Statistics Report provides information about the Maker and Client 
+Slippage in your Hub executions. Trade data comes from the Hub Trades Report. 
+ 
+Column Description 
+Maker Stream Name The Maker Stream selected 
+Execution Attempts The number of execution attempts included in the slippage 
+data 
+Max Client Slippage The maximum slippage value from all client slippage values in 
+the trades data (side-based slippage) 
+Min Client Slippage The minimum slippage value from all client slippage values in 
+the trades data (side-based slippage) 
+Max Maker Slippage The maximum slippage value from all maker slippage values 
+in the trades data (side-based slippage) 
+Min Maker Slippage The minimum slippage value from all maker slippage values in 
+the trades data (side-based slippage) 
+Average Client Slippage The average slippage value from all client slippage values in 
+the trades data (side-based slippage), rounded to 9 decimals 
+Average Maker Slippage The average slippage value from all maker slippage values in 
+the trades data (side-based slippage), rounded to 9 decimals 
+Client Slippage P&L The sum of Client Slippage (side-based slippage) x Filled 
+Volume x Term CY Conv Ratio, for all trades executed during 
+the period 
+Maker Slippage P&L The sum of Maker Slippage (side-based slippage) x Filled 
+Volume x Term CY Conv Ratio, for all trades executed during 
+the period 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          56 
+ 
+Maker Slippage Examples 
+Note: The slippage values are presented in points, not in currency value. 
+ 
+If either of the following criteria is true, the slippage value is null: 
+• The request type = Adjustment, Swap, or Trade Capture Adjustment  
+• Maker Filled Volume = 0 
+ 
+Maker Slippage Formulas: 
+Side-Based Slippage Enabled  
+Buy Order: Execution Matched Price - Maker Executed Price  
+Sell Order: Maker Executed Price - Execution Matched Price 
+ 
+Side-Based Slippage Disabled 
+Maker Executed Price – Execution Matched Price 
+ 
+Case 1: Buy Order with Positive Slippage 
+The broker submits a buy order and receives the following fill:  
+• Maker Executed Price: 1.09956  
+• Execution Matched Price: 1.09962 
+ 
+Slippage: The broker receives a better price at 1.09956 than the requested price.  
+• When Side-Based Slippage is selected, the slippage value in the Hub Trades Report is 
+0.00006. 
+• When Slippage is selected, the slippage value in the Hub Trades Report is -0.00006. 
+ 
+Case 2: Buy Order with Negative Slippage 
+The broker submits a buy order and receives the following fill:  
+• Maker Executed Price: 1.09985  
+• Execution Matched Price: 1.09983  
+ 
+Slippage: The broker receives a worse price at 1.09985 than the requested price. 
+• When Side-Based Slippage is selected, the slippage value in the Hub Trades Report is 
+-0.00002. 
+• When Slippage is selected, the slippage value in the Hub Trades Report is 0.00002. 
+ 
+ 
+Case 3: Sell Order with Positive Slippage 
+The broker submits a sell order and receives the following fill:  
+• Maker Executed Price: 1.09963  
+• Execution Matched Price: 1.09957 
+ 
+Slippage: The broker receives a better price at 1.09963 than the requested price. 
+• When Side-Based Slippage is selected, the slippage value in the Hub Trades Report is 
+0.00006. 
+• When Slippage is selected, the slippage value in the Hub Trades Report is 0.00006. 
+ 
+ 
+
+                                                                          57 
+ 
+Case 4: Sell Order with Negative Slippage 
+The broker submits a sell order and receives the following fill:  
+• Maker Executed Price: 1.09946  
+• Execution Matched Price: 1.09951 
+ 
+Slippage: The broker receives a worse price at 1.09946 than the requested price.  
+• When Side-Based Slippage is selected, the slippage value in the Hub Trades Report is 
+-0.00005. 
+• When Slippage is selected, the slippage value in the Hub Trades Report is -0.00005. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          58 
+ 
+Client Slippage Examples 
+Note: The slippage values are presented in points, not in currency value. 
+ 
+If either of the following criteria is true, the slippage value is null: 
+• The request type = Adjustment, Swap, or Trade Capture Adjustment  
+• Maker Filled Volume = 0 
+• Taker Requested Price = 0 
+ 
+Client Slippage Formulas:  
+Side-Based Slippage Enabled 
+Buy Order: (Taker Requested Price + Taker Spread) - Taker Average Executed Price  
+Sell Order: Taker Average Executed Price - (Taker Requested Price - Taker Spread) 
+ 
+Side-Based Slippage Disabled 
+(Taker Requested Price + Taker Spread) – Taker Average Executed Price 
+ 
+Case 1: Buy Order with Positive Slippage 
+The client submits a buy order and receives the following fill:  
+• Taker Requested Price: 0.65167  
+• Taker Spread: 0.00004 
+• Taker Requested Price including Taker Spread: 0.65171 
+• Taker Average Executed Price: 0.65165  
+ 
+Slippage: The client receives a better price at 0.65165 than the requested price. 
+• When Side-Based Slippage is selected, the slippage value in the Hub Trades Report is 
+0.00006. 
+• When Slippage is selected, the slippage value in the Hub Trades Report is 0.00006. 
+ 
+ 
+Case 2: Buy Order with Negative Slippage 
+The client submits a buy order and receives the following fill:  
+• Taker Requested Price: 0.65162 
+• Taker Spread: 0.00004 
+• Taker Requested Price including Taker Spread: 0.65166 
+• Taker Average Executed Price: 0.65169 
+ 
+Slippage: The client receives a worse price at 0.65169 than the requested price. 
+• When Side-Based Slippage is selected, the slippage value in the Hub Trades Report is 
+-0.00003. 
+• When Slippage is selected, the slippage value in the Hub Trades Report is -0.00003. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          59 
+ 
+Case 3: Sell Order with Positive Slippage 
+The client submits a sell order and receives the following fill:  
+• Taker Requested Price: 0.65112  
+• Taker Spread: -0.00004  
+• Taker Requested Price including Taker Spread: 0.65108 
+• Taker Average Executed Price: 0.65110  
+ 
+ 
+Slippage: The client receives a better price at 0.65110 than the requested price. 
+• When Side-Based Slippage is selected, the slippage value in the Hub Trades Report is 
+0.00002. 
+• When Slippage is selected, the slippage value in the Hub Trades Report is -0.00002. 
+ 
+ 
+Case 4: Sell Order with Negative Slippage 
+The client submits a sell order and receives the following fill:  
+• Taker Requested Price: 0.65110 
+• Taker Spread: -0.00004 
+• Taker Requested Price including Taker Spread: 0.65108 
+• Taker Average Executed Price: 0.65101 
+ 
+Slippage: The client receives a worse price at 0.65101 than the requested price. 
+• When Side-Based Slippage is selected, the slippage value in the Hub Trades Report is 
+-0.00005. 
+• When Slippage is selected, the slippage value in the Hub Trades Report is 0.00005. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          60 
+ 
+Hub Symbol EOD Price History 
+The Hub Symbol EOD Price History report shows a snapshot of end-of-day prices for all 
+symbols that are priced in your Hub. 
+ 
+ 
+ 
+Hub FIFO Closed Trade Profitability Report 
+The Hub FIFO Closed Trade Profitability Report shows the profitability of closed trades with a 
+First In, First Out methodology. At the Taker Login level, each offsetting trade, either partial or 
+full, is counted as a closed trade. All columns are sortable. 
+ 
+Note: Profit values are shown from the Taker Login’s perspective. 
+ 
+Filters: 
+1. If you enter a value for Min Avg Hold Time and leave Percentage of Trades Within Hold 
+Time blank, you get all trades that were offset within your Time Period, regardless of the 
+Min Avg Hold Time. 
+2. If you enter a value for Min Avg Hold Time and enter a value for Percentage of Trades 
+Within Hold Time, then you only see Taker Logins that meet both your Min Avg Hold 
+Time and Percentage of trades within the hold time criteria. 
+ 
+ 
+Hub Number of Trades per Taker Login 
+The Hub Number of Trades per Taker Login report shows the number of trades placed by each 
+unique taker login that traded within a given time frame. The trade count includes filled trades 
+and excludes swaps and adjustments.  
+ 
+
+
+                                                                          61 
+ 
+ 
+Quote Filter Report 
+The Quote Filter Report breaks down the quotes filtered by maker-side quote filters. 
+The top of the report includes a daily summary and some high-level pie charts illustrating quote 
+filter behavior. 
+ 
+The Largest Max Delta fields display the distance between the filter set in the Hub and the 
+farthest price that the Hub filtered out.  
+ 
+ 
+ 
+The pie charts illustrate the data, showing which makers and symbols had the highest number 
+of filtered quotes, which makers had the highest max delta points, and the context or cause of 
+each quote being filtered. 
+
+
+                                                                          62 
+ 
+ 
+ 
+ 
+ 
+The filter statistics display the filters settings as they are configured in the Hub, with the Quotes 
+Analyzed and Quotes Filtered columns included. These columns are dynamic and represent the 
+total number of quotes that the report analyzed, and the number of those quotes that were 
+filtered by the Hub.  
+ 
+ 
+Column Description 
+Context The reason why the quote was filtered. 
+Filter Type Single Maker or Benchmark 
+Filter Style Percentage or Points 
+Filter Value The distance from the maker’s pricing that 
+
+
+                                                                          63 
+ 
+the Hub is configured to filter quotes. 
+If Filter Style is set to Percentage, this is a 
+percent. If it is set to Points, this is a value in 
+points. 
+Min & Max Delta Points Configured in the Hub. 
+Quotes Filtered The number of quotes filtered out of the 
+maker stream. 
+Quotes Filtered Due to Delta Violation The number of quotes filtered out because 
+they violated the min and max delta points as 
+configured in the Hub. 
+Quotes Analyzed The total number of quotes analyzed in the 
+selected time period. 
+One-Sided Quotes Enabled or Disabled 
+Min & Max Spread Range The spread range beyond which quotes are 
+filtered out. 
+Example: In the first row of the screenshot 
+above, if a quote came in with a spread of 
+more than 325 points between the bid and 
+ask, it would be filtered out. 
+ 
+Each filter profile is broken down with more in-depth statistics at the bottom of the report. 
+ 
+ 
+ 
+Systematic Hedge Trades 
+The Systematic Hedge Trades grid shows details for all systematic hedge trades. 
+ 
+ 
+ 
+See the data dictionary for a list of options that can populate the Hedge Trade Reason column. 
+ 
+Systematic Hedge EOD Price History 
+The Systematic Hedge EOD Price History grid displays a snapshot of the systematic hedge P&L 
+and mark-to-market pricing at the end of the day. This information is available for each symbol 
+traded via the systematic hedge system.  
+ 
+
+
+                                                                          64 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Systematic Hedge Summary Report 
+The Systematic Hedge Summary Report shows systematic hedge group and performance 
+statistics. The top of the report shows a global summary of the systematic hedge system on the 
+Hub. Each group is then broken down into more detail with in-depth statistics. 
+ 
+
+
+                                                                          65 
+ 
+ 
+ 
+ 
+ 
+Broker Options 
+The Broker options allow you to manage group and symbol settings, which are 
+useful in correctly reporting symbol types and updating platform settings. 
+ 
+ 
+ 
+ 
+ 
+ 
+Manage Symbol Overrides 
+The Manage Symbol Overrides option allows you to configure how trades should be reported in 
+the ARMS system based on a symbol’s contract size and base currency. 
+ARMS applies a default contract size of 100,000 to all symbols. From this page, the default 
+
+
+                                                                          66 
+ 
+contract size for all symbols can be changed by setting a value in the Default Contract Size 
+field. Any symbol that has a contract size other than 100,000 should be listed in the overrides. 
+Versioning: Symbol Overrides use a versioning system that creates a new version of your 
+overrides table each time you make a change. You can then jump between previous versions of 
+your overrides table without losing your current configuration. If you clear your current symbol 
+settings, you can easily restore a backup from a previous version. 
+To employ a versioned copy of overrides, select a version from Viewing Overrides Version, 
+export that version, then import that version to make it the current version. 
+Adding Overrides: To add a new symbol override, click Add Override and enter in the 
+appropriate fields, including symbol, taker symbol, contract size, designating whether the 
+symbol is classified as a CFD, the base currency, and the base symbol. Remove an override by 
+double-clicking X next to the corresponding row. To duplicate a row, click the duplicate button 
+(tag icon). 
+ 
+ 
+The Base Symbol field is used for grouping CFDs with multiple suffixes.  
+Example: If the Hub has the streams WTICrude+, WTICrude-, and WTICrude (no suffix), filling 
+in WTICrude as the base symbol for each of these streams groups them all together in reports. 
+CFD instruments with symbols that change based on the contract month can all be included 
+using the wildcard.  
+Example: If DE30 is traded on a monthly contract (DE30U4, DE30U5, etc.), simply entering 
+DE30* as a rule captures all DE30 contracts, regardless of the contract month. 
+Symbol settings can also be exported or imported using the Export Overrides and Import 
+Overrides options. The Import function overwrites all existing settings. 
+
+
+                                                                          67 
+ 
+Clicking Export Overrides produces a CSV file containing five columns: Symbol, Taker Symbol, 
+Contract Size, Is CFD (Y/N), Base CCY, and Base Symbol. 
+ 
+Clicking Import Overrides opens a browser window where you can navigate to the desired file 
+to manually upload settings. 
+To add a rate override, which changes the rate that ARMS uses to convert non-USD-based 
+currencies to USD, click Add Rate and enter the base symbol and rates in the appropriate 
+fields. These rates are updated automatically at the end of each month with the average price 
+from the previous month. 
+
+
+                                                                          68 
+ 
+ 
+For volume reports, an additional USD amount multiplier can be added in the USDAmount 
+Multipliers section. To add a multiplier, click Add Multiplier and enter the symbol database 
+connection and multiplier. The Multiplier value can be fractional (0.001) or an integer (10). 
+ 
+ 
+ 
+Below are some details on how ARMS uses the Symbol overrides columns for each 
+report:       
+• MT Positions -> Symbol 
+• MT Real Time PNL -> Symbol 
+• MT Currency Positions -> Symbol 
+• Reg Positions MT4 -> Taker Symbol 
+• Reg Positions MT5 -> Taker Symbol 
+• Reg positions margin accounts -> Symbol 
+• Reg positions maker side reporting -> Symbol 
+• Reg trades - Symbol 
+• Margin Account Statement Confirmations -> Symbol 
+• Margin Account Statement Open Positions -> Symbol 
+• Margin Account Statement Rolls -> Symbol 
+• Hub Positions -> Symbol 
+• Hub Spread Revenue -> If viewing by core symbol, this uses Symbol. If viewing by taker 
+symbol, this uses the Taker Symbol. 
+• For Volume, Volume is by Symbol. 
+• This means that you need to have 1 rule for Core symbols and 1 rule for the Taker 
+symbol/s. 
+• Symbol HK50 (Core symbol name) /Taker symbol HK50.* 
+• Symbol HK50.* (HK50.s) /Taker symbol leave it empty.
+
+
+                                                                          69 
+ 
+ 
+Manage MT4 Group Deposit Currency Settings 
+Use the Manage MT4 Group Deposit Currency Settings page to set deposit currencies for groups 
+that convert back to USD for reporting purposes. 
+ 
+ 
+ 
+To add a new group deposit currency setting, click Add. 
+Enter the group name, base currency, and broker database connection. Click Save Changes to 
+finalize new or removed settings. Double-click  to remove an existing group. Click   to create 
+a new row with identical settings. 
+Settings can also be exported and imported. To export a setting, click Export Settings, which 
+produces a CSV file containing three columns: Groups, Base Currency, and Database 
+Connection. 
+ 
+To import settings, create a CSV file with the same fields, fill in the required values and click Import Settings. 
+A prompt appears to select the desired file, and settings will be imported after the selection. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          70 
+ 
+Manage Users 
+The Manage Users option allows you to create users and manage their permissions. 
+This feature is composed of three parts:  
+• Managing roles 
+• Managing permission groups  
+• Managing users 
+Roles control access to ARMS features and specific parts of the system, like the Hub and MT4. All 
+permission groups must be assigned a role. 
+ 
+ 
+Managing Roles 
+Roles are ARMS screens that are available to users. To assign a role, click Add Role at the bottom 
+of the screen. 
+Enter the name of the role and select the features the user should be able to view. Enabling the 
+checkbox next to the Broker and Premium headings gives users all permissions listed under the 
+heading. These permissions can also be individually checked. For example, you may want to create 
+a role for your employees that should have access to MT4 screens but not Hub screens. 
+
+
+                                                                          71 
+ 
+ 
+Click Save to finalize the changes. 
+The role appears in the Manage Roles table. 
+ 
+
+
+                                                                          72 
+ 
+A role can be either cloned or deleted after it is created using the buttons in the last column of 
+the Manage Roles table. 
+ 
+Clicking Clone opens a pop-up requesting a name for the new role. 
+ 
+Clicking Delete opens a pop-up requesting either confirmation or cancellation of the action. 
+ 
+Managing Permission Groups 
+Permission groups allow access to database connections, filters, and access roles. Each user 
+must belong to a permission group. By default, a Broker Admin permission group is already 
+created and cannot be deleted. 
+ 
+ 
+To add a permission group, click Add Permission Group at the bottom of the screen. 
+ 
+ 
+Enter a name, select a role from the dropdown menu and one or more database connections. 
+
+
+                                                                          73 
+ 
+ 
+ 
+Filter rules can also be applied to specific symbols, feed types, makers, maker symbols, request 
+sources, taker groups, taker logins, taker names, and symbols. The filter rules act similarly to the 
+Global Filters as described in Working with Global Filters. 
+ 
+ 
+Click Save to finalize the changes. The newly created permission group appears in the Manage 
+Permission Groups table. 
+ 
+ 
+Once a permission group is created, it can be cloned or deleted. The Clone and Delete buttons are 
+available in the last column of the table. Clicking Clone opens a pop-up requesting a new name 
+for the permission group to be created. 
+
+
+                                                                          74 
+ 
+ 
+Clicking Delete opens a pop-up requesting either confirmation or cancellation of the action. 
+ 
+Managing Users 
+Once roles and permission groups are established, users can be created. To add a new user, 
+click Add User at the bottom of the screen. 
+Enter the user email, password and confirm the password. Enabling Force Password Update 
+requires the user to change their password at first login (this can also be used again if the user 
+forgets their password and needs it updated again). First name and last name are also required 
+fields. The IP Restrictions field can contain one or more comma separated IP addresses where 
+the user is allowed to login from. Finally, select a Permission Group from the dropdown. 
+ 
+
+
+                                                                          75 
+ 
+ 
+ 
+Click Save to finalize changes. The user now appears in the Manage Users table. 
+ 
+To delete a user, click Delete in the last column, which opens a pop-up requesting either a confirmation or 
+cancellation of the action. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          76 
+ 
+Manage MT4 Group Settings 
+The Manage MT4 Group Settings section allows you to set field values and validations for settings for Groups 
+that derive from MT4 Group Settings. The settings listed here mirror the MT4 settings. This allows you to enter 
+or change settings, review changes, and submit to oneZero Support for approval.  
+ 
+Notes:  
+• Names between the MT4 settings and the Arms settings may be slightly different. 
+• See the Data Dictionaries section for a list of settings. 
+ 
+ 
+To submit a change, navigate to the Manage MT4 Group Settings page and select the correct server to 
+configure changes (if more than one). 
+ 
+Select the option to add a new group and click Add New Group: 
+ 
+ 
+Enter the name, deposit currency, indicate if swaps should be enabled, and specify the margin 
+call/stop out type and levels. 
+ 
+Once completed, click Update. The new row will highlight to confirm. 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          77 
+ 
+Click View Securities to expand the group to add/edit new securities. 
+ 
+ 
+The Edit, Clone, and Delete buttons allow you to edit current group configurations, create a new 
+row with identical configurations, and delete a row, respectively. 
+To add a new security, click Add New Security to Group. 
+ 
+Enter the Security name, specify if it should be enabled, enter the execution type (manual or 
+automatic), the spread (if applicable), minimum and maximum lots, lot increment, commission 
+value, commission type, whether commissions should be charged per lot or deal, agent 
+commission, commission type and whether commissions should be charged per lot or deal. Once 
+completed, click Update. The row will highlight to confirm the change. 
+ 
+The edit and delete options allow you to edit the current security settings or delete them 
+completely, respectively.  
+Once all changes have been entered, click Submit Changes on Live/Demo to Support. This 
+notifies oneZero support staff that changes have been requested for the server. 
+ 
+ 
+When the changes are being made by support, the form is locked, and a notification is sent to 
+inform the user that the changes are in progress. After all changes have been made, a follow-up 
+notification via email is sent indicating that the form is unlocked and that the changes have been 
+completed. Please note that some changes require a full server restart. If necessary, ARMS 
+schedules the restart for the end of the day. oneZero support will follow up once the server has 
+been restarted to confirm the changes have been implemented. 
+When the user logs in for the second time, the rows are no longer highlighted. 
+ 
+
+
+                                                                          78 
+ 
+The time the settings were last updated is posted above the settings. 
+ 
+ 
+Click Show Revision History to redirect to a table summarizing settings change requests. 
+ 
+ 
+Click a link under the Actions column to go to the settings page highlighting the changes 
+requested for that version. 
+Click Show Current Version to return to the current settings page. 
+
+
+                                                                          79 
+ 
+Manage MT4 Securities List 
+The Manage MT4 Securities List allows you to create security groups for your MT4 securities. Before you 
+create a financial instrument, ensure that you have a security group for it in the MT4 Securities List. 
+ 
+Note: The securities list has a limit of 32 groups. 
+ 
+ 
+Manage MT4 Symbol Pricing and Calculation Settings 
+Manage MT4 Symbol Pricing and Calculation Settings allow you to set field values and validations for settings 
+for Symbols that derive from MT4 Pricing and Calculation Settings. The settings listed here mirror the MT4 
+settings. This allows you to enter or change settings, review changes, and submit to oneZero Support for 
+approval.  
+ 
+Notes:  
+• Names between the MT4 settings and the Arms settings may be slightly different. 
+• See the Data Dictionaries section for a list of settings. 
+• Before you can configure values and validations for a symbol here, you must assign it to a security 
+group in the MT4 Securities List. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          80 
+ 
+Manage MT4 Manager Settings 
+The Manage MT4 Manager Settings section allows you to set field values and validations for settings for 
+Managers that derive from MT4 Manager Settings. The settings listed here mirror the MT4 settings. This 
+allows you to enter or change settings, review changes, and submit to oneZero Support for approval.  
+ 
+Notes:  
+• Names between the MT4 settings and the ARMS settings may be slightly different. 
+• See the Data Dictionaries section for a list of settings. 
+ 
+ 
+To request a new manager, select either the live or demo option (if necessary): 
+ 
+ 
+Then click Add New Manager, which creates a new row in the table: 
+ 
+After filling in the appropriate information (Manager Name, Login, Groups, manager rights, etc.), 
+click Update. This highlights the row in yellow, indicating that it has not been submitted. 
+ 
+ 
+Click Submit Changes to Support button to send the requested changes to oneZero support 
+and send a confirmation via email. 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          81 
+ 
+Once oneZero support has completed the requested changes, another confirmation is sent via 
+email, and the row is no longer highlighted. 
+ 
+ 
+ 
+For convenience, a row can be cloned (created with identical settings) by clicking Clone. 
+Clicking Delete deletes the row entirely. 
+ 
+ 
+Manage MT5 Settings 
+The Manage MT5 Settings sections allow you to set field values and validations for settings for Groups, 
+Symbols, and Managers that derive from MT5 Settings. The settings listed here mirror the MT5 settings. This 
+allows you to enter or change settings, review changes, and submit to oneZero Support for approval.  
+ 
+Notes:  
+• Names between the MT5 settings and the ARMS settings may be slightly different. 
+• See the Data Dictionaries section for a list of settings. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          82 
+ 
+Margin Account Statement Display Preferences 
+Margin Account Statement Display Preferences provide you with the ability to customize certain 
+aspects of the Margin Account Statement like PDF titles for both consolidated and detailed views 
+(47 character limit), the margin account logo, and the ability to add a disclaimer. 
+ 
+ 
+To customize the margin report, navigate to the Margin Account Statement Display Preferences 
+option under Broker in the top menu. 
+ 
+
+
+                                                                          83 
+ 
+ 
+Enter the titles for the consolidated and detailed statement views and select a margin account 
+statement logo using the Choose File option. 
+ 
+ 
+Enter the statement disclaimer and click Save. 
+ 
+ 
+Reports 
+The Reports section of ARMS focuses on generating and analyzing import reports based on 
+taker and Hub trading activity. The subsections are explained in greater detail below. 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          84 
+ 
+ 
+Volume Report 
+The Volume Report allows you to generate reports based on trading activity routed through the 
+taker and/or Hub.  
+To generate a volume report, select the following:  
+• Platform (Hub or taker connected to the ARMS system)  
+• Database connection (if more than one is available) 
+• Global filter (if desired) 
+• Group  
+• Time period (available in static range between two dates, top day and last N trade days),  
+• Level of detail (by group, by summary, by login, by trade, by maker, by taker or total)  
+Then click Generate Report.  
+The Schedule Recurring Report option provides additional fields, Name and Email To, that 
+enable an option to send a daily report with the parameters provided. 
+ 
+ 
+Volume Report 
+
+
+                                                                          85 
+ 
+ 
+Window for scheduling recurring reports 
+After setting up the correct parameters, click Generate Report to produce a table of trades that 
+meet the parameter specifications, identified by Base Currency, Amount, Conversion Rate, and 
+USD Volume. 
+ 
+ 
+Volume reports can be filtered using Global Filters, by Groups or by Feed Type. The Feed Type 
+option identifies executions by All, Failover, Simple and Advanced Aggregation, Risk 
+Management, Failover & Associated with Margin Account, Simple Aggregation & associated 
+with Margin Account, Advanced Aggregation & Associated with Margin Account or Risk 
+Management & Associated with Margin Account. 
+
+
+                                                                          86 
+ 
+ 
+If both CFDs and FX instruments are being reported, they can be separated in the volume report by enabling 
+Show Forex and CFDs Separately at the bottom of the form. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          87 
+ 
+This creates separate sections for FX and CFD instruments and provides a Totals section for 
+these instruments combined: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          88 
+ 
+The Volume Report can also be exported to a CSV format by clicking Export to CSV. 
+ 
+
+
+                                                                          89 
+ 
+Recurring Reports 
+The Recurring Reports option allows you to manage existing recurring reports by either editing 
+the report parameters or deleting the report completely. 
+ 
+ 
+ 
+ 
+Clicking Edit takes you to the volume report options, where you can change report parameters: 
+ 
+ 
+ 
+Clicking Delete removes the volume report from the list completely: 
+ 
+
+
+                                                                          90 
+ 
+Margin Account Portal 
+The Margin Account Portal provides data from the oneZero Hub related to margin accounts. 
+Margin Account Current State 
+The Margin Account Current State view provides information about each margin account at the 
+time the page is requested (balance, unrealized profit and loss, equity, margin, free margin, 
+utilized margin as a percentage, and any positions the account may hold). 
+ 
+ 
+The page contains an auto-refresh setting with options ranging from 1 to 30 seconds in 5-second 
+increments. Positions can be shown to include value dates and/or by VWAP. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          91 
+ 
+Margin Account Statement 
+The Margin Account Statement View generates an exportable statement for any margin 
+account for either a static date or the current day, with options to view the statement as 
+consolidated or detailed. 
+ 
+If Generate Report is clicked, the report is available via a link in the Exported Reports section of 
+ARMS. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          92 
+ 
+Scheduling statements provides notification options as well as report days on which to generate the 
+statement. 
+ 
+ 
+ 
+You can automatically include the Margin Account Name or Margin Account ID in your recurring report names 
+by using the following placeholders: 
+• %marginAccountId%: The ID of the Margin Account that the statement is reported from. 
+• %marginAccountName%: The name of the Margin Account that the statement is reported from. 
+ 
+ 
+Statements 
+The Margin Account Statement offers two different statement perspectives: consolidated and 
+detailed. Both contain a basic account summary at the beginning of the report (e.g. opening 
+cash balance, unrealized profit and loss, journals, equity, commission, etc.) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          93 
+ 
+Both statements also contain an Open Positions summary by core symbol containing value date, 
+CCY1 vs CCY2, and their respective quantities, as well as any related VWAP and unrealized 
+profit and loss information. 
+ 
+ 
+Consolidated and detailed views also provide an itemized list of journal entries. However, the 
+detailed view also contains any cash sweep items (currency conversion), which are omitted in 
+the consolidated view. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          94 
+ 
+The detailed view also contains a summary of top-day executed trades, if any, as well as a 
+summary of all end-of-day roll transactions. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          95 
+ 
+Margin Account Trades Grid 
+The Margin Account Trades Grid contains trade-related information applied to the margin account. 
+ 
+ 
+The table below contains a summary of each column in the grid: 
+ 
+Heading Definition 
+Margin Account The ID of the margin account 
+OZ Execution ID The execution ID as assigned by the Hub to each trade 
+Taker Name The name of the taker as assigned on the Hub in the OZ 
+FIX Taker Adapter settings 
+Taker Login The end client login that is executing the trade via the taker 
+Taker Order ID The order ID as assigned by the taker to the end client 
+execution 
+Executed Time Time of execution as logged by the Hub 
+Trade Date Date of execution as logged by the Hub 
+Core Side Indicates whether the trade was a buy or sell on the Hub 
+Taker Requested Volume Volume requested by the taker for execution 
+Taker Symbol Symbol executed with any suffix added 
+Filled Volume Total volume filled on the Hub 
+CCY2 Quantity Converted quantity from CCY1 to CCY2 
+Taker Executed Price Executed price as reported to the taker 
+Value Date Roll time The time that the value date will be rolled in UTC 
+Commission Commissions applied to the margin account as specified in the 
+margin account commission profile 
+Commission CCY Base currency of the commission charge applied to the 
+trade 
+
+
+                                                                          96 
+ 
+Volume in USD Total volume of the trade converted to USD 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          97 
+ 
+ 
+Margin Account Ledger Grid 
+The Margin Account Ledger Grid view contains an itemized list of all transactions that are 
+applied to margin accounts. These include cash sweeps (currency conversions), profit and loss 
+settlements, dividends, etc. 
+ 
+The table below contains a summary of each column in the grid: 
+ 
+Heading Definition 
+ID The transaction ID as assigned by the Hub 
+Account ID The margin account ID assigned by the Hub  
+OZ Execution ID The OZ Execution ID, if applicable, to which the transaction pertains 
+Timestamp The timestamp, in UTC, of the time the transaction was executed 
+Amount The positive or negative quantity of the transaction 
+Currency The base currency of the transaction 
+Conversion Rate The rate at which the transaction currency was converted to the 
+account currency 
+Comment Brief description of the ledger transaction 
+
+
+                                                                          98 
+ 
+Entry Type Describes the nature of the transaction. There are 8 possible ledger 
+entry types: 
+• Unknown 
+• Cash 
+• Cash Sweep 
+• Settled P&L 
+• Commission 
+• Swap Charge 
+• CFD Dividend 
+• CFD Split Fractional Share Liquidation 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          99 
+ 
+ 
+Margin Account State Grid 
+Like the Margin Account Current State view, the Margin Account State Grid provides an 
+overview of the margin account recorded at various times as opposed to only reporting the 
+current state of the account. 
+ 
+ 
+The table below provides a summary of each column in the grid: 
+ 
+Heading Definition 
+ID An ID assigned to the recorded margin state 
+Account ID The account ID of the margin account 
+Timestamp The timestamp at which the margin account state was recorded 
+Deposit Currency The base currency of the margin account 
+Margin Account margin at the time the account state was recorded 
+Unrealized P&L Unrealized profit and loss at the time the account state was 
+recorded 
+Balance The balance of the account at the time the account state was 
+recorded 
+Equity The available account equity on the account state 
+Free Margin The amount of free margin available to the account 
+Margin Utilization % The amount of margin utilized in terms of percentage 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          100 
+ 
+ 
+Margin Account Symbol State Grid 
+The Margin Account Symbol State Grid view shows the state of symbols related to each margin 
+account. Data provided includes the position, VWAP, margin rate, unrealized profit and loss, 
+etc. 
+ 
+ 
+The table below provides a summary of each column in the grid: 
+ 
+Heading Definition 
+ID An ID assigned to the recorded symbol state 
+Account ID The margin account ID to which the symbol state record 
+applies 
+Timestamp The time at which the symbol state was recorded 
+Core Symbol The symbol as identified in the Core Symbols section of 
+the Hub Symbol Settings page 
+Quote Currency The currency in which the core symbol is quoted 
+Position Long or short position of the core symbol at the time the 
+state was recorded 
+VWAP The volume-weighted average price at the time the 
+symbol state was recorded 
+Margin Rate The margin rate applied to the margin account as 
+specified in the margin accounts profile in the Hub 
+Margin Account CCY Margin in terms of the account currency 
+Unrealized P&L in Quote CCY Unrealized profit and loss in terms of the quote currency 
+Unrealized P&L in Account CCY Unrealized profit and loss in terms of the account 
+currency 
+
+
+                                                                          101 
+ 
+Value Date The value date of the position 
+CCY2 Position The symbol position converted to CCY2 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          102 
+ 
+Margin Account Mark to Market Rates Grid 
+The oneZero Hub records rates used to convert positions at mark-to-market rates. The Mark to 
+Market Rates Grid view shows all recorded rates, rate markups, and the timestamp at which the 
+rate was recorded. 
+ 
+ 
+The table below provides a summary of each column in the grid: 
+ 
+Heading Definition 
+OZ Execution ID The OZ Execution ID of the trade, as assigned by the Hub, to which 
+the mark-to-market rate was applied 
+Account ID The margin account ID 
+Timestamp The time at which the market-to-market rate was recorded 
+Core Symbol The symbol as identified in the Core Symbols section of the Hub 
+Symbol Settings page 
+Ask Price The ask price at the time the rate was recorded 
+Bid Price The bid price at the time the rate was recorded 
+Markup The markup applied to the spread 
+Adapter ID The ID of the taker connection as specified in the taker ID field in the 
+Hub OZFIX Taker Adapter settings 
+Provider One of 4 possible provider types: 
+• Maker 
+• Taker 
+• Risk Management 
+• Unknown 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          103 
+ 
+MarginPlus 
+The MarginPlus dropdown contains options related to MarginPlus statements. 
+ 
+MarginPlus Account Statement Display Preferences 
+The MarginPlus Statement Settings allow you to apply a custom logo and disclaimer to your 
+statement reports. 
+ 
+MarginPlus Generate Statements 
+The MarginPlus Generate Statements page allows you to generate MarginPlus statements on 
+demand.  
+To generate a new statement, configure the following: 
+• Database Connection(s) 
+• Logins 
+• Time Period 
+• From: The beginning of the time period 
+• To: The end of the time period. 
+ 
+Note: Any statements that are generated only pull data from the configured time period.  
+ 
+Examples:  
+• A statement generated for August 21st pulls data from August 20th at 17:00 New York 
+time to August 21st at 17:00 New York time. 
+• A statement generated for August 21st through August 24th pulls data from August 20th 
+at 17:00 New York time to August 24th at 17:00 New York time. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          104 
+ 
+MarginPlus Generated Statements List 
+The MarginPlus Generated Statements List contains all of the MarginPlus statements that 
+ARMS has generated for the account. These statements can be filtered and downloaded. 
+ 
+ 
+Sample MarginPlus statement 
+ 
+Note: The Closed section in the above statement only shows trades that were closed during the 
+time period of 2025-08-04 at 17:00 New York time to 2025-08-06 at 17:00 New York time. The 
+Open section only shows tickets that were in an Open state during that date and time range. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+                                                                          105 
+ 
+Data Dictionaries 
+The following data dictionaries cover the settings found in various ARMS settings sections. These sections 
+often mirror MetaTrader settings but may not be exactly the same as the settings in MetaTrader. 
+ 
+For more details, go to the MT website https://www.metaquotes.net/. For other questions, visit 
+http://support.metaquotes.net/. 
+ 
+MT4 Group Settings 
+MT4 Group Settings 
+Common_ServerName 
+GroupName 
+GroupDepositCurrency 
+GroupSwapsEnabled 
+GroupRights 
+GroupMarginCallType 
+GroupMarginCallValue 
+GroupStopOutValue 
+FreeMargin 
+SkipFullyHedgedForStopOut 
+HedgeMarginByLargerLeg 
+ReportsEnable 
+ReportsCopies 
+TemplatesPath 
+SupportEmail 
+Signature 
+ 
+MT4 Groups Security/Symbols Settings 
+GroupName 
+Security 
+SecurityEnabled 
+TradeEnabled 
+Execution 
+SpreadDiff 
+MaxIEDeviation 
+UseConfInRequestMode 
+DoNotCheckFreeMarginMode 
+FastConfIEMode 
+CloseByBehavior 
+AutoCloseoutMode 
+LotMin 
+LotMax 
+LotStep 
+CommBaseValue 
+CommBaseType 
+CommBaseTypePer 
+CommAgentValue 
+
+                                                                          106 
+ 
+CommAgentType 
+CommAgentTypePer 
+CommTaxes 
+Warehouse 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          107 
+ 
+Manage MT4 Symbol Pricing and Calculation Settings 
+MT4 Symbols 
+Symbol 
+Description 
+Digits 
+Type 
+Execution 
+Currency 
+MarginCurrency 
+Trade 
+Maximum Lots For IE 
+Orders 
+Spread 
+SpreadBalance 
+Long Only 
+Limit And Stop Level 
+Freeze Level 
+RealTimeQuoteFeed 
+FiltrationLevel 
+AutomaticLimit 
+Filter 
+IgnoreQuotesDelayInSeconds 
+FilterSmoothing 
+ContractSize 
+InitialMargin 
+MaintenanceMargin 
+HedgedMargin 
+TickSize 
+TickValue 
+Percentage 
+MarginCalcMode 
+ProfitCalcMode 
+StrongHedgedMarginMode 
+BackgroundColor 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+
+                                                                          108 
+ 
+ 
+MT4 Symbols Swaps 
+Symbol 
+Enabled 
+Long Positions 
+Short Positions 
+CalculationType 
+EnableVariationMargin 
+EnableOpenPrice 
+RolloverDay 
+  
+ 
+MT4 Symbols Sessions 
+Symbol 
+MondayTrade 
+MondayQuote 
+TuesdayTrade 
+TuesdayQuote 
+WednesdayTrade 
+WednesdayQuote 
+ThursdayTrade 
+ThursdayQuote 
+FridayTrade 
+FridayQuote 
+SaturdayTrade 
+SaturdayQuote 
+SundayTrade 
+SundayQuote 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          109 
+ 
+ 
+MT4 Manager Settings 
+Login 
+ManagerName 
+Groups 
+ManagerRight 
+ReportsRight 
+InternalMailSystemRight 
+SendNewsRight 
+ConnectionsRight 
+SuperviseTradesRight 
+AccountantRight 
+RiskManagerRight 
+PersonalDetailsRight 
+DealersRight 
+EditDeleteTradesRight 
+ 
+ 
+ 
+MT4 Closed Trades Report 
+Order 
+Login 
+Group 
+Open Time 
+Type 
+Symbol 
+Volume 
+Open Price 
+Close Time 
+Close Price 
+Commission 
+Agt Commission 
+Taxes 
+Swaps 
+Profit/Loss 
+Comment 
+Conv. Rate (Open) 
+Conv. Rate (Close) 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          110 
+ 
+ 
+MT5 Group Settings 
+MT5 Group Commission Settings 
+Group 
+Name 
+GroupIndex 
+Description 
+Path 
+Mode 
+RangeMode 
+ChargeMode 
+EntryMode 
+ActionMode 
+ProfitMode 
+ReasonFlags 
+TurnoverCurrency 
+ 
+MT5 Group Commission Tier Settings 
+Group 
+CommissionName 
+CommissionIndex 
+RangeFrom 
+RangeTo 
+Value 
+Minimal 
+Maximal 
+Mode 
+Currency 
+Type 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          111 
+ 
+ 
+MT5 Symbol Settings 
+MT5 Symbol Settings 
+Symbol 
+Path 
+Description 
+CurrencyBase 
+CurrencyProfit 
+CurrencyMargin 
+Digits 
+ColorBackground 
+TickBookDepth 
+Spread 
+SpreadBalance 
+TickFlags 
+FilterSoft 
+FilterSoftTicks 
+FilterHard 
+FilterHardTicks 
+FilterDiscard 
+FilterSpreadMin 
+FilterSpreadMax 
+FilterGap 
+FilterGapTicks 
+ContractSize 
+CalcMode 
+TradeMode 
+GTCMode 
+FillFlags 
+ExpirFlags 
+OrderFlags 
+StopsLevel 
+FreezeLevel 
+TradeFlags 
+VolumeMin 
+VolumeMax 
+VolumeStep 
+VolumeLimit 
+TickSize 
+TickValue 
+ExecMode 
+REFlags 
+RETimeout 
+IETimeout 
+IESlipProfit 
+
+                                                                          112 
+ 
+IESlipLosing 
+IEVolumeMax 
+MarginInitial 
+MarginMaintenance 
+MarginHedged 
+MarginFlags 
+FaceValue 
+AccruedInterest 
+PriceSettle 
+PriceLimitMin 
+PriceLimitMax 
+SpliceType 
+SpliceTimeDays 
+OptionsMode 
+PriceStrike 
+MarginRateCurrency 
+MarginRateLiquidity 
+MarginInitialRateBuy 
+MarginInitialRateSell 
+MarginInitialRateBuyLimit 
+MarginInitialRateSellLimit 
+MarginInitialRateBuyStop 
+MarginInitialRateSellStop 
+MarginInitialRateBuyStopLimit 
+MarginInitialRateSellStopLimit 
+MarginMaintenanceRateBuy 
+MarginMaintenanceRateSell 
+MarginMaintenanceRateBuyLimit 
+MarginMaintenanceRateSellLimit 
+MarginMaintenanceRateBuyStop 
+MarginMaintenanceRateSellStop 
+MarginMaintenanceRateBuyStopLimit 
+MarginMaintenanceRateSellStopLimit 
+ISIN 
+International 
+Basis 
+Source 
+Page 
+TimeStart 
+TimeExpiration 
+QuotesTimeout 
+SpliceTimeType 
+IEFlags 
+ 
+ 
+  
+
+                                                                          113 
+ 
+MT5 Symbol Session Settings 
+Symbol 
+MondayTrade 
+MondayQuote 
+TuesdayTrade 
+TuesdayQuote 
+WednesdayTrade 
+WednesdayQuote 
+ThursdayTrade 
+ThursdayQuote 
+FridayTrade 
+FridayQuote 
+SaturdayTrade 
+SaturdayQuote 
+SundayTrade 
+SundayQuote 
+ 
+MT5 Symbol Swaps 
+Symbol 
+Long Positions 
+Short Positions 
+CalculationType 
+RolloverDay 
+SwapYearDays 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          114 
+ 
+MT5 Manager Settings 
+Login 
+ManagerName 
+Mailbox 
+AllowedGroups 
+ExportDataRight 
+AccountantRight 
+AccountReadRight 
+AccountDetailsRight 
+AccountEditRight 
+AccountDeleteRight 
+AccountViewConnectedRight 
+PushNotificationsRight 
+ConfirmDangerousActionsRight 
+AccessTradeInfoRight 
+EditTradeInfoRight 
+DeleteTradeInfoRight 
+TradesDealerRight 
+TradesSupervisorRight 
+ShowRawQuotesRight 
+ThrowInQuotesRight 
+ModifySpreadAndExecModeRight 
+RiskManagerRight 
+EditGroupsRight 
+ReceiveReportsRight 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          115 
+ 
+MT5 Options 
+MT5 Users 
+Login 
+Name 
+Group 
+Country 
+Phone Number 
+Email 
+Leverage 
+Balance 
+Equity 
+Margin Required 
+Margin Level 
+Registration date 
+ 
+MT5 Orders 
+Order ID 
+Login 
+Type 
+State 
+Symbol 
+Initial MT5 Volume 
+Unfilled MT5 Volume 
+Contract Size 
+Initial Raw Volume 
+Unfilled Raw Volume 
+Time Placed 
+Reason 
+Order Price 
+Current Price 
+Comment 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          116 
+ 
+MT5 Deals 
+Deal ID 
+Login 
+Order ID 
+Position ID 
+Time 
+Action 
+MT5 Volume 
+Contract Size 
+Raw Volume 
+Symbol 
+Price 
+Profit (in Deposit 
+CCY) 
+Swaps 
+Commission 
+Reason 
+ 
+MT5 Positions 
+Position ID 
+Login 
+Type 
+MT5 Volume 
+Contract Size 
+Raw Volume 
+Symbol 
+Position Price 
+Current Price 
+Create Time 
+Update Time 
+S/L 
+T/P 
+Profit 
+Swaps 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+                                                                          117 
+ 
+Systematic Hedge Trades 
+The Hedge Trade Reason column populates with one of the following options: 
+• User Initiated 
+• Bucket Size 
+• Bucket Take Profit 
+• Bucket Stop Loss 
+• Group Daily Profit Limit 
+• Group Daily Loss Limit 
+• Bucket Daily Profit Limit 
+• Bucket Daily Loss Limit 
+• Bucket Time Based Tip 
+• Group Time Based Tip 
+ 

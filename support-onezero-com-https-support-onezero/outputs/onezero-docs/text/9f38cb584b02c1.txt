@@ -1,0 +1,174 @@
+# Broker Credit Limits
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/CreditLimits/Credit_Limits_BrokerCreditLimits.htm
+
+Broker Credit Limits
+
+This section allows you to configure credit limits that are managed by a Broker Entity. Any credit limits set before version 9.2 are automatically shown here.
+
+Setting Description
+
+Setting
+
+Description
+
+Credit Limit Name The name of the Credit Group.
+
+Credit Limit Name
+
+The name of the Credit Group.
+
+Core Symbol The core symbol to which the Credit Group applies. Examples: * Regular expression (ex. regex[.../...]) Specific symbol from the Core Symbols section of the Symbol Settings page (ex. EUR/USD)
+
+Core Symbol
+
+The core symbol to which the Credit Group applies.
+
+Examples:
+
+*
+
+Regular expression (ex. regex[.../...])
+
+Specific symbol from the Core Symbols section of the Symbol Settings page (ex. EUR/USD)
+
+Symbol Group Path The Symbol Group Path to which the Credit Group applies. Examples: * = matches all groups and sub-groups FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Symbol Group Path
+
+The Symbol Group Path to which the Credit Group applies.
+
+Examples:
+
+* = matches all groups and sub-groups
+
+FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups
+
+FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)
+
+Enable NOP Limit If enabled, observe NOP limit specified in the NOP Limit setting. If disabled, NOP Limit is not used.
+
+Enable NOP Limit
+
+If enabled, observe NOP limit specified in the NOP Limit setting.
+
+If disabled, NOP Limit is not used.
+
+NOP Limit The NOP limit for the specified Credit Group.
+
+NOP Limit
+
+The NOP limit for the specified Credit Group.
+
+NOP Alert % Percentage of the NOP limit at which the Hub sends an alert. Guideline: Range must be greater than 0%.
+
+NOP Alert %
+
+Percentage of the NOP limit at which the Hub sends an alert.
+
+Guideline: Range must be greater than 0%.
+
+Enable DSL Limit If enabled, observe DSL limits specified in the DSL Limit setting. If disabled, DSL limit is not used.
+
+Enable DSL Limit
+
+If enabled, observe DSL limits specified in the DSL Limit setting.
+
+If disabled, DSL limit is not used.
+
+DSL Limit The DSL limit of the Credit Group.
+
+DSL Limit
+
+The DSL limit of the Credit Group.
+
+DSL Alert % Percentage of the DSL limit at which the Hub sends an alert. Guideline: Range must be greater than 0%.
+
+DSL Alert %
+
+Percentage of the DSL limit at which the Hub sends an alert.
+
+Guideline: Range must be greater than 0%.
+
+Notification List List of email addresses that receive alerts when an Alert % is met for this Credit Group. Click on the field to add email addresses in the Notification List window.
+
+Notification List
+
+List of email addresses that receive alerts when an Alert % is met for this Credit Group.
+
+Click on the field to add email addresses in the Notification List window.
+
+Taker Entity Taker Entities included in the Credit Group. Click the field to add a Taker Entity to a Credit Group. Notes: Positions are netted against each other, so if both the Maker and Taker are configured for the same limit, they net each other out (excluding spread). You may not select a Broker Entity when Taker Entities are included in the Credit Group. This is to prevent warehouse executions from reaching a credit limit for the rule set and shutting off hedge executions for the Taker.
+
+Taker Entity
+
+Taker Entities included in the Credit Group. Click the field to add a Taker Entity to a Credit Group.
+
+Notes:
+
+Positions are netted against each other, so if both the Maker and Taker are configured for the same limit, they net each other out (excluding spread).
+
+You may not select a Broker Entity when Taker Entities are included in the Credit Group. This is to prevent warehouse executions from reaching a credit limit for the rule set and shutting off hedge executions for the Taker.
+
+Maker Entity Maker Entities included in the Credit Group. Click the field to add a Maker Entity to a Credit Group. Notes: Positions are netted against each other, so if both the Maker and Taker are configured for the same limit, they net each other out (excluding spread). You may not select a Broker Entity when Maker Entities are included in the Credit Group. This is to prevent warehouse executions from reaching a credit limit for the rule set and shutting off hedge executions for the Taker.
+
+Maker Entity
+
+Maker Entities included in the Credit Group. Click the field to add a Maker Entity to a Credit Group.
+
+Notes:
+
+Positions are netted against each other, so if both the Maker and Taker are configured for the same limit, they net each other out (excluding spread).
+
+You may not select a Broker Entity when Maker Entities are included in the Credit Group. This is to prevent warehouse executions from reaching a credit limit for the rule set and shutting off hedge executions for the Taker.
+
+Organization The Organization to which the Credit Limit applies. You may only configure one Organization per Credit Limit.
+
+Broker Entity If enabled, the Credit Group includes Broker Entity positions when calculating DSL and NOP exposure. If disabled, the Credit Group does not include Broker Entity positions. Warehousing is shared across all Takers and Makers in the Hub. This can cause a problem where a trade from a particular Taker may cause the warehouse to reach the NOP limit and shut down trading. To avoid unexpected results, go to Warehouse Limit Behavior Preferences --> In-progress orders when limit is exceeded, where you can choose whether to hedge the remainder of the trade, ignore the limit and continue to warehouse the trade, or reject the trade. Notes: Positions are netted against each other, so if both the Maker and Taker of an execution are configured for the same limit, they net each other out (excluding spread). You may not select Warehouse when Maker Entities or Taker Entities are included in the Credit Group. This is to prevent warehouse executions from reaching a credit limit for the rule set and shutting off hedge executions for the Takers or Makers.
+
+Broker Entity
+
+If enabled, the Credit Group includes Broker Entity positions when calculating DSL and NOP exposure.
+
+If disabled, the Credit Group does not include Broker Entity positions.
+
+Warehousing is shared across all Takers and Makers in the Hub. This can cause a problem where a trade from a particular Taker may cause the warehouse to reach the NOP limit and shut down trading. To avoid unexpected results, go to Warehouse Limit Behavior Preferences --> In-progress orders when limit is exceeded, where you can choose whether to hedge the remainder of the trade, ignore the limit and continue to warehouse the trade, or reject the trade.
+
+Notes:
+
+Positions are netted against each other, so if both the Maker and Taker of an execution are configured for the same limit, they net each other out (excluding spread).
+
+You may not select Warehouse when Maker Entities or Taker Entities are included in the Credit Group. This is to prevent warehouse executions from reaching a credit limit for the rule set and shutting off hedge executions for the Takers or Makers.
+
+Row-Level Settings
+
+Setting Description
+
+Setting
+
+Description
+
+Prevent symbol net short exposure on non-FX symbol If enabled, orders that result in a negative position for non-FX symbols covered by the rule are rejected. If disabled, orders that result in a negative position for non-FX symbols covered by the rule are not rejected. Note: Credit limit rules track each symbol position separately for non-FX symbols. For FX symbols the position is tracked by currency, not by symbol; so FX symbols are not included in this check.
+
+Prevent symbol net short exposure on non-FX symbol
+
+If enabled, orders that result in a negative position for non-FX symbols covered by the rule are rejected.
+
+If disabled, orders that result in a negative position for non-FX symbols covered by the rule are not rejected.
+
+Note: Credit limit rules track each symbol position separately for non-FX symbols. For FX symbols the position is tracked by currency, not by symbol; so FX symbols are not included in this check.
+
+Send RFQ Rejection to Dealer Intervention Controls what happens when an RFQ order fails the broker credit limit check. Options: Enabled: The order is routed to Dealer Intervention for manual review. Disabled (default): The order is automatically rejected. Note: This option is only available if both Dealer Intervention and RFQ are licensed.
+
+Controls what happens when an RFQ order fails the broker credit limit check.
+
+Options:
+
+Enabled: The order is routed to Dealer Intervention for manual review.
+
+Enabled: The order is routed to Dealer Intervention for manual review.
+
+Disabled (default): The order is automatically rejected.
+
+Disabled (default): The order is automatically rejected.
+
+Note: This option is only available if both Dealer Intervention and RFQ are licensed.

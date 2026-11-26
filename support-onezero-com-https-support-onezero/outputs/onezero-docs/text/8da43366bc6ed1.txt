@@ -1,0 +1,50 @@
+# Collateral File
+Source: https://documentation-external.onezero.com:4434/Reg_Reporting/Content/Output%20Files/Collateral%20File.htm
+
+Collateral File
+
+The collateral file tracks deposits, withdrawals, and other currency amounts separate from trades and positions.
+
+It's important to remember the following points when configuring and reviewing collateral files:
+
+To generate collateral files, either use MetaTrader in your report group or include margin accounts.
+
+To generate collateral files, either use MetaTrader in your report group or include margin accounts.
+
+If a MetaTrader connection is included in your report group, ARMS pulls data from the MetaTrader Daily Table, which must be populated.
+
+If a MetaTrader connection is included in your report group, ARMS pulls data from the MetaTrader Daily Table, which must be populated.
+
+If margin accounts are included, ARMS pulls data from the Hub MarginAccountState and MarginLedger tables. Ensure that your Hub is set up for Taker margin accounts, and that your ARMS account has Margin Accounts active.
+
+If margin accounts are included, ARMS pulls data from the Hub MarginAccountState and MarginLedger tables. Ensure that your Hub is set up for Taker margin accounts, and that your ARMS account has Margin Accounts active.
+
+If you want to use Maker Margin Accounts, ensure that your Hub is set up for Maker margin accounts, that your ARMS account has Margin Accounts active, and select maker-side reporting in your report group.
+
+If you want to use Maker Margin Accounts, ensure that your Hub is set up for Maker margin accounts, that your ARMS account has Margin Accounts active, and select maker-side reporting in your report group.
+
+The following table outlines the CSV fields and mappings in your Collateral files:
+
+Column Column Name Description Data Source Example
+
+1 Record_Date Date of collateral records Generated at report compilation 12/26/2017
+
+2 Generation_Timestamp Date and time when report was generated Generated at report compilation 2017-12-26T23:20:24+00:00
+
+3 Other_Counterparty_id Account Identifier MT4, Margin Account State, or LEI Override MARGINID95
+
+4 Account_Balance End of day balance MT4 (MT4_DAILY) or Margin Account State 4528134.91
+
+5 Account_Unrealized_PNL End of day unrealized profit/loss MT4 (MT4_DAILY) or Margin Account State -27124.52
+
+6 Account_Equity End of day equity MT4 (MT4_DAILY) or Margin Account State 4501010.39
+
+7 Account_Margin_Requirement End of day margin requirement MT4 (MT4_DAILY) or Margin Account State 161295.57
+
+8 Account_Free_Margin End of day free margin MT4 (MT4_DAILY) or Margin Account State 4339714.82
+
+9 Account_Credit End of day account credit balance MT4 (MT4_DAILY) or Margin Account State 0
+
+10 Account_Deposit_Currency Account deposit currency ARMS MT4 Group Deposit Currency Setting or Margin Account EUR
+
+11 Account_Deposit_Withdrawal Sum of deposits / withdrawals for day MT4 (MT4_DAILY) or Margin Account Ledger 0

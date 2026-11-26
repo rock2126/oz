@@ -1,0 +1,97 @@
+Mark to Market Calculations
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+MarktoMarketCalculationsFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Mark to Market Calculations 1
+Legal Information 2
+Table of Contents 3
+Mark to Market Calculations 4
+Calculating Price for a Broken Date Instrument 5
+Calculating Price for a Cross Rate Instrument 7
+
+MarktoMarketCalculationsFeatureBooklet
+Mark to Market Calculations
+For certain currency position and value date combinations, rates may not be available as part of 
+a quote stream into the Hub.  New mark to market calculations in the Hub make calculating these 
+values possible.  Using a linear interpolation formula, rates for broken date instruments can be 
+found.
+The following topics describe how the Hub performs these calculations for several common scen-
+arios:
+-4-
+
+MarktoMarketCalculationsFeatureBooklet
+Calculating Price for a Broken Date Instrument
+The Hub uses a linear interpolation function to calculate the rates for broken date instruments.
+Example
+Today is 01 Nov 2022. The Hub needs to show the EUR/USD forward points for a broken date 
+instrument with a value date of 07 Dec 2022 (shown on the last line of the table below). The fol-
+lowing information about this instrument is available to the Hub:
+Time Date Rate Forward Points Days from Spot
+Today 01 Nov 2022    
+Spot 03 Nov 2022 0.98748  0
+Month End 1 30 Nov 2022 0.98972 22.3795 27
+Month End 2 30 Dec 2022 0.98270 53.1500 57
+Broken Date 07 Dec 2022 ? ? 34
+Given the known rates in the table above, the Hub uses a simple linear interpolation equation to 
+find the forward point value.
+The linear interpolation equation uses the following values:
+x1= 27 days
+y1= 22.3795 forward points
+x2= 57 days
+y2 = 53.1500 forward points
+x = 34 days
+y = _?_ forward points
+ 
+Resulting in the following equation:
+-5-
+
+MarktoMarketCalculationsFeatureBooklet
+The graph below shows the linear interpolation equation above plotted as a line. The found y 
+value, at (34, 29.5593) is on the line created by the (x1, y1) and (x2, y2) points.
+Now that the forward points have been calculated, the Hub can calculate the all-in rate for the 
+instrument.
+Note: One forward point is equivalent to 1/10,000 of a spot rate. In the equation above, 29.5593 
+forward points have been converted to 0.002956 in order to obtain the all-in-rate.
+ 
+-6-
+
+MarktoMarketCalculationsFeatureBooklet
+Calculating Price for a Cross Rate Instrument
+The Hub calculates the price of a cross rate instrument using the relationship between its 
+crosses.
+Example
+The Hub does not have access to a rate for EUR/GBP with a value date of 07 Dec 2022, but 
+using the rates for EUR/USD and GBP/USD on 07 Dec 2022, it can calculate the rate for 
+EUR/GBP on this day.
+Instrument Rate Date
+EUR/USD 0.99044 07 Dec 2022 
+GBP/USD 1.15786 07 Dec 2022 
+-7-

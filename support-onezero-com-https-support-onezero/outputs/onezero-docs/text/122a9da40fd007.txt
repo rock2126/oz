@@ -1,0 +1,164 @@
+# Use Case | Even Swaps
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Swaps/UseCase1_EvenSwaps.htm
+
+Use Case | Even Swaps
+
+Even swaps are swaps where the quantity of both legs is equal.
+
+To understand how even swaps work, let's take a look at two different business cases.
+
+Use Case 1: Even swap from spot (apply points markup only)
+
+The table below shows how the Hub looks up the correct Notional Range for the near leg and far leg and then shows how each of the markups are applied to get the correct price.
+
+Spot Notional Range Profile
+
+Spot Markup 0.00004
+
+Forward Notional Range Profile
+
+Points Markup 3M 0.00002
+
+Points Markup 6M 0.00006
+
+Points Markup TN 0.00001
+
+Spot Rate from Maker
+
+Bid Spot Rate 1.24070 Ask Spot Rate 1.24074
+
+Forward Points from Maker
+
+Bid 3M Points 0.000121 Ask 3M Points 0.000129
+
+Bid 6M Points 0.000328 Ask 6M Points 0.000342
+
+Bid TN Points 0.00003 Ask TN Points 0.000036
+
+Leg Notional
+
+Notional
+
+1 1,000,000
+
+2 1,000,000
+
+The following example is based on the Spot Rate + points.
+
+Note: Spot Rate in points is traded on in the All-In rate.
+
+Tenor Raw Bid Spot Raw Bid Points Raw Bid All-In Raw Ask Spot Raw Ask Points Raw Ask All-In Raw Leg Spread
+
+Raw Bid
+
+Spot
+
+Spot 1.24072 0 1.24072 1.24072 0 1.24072 0
+
+6M 1.24072 0.000328 1.241048 1.24072 0.000342 1.241062 0.000014
+
+In this example, markup is applied to the far leg based on the tenor (6M) and the Bid/Ask points.
+
+Note: Because this is an even swap, markup is not applied to the Spot leg.
+
+Tenor Taker Bid Spot Taker Bid Points Taker Bid All-In Taker Ask Spot Taker Ask Points Taker Ask All-In Taker Leg Spread
+
+Taker Bid Spot
+
+Spot 1.24072 0 1.24072 1.24072 0 1.24072 0
+
+6M 1.24072 0.000268 1.240988 1.24072 0.000402 1.241122 0.000134
+
+Taker Swap Bid Taker Swap Ask
+
+Taker Buys 1.24072 1.24072 Taker Sells
+
+Taker Sells 1.240988 1.241122 Taker Buys
+
+Net Taker Bid Points 0.000268 0.000402 Net Taker Ask Points
+
+Explanation
+
+In the example of an even swap with a Spot Leg where the Forward Notional Amount equals the notional amount of far leg:
+
+there is no spot markup on the near leg,
+
+there is no spot markup on the near leg,
+
+Forward markup is applied to the far leg from the Forward Range Profile using far leg tenor and the Forward Notional amount, and
+
+Forward markup is applied to the far leg from the Forward Range Profile using far leg tenor and the Forward Notional amount, and
+
+markup is applied to Forward points and is reflected in All-In rate.
+
+markup is applied to Forward points and is reflected in All-In rate.
+
+Use Case 2: Forward-forward swap where far leg is greater than spot (apply far leg points markup only)
+
+The table below shows how the Hub looks up the correct Notional Range for the near leg and far leg and then shows how each of the markups are applied to get the correct price for each tenor.
+
+Spot Notional Range Profile
+
+Spot Markup 0.00004
+
+Forward Notional Range Profile
+
+Points Markup 3M 0.00002
+
+Points Markup 6M 0.00006
+
+Points Markup TN 0.00001
+
+Spot Rate from Maker
+
+Bid Spot Rate 1.24070 Ask Spot Rate 1.24074
+
+Forward Points From Maker
+
+Bid 3M Points 0.000121 Ask 3M Points 0.000129
+
+Bid 6M Points 0.000328 Ask 6M Points 0.000342
+
+Bid TN Points 0.00003 Ask TN Points 0.000036
+
+Leg Tenor Notional
+
+1 3M 1,000,000
+
+2 6M 1,000,000
+
+Note: The near leg of a Forward-Forward Swap does not have to be the Spot date. It can be any date in the future as long as it's before the far date.
+
+Tenor Raw Bid Spot Raw Bid Points Raw Bid All-In Raw Ask Spot Raw Ask Points Raw Ask All-In Raw Leg Spread
+
+3M 1.24072 0.000125 1.240845 1.24072 0.000125 1.240845 0.000008
+
+6M 1.24072 0.000328 1.241048 1.24072 0.000342 1.241062 0.000014
+
+Markup is not applied to the near leg (3M). Markup is applied to the far leg (6M) to bid / ask forward points and the All-In rate is calculated as Spot + points.
+
+Tenor Taker Bid Spot Taker Bid Points Taker Bid All-In Taker Ask Spot Taker Ask Points Taker Ask All-In Taker Leg Spread
+
+Taker Bid Spot
+
+3M 1.24072 0.000125 1.240845 1.24072 0.000125 1.240845 0.000008
+
+6M 1.24072 0.000268 1.240988 1.24072 0.000402 1.241122 0.000134
+
+Taker Swap Bid Taker Swap Ask
+
+Taker Buys 1.240845 1.240845 Taker Sells
+
+Taker Sells 1.240988 1.241122 Taker Buys
+
+Net Taker Bid Points 0.000143 0.000277 Net Taker Ask Points
+
+Explanation
+
+In this example, where the Forward Notional amount equals the notional amount of far leg:
+
+there is no forward markup on the near leg,
+
+forward markup is applied on the Far leg from the Forward Range Profile using far leg tenor and the Forward Notional amount, and
+
+markup is applied to forward points and is reflected in All-In rate.

@@ -1,0 +1,252 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Single Maker Stream Filter Configuration | Mappings</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Single Maker Stream Filter Configuration | Mappings</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Maker%20Related%20Settings/Maker%20Quote%20Filtering%20Settings/SingleMakerFilter_Configuration_Mappings_Table.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Maker%20Related%20Settings/Maker%20Quote%20Filtering%20Settings/SingleMakerFilter_Configuration_Mappings_Table.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor1907"></a>Single Maker Stream Filter Configuration | Mappings</h1>
+                                        <p><a name="kanchor1908"></a><a name="kanchor1909"></a><a name="kanchor1910"></a><a name="kanchor1911"></a>Using Quote Filtering settings, you can fine-tune your feeds to prevent bad quotes from entering both the risk management and the Taker quotebooks. Your quote filter settings will ultimately be configured based on your assessment of an instrument’s price behavior and a good understanding of the active markets pricing into the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                        <p>Single Maker Stream Filters offer the following functionality:</p>
+                                        <ul>
+                                            <li>Quotes from a single Maker can be checked against a defined moving average of previously received quotes from the same Maker.</li>
+                                            <li><a name="kanchor1912"></a><a name="kanchor1913"></a>No other Makers or quotes in the system are used to check against the Bid and Ask prices.</li>
+                                            <li>Filter settings determine the rules for calculating the moving average.</li>
+                                            <li>Bid and Ask quotes that are deactivated (or filtered out), based on the settings, are calculated into the moving average, but are rejected from the risk management pricing and Taker price feeds.</li>
+                                        </ul>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Adding Single Maker Stream Filter Profiles</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p data-mc-conditions="General.8-5">Single Maker Quote Filters must have at least one profile. Profiles can be scheduled in <a href="d986c54e43778b.html">Scheduled Settings</a>.</p>
+                                                <h5>To add a profile:
+        </h5>
+                                                <ol>
+                                                    <li value="1">Click <span></span> to add a new profile.</li>
+                                                    <li value="2">Click <span></span> to name the profile. </li>
+                                                    <li value="3">Rename the profile and click <b>OK</b>.</li>
+                                                </ol>
+                                                <h5>To duplicate a profile:</h5>
+                                                <ol>
+                                                    <li value="1">Click <span></span> on the profile you want to duplicate.</li>
+                                                    <li value="2">A duplicate profile titled "New Profile" is created at the end of the profile tabs.</li>
+                                                </ol>
+                                                <h5>To delete a profile: </h5>
+                                                <ol>
+                                                    <li value="1">Click <span></span> on the profile you want to delete.</li>
+                                                    <li value="2">In the Confirm window, click <b>Yes</b>.</li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a href="#" class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage" aria-expanded="false"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Available Settings</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0" data-mc-conditions="General.8-0">
+                                                    <colgroup>
+                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    </colgroup>
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                <p>Settings</p>
+                                                            </th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                                <p>Description</p>
+                                                            </th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                <p>Value / Examples</p>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Maker Stream ID</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p><a name="kanchor1914"></a>Maker Stream ID associated with this symbol.</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Maker Stream IDs</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Core Symbol</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>Filters Core Symbols that match this rule.</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Examples</p>
+                                                                <p>* = any symbol</p>
+                                                                <p>regex[&lt;expr&gt;] = match symbol to regular expression</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Symbol Group Path</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>Further filters Core Symbols by their Symbol Group Path.</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <h5>Examples:</h5>
+                                                                <ul>
+                                                                    <li>* = matches all groups and sub-groups</li>
+                                                                    <li>FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups.</li>
+                                                                    <li>FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-broup of FOREX (e.g. FOREX/BAML/MINOR)</li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Filter Name</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>Unique name to identify this mapping.<br>This setting is required for Single Maker Stream Filter functionality.</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Alphanumeric</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Enabled</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>Select to enable.</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Boolean</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Filter Style</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>Determines how the filter compares incoming quotes to the moving average or benchmark Maker quote for comparison.<br></p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Examples:</p>
+                                                                <ul>
+                                                                    <li class="OZlist"><b>Points</b>: Current quotes are compared to the moving average or benchmark Maker quote for comparison based on points.</li>
+                                                                    <li class="OZlist"><b>Percentage</b>: Current quotes are compared to the moving average or benchmark Maker quote for comparison based on a percentage.<br>The value entered reflects a change in value of the last digit defined per symbol in <b>Price Precision Decimal Places</b>.</li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Filter Value</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>When <b>0</b><a name="kanchor1915"></a>, the quote filter window is ignored, but the Minimum / Maximum Spread Range and One Sided filters may still be applied.<br>When non-zero, acts as the points / percentage value used to compare current quote to the moving average or benchmark Maker quote for comparison.<br>When the current quote in points or percentages differs from the moving average / benchmark Maker filter for comparison by the filter value, the quote deactivates.</p>
+                                                                <h5>Notes:</h5>
+                                                                <ul>
+                                                                    <li>Deactivated quotes are prevented from entering quote books.</li>
+                                                                    <li><a name="kanchor1916"></a><a name="kanchor1917"></a>The quote is still used in filter calculations but cannot be traded on, and is not factored in exposure / margin calculations.</li>
+                                                                    <li>Quotes deactivated due to a Single Maker Stream Filter will not be factored into a related benchmark filter.</li>
+                                                                </ul>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Integer</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Quote Window</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>Number of quotes used to calculate the moving average.<br>Quotes are not compared to the moving average until the window is full. <br>When new quotes enter into a full window, the oldest quote is removed. </p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Integer<br>Must be in 2 .. 200 range.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Max Age of Quote</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>Specifies the maximum amount of time that a quote can be active in the quote window. A quote is removed from the quote window when it reaches the max age. <br>However, it is not removed from the Taker Stream.</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>HH:MM:SS:MILI</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Deactivation Alert Threshold</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>When the number of filtered quotes exceeds this level, an alert message is logged.<br>Disabled when set to <b>0</b>.</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Integer</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>One-Sided Quote Filtering</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>Enabling One-Sided Quote Filtering deactivates one-sided quotes.<br></p>
+                                                                <p class="table_indent"><b>Note:</b> Filter only activates based on the Top-of-Book quote.<br></p>
+                                                                <p>If the Top-of-Book Bid or Ask is missing, the filter activates.</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Boolean</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td colspan="3" class="TableStyle-SimpleSquare-BodyD-Column1-Body1">
+                                                                <p>►</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Minimum Spread Range</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>Specified in Points. If Top-of-Book spread for a quote is less than this value, the quote is deactivated.<br>Disabled when left blank.<br></p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Integer</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Maximum Spread Range</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>Specified in Points. If the spread for a quote is greater than this value, the quote is deactivated.<br>Disabled when left blank.<br></p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Integer</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                <p>Maximum Spread Range Should Test All Layers<br><span class="MCExpanding MCExpanding_Open expanding"><a href="#" class="MCExpandingHead MCExpandingHotSpot expandingHead MCExpandingHotSpot_ MCHotSpotImage"><img class="MCExpanding_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="11" width="16" alt="Closed" data-mc-alt2="Open"></a><span class="MCExpandingBody expandingBody"><span>Feature available in version 8.0.1 of the Hub. Contact </span><a href="mailto:support@onezero.com?subject=Question%20on%20new%20Hub%20version" target="_popup">Support</a><span> for more details</span></span></span></p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">
+                                                                <p class="table_indent"><b>Notes:</b> </p>
+                                                                <ul>
+                                                                    <li>
+                                                                        <p class="table_indent">This setting can only be applied when <b>Maximum Spread Range</b> is enabled.</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>If disabled, only the top-of-book quotes are considered when applying the <b>Maximum Spread Range</b> filter.</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>If enabled, all layers are considered when applying the <b>Maximum Spread Range</b> filter.</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p class="table_indent"> Enabling this setting may increase quote latency since the max spread for ALL layers must be evaluated instead of just the top-of-book.</p>
+                                                                    </li>
+                                                                </ul>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                <p>Boolean</p>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    </article></html>

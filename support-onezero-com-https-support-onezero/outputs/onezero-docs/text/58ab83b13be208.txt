@@ -1,0 +1,70 @@
+# Use Case | Same Side of the Trade
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/ReplicationTradeCaptureAdapter/RTCA_UseCase1.htm
+
+Use Case | Same Side of the Trade
+
+To better understand the power of the Replication Trade Capture Adapter, let’s take a look at a business case where your research leads you to want to replicate the trades of one trader for your own proprietary benefit. In this case, you’ll want to devise a SQL query and corresponding settings to place trades going in the same direction.
+
+Example: You want to mimic incoming trade requests to the Hub for Taker100 to symbol XAUUSD with any Maker. In the adapter settings you want to set the volume for the trade at 200%. The incoming trade request, corresponding SQL query, and replicated trade request are as follows:
+
+Incoming Trade Request SQL Query Replicated Trade Request
+
+Incoming Trade Request
+
+SQL Query
+
+Replicated Trade Request
+
+Taker Connection ID Taker100 Taker Connection ID Taker100 Taker Connection ID VirtualTaker
+
+Taker Connection ID
+
+Taker100
+
+Taker Connection ID
+
+Taker100
+
+Taker Connection ID
+
+VirtualTaker
+
+Side BUY Core Symbol XAUUSD Side BUY
+
+Side
+
+BUY
+
+Core Symbol
+
+XAUUSD
+
+Side
+
+BUY
+
+Core Symbol XAUUSD Core Symbol XAUUSD
+
+Core Symbol
+
+XAUUSD
+
+Core Symbol
+
+XAUUSD
+
+Volume 45,000 Volume 90,000
+
+Volume
+
+45,000
+
+Volume
+
+90,000
+
+Explanation:
+
+When a completed trade is written to the database, your SQL query is run. When there is a match, the PTR picks up the trade and sends a FIX message to the ReplicationTCA. The adapter introduces a new trade with a new Taker Connection ID based on the query and corresponding settings.
+
+Important: This is performed post-trade in an effort to ensure fairness to the originating trader who is expecting a traditional trading experience. Further, this ensures the additional volume does not cause slippage or a lack of fill for the client. We estimate your trade will occur <1s from the originating trade.

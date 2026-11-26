@@ -1,0 +1,604 @@
+Peg Limit Orders
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to 
+customers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+PegLimitOrdersFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever 
+resulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this 
+document by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and 
+organization thereof, and documentation are protected by national copyright and other 
+intellectual property laws and international treaty provisions. This document is subject to U.S. 
+and other national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2026 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Peg Limit Orders 1
+Legal Information 2
+Table of Contents 3
+Peg Limit Orders 4
+Definitions: 4
+Peg Limit Order Configuration and Monitoring 5
+Taker-Related Configuration 5
+Maker-Related Configuration 5
+Monitoring Resting Peg Limit Orders 6
+Peg Distance Examples 7
+Buying Relative to the Bid 7
+Selling Relative to the Bid 8
+Buying Relative to the Mid 9
+Selling Relative to the Mid 10
+Buying Relative to the Ask 11
+Selling Relative to the Ask 12
+Placing Peg Limit Orders via FIX 13
+Peg Limit FIX Example 17
+Validation 17
+Use Case: Buying Relative to the Bid with a Positive Peg Distance 20
+Use Case: Selling Relative to the Ask with a Positive Peg Distance 22
+
+PegLimitOrdersFeatureBooklet
+Peg Limit Orders 
+Peg Limit orders are externally-rested limit orders that execute at a rate relative to either the Bid, 
+Mid, or Ask. As the market moves, the Peg Limit order adjusts with it. 
+All Peg Limit orders share the following attributes:
+ l Specific Maker to Target: Peg Limit orders must specify one maker which receives the 
+Peg Limit order from the Hub. l Passthrough: When a Peg Limit order is placed with the Hub, the order bypasses the 
+Hub's Smart Order Routing engine and is passed directly to the specified maker. The Hub 
+takes no other action to execute the order. l Externally-Rested: When the Peg Limit order reaches the external maker, it rests there 
+until it activates based on the limit rate. The order doesn't rest in the Hub since it is 
+immediately passed to the maker when it is placed.
+ 
+A Peg Limit order’s Peg Rate is determined by the following formulas:
+ l Buys: Peg Rate = Current Bid/Mid/Ask Rate + Peg Distance l Sells: Peg Rate = Current Bid/Mid/Ask Rate - Peg Distance
+Peg Limit orders can only be placed in the New Order window of a Risk ESP montage.
+Notes:
+ l Peg Limit orders must have a Limit Rate of 0 or greater. l Peg Limit orders must be placed with an external venue. 
+ 
+Definitions:
+Bid — The price at which a market participant is willing to buy an instrument.
+Mid — The price midway between the bid and ask.
+Ask — The price at which a market participant is willing to sell an instrument.
+Limit Rate — A rate that you select above or below which (depending on whether the order is a 
+buy or a sell) the order does not execute. If the limit rate is reached under circumstances when 
+the order would otherwise fill, the order does not fill and stays rested at the external venue.
+Note: This rate is the maximum rate for buys and the minimum rate for sells.
+-4-
+
+PegLimitOrdersFeatureBooklet
+Peg Limit Order Configuration and Monitoring
+The Hub requires certain pre-requisites before it can support Peg Limit orders.
+Required Licenses: PegOrder, ExternallyRestedOrders
+ 
+Taker-Related Configuration
+In addition to the standard Taker Adapter configuration, any Taker Adapter to be used for Peg 
+Limit orders requires the following setting:
+ l Pass Through Orders: Enabled
+ 
+Maker-Related Configuration
+The following settings are required in the OZSBE Maker Adapter:
+OZSBEMakerAdapter > Passthrough Execution Methods
+ l For Requested Execution Method, select Peg Limit. l For Requested Time in Force, select Any. l For Output Execution Method and Time in Force, select Peg_Limit_GTC.
+Maker Pools
+ l Ensure the Maker Pool is set to Exchange type. l Ensure that the  OZSBEMakerAdapter is added to the Risk Maker Pool.
+ 
+-5-
+
+PegLimitOrdersFeatureBooklet
+Monitoring Resting Peg Limit Orders
+Important: The ExternallyRestedOrders license is required to view Peg Limit orders on the 
+Order Monitor tile.
+With the correct configuration, Peg Limit orders appear in the Order Monitor tile while they are 
+externally resting. 
+ 
+To view Peg Limit orders, ensure the following settings are configured:
+In User Permission Settings > Montage and Order Blotter Permission Profiles > Order 
+Blotter, enable the following:
+ l Externally Rested l Peg Distance l Peg Type
+ 
+In User Permission Settings > Tile and Settings Permission Profiles > Misc, enable the 
+following:
+ l Peg Limit Order Monitor
+-6-
+
+PegLimitOrdersFeatureBooklet
+Peg Distance Examples
+Buying Relative to the Bid
+You want to place a Peg Limit buy relative to the bid rate. You place an order for 100,000 
+EUR/USD.
+The Peg Distance is added to the Bid, resulting in the Peg Rate. If the Peg Rate is less than or 
+equal to the Ask, then the order may rest at the external venue where the order was placed.
+Peg 
+Distance
+Limit 
+Rate Bid Ask Peg 
+Rate Explanation
++ 0.03 115.21 115.17 115.21 115.20
+115.20 is less than 115.21 (Ask and 
+Limit Rate). The order may rest top-
+of-book at the external venue.
+0 115.18 115.17 115.19 115.17
+115.17 is less than 115.19 
+(Ask) and less than 115.18 (Limit 
+Rate). The order may rest at the 
+external venue.
+- 0.03 115.16 115.17 115.22 115.14
+115.14 is less than 115.22 (Ask) 
+and less than 115.16 (Limit Rate). 
+The order may rest at the external 
+venue.
+ 
+-7-
+
+PegLimitOrdersFeatureBooklet
+Selling Relative to the Bid
+You want to place a Peg Limit sell relative to the bid rate. You place an order for 100,000 
+EUR/USD.
+The Peg Distance is subtracted from the Bid, resulting in the Peg Rate. If the Peg Rate is greater 
+than or equal to the Bid, then the order may rest at the external venue where the order was 
+placed.
+Note: Positive peg distances are not allowed for sells relative to the bid.
+Peg 
+Distance
+Limit 
+Rate Bid Mid Ask Peg 
+Rate Explanation
+0 115.18 115.17 115.18 115.19 115.17
+115.17 is equal to 115.17 
+(Bid) and less than 
+115.18 (Limit Rate). The 
+order may rest at top-of-
+book at the external 
+venue.
+- 0.03 115.16 115.17 115.18 115.19 115.20
+115.20 is greater than 
+115.17 (Bid) and greater 
+than 115.16 (Limit Rate). 
+The order may rest at 
+top-of-book at the 
+external venue. 
+ 
+-8-
+
+PegLimitOrdersFeatureBooklet
+Buying Relative to the Mid
+You want to place a Peg Limit buy relative to the mid rate. You place an order for 100,000 
+EUR/USD.
+The Peg Distance is added to the Mid, resulting in the Peg Rate. If the Peg Rate is less than or 
+equal to the Ask, then the order may rest at the external venue where the order was placed.
+Note: Positive and negative peg distances are not allowed for buys relative to the mid.
+Peg 
+Distance
+Limit 
+Rate Bid Mid Ask Peg 
+Rate Explanation
+0 115.20 115.17 115.18 115.22 115.18
+115.18 is less than 
+115.22 (Ask) and less 
+than 115.20 (Limit Rate). 
+The order may rest at 
+top-of-book at the 
+external venue. 
+ 
+-9-
+
+PegLimitOrdersFeatureBooklet
+Selling Relative to the Mid
+You want to place a Peg Limit sell relative to the mid rate. You place an order for 100,000 
+EUR/USD.
+The Peg Distance is subtracted from the Mid, resulting in the Peg Rate. If the Peg Rate is greater 
+than or equal to the Bid, then the order may rest at the external venue where the order was 
+placed.
+Note: Positive and negative peg distances are not allowed for sells relative to the mid.
+Peg 
+Distance
+Limit 
+Rate Bid Mid Ask Peg 
+Rate Explanation
+0 115.16 115.17 115.18 115.19 115.18
+115.18 is greater than 
+115.19 (Bid) and greater 
+than 115.16 (Limit Rate). 
+The order may rest at 
+top-of-book at the 
+external venue. 
+ 
+-10-
+
+PegLimitOrdersFeatureBooklet
+Buying Relative to the Ask
+You want to place a Peg Limit buy relative to the ask rate. You place an order for 100,000 
+EUR/USD.
+The Peg Distance is added to the Ask, resulting in the Peg Rate. If the Peg Rate is less than or 
+equal to the Ask, then the order may rest at the external venue where the order was placed.
+Note: Positive peg distances are not allowed for buys relative to the ask.
+Peg 
+Distance
+Limit 
+Rate Bid Mid Ask Peg 
+Rate Explanation
+- 0.03 115.22 115.17 115.18 115.19 115.16
+115.16 is less than the 
+115.19 (Ask) and less 
+than 115.22 (Limit Rate). 
+The order may rest at the 
+external venue. 
+0 115.22 115.17 115.18 115.19 115.19
+115.19 is equal to 115.19 
+(Ask) and less than 
+115.22 (Limit Rate). The 
+order may rest at the 
+external venue.
+ 
+-11-
+
+PegLimitOrdersFeatureBooklet
+Selling Relative to the Ask
+You want to place a Peg Limit sell relative to the ask rate. You place an order for 100,000 
+EUR/USD.
+The Peg Distance is subtracted from the Ask, resulting in the Peg Rate. If the Peg Rate is greater 
+than or equal to the Bid, then the order may rest at the external venue where the order was 
+placed.
+Peg 
+Distance
+Limit 
+Rate Bid Mid Ask Peg 
+Rate Explanation
+- 0.03 115.21 115.17 115.18 115.19 115.22
+115.22 is greater than 
+115.17 (Bid) and greater 
+than 115.21 (Limit Rate). 
+The order may rest at 
+top-of-book at the 
+external venue.
+0 115.22 115.17 115.18 115.19 115.19
+115.19 is greater than 
+115.17 (Bid) and less 
+than 115.22 (Limit Rate). 
+The order may rest at the 
+external venue.
++ 0.03 115.18 115.17 115.19 115.21 115.18
+115.18 is greater than 
+115.17 (Bid) and equal to 
+115.18 (Limit Rate). The 
+order may rest at top-of-
+book at the external 
+venue because the peg 
+rate is better than the 
+ask. 
+-12-
+
+PegLimitOrdersFeatureBooklet
+Placing Peg Limit Orders via FIX
+Algorithmic Strategies
+The presence of OrdType <40> = P (Peg Limit) in a New Order Single (35=D) indicates a request 
+for order execution via an algorithmic trading strategy.
+Algorithmic trading strategies are complex execution mechanisms that are often proprietary to a 
+specific maker counterparty. Even when a particular strategy is supported by more than one 
+maker, each maker may execute that strategy in a different way or require different parameters.
+The desired strategy must be set in OZStrategyIdentifier <27000>, and the version of the 
+strategy to use (which can affect the required and/or available parameters) must be specified in 
+OZStrategyVersion <27001>.
+Following the recommended convention for transport of strategy parameters in the FIXatdl® 
+standard, The FIX 5.0SP2 EP284 StrategyParametersGrp component is used to convey the 
+name, data type, and value of parameters.
+Where a field is marked as required or conditional, it is in the context of the requested strategy 
+and supersedes the conditional status for that field listed in the New Order Single (35=D) 
+message definition.
+Peg Limit
+Peg Limit orders are externally rested limit orders that execute at a rate relative to the current 
+market Bid, Mid, or Ask. As the market moves, the Peg Limit order adjusts with it. A Peg Limit 
+order’s Peg Rate is determined by the following formulas:
+ l Buys: Peg Rate = Current Bid/Mid/Ask Rate + Peg Distance l Sells: Peg Rate = Current Bid/Mid/Ask Rate - Peg Distance
+ 
+Tag Name Req Type Valid Value(s)
+40 OrderType Y char 'P'
+-13-
+
+PegLimitOrdersFeatureBooklet
+Tag Name Req Type Valid Value(s)
+59 TimeInForce Y char
+Valid values:
+ l 1 = Good Till 
+Cancel (GTC) l 3 = Immediate Or 
+Cancel (IOC) l 4 = Fill Or Kill 
+(FOK)
+Note: GTC is strongly 
+recommended. Other 
+values may or may not 
+be supported by the 
+destination venue 
+specified in RoutingID 
+<217>, resulting in order 
+rejection.
+27000 OZStrategyIdentifier Y String "peg_limit"
+27001 OZStrategyVersion Y int 1
+215 NoRoutingIDs Y NumInGroup
+1
+ 
+Note: Peg Limit orders 
+require exactly one 
+routing entry. Multiple or 
+zero entries are 
+rejected.
+>216 RoutingType Y int 1 = Target Firm
+>217 RoutingID Y String
+Identifies the destination 
+venue at which the order 
+should be rested.
+Must be a valid trade 
+maker ID as configured 
+in the product.
+957 NoStrategyParameters Y NumInGroup3
+-14-
+
+PegLimitOrdersFeatureBooklet
+Tag Name Req Type Valid Value(s)
+>958 (1) StrategyParameterNameY String
+"rate"
+ 
+Specifies the limit rate, 
+above or below which 
+(when Side <54> = 1 
+(Buy) or 2 (Sell), 
+respectively) the order 
+should not execute. 
+ 
+This value should be 
+expresses as a string 
+conforming to the format 
+of the FIX "float" type, 
+using the same price 
+precision as Price <44>. 
+It is not expressed in 
+pips.
+>959 (1) StrategyParameterTypeY int 6 (float)
+>960 (1) StrategyParameterValueY String
+The limit rate, 
+expressed as a string 
+conforming to the format 
+of the FIX "float" type.
+ 
+The value should be 
+expressed using the 
+same price precision as 
+Price <44>.
+>958 (2) StrategyParameterNameY String
+"type"
+ 
+Specifies the market 
+price reference relative 
+to which you want to rest 
+your limit order. The 
+"distance" parameter 
+can be used to rest the 
+order at a non-zero 
+offset.
+-15-
+
+PegLimitOrdersFeatureBooklet
+Tag Name Req Type Valid Value(s)
+>959 (2) StrategyParameterTypeY int 14 (String)
+>960 (2) StrategyParameterValueY String
+Valid values:
+ l "Bid" (rest relative 
+to best bid) l "Ask" (rest relative 
+to best offer) l "Mid" (rest relative 
+to midpoint of best 
+bid and offer)
+>958 (3) StrategyParameterNameY String "distance"
+>959 (3) StrategyParameterTypeY int 6 (float)
+>960 (3) StrategyParameterValueY String
+Distance relative to the 
+market price reference 
+specified by the "type" 
+strategy parameter at 
+which you want to rest 
+your limit order.
+ 
+This value should be 
+expressed as a string 
+conforming to the format 
+of the FIX "float" type, 
+using the same price 
+precision as Price <44>. 
+It is not expressed in 
+pips.
+-16-
+
+PegLimitOrdersFeatureBooklet
+Peg Limit FIX Example
+BUY order, type Mid, 0 distance
+Additionally required tags:
+40=P 27000=peg_limit 27001=1 957=3 958=distance 959=6 960=0 958=rate 959=6 
+960=1.17436 958=type 959=14 960=Mid 215=1 216=1 217=DBRapid
+ 1. NoRoutingIDs (215=1)
+ 2. RoutingType (216=1)
+ 3. RoutingID (217=<trade maker ID>)
+ 4. NoStrategyParameters (957=<Number of Strategy Parameters to follow>, usually 957=3)
+ 5. StrategyParameters group:
+ l distance (Float): Peg distance - “958=distance 959=6 960=0”
+ l type (String): BID, ASK, or MID - “958=type 959=14 960=Mid”
+ l rate (Float): Peg rate - “958=rate 959=6 960=1.17436”
+Validation
+OZFIXTaker places the algorithmic trade strategy peg_limit:1 order with all the tags correctly 
+supplied.
+Hub correctly parses the order: price, order type/tif, side of trade, volume, symbol, Peg Limit 
+order type/ distance. Order is “Passthrough”.
+17:52:28.149#OZFIX-10.12.x Quotes+Trades, #OZFIXTakerAdapterTTA, 
+#NanoFromApp: 8=FIX.4.4 9=262 35=D 34=112 49=QA2 52=20260515-
+17:52:28.179 56=QA1 11=OZ-7 38=100000 40=P 44=1.3333 54=1 55=GBPUSD 
+59=4 60=20260515-17:52:28.178 215=1 216=1 217=DBRapid 957=3 
+958=distance 959=6 960=0 958=rate 959=6 960=1.17436 958=type 959=14 
+960=Mid 27000=peg_limit 27001=1 10=110
+17:52:28.149#OZFIX-10.12.x Quotes+Trades, #OZFIXTakerAdapterTTAReceived 
+algorithmic trade with ClOrdID OZ-7 using algorithmic trade strategy peg_limit:1
+17:52:28.149#CoreSymbolPipeline, #BridgeAppTrade received from taker OZFIX-
+10.12.x with taker trade ID OZ-7. Acknowledgement message sent to taker.
+17:52:28.150#CoreSymbolPipeline, #BridgeAppTrade accepted from taker OZFIX-
+10.12.x with taker trade ID OZ-7. Acceptance message sent to taker.
+17:52:28.150#OZFIX-10.12.x Quotes+Trades, #OZFIXTakerAdapterTTA, 
+#NanoToApp: 8=FIX.4.4 9=135 35=8 34=112 49=QA1 52=20260515-17:52:28.150 
+-17-
+
+PegLimitOrdersFeatureBooklet
+56=QA2 6=0 11=OZ-7 14=0 17=1 37=3 38=100000 39=A 40=P 54=1 55=GBPUSD 
+59=4 150=A 151=100000 10=178
+17:52:28.150#CoreSymbolPipeline, #BridgeAppOZTakerToBrokerOrderID: 3 
+TakerOrderID: OZ-7; New order from originating taker OZFIX-10.12.x: BUY Peg 
+Limit 100,000.0 GBPUSD @ 1.17436 (core symbol: GBP/USD, term trade: false, 
+order/counter/settlement currencies: GBP/USD/USD), Pegged at 0 from Mid, Taker 
+OrderType: Peg Limit, Taker TimeInForce: FOK, Taker Spread: 0. Executing taker 
+[ID: OZFIX-10.12.x, Entity: QA Test Taker, Login: , Group: , Type: FIX]. Quote Id: -
+1. Requested maker routing: ["TMA-Quotes"]. Linked OZTakerToBrokerOrderID: -
+1. Annotation Flags: [Passthrough Order]. Order received on 2026-May-15 
+17:52:28.150031
+Hub passes all trade information downstream
+17:52:28.150#CoreSymbolPipeline, #BridgeAppOZTakerToBrokerOrderID: 3 
+request to BUY 100,000.0 GBPUSD @ 1.17436 (core symbol: GBP/USD) matched 
+classification IDs {["Default"]} and ["Order Routing Mapping: None, resulting in 
+order configuration: {FillStyle: Hedge, QuantityToHedge: 100,000.0, 
+QuantityToWarehouse: 0.0, 
+AppliedMaxSpreadThresholdForAllowingHedgeExecution: 0, 
+AppliedMaxSpreadThresholdForAllowingWarehouseExecution: 0, 
+BrokerPortfolioId: 0, QuoteType: Previously Quoted, 
+SynchronousHedgeMaxSpreadRejectEnabled: 0}"]. Order Lifetime Configuration: 
+["Order Timeout: 2m 10s, Order Replace Timeout: 00:00:30.000000, Maker 
+Response to Cancel Request Timeout: 00:00:30.000000"]. Maker Routing 
+Configuration: ["Forced Maker Routing: <none>, Applies To Risk Management 
+Trades: false"]. Symbol volume/price precision: 0/5 decimal places
+17:52:28.151#CoreSymbolPipeline, #BridgeAppOZTakerToBrokerOrderID: 3 
+OZBrokerToMakerOrderID: 1 TradeRequestId: 1 sent trade maker TMA-Quotes a 
+BUY [Peg Limit Execution Method] 100,000.0 GBP/USD @ 1.17436 (maker 
+requested price) for quote ID '' from quote maker TMA-Quotes (core symbol: 
+GBP/USD, total spread: [0], request order type: Peg Limit). Pegged at 0 from Mid. 
+Order sent to maker adapter at 2026-May-15 17:52:28.151463
+Order is passed to the OZSBE maker<>LP Hub without changes - as Peg Limit with the correct 
+price:
+17:52:28.151#TMA-Quotes Trades, 
+#OZSBEMakerAdapterTMAOZTakerToBrokerOrderID: 3 TradeRequestID: 1 was 
+requested to be passthrough and will use Execution Method Setting: [Price Type: 
+RequestedPrice, Limit Slippage Delta: 0, Slippage Style: Points, ExecutionMethod: 
+Peg Limit GOOD_TILL_CANCEL], which matches the requested 
+-18-
+
+PegLimitOrdersFeatureBooklet
+MakerInputExecutionMethod: 'Peg Limit' and TimeInForce: 'FOK'
+17:52:28.158#CoreSymbolPipeline, #BridgeAppTrade acknowledgement received 
+from maker for order on maker symbol 'GBP/USD' with trade request ID 1 for trade 
+with core trade ID 3.
+17:52:28.159#CoreSymbolPipeline, #BridgeAppTrade accepted by maker for order 
+on maker symbol 'GBP/USD' with trade request ID 1 for trade with core trade ID 3.
+After the LP executes the order, verify OZFIXTaker Execution Report contains the correct order 
+ID, order type 40=P, price, volume, and last price.
+17:54:38.322#OZFIX-10.12.x Quotes+Trades, #OZFIXTakerAdapterTTA, 
+#NanoToApp: 8=FIX.4.4 9=207 35=8 34=125 49=QA1 52=20260515-17:54:38.322 
+56=QA2 6=0 11=OZ-7 14=0 17=2 37=3 38=100000 39=4 40=P 44=1.17436 54=1 
+55=GBPUSD 58=Canceled with comment "Canceled" 59=4 60=20260515-
+17:54:38.321 150=4 151=100000 10=161
+ 
+-19-
+
+PegLimitOrdersFeatureBooklet
+Use Case: Buying Relative to the Bid with a 
+Positive Peg Distance
+This use case shows how a Peg Limit buy order’s Peg Rate changes with the market and when 
+the order may be eligible to fill.
+Note: If the order is partially filled, a new rested Peg Limit order is generated for the remainder of 
+the order amount at the external venue. The new order rests at the external venue and may be 
+filled at a different price than the first partial fill.
+For buy orders, the peg rate is determined by the formula:
+Peg Rate = Current Bid/Ask/Mid Rate + Peg Distance
+ 
+You place a Peg Limit order to buy 100,000 EUR/USD at an external venue. The Hub passes the 
+Peg Limit order to the external venue, where it is placed relative to the Bid with a positive peg 
+distance of 0.03 as follows:
+Peg Type Peg DistanceLimit Rate Bid Mid Ask Peg Rate
+Bid 0.03 115.21 115.17 115.19 115.22 115.20
+The Order is Placed
+ 1. The order is placed with the external venue.
+ 2. The Peg Distance 0.03 is added to the Bid of 115.17, resulting in a Peg Rate of 115.20.
+ l At 115.20, the Peg Rate is less than the Ask of 115.22, so the buy for 100,000 
+EUR/USD rests at the external venue.
+ l 115.20 is a better price for the external venue than the current Bid rate of 115.17, so 
+the order rests at top-of-book.
+ l As long as the Peg Rate stays less than or equal to the Limit Rate of 115.21, the order 
+is eligible to be filled.
+ 
+Market Condition Change 1
+While the order is resting at the venue, the Bid price for EUR/USD goes up to 115.19, and the 
+Ask price goes up to 115.23.
+-20-
+
+PegLimitOrdersFeatureBooklet
+Peg Type Peg DistanceLimit Rate Bid Mid Ask Peg Rate
+Bid 0.03 115.21 115.19 115.21 115.23 115.22
+ 3. The Peg Distance 0.03 is added to the new Bid of 115.19, resulting in a Peg Rate of 115.22.
+ 4. 115.22 is greater than the 1115.21 Limit Rate, so the order cannot be filled until the market 
+changes and the Peg Rate lowers.
+ 
+Market Condition Change 2
+The Bid price then goes down to 115.18 and the Ask price goes down to 115.22.
+Peg Type Peg DistanceLimit Rate Bid Mid Ask Peg Rate
+Bid 0.03 115.21 115.18 115.20 115.22 115.21
+ 5. The Peg Distance 0.03 is added to the new Bid of 115.18, resulting in a Peg Rate of 115.21.
+ 6. 115.21 is equal to the Limit Rate, and the 100,000 EUR/USD buy order is now eligible to be 
+filled at this rate.
+ 
+Market Condition Change 3
+The Bid price then goes down to 115.17, and the Ask price goes down to 115.21.
+Peg Type Peg DistanceLimit Rate Bid Mid Ask Peg Rate
+Bid 0.03 115.21 115.17 115.19 115.21 115.21
+ 7. The Peg Rate for the order (115.21) is now equal to the Ask. The order can now be partially 
+or fully filled at 115.21.
+ l Note: For Peg Limit orders, as soon as the Peg Rate is better or equal to the market 
+Ask, the order can be filled.
+ 
+Result: The rested order is filled for 100,000 EUR/USD at 115.21. 
+-21-
+
+PegLimitOrdersFeatureBooklet
+Use Case: Selling Relative to the Ask with a 
+Positive Peg Distance
+This use case shows how a Peg Limit sell order’s Peg Rate changes with the market and when 
+the order may be eligible to fill.
+For sells, a Peg Limit order’s Peg Rate is determined by the formula:
+Peg Rate = Current Bid/Ask/Mid Rate - Peg Distance
+ 
+You place a Peg Limit order to sell 100,000 EUR/USD at an external venue. The Peg Limit is 
+placed relative to the Ask with a positive peg distance of 0.03, shown in the table below:
+Peg Type Peg DistanceLimit Rate Bid Mid Ask Peg Rate
+Sell 0.03 115.18 115.17 115.19 115.21 115.18
+ 1. The order is placed with the external venue.
+ 2. The Peg Distance 0.03 is subtracted from the Ask of 115.21, resulting in a Peg Rate of 
+115.18.
+ l At 115.18, the Peg Rate is better than the Ask of 115.21, so the sell for 100,000 
+EUR/USD rests at top-of-book at the external venue.
+ l As long as the Peg Rate stays greater than or equal to the Limit Rate of 115.18, the sell 
+order is eligible to be filled. The Peg Rate is equal to the Limit Rate and can be filled.
+Market Condition Change 1
+While the order is resting at the venue, the Bid price for EUR/USD goes up to 115.18, and the 
+Ask price goes up to 115.22.
+Peg Type Peg DistanceLimit Rate Bid Mid Ask Peg Rate
+Sell 0.03 115.18 115.18 115.20 115.22 115.18
+ 3. The Peg Rate for the order (115.18) is now equal to the Bid. The order can be partially or fully 
+filled at 115.18.
+ l Note: As soon as the existing Peg Rate for the order is better than or equal to the 
+market Bid for this sell, the order can be filled.
+Result: The rested order is filled for 100,000 EUR/USD at 115.18 at the external venue.
+-22-

@@ -1,0 +1,293 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Hedge Trade Profiles</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Hedge Trade Profiles</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SystematicHedgeSettings/SysHedge_HedgeTradeProfiles.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SystematicHedgeSettings/SysHedge_HedgeTradeProfiles.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Hedge Trade Profiles</h1>
+                                        <p>Hedge Trade Profiles determine how hedge trades are routed. For hedged trades, this is where you configure the following:</p>
+                                        <ul>
+                                            <li>
+                                                <p><b><a name="kanchor1019"></a>Maker Routing:</b> The maker that hedge trades are sent to.</p>
+                                            </li>
+                                            <li>
+                                                <p><b><a name="kanchor1020"></a>Taker Group:</b> The taker group that places the hedge trades against the maker.</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Hedge Trade Method:</b> Determines the volume for the hedge trades when volume in the Systematic Hedge Profile (configured at the top of the page) exceeds the <a href="d5818bcfa9f9de.html">Position</a> hedge rules set.</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Hedge Tipping settings:</b> Determines which limit rules you configured for the Profile trigger the hedge trades to "tip," or be placed.</p>
+                                            </li>
+                                        </ul>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Enter a name for the Hedge Trade Profile.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Hedge Trade Method</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines the Hedge Trade Method. </p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Hedge All:</b> When the bucket size goes over the amount
+designated in the settings, a hedge trade is placed for
+both the bucket size and the overfilled amount.
+</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Hedge Bucket Size:</b> Hedge only the bucket size
+volume when placing a hedge trade.
+</p>
+                                                            </li>
+                                                        </ul>
+                                                        <h5>Example:</h5>
+                                                        <p><a name="kanchor1021"></a><a name="kanchor1022"></a>For the EUR/USD position, <a href="d5818bcfa9f9de.html">Bucket Size</a> in the Position Hedging section is set to 10,000,000. The position's current volume is 7,000,000. A taker places a trade for 6,000,000 EUR/USD. The resulting bucket size is 13,000,000, which triggers a systematic hedge trade.</p>
+                                                        <h5>Hedge All</h5>
+                                                        <p>The Hub places a hedge trade for 13,000,000 EUR/USD. The warehoused EUR/USD position is balanced.</p>
+                                                        <h5>Hedge Bucket Size</h5>
+                                                        <p>The Hub places a hedge trade for 10,000,000 EUR/USD. The warehoused EUR/USD position is 3,000,000 EUR/USD.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Maker Routing</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Select the maker that hedge trades are sent to for this Hedge Trade profile.</p>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>You may enter more than one maker. The Hub attempts to place a hedge trade against the first maker, and continues down the list if the trade is rejected.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If this field is empty, then default top-of-book routing is used.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="10-8.6,10-8.I'">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><a name="Trade"></a>Trade Strategy Instance Name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p><a name="kanchor1023"></a>Determines the algo trading strategy to use for hedge trades in this profile.</p>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li>This field automatically populates with available Trade Strategy Instances configured in the <a href="e92163a5746154.html">Algo Trading</a> settings.</li>
+                                                            <li>The default value for this field is blank.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="10-8.I',10-16.0">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Order Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines the order type used for the hedge trade.</p>
+                                                        <h5>Options: </h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>Market</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Limit</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Previously Quoted</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Stop Limit</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Peg Limit</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="10-8.I',10-16.0">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Time in Force</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Determines the time in force used for the hedge trade.</p>
+                                                        <h5>Options: </h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>GTC</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>IOC</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>FOK</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>DAY</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h3>Profile-Level Settings</h3>
+                                        <p>For each Hedge Trade Profile, you can determine various rules about how the hedge trades are placed and whether the hedge trades should be placed using a trade strategy.</p>
+                                        <h4>Hedge Trade Rules</h4>
+                                        <p>Determine what Taker Group places hedged trades, as well what percent of the bucket that is associated with this Hedge Trade Profile is hedged. These can be determined based on which setting in the Position Hedging rules triggered the system.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Tip Category</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Select the tip category that this rule applies to. Tip category refers to the limit in the Position Hedging rules that was reached and triggered the hedge trade.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>*</b> : Any limit in the Position Hedging rules</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Bucket Full:</b> Bucket Size in the Position Hedging rules</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Profit Limit:</b> Take Profit Limit or Daily Profit Limit in the Position Hedging rules</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Loss Limit:</b> Stop Loss Limit and/or Daily Loss Limit in the Position Hedging rules</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>User Initiated:</b> A user clicked <b>Hedge Now</b> on the <b>Position Portfolio</b> tile.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Tip After Time:</b> The duration elapsed set in the Tip After Time setting in the Position Hedging rules</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Taker Group</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Enter the Taker Group that places hedge trades which were triggered by the selected tip category.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Tip Percent</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">Enter the percentage of the bucket that is hedged when this rule is triggered.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4 data-mc-conditions="10-8.I'"><a name="Hedge"></a>Hedge Trade Strategy Instance Parameters</h4>
+                                        <p data-mc-conditions="10-8.I'">For Hedge Trade Profiles executing trades using an algo strategy, use this section to specify algo trading parameters and values. </p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Parameter Name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Enter the name of the parameter you would like to specify for hedge trades. </p>
+                                                        <p><b>Note:</b> This text string must exactly match the name of an available parameter in the algo trading strategy, and must be an available parameter for the strategy selected in the <a href="#Trade">Trade Strategy Instance Name</a> setting.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Value</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Enter a value for the parameter. </p>
+                                                        <p><b>Note:</b> The value type must match the expected value type for the parameter. If the parameter accepts numerical values, you must enter a numerical value. If the parameter accepts text strings, you must enter a text string. </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="10-10.algomodule">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Offset From</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets the <b>Value</b> entered to be an offset from one of the available options.</p>
+                                                        <h5>Options: </h5>
+                                                        <ul>
+                                                            <li>Current Time </li>
+                                                            <li>Notional</li>
+                                                            <li>Midrate</li>
+                                                            <li>Side Rate</li>
+                                                        </ul>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li>If this field is left blank, then the <b>Value</b> entered is assumed to be fixed.</li>
+                                                            <li><a name="kanchor1024"></a><a name="kanchor1025"></a>When Side Rate is selected and the hedge trade is a buy, Side Rate is the ask price. If the hedge trade is a sell, Side Rate is the bid price.</li>
+                                                        </ul>
+                                                        <p><b>Example:</b> You set <b>Parameter Name</b> to ‘Rate', which is available on one of your External Algo Strategies, and enter '0.00010' in the <b>Value</b> field. You set <b>Offset From</b> to Mid Rate, and <b>Offset Type</b> to Shift. The current Mid Rate is 1.23455. A buy hedge trade placed using this Hedge Trade Profile will be placed at 1.23465, which is 10 pips higher than the top-of-book Mid Rate in the current pricing book.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="10-10.algomodule">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Offset Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Determines how the <b>Value</b> is applied to the option selected in the <b>Offset From</b> field.
+</p>
+                                                        <h5>Options: </h5>
+                                                        <ul>
+                                                            <li><b>Shift:</b> Adds or subtracts the value from the parameter's default value. </li>
+                                                            <li><b>Scale:</b> Multiplies the value by the default value of the option entered in the Offset From field.
+</li>
+                                                        </ul>
+                                                        <p><b>Note:</b> If this field is left blank, then the <b>Value</b> entered is assumed to be fixed.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4 data-mc-conditions="10-14.0">Step Size Rules</h4>
+                                        <p data-mc-conditions="10-14.0"><a name="kanchor1026"></a>Configures the step size for hedge trades on a per-symbol basis. If a position's symbol matches a rule, the hedge trade volume is rounded down towards zero to the nearest multiple of that rule's step size before the trade is submitted. Rules are evaluated in order; the first matching rule is used. If no rule matches, a default step size of 1 is used (no meaningful rounding).</p>
+                                        <h5 data-mc-conditions="10-14.0">Notes: </h5>
+                                        <ul data-mc-conditions="10-14.0">
+                                            <li>
+                                                <p>If the hedge volume is less than the configured step size, the volume is rounded to zero and no hedge trade is placed. Ensure the step size is not larger than the expected tip volume.</p>
+                                            </li>
+                                            <li>
+                                                <p>After this step size rounding is applied, the resulting volume is further subject to the Minimum Order Quantity (Hedge) and Order Step Size (Hedge) constraints from the applicable Order Routing Profile.</p>
+                                            </li>
+                                        </ul>
+                                        <p data-mc-conditions="10-14.0"><b>Example:</b> You set the step size for AUD/CAD to 50,000. Your position reaches 240,000, triggering a hedge trade. The hedge volume of 240,000 is rounded down towards zero to the nearest multiple of 50,000, resulting in a hedge trade of 200,000. This leaves a remaining AUD/CAD position of 40,000.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0" data-mc-conditions="10-14.0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Symbol</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Select a core symbol from the dropdown or use * to match all symbols. </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Symbol Group Path</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">	(Optional) Enter the Symbol Group Path that the rule applies to.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Step Size</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>The step size amount. Hedge trades are rounded down to the nearest multiple of this value. </p>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p> The value entered here must be greater than zero. </p>
+                                                            </li>
+                                                            <li>
+                                                                <p>The default value is 1.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

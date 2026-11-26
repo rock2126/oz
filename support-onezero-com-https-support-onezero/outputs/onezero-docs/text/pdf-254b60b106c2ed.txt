@@ -1,0 +1,222 @@
+Order Classification Mappings
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+OrderClassificationMappingsFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Order Classification Mappings 1
+Legal Information 2
+Table of Contents 3
+Order Classifier Mappings 4
+Setting Up Order Classifier Mappings 5
+Use Case | Multiple Time In Force Mappings 8
+Use Case | On Behalf Of 9
+Use Case | Time in Force 11
+
+OrderClassificationMappingsFeatureBooklet
+Order Classifier Mappings
+Order Classifier Mappings give you the flexibility to configure properties of an outgoing order 
+automatically, and in a Maker-specific manner, based on attributes of the Taker’s incoming trade 
+request. 
+In Hub Settings, you can specify the Taker Connection ID, Taker Login, Taker Group, and Maker 
+Symbol and associate it with an arbitrary broker-chosen Classification ID, which then cat-
+egorizes that order. 
+A Classification ID can be mapped to specific configurations for outgoing order properties, such 
+as Execution Type TIF (Time In Force), Account, Party ID, and On Behalf Of (OBO) settings, 
+where applicable. If the Classification ID, for the incoming trade request, is mapped to one or 
+more configurations for an outgoing order setting, those values are used in the order sent to the 
+Maker.
+Additionally, when an incoming Trade request matches two or more Classifiers, the mapping is 
+executed from the top down with each Classifier compared to the settings until there is either a 
+direct match or there are no further matches. In which case, the default settings are used.
+See the image below for a high-level overview.
+-4-
+
+OrderClassificationMappingsFeatureBooklet
+Setting Up Order Classifier Mappings
+Setting up your Order Classification Settings and corresponding mapped settings can all be per-
+formed in the Settings area on the Hub. You have three options for entering your settings: manu-
+ally, by importing a CSV file, or through the REST API. Whichever method you choose, once you 
+have your settings in place, you’ll realize they are a significant time saver in the long run as your 
+trade requests are automatically processed based on your business requirements.
+Adding Order Classification Settings
+Add the following settings for each Maker adapter as needed.
+ 1. Click Settings and select the Maker adapter from the dropdown.
+ 2. Scroll down to the Order Classification Settings.
+ 3. Expand Mappings .
+ 4. Type the values for each of the fields:
+ l Taker Connection ID
+ l Taker Login
+ l Taker Group
+ l Maker Symbol
+ 5. Type a descriptive string in the Classification ID field. 
+Note: The Classification ID is used to map the incoming order to the input values.
+ 6. Repeat steps 3-5 to add classification settings. 
+Tip: Click the duplicate row icon.
+ 7. Click Save and Apply Dynamic Settings.
+Result: The Order Classification Settings are saved. The classifiers can now be mapped to the 
+Execution Method, Account, Party ID, and On Behalf Of settings, as applicable. Default settings 
+are used when an incoming trade request does not match any of the Order Classification Set-
+tings.
+Adding Execution Method Settings
+Add the following settings to set the rules for mapping order classifiers and the execution output 
+method.
+To add Execution Method Settings:
+ 1. Scroll down to the Execution Method Settings.
+ 2. Expand Mappings. 
+-5-
+
+OrderClassificationMappingsFeatureBooklet
+ 3. Type or select values to be mapped to the incoming order for each of the following:
+ l Classification ID
+ l Requested Execution Method
+ l Quote Provider
+ 4. Type the values to be executed to the Maker when there is a match:
+ l Price Type
+ l Limit Slippage Points
+ l Output Execution Method & Time in Force
+ 5. Repeat steps 2-4 to continue adding values. 
+Tip: Click the duplicate row icon.
+ 6. Repeat step 4 to indicate the Default output execution for non-matched (all other) orders.
+ 7. Click Save and Apply Dynamic Settings.
+Result: The Execution Method Settings are saved. Matching incoming trade request's output 
+execution method is changed to the indicated values automatically. Non-matching requests use 
+the default settings.
+Adding Account, PartyID, and OnBehalfOf Settings
+The settings for Account, PartyID, and OnBehalfOf have the same input fields. For each, you will 
+create default settings and any mapped settings for the output values to the Maker.
+To add Account, PartyID, and OnBehalfOf Settings:
+ 1. Scroll to the respective settings to be added.
+ 2. Click on the Selection Order value and select an option from the list:
+ l Mappings, Default: Match on mappings first, then use default when no match.
+ l Default, Mappings: Match on default first, then use mappings when no match.
+ 3. Click on the Default value and select an option from the list: 
+ l Use Specific Value
+ l Use Taker Login
+ l User Taker Comment
+ l User Taker Login (Obfuscated)
+ 4. Type the Specific Value when Use Specific Value is selected as the Default.
+ 5. Type the Obfuscation Seed when User Taker Login (Obfuscated) is selected as the 
+Default.
+Explanation: An obfuscated Taker Login is generated by running an algorithm to convert the 
+login to a value that cannot be readily identified. If you want to use the same obfuscated value 
+-6-
+
+OrderClassificationMappingsFeatureBooklet
+across multiple adapters, supply a seed value or phrase in each adapter to ensure a con-
+sistent repeated value
+ 6. Click the arrow to the left to expand the settings.
+ 7. Click in the Mappings section.
+ 8. Type the Classification ID.
+ 9. Type the Value to be used in the output to the Maker for the appropriate setting: 
+ l Account: Indicates a specific account with the Maker.
+ l PartyID: Indicates the PartyID with the Maker.
+ l OnBehalfOf: Indicates the OneBehalfOf account with the Maker.
+ 10. Repeat steps 6-8 to continue adding values. 
+Tip: Click the duplicate row icon.
+ 11. Click Save and Apply Dynamic Settings.
+Result: The settings for any or all of Account, PartyID, and OnBehalfOf are saved. Matching 
+incoming trade request’s output execution method use either the default or mapped settings 
+based on the Selection Order.
+-7-
+
+OrderClassificationMappingsFeatureBooklet
+Use Case | Multiple Time In Force Mappings
+You’ll likely need more than one mapping for your Execution Output Method settings based on 
+the diversity of your clients and their incoming trade requests. 
+See the sample settings below for a broader explanation on the way Classification ID Settings 
+are mapped.
+Result:
+ 1. Market orders classified Taker1Gold, where the client is trading on a quote from Citi, are 
+executed with the Matched Price and Limit FOK for the order type and TIF.
+ 2. All other Market orders are executed with the Matched Price and Previously Quoted as the 
+order type and TIF.
+ 3. Limit orders classified Taker1Gold, where the client is trading on a quote from Citi, are 
+executed with the Matched Price and Limit FOK for the order type and TIF.
+ 4. Limit orders trading on a quote from JPM are executed with the Requested Price and Limit 
+IOC as the order type and TIF.
+ 5. Any Limit orders that do not match either 3 or 4 (above) are executed using Previously 
+Quoted as the order type and TIF.
+ 6. Any other trade requests that do not map to any of 1 through 5 (above) are executed using 
+the Default execution method of Matched Price and Market FOK as the order type and TIF.
+-8-
+
+OrderClassificationMappingsFeatureBooklet
+Use Case | On Behalf Of
+Another common use case where the Order Classifier Mappings saves time, is for transmitting to 
+a specific underlying account for one of your clients, for example: One Taker Login on an MT4 
+server is an Institutional client who needs to be mapped to a specific OnBehalfOf account at the 
+Maker.
+Important: The OnBehalfOf FIX tag was added to the universe of accepted FIX tags with the 6.1 
+release. FIX tag 115 can now be submitted to accommodate On BehalfOf functionality.
+Example: You want to map all trades from Taker Group 12 to the OnBehalfOf account Insti-
+tutionalTaker, regardless of the Maker symbol. The settings for this output behavior are as fol-
+lows:
+Order Classification Settings OnBehalfOfCompID Settings >> Mappings
+Taker Connection ID * Classification ID MT4Institutional
+Taker Login * Value InstitutionalTaker
+Taker Group 12   
+Maker Symbol *   
+Classification ID MT4Institutional  
+Explanation: When a trade request from your client comes into the Hub, it is matched against 
+the Order Classification Settings and then against the output settings like OnBe-
+halfOfCompID. 
+When there is a match, the output method is translated to the values in your settings, in this case 
+OnBehalfOfCompID = InstitutionalTaker.
+-9-
+
+OrderClassificationMappingsFeatureBooklet
+-10-
+
+OrderClassificationMappingsFeatureBooklet
+Use Case | Time in Force
+To better understand how Order Classifier Mappings work in the Hub, let’s examine a common 
+business case: A client requires a specific Time In Force (TIF) execution method for one symbol 
+for a specific Maker.
+Example: You want to define the output behavior for a client who trades XAU/USD with the 
+Maker Citi. The client does not want any partial fills on his orders. The settings are assigned as 
+follows:
+Order Classification Set-
+tings  Execution Method Settings
+Taker Connection ID Taker 1 Classification ID Taker1Gold
+Taker Login * Requested Execution 
+Method Market
+Taker Group * Quote Provider Citi
+Maker Symbol XAUUSD Price Type MatchedPrice
+Classification ID Taker1GoldLimit Slippage Point Data 0
+  Output Execution Method & 
+TIF Limit_FOK
+Explanation: When a trade request from your client comes into the Hub, it’s matched against 
+the Order Classification Settings and then against the output settings, like Execution Method. 
+When there is a match, the output method is translated to the values in your settings, in this 
+case: TIF = Limit_FOK.
+-11-
+
+OrderClassificationMappingsFeatureBooklet
+-12-

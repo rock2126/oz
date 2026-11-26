@@ -1,0 +1,260 @@
+Maker Controls
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+MakerControlsFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Maker Controls 1
+Legal Information 2
+Table of Contents 3
+Maker Controls 4
+Guidelines for Maker Connections 5
+Maker Controls | Admin Functions 7
+Understanding and Setting Up Maker Controls 11
+
+MakerControlsFeatureBooklet
+Maker Controls
+Maker Controls give you real-time control over pricing and connectivity with your Makers. You 
+can add the Maker Controls tile to any or all of your Dashboards. Once added, all of the Makers 
+you have configured in Hub, and their corresponding symbols, are populated on the page auto-
+matically. The dynamic controls allow you to freeze pricing, disconnect a Maker without stopping 
+the Hub, and restart Maker pricing. Bid and Ask prices can be stopped at both the Maker and 
+symbol-level, which prevents the selected quotes from appearing in the aggregated price 
+stream.
+Notes:
+ l Clients can fully automate all of the above capabilities using REST API endpoints.  l Access to the Maker Controls page can be enabled or disabled by Hub group. 
+Features
+ l Makers aligned in an easy-to-read grid l Clickable control over streaming pricing l Color coding for On/Off and Connection Statuses l Three Maker disconnect options to meet on-the-fly requirements l Auto-reconnect when option selected l dropdown for per-symbol actions l Flashing pricing indicators
+-4-
+
+MakerControlsFeatureBooklet
+Guidelines for Maker Connections
+When disconnecting a Maker, there are three options with differing results. Additionally, there is 
+a Reconnect checkbox for automatically reconnecting a Maker after disconnecting. This can be 
+used with any of the disconnect style options.
+Wait for Trades
+ l Sends unsubscribe messages to the Maker. l Honors existing order timeouts. l Cancels outstanding quotes in book from this Maker. l Sends a logout message to the Maker. l Disconnects the TCP connection.
+Cancel Trades
+ l Sends unsubscribe messages to the Maker. l Sends cancel requests for orders that are out at the Maker. l Honors response cancel timeouts. l Cancels outstanding quotes in book from this Maker. l Sends a logout message to the Maker. l Disconnects the TCP connection.
+Abrupt
+ l Disconnects the TCP connection.
+Note: This results in an immediate disconnection, and may also result in out-trades if any orders 
+are outstanding at the Maker.
+Reconnect (checkbox)*
+ l Attempts TCP connection. l Sends login message—if TCP connection is successful. l Sends subscription. l Proceeds with normal operations.
+* Connect function uses the same logic, i.e. when clicking the toggle control to connect a Maker.
+Maker Control Log
+An informational log on Maker activity can be added to complement Maker Controls.
+Do the following:
+ 1. Click  Add Tile to open the services menu.
+ 2. Add the Status > Log tile. 
+-5-
+
+MakerControlsFeatureBooklet
+ 3. Click Filter and select Info.
+-6-
+
+MakerControlsFeatureBooklet
+Maker Controls | Admin Functions
+Hub administrators can schedule actions on Maker Controls within the Admin page. At the Maker 
+level, you can schedule dates and times to disconnect, connect, or cycle connect. At the Maker 
+symbol level, you can enable, disable, or maintain the quote value on Bid and Ask pricing.
+Note: You must have administrative permissions to access these options.
+Modifying Maker Connection Controls
+Schedule connections at the Maker level on the System page.
+ 1. Open the Hub web-based application.
+ 2. Click System.
+ 3. Scroll to Scheduled Actions (Upcoming).
+ 4. Select Modify Maker Connection Controls from the dropdown.
+ 5. Click  on the toolbar to open the Modify Maker Connection Controls box.
+ 6. Schedule an action using the following options:
+Option Description
+Scheduled Action 
+Date and Time 
+(UTC)
+ l Select the date to schedule the action on the calendar tool 
+( ).
+ l Select the time to schedule the action on the clock tool ( ).
+Maker Stream  l Select the Maker to be modified from the dropdown list.
+ l Select * to schedule actions for all Makers.
+-7-
+
+MakerControlsFeatureBooklet
+Option Description
+Action
+Select the Action to be performed from the dropdown list:
+ l Connect: Attempt TCP connection, send Logon and sub-
+scription messages.
+ l Disconnect (Wait for Trades): Unsubscribe from quotes, wait 
+for all executions to finish, and then disconnect.
+ l Disconnect (Cancel Trades): Unsubscribe from quotes, can-
+cel all executions, and then disconnect.
+ l Disconnect (Abrupt): Immediately disconnect.
+ l Cycle Connection (Wait for Trades): Unsubscribe from 
+quotes, wait for all executions to finish, disconnect, and then 
+reconnect.
+ l Cycle Connection (Cancel Trades): Unsubscribe from quotes, 
+cancel all executions, disconnect, and then reconnect.
+ l Cycle Connection (Abrupt): Immediately disconnect and then 
+reconnect.
+Note: See Guidelines for Maker Connections on page 4 for addi-
+tional information.
+Comment Add your comments about the scheduled action here.
+ 7. Click Submit.
+ 8. Click OK in the confirmation box.
+Result: The action is scheduled and is recorded in the Scheduled Actions table. The action will 
+take place on the indicated date and time automatically.
+Additional Functions
+ l Reschedule: Click to open the Reschedule Scheduled Action box. Change the date and 
+time as needed and then click Submit. l Cancel: Click to open the Cancel Scheduled Action box. Click OK to cancel. The canceled 
+action displays in the Scheduled Actions (Inactive) table. l View Text Entry: Place your cursor over the column entry to see a popup of the details. 
+This is helpful when you can’t view all of the text for lengthy entries.
+Modifying Maker Quote Controls
+Schedule actions on Maker symbols on the System page.
+-8-
+
+MakerControlsFeatureBooklet
+To modify Maker quote controls:
+ 1. Open the Hub web-based application.
+ 2. Click System.
+ 3. Scroll to Scheduled Actions (Upcoming).
+ 4. Select Modify Maker Quote Controls from the dropdown.
+ 5. Click  on the toolbar to open the Modify Maker Quote Controls box.
+ 6. Schedule an action using the following options:
+Option Description
+Scheduled Action 
+Date and Time 
+(UTC)
+ l Select the date to schedule the action on the calendar tool.
+ l Select the time to schedule the action on the clock tool.
+Maker Stream  l Select the Maker to be modified from the dropdown list.
+ l Select * to schedule actions for all Makers.
+Core Symbol  l Select the Core Symbol to be modified, or
+ l Select * for all Core Symbols.
+Bid
+Ask
+Select the Action to be performed on the Bid and Ask quotes as fol-
+lows:
+ l Enable: Bid and ask quotes are entered into the QuoteBook.
+ l Disable: Outstanding Bid and ask quotes are canceled and pre-
+vented from entering the QuoteBook.
+ l Maintain Value: No modifications. Allow normal pricing oper-
+ations.
+Example: Use the Maintain Value option for Bid when you only want 
+to modify the Ask with a Maker Controls command (and vice-versa).
+Comment Add you comments about the scheduled action here.
+ 7. Click Submit.
+ 8. Click OK in the confirmation box.
+Result: The action is scheduled and is recorded in the Scheduled Actions table. The action will 
+take place on the indicated date and time automatically.
+-9-
+
+MakerControlsFeatureBooklet
+Additional Functions
+ l Reschedule: Click to open the Reschedule Scheduled Action box. Change the date and 
+time as needed and then click Submit. l Cancel: Click to open the Cancel Scheduled Action box. Click OK to cancel. The canceled 
+action displays in the Scheduled Actions (Inactive) table. l View Text Entry: Place your cursor over the column entry to see a popup of the details. 
+This is helpful when you can’t view all of the text for lengthy entries.
+-10-
+
+MakerControlsFeatureBooklet
+Understanding and Setting Up Maker Controls
+Match the numbers on the image to the table below to discover all of the advanced actions you 
+can take to control Maker pricing within the Hub.
+Adding the Maker Controls Tile
+ 1. Select the Dashboard to which the tile is to be added from the Dashboards menu. 
+ 2. Click  Add Tile to open the services menu. 
+ 3. Select the Maker Controls tile from the Risk category. 
+ 4. Move and resize the tile on your Dashboard as needed. 
+Tip: The Maker Controls Tile can be added to multiple Dashboards. 
+Visuals and Actions
+Image Descriptions
+Number 
+on ImageFunction Actions / Description
+1 Maker grid List of the configured Makers in the Hub
+-11-
+
+MakerControlsFeatureBooklet
+Number 
+on ImageFunction Actions / Description
+2 Connection 
+Enabled
+Toggle for disconnecting and reconnecting the Maker with four 
+options: 
+ l Wait for Trades l Cancel Trades l Abrupt l Reconnect (check box) 
+Select an option and click Disconnect to proceed. 
+Note: See the Guidelines for Maker Connections. 
+3
+Quote Con-
+nection 
+Status
+Trade Con-
+nection 
+Status
+Connection status for quotes and trades identified by: 
+Green for Connected  Maker is online or manually reconnected.
+Red for Disconnected  Maker is offline
+Yellow for Disabled  Manual disconnection using Maker control 
+or Maker does support this connection type 
+4 Bid Enabled
+Ask Enabled
+Toggles to turn bid and ask pricing ON and OFF at the Maker level 
+in real-time. When turned off for either Bids or Asks, the relevant 
+pricing for this Maker is removed from aggregate pricing.
+ l Green for pricing ON l Grey (dimmed) for pricing OFF
+When Maker Bid / Ask is tuned on: 
+Bid quotes and asks are entered into the Quote Book.
+When Maker Bid / Ask is turned off: 
+ l Outstanding bid quotes and asks are canceled in the Quote 
+Book. l Bids and asks are prevented from entering the Quote Book.
+5 Symbol Grid  l dropdown for the corresponding Maker symbols.  l Symbols listed in alphabetical order. 
+6
+Bid - Ask 
+Streaming 
+Quotes 
+ l Streaming bid and ask quotes for configured Maker symbols. l Red and green flashing arrows signify real-time price move-
+ment. l When quotes are disabled, streaming quotes are still visible 
+on screen with a strikethrough.
+-12-
+
+MakerControlsFeatureBooklet
+Number 
+on ImageFunction Actions / Description
+7 Bid Enabled 
+Ask Enabled 
+Toggles to turn bid and ask pricing ON and OFF at the symbol 
+level in real-time. When turned OFF, all relevant pricing for this 
+symbol is removed from aggregate pricing. 
+ l Green for pricing ON  l Grey (dimmed) for pricing OFF 
+When Symbol Bid / Ask is turned on: 
+Bid quotes and asks are entered into the Quote Book. 
+When Symbol Bid / Ask is turned off:
+ l Outstanding bid quotes and asks are canceled in the Quote 
+Book. l Bids and asks are prevented from entering the Quote Book.
+-13-

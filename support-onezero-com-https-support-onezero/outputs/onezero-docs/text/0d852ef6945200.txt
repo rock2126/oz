@@ -1,0 +1,90 @@
+# Use Case: Non-FX Spread Bets
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SpreadBets/SpreadBet_NonFXUseCase.htm
+
+Use Case: Non-FX Spread Bets
+
+You want to configure spread bets based on a non-FX instrument, in this case the US30 index. You configure the following instruments:
+
+Name Asset Name Type Settlement Date Price Precision Volume Precision Contract Size Pay Currency
+
+Asset
+
+Name
+
+Settlement
+
+Date
+
+Price
+
+Precision
+
+Volume
+
+Precision
+
+Contract
+
+Size
+
+Pay
+
+Currency
+
+GBP/USD GBP/USD Outright 5 0
+
+US30 US30 Futures N/A 2 0 5
+
+US30_SB US30 Spread Bet N/A 2 0 100 GBP
+
+Quoting
+
+Pricing: Spread Bets use the same prices as the underlying asset. In this case, the US30_SB instrument's prices are the same as the US30 instrument.
+
+Pricing: Spread Bets use the same prices as the underlying asset. In this case, the US30_SB instrument's prices are the same as the US30 instrument.
+
+Notional: Non-FX Spread Bet quantities are usually the same as the underlying asset.
+
+Notional: Non-FX Spread Bet quantities are usually the same as the underlying asset.
+
+In this case, Spread Bet Notional (US30_SB) = Underlying Notional (US30).
+
+Trading
+
+A taker places an order to sell 25 US30_SB at 35,500.51. The trade goes through as follows:
+
+Instrument: US30_SB
+
+Trade Price: 35,500.51
+
+Contract Size: 100
+
+Quantity: -25
+
+Current Price: 35,559.53
+
+Pay CCY: GBP
+
+Pay CCY Conversion: GBP/USD
+
+Price at the time of the trade: 1.12380
+
+Current Price: 1.12380
+
+Market Value
+
+The market value of a spread bet is Quantity x Contract Size x Price.
+
+The market value at the time of this trade is -25 x 100 x 35,500.51 = (88,751,275.00) GBP and USD.
+
+Because this is a spread bet, this amount is valid in both USD and GBP without conversion.
+
+Profit and Loss
+
+The spread bet profit and loss calculation is Quantity x Contract Size x (Current Price - Trade Price).
+
+The amount is paid in the Pay Currency, GBP, without conversion.
+
+For the above trade, -25 x 100 x (35,500.51 - 35,559.53) = -147,550.00 GBP taker loss.
+
+Result: The taker's spread bet loses 147,550 GBP.

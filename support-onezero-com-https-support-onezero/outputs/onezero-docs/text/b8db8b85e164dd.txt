@@ -1,0 +1,34 @@
+# Snapshot | How does the Inverted Quote Filter work?
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/QuoteFilters/InvertedFilters/Snapshot_How_does_InvertedFilter_work.htm
+
+Snapshot | How does the Inverted Quote Filter work?
+
+There are two distinct settings types for Inverted Quote Filters. In the first, an Inverted profile containing one or more Makers is set up. In the second, rules for Makers and symbols are configured to be used in conjunction with the profile.
+
+Using the settings rules for a Maker, symbol or group of symbols, the inverted quote filter creates a combined book of all selected makers and looks at the top-of-book spread of that book and determines whether or not to remove quotes based on the filter parameters.
+
+If the Hub detects the top-of-book quote of the combined book is inverted by more than the minimum spread check value, then the book is determined to be inverted. When this occurs, there are three ways the Hub can discard inverted quotes and attempt to bring the combined book back into a clean state.
+
+Strip Quote behavior requires at least two maker streams providing quotes for the symbol being analyzed. If there are not two active maker streams, the filter does not run. If the Hub detects that the top-of-book quotes of the combined book are inverted, both the Bid and Ask are deactivated and removed from the combined book. If the new top-of-book is also inverted, it is deactivated and removed from the combined book. This process continues until the top-of-book is no longer inverted or all levels have been deactivated and removed.
+
+The Use Last Quote requires at least two maker streams are providing quotes for the combined book. If there are not two active maker streams, the filter does not run.
+
+When the Hub detects an inversion at the top-of-book, it looks at the time received timestamp of both the Bid and Ask and removes the quote on the side with the oldest time stamp. The filter is re-run to see if the new top-of-book is still inverted and the process continues until no inversions remain.
+
+Use Closest Quote requires at least three Maker streams are connected and providing quotes for the deactivated book. If only two are available, the filter reverts back to the Strip Quote.
+
+Closest Quote compares the top-of-book quotes to the next layer in the combined book and finds the price delta between the two layers. The quote on the side with the greatest delta from the next layer is removed. If only two Maker streams are available, the filter then uses the Strip Quote method. If the Hub detects that the top-of-book is inverted, it compares the top-of-book quotes to the next layer in the combined book and finds the price delta between those two layers. The quote with the greatest delta from the next layer is removed.
+
+A disabled quote removed by an inversion filter is:
+
+not used in Risk Management calculations
+
+not used in Risk Management calculations
+
+not sent to Taker Streams / Takers
+
+not sent to Taker Streams / Takers
+
+not able to be warehoused
+
+not able to be warehoused

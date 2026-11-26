@@ -1,0 +1,34 @@
+# Use Case | Off-Market Maker
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/QuoteFilters/BenchmarkFilters/UseCase_OffMarketMaker.htm
+
+Use Case | Off-Market Maker
+
+In day-to-day trading, certain Makers can send quotes that are so far from the average that they manage to greatly disrupt your multi-bank aggregate feed. This can cause you to experience losses even on the most carefully managed positions. Setting up Benchmark Filters can help you to mitigate large market disruptions by comparing incoming quotes with your most trusted Makers.
+
+Example: You want to compare active quotes from Maker: M4 for the symbol AUD/USD with three of your most trusted Makers. Using the Benchmark Filtering settings in the Hub, you create a profile for the three Makers and map it to M4 / AUDUSD. Configure the following settings:
+
+Off-Market Maker Scenario
+
+T1 T2 T3 T4 T5 T6 T7 T8 T9 T10
+
+M1 1106 1113 1112 1112 1111 1112 1105 1106 1060 1062
+
+M1
+
+M2 1107 1108 1108 1117 1110 1101 1070 1060 1062 1067
+
+M3 1108 1112 1112 1111 1109 1080 1060 1065 1066 1067
+
+M4 1109 1110 1106 1080 1060 1061 1060 1059 1062 1069
+
+Avg M1-M3 1107 1111 1111 1113 1110 1098 1078 1077 1063 1065
+
+Delta 3 1 5 33 50 37 18 18 1 -4
+
+RESULT Accept Accept Accept Drop Drop Drop Accept Accept Accept Accept
+
+Explanation:
+
+Active quotes from Maker: M4 are compared to the average TOB quotes from Makers: M1 - M3. During the time-slot T4, the quote from M4 differs greatly from the average with a delta of 33. This causes the quote of 1080 to be deactivated. This also happens in T5 with the quote 1060 deactivated. However, in T7 through T8, the market begins moving in the direction of the quotes shown pricing in from M4. This causes the moving average to change in response to the drop in market prices for this symbol. By T9 and T10, all pricing has dropped and moved in the same direction.
+
+Here we can see how the filter is able to both adapt quickly to a large price swing and to prevent a larger disruption to your aggregate feed with the abrupt drop in the price.

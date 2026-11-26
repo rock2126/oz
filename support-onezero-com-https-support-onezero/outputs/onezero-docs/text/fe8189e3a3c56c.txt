@@ -1,0 +1,44 @@
+# Per Symbol Rate Limit Rules
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Taker%20Related%20Settings/Per_Symbol_Rate_Limit_Rules.htm
+
+Per Symbol Rate Limit Rules
+
+This section allows you to configure limits on the number of quote updates being sent over a given time period, on a symbol basis.
+
+Setting Description
+
+Rate Limit Name A free-text field for the name of the Rate Limit name. The name must be different from any configured in Per Session Rate Limit Settings.
+
+Taker Symbol Filter The Taker Symbol to which this rule applies.
+
+Max Quote Over Duration The number of actions An action is any change to a quote. While a quote update might be one transaction, if that update includes both bid and ask prices, it counts as two actions. A Full Refresh with multiple bid and ask updates might result in any number of actions. that can occur in the time window. This includes all actions across all symbols used by the configured Taker Connection ID.
+
+Duration The time period of the window when quotes are counted, in milliseconds (ms).
+
+Last Price Quote Dropping Mode The mode to be used when handling last prices. No Dropping: Always pass all of the last prices. Current Last Price, Accumulating Volume: Only store a newest single last price, add and accumulate the volume. Current Min Max Last Price, Accumulating Volume: Keep three prices, min, max, and last, and add and accumulate the volume.
+
+The mode to be used when handling last prices.
+
+No Dropping: Always pass all of the last prices.
+
+Current Last Price, Accumulating Volume: Only store a newest single last price, add and accumulate the volume.
+
+Current Min Max Last Price, Accumulating Volume: Keep three prices, min, max, and last, and add and accumulate the volume.
+
+Enable Rate Limiting If enabled, all Rate Limit rules are in effect. Notes: If Rate Limit is enabled in Symbol Settings, Taker Quote Throttling must be disabled. Note: Filter only activated based on the Top-of-Book quote. If the Top-of-Book Bid or Ask is missing, filter will activate.
+
+If enabled, all Rate Limit rules are in effect.
+
+Notes:
+
+If Rate Limit is enabled in Symbol Settings, Taker Quote Throttling must be disabled.
+
+If Rate Limit is enabled in Symbol Settings, Taker Quote Throttling must be disabled.
+
+Note: Filter only activated based on the Top-of-Book quote. If the Top-of-Book Bid or Ask is missing, filter will activate.
+
+Example: In some instances, you may want to use both Per Session and Per Symbol Rate Limit Rules in tandem. You could set the session limit, and then set limits for individual symbols within that session.
+
+For example, you set the Max Quote Over Duration in the Per Session Rate Limit Rules to 10,000, and to 5,000 for BTC/USD in the Per Symbol Rate Limit Rules. The Hub monitors BTC/USD to see if it breaches 5,000 actions, while these actions still count towards the overall limit of 10,000 actions for the whole session.
+
+If either BTC/USD breaches 5,000 actions in the given time period, or the whole session breaches 10,000, the Hub stops publishing all symbols in the session, including BTC/USD.

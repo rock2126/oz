@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Broker Stream Routing</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Broker Stream Routing</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/SpreadBets/SpreadBet_BrokerStreamRouting.htm">https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/SpreadBets/SpreadBet_BrokerStreamRouting.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1><a name="BrokerStreamRouting"></a>Broker Stream Routing</h1>
+                                        <p><a name="kanchor311"></a><a name="kanchor312"></a><a name="kanchor313"></a>Broker Stream Routing converts an existing Taker Stream into a Maker Stream. You can then use that Maker Stream to price spread bet instruments.</p>
+                                        <p>Normally in the <span class="mc-variable Variables.ProductName variable">Hub</span>, Maker Streams pass through the <span class="mc-variable Variables.ProductName variable">Hub</span><a name="kanchor314"></a> and become Taker Streams, which are then passed on to takers for trading.</p>
+                                        <p>Using Broker Stream Routing, those Taker Streams get passed back through a Broker Entity and become Maker Streams again. These Output Maker Streams feed pricing for the underlying instrument into the spread bet instrument.</p>
+                                        <p> </p>
+                                        <p><b>Configuration:</b> You have a Taker Stream in your <span class="mc-variable Variables.ProductName variable">Hub</span><a name="kanchor315"></a><a name="kanchor316"></a>, Main_Takers, that provides pricing for EUR/USD to your takers. You want to create a spread bet instrument using those prices, so you configure the following Broker Stream Routing Settings:</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Input Taker Stream ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                        <p>Broker Entity</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Output Maker Stream ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Routing Type</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Main_Takers</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Cyprus Entity</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Spread_Bet_Stream1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">Spread Betting</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The Broker Stream Routing flow with the above configuration looks like this:</p>
+                                        <p data-mc-conditions="Default.ScreenOnly">
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Content/Resources/Images/Spread%20Bets/BSR-flow-screen.png">
+                                        </p>
+                                        <p><b>Result:</b> Your Output Maker Stream can be used to feed prices from an underlying instrument to a spread bet instrument.</p>
+                                    </div>
+                                </article></html>

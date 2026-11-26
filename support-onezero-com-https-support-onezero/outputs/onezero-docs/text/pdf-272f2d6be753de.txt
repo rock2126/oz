@@ -1,0 +1,174 @@
+     
+ 
+ 
+DataSource Taker 
+Stream Quote File 
+Specification 
+ 
+Confidential and Proprietary 
+ 
+All information contained in this document is proprietary information of oneZero Financial Systems LLC and should 
+only be distributed, shared, or otherwise made available to customers and partners of oneZero Financial Systems 
+under an existing NDA agreement.
+
+
+  
+ 
+Revision History 
+ 
+ 
+Version Change Description 
+1.0 All fields added. 
+2.0  Added fields Provider, IndicativeFlags, QuoteFlags, and DisabledFlags. 
+3.0 Added ForwardPriceDelta. 
+4.0 Added note on Maker names to FAQ. No new columns added. 
+5.0 Changes to internal files only. No new columns added. 
+ 
+Taker Stream Quote File Spec 
+ 
+Description 
+This view allows consistent and efficient external access to Taker Stream quote data through a .csv file. Please contact 
+oneZero support for anonymized and aggregated example files. 
+ 
+ 
+Field Version 
+Added 
+Type Description 
+TakerStreamId V1 character 
+varying 
+The Taker that recorded the quote. 
+CoreSymbol V1 character 
+varying 
+The core symbol associated with the quote 
+TimeRecorded V1 timestamp The time the hub recorded the quote. This time will be constant across all 
+quotes in the same transaction. 
+TimeSent V1 timestamp Time when this quote was sent by the Maker. 
+NOTE: This time is provided by the Maker so clock discrepancies 
+between it and the hub can appear. 
+TimeReceived V1 timestamp When this quote was read off the wire by the Hub. 
+Depth V1 integer What layer this quote was at in a price sorted quote book. Ex: 
+0 = Top of Book 
+1 = First Layer 
+2 = Second Layer 
+NOTE: We only record up to 10 layers 
+Side V1 integer Side of the quote 
+0 = Bid 
+1 = Ask 
+Price V1 numeric 
+(24,8) 
+Ex: 23.92 
+
+  
+Size V1 numeric 
+(24,8) 
+Ex: 10000.00 
+Provider V2 character 
+varying 
+The provider of the quote as reported by the Maker. 
+Ex: “Provider 1” 
+IndicativeFlags V2 integer A bit field that describes why this quote is indicate (non-tradeable).  
+For more information on bit fields, see the end of this spec. 
+ 
+Values: 
+IndicativeByMakerQuote = 1 
+IndicativeByOrderRejection = 2 
+IndicativeBySymbolTradingStatus = 4 
+IndicativeByExcessSpreadInExternal = 8 
+IndicativeByNearZeroPriceInExternal = 16 
+IndicativeByExcessSpreadInAggregated = 32 
+IndicativeByNearZeroPriceInAggregated = 64 
+IndicativeByCorporateAction = 128 
+IndicativeBySTPEnqueuedSize = 256 
+IndicativeByDisconnectedSession = 512 
+IndicativeByMinAllowedTradeSize = 1024 
+IndicativeByClosedTradeSession = 2048 
+QuoteFlags V2 integer A bitfield that describes extra state associated with the quote.  
+For more information on bit fields, see the end of this spec. 
+Values: 
+PriceUnchanged = 1 
+SizeUnchanged = 2 
+ValueDateUnchanged = 4 
+NonsweepableForSTPExecutions = 8 
+NonsweepableForWarehouseExecutions = 16 
+DoNotDepleteVolumeToAccountForPendingOrFilledSTPExecutions = 32 
+SweepableSingleUseForSTPExecutions = 64 
+SweepableSingleUseForWarehouseExecutions = 128 
+Synthetic = 256 
+DoNotDepleteVolumeToAccountForPendingOrFilledWarehouseExecutions 
+= 512 
+FullVolumeRoutingExecution = 1024 
+InternalSTPDepletion = 2048 
+IsFullAmountLiquidity = 4096 
+FromPricingAlgoMaker = 8192 
+TimeSentIsUnreliable = 16384 
+Unused_FromASweepableStream = 32768 
+IsDemoLiquidity = 65536 
+IsAxeLiquidity = 131072 
+MakerIsProxyEntity = 262144 
+IsLatentFromOrigin = 524288 
+  IsLatentLocally = 1048576 
+DisabledFlags V2 integer A bit fields that describes why this quote is disabled. If 0 this quote is 
+enabled. 
+For more information on bit fields, see the end of this spec. 
+Values: 
+MakerControls = 1 
+
+  
+QuoteSessionDisabled = 2 
+QuoteFilterSingleMaker = 4 
+QuoteFilterBenchmark = 8 
+QuoteOutsideBookVisibleDepthLimit = 16 
+QuoteDeactivated = 32 
+QuoteFilterMinSpread = 64 
+QuoteFilterMaxSpread = 128 
+QuoteFilterOneSided = 256 
+QuoteWarehouseVolumeDepleted = 512 
+QuoteFilterPerLayerMaxSpread = 1024 
+ForwardPriceDelta V3 Decimal 
+(24,8) 
+Price delta between the spot rate and all-in rate 
+ 
+ 
+             Taker Stream Quote file Row Values 
+ 
+ TakerStreamId “TakerStream1” 
+CoreSymbol EURUSD 
+TimeRecorded 23:46.0 
+TimeSent 23:47.5 
+TimeReceived 23:46.0 
+Depth 2 
+Side 0 
+Price 122.22 
+Size 1600000 
+Provider Provider 1 
+IndicativeFlags 2048 
+QuoteFlags 0 
+DisabledFlags 512 
+ForwardPriceDelta 1.23 
+ 
+ 
+A note on Taker names: When the Hub writes the data output, it removes certain characters from the 
+MakerID name. This change can result in multiple Maker IDs with the same name, which can overwrite each 
+other and cause problems with the data. If this is the case, each conflicting MakerID is appended with a 
+checksum to ensure that it is unique from all other MakerIDs . 
+ 
+ 
+Understanding Bit Fields  
+Bit fields are presented as one number that represents the sum of all annotation flags on the trade.  
+To understand which values are present on a quote, find the value in the list that is just less than the value in 
+your column. Make a note of that flag, then subtract the value of that flag from the value in the column. 
+Continue with this process until you reach a difference of zero. All the values you marked down represent the 
+annotation flags on the trade.  
+
+  
+Example: The quote flags column has a value of 2320.  
+• The largest value in the Annotation Flags Table that is less than 232 0 is 2048: InternalSTPDepletion. Note that 
+value, then subtract 2320 - 2048 = 272.  
+• The largest value that is less than 272 is 256: Synthetic. 272 - 256 = 16.  
+• The remaining value is 16: NonsweepableForWarehouseExecutions. 16 - 16 = 0.  
+         Result: Now that the difference is zero, the values noted are the quote flags on the quote:  
+• Internal STP Depletion 
+• Synthetic 
+• Nonsweepable for Warehouse Ex ecutions 
+ 
+ 

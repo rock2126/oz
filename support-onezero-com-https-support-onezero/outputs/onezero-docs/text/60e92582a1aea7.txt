@@ -1,0 +1,120 @@
+# Placing Peg Limit Orders via FIX
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/PegLimitOrders/PegLimitFIX.htm
+
+Placing Peg Limit Orders via FIX
+
+Algorithmic Strategies
+
+The presence of OrdType <40> = P (Peg Limit) in a New Order Single (35=D) indicates a request for order execution via an algorithmic trading strategy.
+
+Algorithmic trading strategies are complex execution mechanisms that are often proprietary to a specific maker counterparty. Even when a particular strategy is supported by more than one maker, each maker may execute that strategy in a different way or require different parameters.
+
+The desired strategy must be set in OZStrategyIdentifier <27000>, and the version of the strategy to use (which can affect the required and/or available parameters) must be specified in OZStrategyVersion <27001>.
+
+Following the recommended convention for transport of strategy parameters in the FIXatdl® standard, The FIX 5.0SP2 EP284 StrategyParametersGrp component is used to convey the name, data type, and value of parameters.
+
+Where a field is marked as required or conditional, it is in the context of the requested strategy and supersedes the conditional status for that field listed in the New Order Single (35=D) message definition.
+
+Peg Limit
+
+Peg Limit orders are externally rested limit orders that execute at a rate relative to the current market Bid, Mid, or Ask. As the market moves, the Peg Limit order adjusts with it. A Peg Limit order’s Peg Rate is determined by the following formulas:
+
+Buys: Peg Rate = Current Bid/Mid/Ask Rate + Peg Distance
+
+Buys: Peg Rate = Current Bid/Mid/Ask Rate + Peg Distance
+
+Sells: Peg Rate = Current Bid/Mid/Ask Rate - Peg Distance
+
+Sells: Peg Rate = Current Bid/Mid/Ask Rate - Peg Distance
+
+Tag Name Req Type Valid Value(s)
+
+40 OrderType Y char 'P'
+
+59 TimeInForce Y char Valid values: 1 = Good Till Cancel (GTC) 3 = Immediate Or Cancel (IOC) 4 = Fill Or Kill (FOK) Note: GTC is strongly recommended. Other values may or may not be supported by the destination venue specified in RoutingID <217>, resulting in order rejection.
+
+Valid values:
+
+1 = Good Till Cancel (GTC)
+
+1 = Good Till Cancel (GTC)
+
+3 = Immediate Or Cancel (IOC)
+
+3 = Immediate Or Cancel (IOC)
+
+4 = Fill Or Kill (FOK)
+
+4 = Fill Or Kill (FOK)
+
+Note: GTC is strongly recommended. Other values may or may not be supported by the destination venue specified in RoutingID <217>, resulting in order rejection.
+
+27000 OZStrategyIdentifier Y String "peg_limit"
+
+27001 OZStrategyVersion Y int 1
+
+215 NoRoutingIDs Y NumInGroup 1 Note: Peg Limit orders require exactly one routing entry. Multiple or zero entries are rejected.
+
+1
+
+Note: Peg Limit orders require exactly one routing entry. Multiple or zero entries are rejected.
+
+>216 RoutingType Y int 1 = Target Firm
+
+>217 RoutingID Y String Identifies the destination venue at which the order should be rested. Must be a valid trade maker ID as configured in the product.
+
+Identifies the destination venue at which the order should be rested.
+
+Must be a valid trade maker ID as configured in the product.
+
+957 NoStrategyParameters Y NumInGroup 3
+
+>958 (1) StrategyParameterName Y String "rate" Specifies the limit rate, above or below which (when Side <54> = 1 (Buy) or 2 (Sell), respectively) the order should not execute. This value should be expresses as a string conforming to the format of the FIX "float" type, using the same price precision as Price <44>. It is not expressed in pips.
+
+"rate"
+
+Specifies the limit rate, above or below which (when Side <54> = 1 (Buy) or 2 (Sell), respectively) the order should not execute.
+
+This value should be expresses as a string conforming to the format of the FIX "float" type, using the same price precision as Price <44>. It is not expressed in pips.
+
+>959 (1) StrategyParameterType Y int 6 (float)
+
+>960 (1) StrategyParameterValue Y String The limit rate, expressed as a string conforming to the format of the FIX "float" type. The value should be expressed using the same price precision as Price <44>.
+
+The limit rate, expressed as a string conforming to the format of the FIX "float" type.
+
+The value should be expressed using the same price precision as Price <44>.
+
+>958 (2) StrategyParameterName Y String "type" Specifies the market price reference relative to which you want to rest your limit order. The "distance" parameter can be used to rest the order at a non-zero offset.
+
+"type"
+
+Specifies the market price reference relative to which you want to rest your limit order. The "distance" parameter can be used to rest the order at a non-zero offset.
+
+>959 (2) StrategyParameterType Y int 14 (String)
+
+>960 (2) StrategyParameterValue Y String Valid values: "Bid" (rest relative to best bid) "Ask" (rest relative to best offer) "Mid" (rest relative to midpoint of best bid and offer)
+
+Valid values:
+
+"Bid" (rest relative to best bid)
+
+"Bid" (rest relative to best bid)
+
+"Ask" (rest relative to best offer)
+
+"Ask" (rest relative to best offer)
+
+"Mid" (rest relative to midpoint of best bid and offer)
+
+"Mid" (rest relative to midpoint of best bid and offer)
+
+>958 (3) StrategyParameterName Y String "distance"
+
+>959 (3) StrategyParameterType Y int 6 (float)
+
+>960 (3) StrategyParameterValue Y String Distance relative to the market price reference specified by the "type" strategy parameter at which you want to rest your limit order. This value should be expressed as a string conforming to the format of the FIX "float" type, using the same price precision as Price <44>. It is not expressed in pips.
+
+Distance relative to the market price reference specified by the "type" strategy parameter at which you want to rest your limit order.
+
+This value should be expressed as a string conforming to the format of the FIX "float" type, using the same price precision as Price <44>. It is not expressed in pips.

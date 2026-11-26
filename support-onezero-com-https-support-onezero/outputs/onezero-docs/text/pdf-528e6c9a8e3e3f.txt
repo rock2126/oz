@@ -1,0 +1,510 @@
+ 
+oneZero 
+MT5 Remote 
+Server API Plugin 
+User Guide 
+August 2018 
+
+
+ 
+       
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+Legal Information 
+oneZero Financial Systems, LLC (“oneZero”), by publishing this document, does not guarantee that any 
+information contained herein is and will remain accurate or that use of the information will ensure correct 
+and faultless operation of the relevant services. oneZero, its agents and employees, shall not be held liabl e to 
+or through any user for any loss or damage whatsoever resulting from reliance on the information contained 
+herein. 
+ 
+This document contains information that is confidential and proprietary to oneZero and may not be repro -
+duced, disclosed, or used in whole or in part without the express written permission of oneZero. If oneZero 
+approves a disclosure, then this document can only be shared or otherwise made available as approved by 
+oneZero and under a reasonable non-disclosure agreement (NDA), and you shall be responsible for any 
+breaches of confidentiality in relation to this document by the persons to whom you disclose this document. 
+ 
+Any software, including but not limited to, the code, screen, structure, sequence, and organization thereof, 
+and documentation are protected by national copyright and other intellectual property laws and international 
+treaty provisions. This document is subject to U.S. and other national export regulations.  
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or relationship 
+between yourself and oneZero as set out in any written contract(s) existing between us.  
+ 
+© 2018 oneZero Financial Systems, LLC . All Rights Reserved. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Headquarters 
+oneZero Financial Systems, LLC 
+196 Broadway 
+Cambridge, Massachusetts 02139 
+Phone: +1.888.703.4285 
+ 
+Website 
+For more information, visit our website at: onezero.com  
+
+ 
+ 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+Table of Contents
+Legal Information ..................................................................................................................................................................i  
+Version .................................................................................................................................................................................. 1 
+Introduction .......................................................................................................................................................................... 2 
+Purpose .................................................................................................................................................................................... 2 
+Functionality ........................................................................................................................................................................... 2 
+System Overview .................................................................................................................................................................. 2 
+Requirements ......................................................................................................................................................................... 2 
+References............................................................................................................................................................................... 3 
+Plugin Setup ......................................................................................................................................................................... 4 
+Installation ............................................................................................................................................................................... 4 
+Configuration .......................................................................................................................................................................... 4 
+Startup ...................................................................................................................................................................................... 5 
+Client Application Setup ..................................................................................................................................................... 6 
+Requirements ......................................................................................................................................................................... 6 
+Connectivity ............................................................................................................................................................................ 6 
+Credentials ............................................................................................................................................................................... 6 
+Messaging ............................................................................................................................................................................ 7 
+Flow ........................................................................................................................................................................................... 7 
+Transmission .......................................................................................................................................................................... 7 
+Encoding ................................................................................................................................................................................... 7 
+Type ........................................................................................................................................................................................... 7 
+Message Structure ................................................................................................................................................................ 7 
+Request Validation ................................................................................................................................................................ 9 
+Request Processing .............................................................................................................................................................. 9 
+Message Specification ...................................................................................................................................................... 10 
+User Add New ...................................................................................................................................................................... 10 
+User Update ......................................................................................................................................................................... 10 
+User Deposit Change ......................................................................................................................................................... 11 
+User Get ................................................................................................................................................................................. 11 
+Version Upgrade Notes .................................................................................................................................................... 12 
+Hub: Pre-6.0.0 to 6.0.0 ..................................................................................................................................................... 12 
+Hub: 6.0.0 to 6.1.0 .............................................................................................................................................................. 12 
+Hub: 6.1.0 to 6.3.4 .............................................................................................................................................................. 12 
+Hub: 6.3.4 to 7.0.0 .............................................................................................................................................................. 12 
+Protobuf Syntax 2 to Syntax 3 ....................................................................................................................................... 13 
+
+1 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+Version 
+Plugin 
+Version 
+Number 
+Date  Changes Introduced 
+in Build 
+1.0 2017-07-19 Initial Version 7.1.0 
+  
+
+ 
+ 
+ 
+ 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+Introduction 
+Purpose 
+The purpose of this document is to outline the rules of engagement for interfacing with the 
+MetaQuotes MT5 Server API via the oneZero Financial Systems MT5 Remote Server API 
+Plugin using the Google Protocol Buffer (Protobuf) messaging protocol and ZeroMQ (ZMQ) 
+message transport protocol. 
+Functionality 
+The oneZero MT5 Remote Server API Plugin is designed specifically for remote, procedural 
+MT5 server management. The API into the plugin is designed for the following:  
+• Remote MT5 Server API access using ZeroMQ 
+• Message encoding using Google Protocol Buffer 
+• Multiple Language Support (C++, C#, Python, Java, PHP, etc.) 
+• MT5 User Management 
+System Overview 
+ 
+ 
+ 
+ 
+ 
+ 
+Note: The plugin is secured with a password; however, it is strongly encouraged that all 
+messages are transmitted over stunnel (www.stunnel.org). 
+Requirements 
+To connect to and interact with the MT5 Remote Server API Plugin from a client application, 
+you must meet the following requirements 
+• ZeroMQ library, Version 4.1.5 compatible 
+• Google Protocol Buffer library, Version 3.3.2 compatible 
+• Any Google Protocol Buffer Syntax 3 supported language, e.g. C++, C#, Python, etc. 
+Remote 
+Client 
+App 
+F
+I
+R
+E
+W
+A
+L
+L 
+Internet 
+F
+I
+R
+E
+W
+A
+L
+L 
+MT5 
+Server 
+Protobuf 
+Payload 
+OZ 
+Plugin 
+Zmq 
+Message 
+Protobuf 
+Payload 
+Zmq 
+Message 
+
+ 
+ 
+ 
+ 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+o A complete list of languages can be found at the Google Protocol Buffer 
+support website: https://developers.google.com/protocol-
+buffers/docs/reference/overview 
+References 
+More information regarding the MT5 Server API can be found at the MetaQuotes support 
+website: https://support.metaquotes.net/en/docs/MT5/api/server_api 
+More information on the ZeroMQ messaging library can be found at their website: 
+http://zeromq.org/ 
+More information on the Google Protocol Buffer API can be found at their developer website: 
+https://developers.google.com/protocol-buffers/ 
+More information on stunnel can be found at their website: www.stunnel.org 
+  
+
+ 
+ 
+ 
+ 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+Plugin Setup 
+Installation 
+The MT5 Remote Server API Plugin can be installed by running the provided installer. The 
+root installation location is configurable, but the following folder and file structure is used 
+(non-comprehensive): 
+• \OZ.MT5RemoteServerAPIMsgSpec\ - Folder containing all the supported language, 
+pre-compiled bindings. 
+• \OZ.MT5RemoteServerAPIMsgSpec\MT5RemoteServerMessages.proto - The 
+Protobuf message specification used to generate the language bindings. 
+• \OZ.MTPluginResources\ - Supporting applications, binaries, and files that may be 
+required for plugin management. 
+• \MT5RemoteServerAPIPlugin.pkg.ini –  Additional dependencies and resources 
+required by the plugin. The contents of this file are extracted when the plugin is run by 
+the MT5 server. 
+• \OZ.PluginResources\ - Destination for the contents of the 
+MT5RemoteServerAPIPlugin.pkg.ini file. 
+Configuration 
+The following settings can be configured on the MT5 Remote Server API Plugin: 
+• RemoteAccessPassword –  Password to validate the authenticity of all received client 
+messages. 
+• ListenPort –  The port to listen for incoming, client connections. 
+• LogFileSplitSizeMB –  The file size at which a new log file is generated. 
+• LogFileSplitTime –  The server time of day at which a new log file is generated, used 
+in conjunction with LogFileSplitTimeZone. 
+• LogFileSplitTimeZone –  The server time zone at which a new log file is generated, 
+used in conjunction with LogFileSplitTime. 
+• JournalLogLevel –  The log severity level that results in the log string being printed to 
+the MT5 server journal.  
+
+ 
+ 
+ 
+ 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+Startup 
+The plugin will be executed by the MT5 server like all other MT5 plugins. On activation, the 
+plugin starts a remote server. This server listens for incoming connections on the plugin 
+configured ListenPort.  
+
+ 
+ 
+ 
+ 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+Client Application Setup 
+Requirements 
+Client applications connecting to the MT5 Remote Server API Plugin needs to be provided 
+with the following: 
+• RemoteAccessPassword as configured in the plugin settings. 
+• ListenPort as configured in the plugin settings. 
+• Protobuf bindings for the application’s chosen programming language.  
+o Refer to Plugin Setup, Installation. 
+• (Optional) Protobuf message specification file used to generate the language 
+bindings. 
+o Refer to Plugin Setup, Installation. 
+o This is optional since the message bindings are already generated, but it 
+serves as a useful reference when implementing the client application. 
+Connectivity 
+The following are the client application required actions for connecting to the MT5 Remote 
+Server API Plugin: 
+1. Create a ZMQ context. 
+2. Create a ZMQ request-reply socket. 
+3. Connect the socket to the plugin remote server endpoint. 
+A. The ListenPort is configured in the plugin settings. 
+Credentials 
+All messages sent from the client application must include the RemoteAccessPassword in to 
+validate message authenticity.  
+  
+
+ 
+ 
+ 
+ 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+Messaging 
+Flow 
+All messaging between the client application and the plugin is initiated by the client 
+application and follows the request-reply message pattern.  
+ 
+Transmission 
+Messages are sent and received using ZMQ Request-Reply Sockets.  
+Encoding 
+All messages are serialized and deserialized using the Google Protocol Buffer library. The 
+protobuf message specification file is provided with the installer and can be used as a 
+reference by the client application. The language bindings included with the installer provide 
+methods for serializing to and from a binary format to use with ZMQ.  
+Type 
+All messages are associated with a single message type. The client application request 
+message has an explicit message type set as a field in the message while the server 
+response message type is implicit. 
+Message Structure 
+The message structure for both the client application and the plugin uses a single message 
+object, one for the client and one for the server. A sub-message type within the root 
+message is reserved for each message type. This uses the protobuf ‘OneOf' syntax.   
+Server Request 
+Server Request 
+Field Name Req. Field Description 
+oz_password Y Should always be set to the 
+RemoteAccessPassword. 
+Request 
+Remote 
+Server 
+Plugin 
+Client 
+Application 
+Response 
+
+ 
+ 
+ 
+ 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+Server Request 
+oz_request_type Y The ‘type’ of the request. 
+UserAddNewRequest * Only set if oz_request_type equals UserAddNew. 
+UserUpdateRequest * Only set if oz_request_type equals UserUpdate. 
+UserDepositChangeRequest * Only set if oz_request_type equals UserDepositChange. 
+UserGetRequest * Only set if oz_request_type equals UserGet. 
+ 
+Server Response 
+Server Response 
+Field Name Req. Field Description 
+oz_api_result Y Set if there was an error identifying, authorizing, 
+or validating the request.  
+oz_api_result_error_message N Set if oz_api_result is set. Contains additional 
+information regarding the error. 
+mt5api_int_result N Set to the last result received from the MT5 Server 
+API while processing the request. 
+mt5api_additional_error_info N Set if the MT5 Server API returned an unexpected 
+result while processing the request.  
+UserAddNewResponse * Only set if server request oz_request_type equals 
+UserAddNew. 
+UserUpdateResponse * Only set if server request oz_request_type equals 
+UserUpdate. 
+UserDepositChangeResponse * Only set if server request oz_request_type equals 
+UserDepositChange. 
+UserGetResponse * Only set if server request oz_request_type equals 
+UserGet. 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+Request Validation 
+All received requests are validated before being processed by the remote server. This 
+includes: 
+• Checking the received RemoteAccessPassword. 
+• Identifying the request type. 
+• Validating the request message parameters against the message type. 
+Any issues detected while validating the request result in an oz API failure response. The 
+oz_api_result and oz_api_result_error_message fields are set according to the error. 
+Request Processing 
+Once a request is validated, it is processed by the remote server plugin. The remote server 
+may encounter an issue while attempting to the process the request. Generally, this is due to 
+the MT5 Server API returning an unexpected result (e.g. group not found). These errors result 
+in a processing failure response. The mt5api_int_result and mt5api_additional_error_info 
+fields are set according to the error. 
+  
+
+ 
+ 
+ 
+ 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+Message Specification 
+Each message type lists the client application request message, Server Request, and the 
+plugin remote server response message, Server Response.  
+The message type outlines only the corresponding sub-message and sub-message fields. 
+Note: The required root message fields and error response fields have been omitted for 
+brevity, and all server response descriptions assume that no errors were encountered while 
+processing the message. 
+The following are the supported message types: 
+User Add New 
+Adds a new user. 
+https://support.metaquotes.net/en/docs/mt5/api/imtmanagerapi/imtmanagerapi_user/imtmanagerapi_useradd 
+Server Request 
+Field Name Req. Field Description 
+master_pass Y The new user master password. 
+investor_pass Y The new user investor password. 
+UserDataToSet Y The data for the new user. 
+ 
+Server Response 
+Field Name Req. Field Description 
+Login Y The login ID for the new user. 
+ 
+User Update 
+Updates an existing user. 
+https://support.metaquotes.net/en/docs/mt5/api/imtmanagerapi/imtmanagerapi_user/imtmanagerapi_userupdate 
+Server Request 
+Field Name Req. Field Description 
+UserDataToSet Y The data to set for the existing user. 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+User Deposit Change 
+Increments or decrements the current balance for an existing user. 
+https://support.metaquotes.net/en/docs/mt5/serverapi/reference/reference_users/user_functions/userdepositchange 
+Server Request 
+Field Name Req. Field Description 
+Login Y The user to update. 
+Value Y The amount to add or subtract from the user’s balance 
+(positive values will add; negative values will subtract).  
+Action Y The type of the balance change operation. 
+comment N Balance change comment. 
+ 
+Server Response 
+Field Name Req. Field Description 
+DealId Y The ID of the resulting deal. 
+ 
+User Get 
+Retrieves a user’s info. The response contains each user info field queried in the request. 
+https://support.metaquotes.net/en/docs/mt5/serverapi/reference/reference_users/user_functions/userget 
+Server Request 
+Field Name Req. Field Description 
+Login Y The login for the user to retrieve. 
+TrueByDefault N If set, then any values not present in the DataToGet field 
+are assumed to be set to true. 
+DataToGet N The user data fields to retrieve. Each field that is set to 
+true results in the field being added to the response. 
+Fields that are not set are not retrieved unless 
+TrueByDefault is set to true. This field is optional only if 
+TrueByDefault is set to true.  
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+Version Upgrade Notes 
+Hub: Pre-6.0.0 to 6.0.0 
+• The following fields were changed from ‘required’ to ‘optional’: 
+o ServerRequest.UserAddNewRequest.request 
+o ServerResponse.UserAddNewResponse.response 
+o CustomParameter_Data.Int64CustomParameter_Data. ValueOfSpecifiedType 
+o CustomParameter_Data.UInt64CustomParameter_Data.ValueOfSpecifiedType 
+o CustomParameter_Data.DoubleCustomParameter_Data.ValueOfSpecifiedType 
+o ServerRequest.UserUpdateRequest.request 
+o ServerRespone.UserUpdateResponse.response 
+o ServerRequest.UserDepositChangeRequest.request 
+o ServerRespone.UserDepositChangeResponse.response 
+o ServerRequest.UserGetRequest.request 
+o ServerResponse.UserGetResponse.response 
+• mt5api_additional_error_info field was added to the ServerResponse message. 
+• UserSetData_Optional was removed and its fields were moved to UserSetData_New 
+and UserSetData_Existing. The field ID’s for the affected messages were all updated 
+to account for the new fields. 
+Hub: 6.0.0 to 6.1.0 
+• Upgraded from protobuf syntax 2 to protobuf syntax 3, refer to the Protobuf Syntax 2 
+to Syntax 3 section below. 
+• Supported language bindings are included in the installed plugin package file. They are 
+extracted when the plugin is first run. The package file is a 7zip archive, so they can be 
+accessed manually before the plugin is run if required. 
+Hub: 6.1.0 to 6.3.4 
+• Added UserPasswordUpdate request type. 
+Hub: 6.3.4 to 7.0.0 
+• Added UserGetBatch request type. 
+
+ 
+ 
+ 
+ 
+ 
+ 
+oneZero MT5 Remote Server API Plugin User Guide 
+• Add user group data to UserGet request and response. 
+• The proto spec file is included in the installed plugin package file. It is extracted when 
+the plugin is first run. The package file is a 7zip archive, so it can be accessed manually 
+before the plugin is run, if needed. 
+Protobuf Syntax 2 to Syntax 3 
+Review the Protobuf release notes for the initial release of Proto3 (i.e.Syntax3): 
+https://github.com/google/protobuf/releases/tag/v3.0.0 
+Review the Protobuf language guide for Proto3 (i.e. Syntax3):  
+https://developers.google.com/protocol-buffers/docs/proto3 
+The following are the changes that most affect the Remote Server API plugin and client 
+application scripts: 
+• The ‘required’ and ‘optional’ field qualifiers have been removed. Primitive field types 
+will be set to a default value if unspecified.  
+• Field existence methods, i.e. ‘has_xxx’, are only supported for message field types.  
+• Message extensions were removed. 
+Optional and Required Fields 
+Messages types have been added to wrap primitive types. This allows for the receiver to 
+query if the field was specified by the sender. Nearly every message field has been changed 
+to an optional type regardless of whether it was previously ‘required’ or ‘optional’. 
+Comments, and the message specifications listed in previous sections, have been added to 
+each request type to clarify when a field is expected to be explicitly set by the sender. 
+Message Extensions 
+Message extensions have been replaced by the ‘oneof’ feature. ‘oneof’ is essentially a variant 
+which supports methods for querying the ‘active’ variant type.  

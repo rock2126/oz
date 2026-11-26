@@ -1,0 +1,98 @@
+# Use Case 3: Switching EUR/USD Hedge Rule Sets by Session and Volatility
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Layered%20Systematic%20Hedge/LayeredSysHedge_UseCase3_Events.htm
+
+Use Case 3: Switching EUR/USD Hedge Rule Sets by Session and Volatility
+
+You want Layered Systematic Hedging for EUR/USD to follow different hedge rules during London, New York, and Asia trading hours, with separate rules for high-volatility conditions. You configure this by using an Event Schedule that publishes the session and volatility events. The Hub then evaluates the configured Event Rules and switches the active Layered Systematic Hedge rule set without manual reconfiguration or a service restart.
+
+Configuration
+
+You go to Systematic Hedge Settings > Profiles > Layered Position Hedging or Layered Currency Hedging, and go to the Event Rules section. You configure the default Rules table for periods when no Event Rule condition is met, then add the following Event Rules in this order.
+
+Evaluation order Event Rule name Event Condition
+
+1 New York - High Volatility HIGH_VOL && NY_HOURS
+
+1
+
+New York - High Volatility
+
+HIGH_VOL && NY_HOURS
+
+2 New York NY_HOURS
+
+2
+
+New York
+
+NY_HOURS
+
+3 London - High Volatility HIGH_VOL && LN_HOURS
+
+3
+
+London - High Volatility
+
+HIGH_VOL && LN_HOURS
+
+4 London LN_HOURS
+
+4
+
+London
+
+LN_HOURS
+
+5 Asia ASIA_HOURS
+
+5
+
+Asia
+
+ASIA_HOURS
+
+Note: The Hub evaluates Event Rules in order and uses the first Event Rule whose condition is met. Place compound conditions such as HIGH_VOL && NY_HOURS before broader conditions such as NY_HOURS. When no Event Rule condition is met, the Hub uses the default Rules table.
+
+You then configure the Layered Systematic Hedge rules within each Event Rule. Each row represents a hedge layer that the Hub evaluates while that Event Rule is active. For example, for regular London hours falling under the LN_HOURS event condition, you might set up rules that connect certain notional layers within the Event Rule specific types of trade methods, such as submitting TWAP orders or peg orders:
+
+Layered Hedge Trade Method Start Value End Value Order Size Target Value Cancel Outstanding
+
+Mid Peg 3m 6m 1m 3m No
+
+Aggresive Peg - Ask - 1 pip 6m 10m 1m 6m No
+
+TWAP 10m 10m Yes
+
+However, for the London - High Volatility rule, you might want different strategies in place for each layer, such as sending all hedge trades out using a TWAP method, and for particularly large volumes, using an aggressive TWAP strategy:
+
+Layered Hedge Trade Method Start Value End Value Order Size Target Value Cancel Outstanding
+
+TWAP 2m 6m 1m 2m Yes
+
+Aggressive TWAP 6m 6m Yes
+
+Workflow and Result
+
+London hours: At the start of London trading hours, LN_HOURS is active. The Hub evaluates the Event Rules and selects the London rule set.
+
+London hours: At the start of London trading hours, LN_HOURS is active. The Hub evaluates the Event Rules and selects the London rule set.
+
+Transition to New York hours: The Event Schedule removes LN_HOURS and publishes NY_HOURS. The Hub selects the New York rule set. It suspends hedging under the London rules and cancels active hedge orders created from that rule set. After the cancellations complete, the Hub applies the New York rules and submits any hedge orders required by the current EUR/USD position.
+
+Transition to New York hours: The Event Schedule removes LN_HOURS and publishes NY_HOURS. The Hub selects the New York rule set. It suspends hedging under the London rules and cancels active hedge orders created from that rule set. After the cancellations complete, the Hub applies the New York rules and submits any hedge orders required by the current EUR/USD position.
+
+High volatility during New York hours: While NY_HOURS remains active, the Event Schedule publishes HIGH_VOL. Because HIGH_VOL && NY_HOURS is the first condition that is met, the Hub selects the New York - High Volatility rule set. It cancels active orders from the standard New York rule set before applying the high-volatility rules.
+
+High volatility during New York hours: While NY_HOURS remains active, the Event Schedule publishes HIGH_VOL. Because HIGH_VOL && NY_HOURS is the first condition that is met, the Hub selects the New York - High Volatility rule set. It cancels active orders from the standard New York rule set before applying the high-volatility rules.
+
+Return to normal New York conditions: When the Event Schedule removes HIGH_VOL, the compound condition is no longer met. The Hub returns to the New York rule set, cancels active orders from the high-volatility rule set, and applies the standard New York rules.
+
+Return to normal New York conditions: When the Event Schedule removes HIGH_VOL, the compound condition is no longer met. The Hub returns to the New York rule set, cancels active orders from the high-volatility rule set, and applies the standard New York rules.
+
+After each transition, subsequent hedge actions follow the limits and strategies in the newly selected rule set. No manual settings change or service restart is required.
+
+Monitoring
+
+In the Portfolio tile, open the grid menu on the POS Layered tab and display the Rule Set column. The column displays Default or the name of the active Event Rule and briefly highlights when the active rule set changes.
+
+Use the active rule set and the associated hedge-order details to confirm that the previous orders were canceled and that subsequent orders were created from the newly selected rules.

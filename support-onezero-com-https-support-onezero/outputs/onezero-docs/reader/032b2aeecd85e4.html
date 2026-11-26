@@ -1,0 +1,250 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Use Case | Setting Up the Swap Curve Manager for Multiple Client Tiers</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Use Case | Setting Up the Swap Curve Manager for Multiple Client Tiers</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SwapCurveManager/Example%20Setup/SCM_SettingUp_UseCase.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SwapCurveManager/Example%20Setup/SCM_SettingUp_UseCase.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Use Case | Setting Up the Swap Curve Manager for Multiple Client Tiers</h1>
+                                        <p><a name="kanchor1245"></a>You want to set up the Swap Curve Manager so that you can manage three taker streams corresponding to three different client tiers: Gold, Silver, and Bronze. This allows you apply different markups and limits to each client tier.</p>
+                                        <p><b>Note:</b> This use case assumes you have already set up instruments and symbols in your Hub.</p>
+                                        <h2>Configuring Taker Streams</h2>
+                                        <p>First, you configure the taker streams. Go to <b>Taker Related Settings &gt; Taker Stream Rules</b> and create the following taker streams:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Stream ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Stream Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor1246"></a>Symbol Suffix</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Internal Trades Only</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Institutional Trade</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Max Subscription Depth</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">FWD_IncomingMarketRates</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">AggregatedFWDPoints</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">InternalSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">InternalSpotOnly</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">FWDPointCore</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">FWDPointCore</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">GoldStream</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Gold</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">SilverStream</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Silver</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">BronzeStream</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Bronze </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1"> </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h5>Explanation:</h5>
+                                        <ul>
+                                            <li>The <b>AggregatedFWDPoints</b> stream is internal-only and is used to display your incoming forward point market rates without any additional markups.</li>
+                                            <li>The <b>InternalSpotOnly</b><a name="kanchor1247"></a><a name="kanchor1248"></a><a name="kanchor1249"></a> stream is internal-only and is used to display the incoming bid and ask prices for your currency pairs without any additional markups.</li>
+                                            <li>The <b>FWDPointCore</b> stream is where you add markups and limits. The FWDPointCore stream can be configured to price directly to your takers, but this use case treats it as internal-only stream where you configure initial markups and limits before adding final markups and limits for each client tier.</li>
+                                            <li>The <b>GoldStream</b>, <b>SilverStream</b>, and <b>BronzeStream</b> are active market data streams that you route to clients.</li>
+                                        </ul>
+                                        <h2>Configuring Taker Connections</h2>
+                                        <p><a name="kanchor1250"></a>Next, you route the Gold, Silver, and Bronze streams to the appropriate taker connections.  This example assumes your Gold tier clients are connected via the FIX_001 taker connection, your Silver tier clients on FIX_002, and your Bronze tier clients on FIX_003. Go to the <b>Taker Related Settings &gt; Market Data Taker Stream Routing</b> and configure the following routing rules:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Entity Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Connection ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Stream ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Valuation Stream</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">TakerEntity1</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">FIX_001</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">GoldStream</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">TakerEntity2</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">FIX_002</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">SilverStream</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Enabled</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">TakerEntity3</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">FIX_003</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">BronzeStream</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Enabled</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h2>Configuring Market Data Price Channel Rules</h2>
+                                        <p>Next, you create rules that map specific symbols to the taker streams you have created. This example assumes that Symbol Group Paths have been set up using the "Outright" and "FWD" naming convention shown in the <a href="f4187929b697af.html">Setting Up Instruments</a> section, and that every symbol is offered to all the client tiers. </p>
+                                        <p>Go to the <b>Taker Related Settings &gt; Market Data Price Channel Rules</b> and create rules that maps symbols to the taker streams you have created.</p>
+                                        <p>For each row, the asset, instrument, and symbol information is configured as follows:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Asset Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Asset Class</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Instrument Definition</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Instrument Type</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">
+                                                        <p>Core Symbol</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">*</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Any</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">*</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Any</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">*</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The rows you configure differ for the following columns:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Symbol Group Path</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Stream ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Feed to Taker Streams</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1"><a name="kanchor1251"></a>Maker Pool</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">FWD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">AggregatedFWDPoints</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Maker Pool FWD</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">MarketData</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">InternalSpotOnly</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Maker Pool Spot</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">FWD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">FWDPointCore</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Maker Pool FWD</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">FWD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">GoldStream</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Maker Pool FWD</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">FWD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">SilverStream</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Maker Pool FWD</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">FWD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">BronzeStream</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Maker Pool FWD</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Explanation:</b><a name="kanchor1252"></a><a name="kanchor1253"></a> This ensures that all incoming quotes that you mark up in the Swap Curve Manager are coming from the same Maker Pool. The spot-only stream comes from a separate Maker Pool. You could also configure these settings so that a specific symbol can be associated with a specific maker pool, as different makers may be the source for forward points in different currency pairs.</p>
+                                        <h2>Associating Taker Streams in the Swap Curve Manager</h2>
+                                        <p>Now that your taker streams have been created, you can configure them in the Swap Curve Manager. </p>
+                                        <ol>
+                                            <li value="1">To set up the Swap Curve Manager's core stream, you follow the steps in the <a href="1c0adec964b379.html">Associate Taker Streams with the SCM Core Stream</a> section. This process sets up the Swap Curve Manager's base functionality.</li>
+                                            <li value="2">To set up the Swap Curve Manager's separate taker streams, configure the following in <b>Swap Curve Manager Settings &gt; Taker Stream Settings</b>:</li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Stream Display Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Stream ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spot Taker Stream ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Input Taker Stream ID</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">GOLD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">GoldStream</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">InternalSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">FWD_IncomingMarketRates</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">SILVER</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">SilverStream</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">InternalSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">FWD_IncomingMarketRates</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">BRONZE</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">BronzeStream</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">InternalSpot</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">FWD_IncomingMarketRates</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h3>Add Symbols and Tenors</h3>
+                                        <p>Click the arrow to expand each row, and add symbols and tenors for the taker streams (see the <a href="8d399d85f7ce07.html">Add Symbols and Tenors</a> section).</p>
+                                        <h2>Result</h2>
+                                        <p>The Swap Curve Manager is configured for Gold, Silver, and Bronze taker streams. </p>
+                                        <h3>Adding the SCM Tile</h3>
+                                        <p>Go to a dashboard, and add the <b>Swap Curve Manager</b> tile. The tile has four tabs configured: CORE, GOLD, SILVER, and BRONZE. </p>
+                                    </div>
+                                    </article></html>

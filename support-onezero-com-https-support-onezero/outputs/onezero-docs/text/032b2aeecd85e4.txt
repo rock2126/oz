@@ -1,0 +1,108 @@
+# Use Case | Setting Up the Swap Curve Manager for Multiple Client Tiers
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SwapCurveManager/Example%20Setup/SCM_SettingUp_UseCase.htm
+
+Use Case | Setting Up the Swap Curve Manager for Multiple Client Tiers
+
+You want to set up the Swap Curve Manager so that you can manage three taker streams corresponding to three different client tiers: Gold, Silver, and Bronze. This allows you apply different markups and limits to each client tier.
+
+Note: This use case assumes you have already set up instruments and symbols in your Hub.
+
+Configuring Taker Streams
+
+First, you configure the taker streams. Go to Taker Related Settings > Taker Stream Rules and create the following taker streams:
+
+Taker Stream ID Taker Stream Name Symbol Suffix Internal Trades Only Institutional Trade Max Subscription Depth
+
+FWD_IncomingMarketRates AggregatedFWDPoints Enabled
+
+InternalSpot InternalSpotOnly Enabled
+
+FWDPointCore FWDPointCore Enabled
+
+GoldStream Gold
+
+SilverStream Silver
+
+BronzeStream Bronze
+
+Explanation:
+
+The AggregatedFWDPoints stream is internal-only and is used to display your incoming forward point market rates without any additional markups.
+
+The InternalSpotOnly stream is internal-only and is used to display the incoming bid and ask prices for your currency pairs without any additional markups.
+
+The FWDPointCore stream is where you add markups and limits. The FWDPointCore stream can be configured to price directly to your takers, but this use case treats it as internal-only stream where you configure initial markups and limits before adding final markups and limits for each client tier.
+
+The GoldStream, SilverStream, and BronzeStream are active market data streams that you route to clients.
+
+Configuring Taker Connections
+
+Next, you route the Gold, Silver, and Bronze streams to the appropriate taker connections. This example assumes your Gold tier clients are connected via the FIX_001 taker connection, your Silver tier clients on FIX_002, and your Bronze tier clients on FIX_003. Go to the Taker Related Settings > Market Data Taker Stream Routing and configure the following routing rules:
+
+Entity Name Taker Connection ID Taker Stream ID Valuation Stream
+
+TakerEntity1 FIX_001 GoldStream Enabled
+
+TakerEntity2 FIX_002 SilverStream Enabled
+
+TakerEntity3 FIX_003 BronzeStream Enabled
+
+Configuring Market Data Price Channel Rules
+
+Next, you create rules that map specific symbols to the taker streams you have created. This example assumes that Symbol Group Paths have been set up using the "Outright" and "FWD" naming convention shown in the Setting Up Instruments section, and that every symbol is offered to all the client tiers.
+
+Go to the Taker Related Settings > Market Data Price Channel Rules and create rules that maps symbols to the taker streams you have created.
+
+For each row, the asset, instrument, and symbol information is configured as follows:
+
+Asset Name Asset Class Instrument Definition Instrument Type Core Symbol
+
+Core Symbol
+
+* Any * Any *
+
+The rows you configure differ for the following columns:
+
+Symbol Group Path Taker Stream ID Feed to Taker Streams Maker Pool
+
+FWD AggregatedFWDPoints Enabled Maker Pool FWD
+
+MarketData InternalSpotOnly Enabled Maker Pool Spot
+
+FWD FWDPointCore Enabled Maker Pool FWD
+
+FWD GoldStream Enabled Maker Pool FWD
+
+FWD SilverStream Enabled Maker Pool FWD
+
+FWD BronzeStream Enabled Maker Pool FWD
+
+Explanation: This ensures that all incoming quotes that you mark up in the Swap Curve Manager are coming from the same Maker Pool. The spot-only stream comes from a separate Maker Pool. You could also configure these settings so that a specific symbol can be associated with a specific maker pool, as different makers may be the source for forward points in different currency pairs.
+
+Associating Taker Streams in the Swap Curve Manager
+
+Now that your taker streams have been created, you can configure them in the Swap Curve Manager.
+
+To set up the Swap Curve Manager's core stream, you follow the steps in the Associate Taker Streams with the SCM Core Stream section. This process sets up the Swap Curve Manager's base functionality.
+
+To set up the Swap Curve Manager's separate taker streams, configure the following in Swap Curve Manager Settings > Taker Stream Settings:
+
+Stream Display Name Taker Stream ID Spot Taker Stream ID Input Taker Stream ID
+
+GOLD GoldStream InternalSpot FWD_IncomingMarketRates
+
+SILVER SilverStream InternalSpot FWD_IncomingMarketRates
+
+BRONZE BronzeStream InternalSpot FWD_IncomingMarketRates
+
+Add Symbols and Tenors
+
+Click the arrow to expand each row, and add symbols and tenors for the taker streams (see the Add Symbols and Tenors section).
+
+Result
+
+The Swap Curve Manager is configured for Gold, Silver, and Bronze taker streams.
+
+Adding the SCM Tile
+
+Go to a dashboard, and add the Swap Curve Manager tile. The tile has four tabs configured: CORE, GOLD, SILVER, and BRONZE.

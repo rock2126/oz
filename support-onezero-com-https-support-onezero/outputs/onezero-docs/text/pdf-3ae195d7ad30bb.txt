@@ -1,0 +1,825 @@
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+oneZero 
+MT4 Remote 
+Server API Plugin 
+User Guide 
+August 2018 
+
+ 
+ 
+ 
+ 
+ 
+ 
+Legal Information 
+oneZero Financial Systems, LLC (“oneZero”), by publishing this document, does not guarantee that any 
+information contained herein is and will remain accurate or that use of the information will ensure correct 
+and faultless operation of the relevant services. oneZero, its agents and employees, shall no t be held liable to 
+or through any user for any loss or damage whatsoever resulting from reliance on the information contained 
+herein. 
+ 
+This document contains information that is confidential and proprietary to oneZero and may not be repro -
+duced, disclosed, or used in whole or in part without the express written permission of oneZero. If oneZero 
+approves a disclosure, then this document can only be shared or otherwise made available as approved by 
+oneZero and under a reasonable non-disclosure agreement (NDA), and you shall be responsible for any 
+breaches of confidentiality in relation to this document by the persons to whom you disclose this document. 
+ 
+Any software, including but not limited to, the code, screen, structure, sequence, and organization thereo f, 
+and documentation are protected by national copyright and other intellectual property laws and international 
+treaty provisions. This document is subject to U.S. and other national export regulations.  
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or relationship 
+between yourself and oneZero as set out in any written contract(s) existing between us.  
+ 
+© 2018 oneZero Financial Systems, LLC . All Rights Reserved. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Headquarters 
+oneZero Financial Systems, LLC 
+196 Broadway 
+Cambridge, Massachusetts 02139 
+Phone: +1.888.703.4285 
+ 
+Website 
+For more information, visit our website at: onezero.com  
+
+ 
+    
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Table of Contents
+Legal Information ..................................................................................................................................................................i  
+Table of Contents ..................................................................................................................................................................i  
+Version .................................................................................................................................................................................. 1 
+Introduction .......................................................................................................................................................................... 2 
+Purpose .................................................................................................................................................................................... 2 
+Functionality ........................................................................................................................................................................... 2 
+System Overview .................................................................................................................................................................. 2 
+Requirements ......................................................................................................................................................................... 2 
+References............................................................................................................................................................................... 3 
+Plugin Setup ......................................................................................................................................................................... 4 
+Installation ............................................................................................................................................................................... 4 
+Configuration .......................................................................................................................................................................... 4 
+Startup ...................................................................................................................................................................................... 4 
+Client Application Setup ..................................................................................................................................................... 5 
+Requirements ......................................................................................................................................................................... 5 
+Connectivity ............................................................................................................................................................................ 5 
+Credentials ............................................................................................................................................................................... 5 
+Messaging ............................................................................................................................................................................ 6 
+Flow ........................................................................................................................................................................................... 6 
+Transmission .......................................................................................................................................................................... 6 
+Encoding ................................................................................................................................................................................... 6 
+Type ........................................................................................................................................................................................... 6 
+Message Structure ................................................................................................................................................................ 6 
+Request Validation ................................................................................................................................................................ 8 
+Request Processing .............................................................................................................................................................. 8 
+Message Specification ........................................................................................................................................................ 9 
+Version ...................................................................................................................................................................................... 9 
+Server Restart ........................................................................................................................................................................ 9 
+Groups Add .............................................................................................................................................................................. 9 
+Groups Delete ......................................................................................................................................................................... 9 
+Groups Get ............................................................................................................................................................................ 10 
+Clients Check Pass ............................................................................................................................................................. 10 
+Clients Change Pass .......................................................................................................................................................... 11 
+Clients Change Balance .................................................................................................................................................... 11 
+Clients Add User.................................................................................................................................................................. 11 
+Clients User Info .................................................................................................................................................................. 12 
+History Last Ticks ............................................................................................................................................................... 12 
+Symbol Get ........................................................................................................................................................................... 13 
+
+ 
+    
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Trades Margin Info ............................................................................................................................................................. 14 
+Clients User Update ........................................................................................................................................................... 14 
+Sample ................................................................................................................................................................................ 15 
+Version Upgrade Notes .................................................................................................................................................... 18 
+Hub: Pre-6.0.0 to 6.0.0 ..................................................................................................................................................... 18 
+Hub: 6.0.0 to 6.1.0 .............................................................................................................................................................. 18 
+Hub: 6.1.0 to 6.2.2 .............................................................................................................................................................. 18 
+Hub: 6.2.2 to 7.0.0 .............................................................................................................................................................. 19 
+Protobuf Syntax 2 to Syntax 3 ....................................................................................................................................... 19 
+
+ 
+1 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Version 
+Plugin 
+Version 
+Number 
+Date  Changes Introduced 
+in Build 
+1.0 2017-07-19 Initial Version 7.1.0 
+  
+
+ 
+2 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Introduction 
+Purpose 
+The purpose of this document is to outline the rules of engagement for interfacing with the 
+MetaQuotes MT4 Server API via the oneZero Financial Systems MT4 Remote Server API 
+Plugin using the Google Protocol Buffer (Protobuf) messaging protocol and ZeroMQ (ZMQ) 
+message transport protocol. 
+Functionality 
+The oneZero MT4 Remote Server API Plugin is designed specifically for remote, procedural 
+MT4 server management. The API into the plugin is designed for the following:  
+• Remote MT4 Server API access using ZeroMQ 
+• Message encoding using Google Protocol Buffer 
+• Multiple Language Support (C++, C#, Python, Java, PHP, etc.) 
+• MT4 Group and User Management 
+• MT4 Symbol and Margin Queries 
+System Overview 
+ 
+ 
+ 
+ 
+ 
+ 
+Note: The plugin is secured with a password; however, it is strongly encouraged that all 
+messages are transmitted over stunnel (www.stunnel.org). 
+Requirements 
+To connect to and interact with the MT4 Remote Server API Plugin from a client application, 
+you must meet the following requirements:: 
+• ZeroMQ library, Version 4.1.5 compatible 
+• Google Protocol Buffer library, Version 3.3.2 compatible 
+Remote 
+Client 
+App 
+F
+I
+R
+E
+W
+A
+L
+L 
+Internet 
+F
+I
+R
+E
+W
+A
+L
+L 
+MT4 
+Server 
+Protobuf 
+Payload 
+OZ 
+Plugin 
+Zmq 
+Message 
+Protobuf 
+Payload 
+Zmq 
+Message 
+
+ 
+3 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+• Any Google Protocol Buffer Syntax 3 supported language, e.g. C++, C#, Python, etc. 
+o A complete list of languages can be found at the Google Protocol Buffer 
+support website: https://developers.google.com/protocol-
+buffers/docs/reference/overview 
+References 
+More information regarding the MT4 Server API can be found at the MetaQuotes support 
+website: https://support.metaquotes.net/en/docs/mt4/api/server_api 
+More information on the ZeroMQ messaging library can be found at their website: 
+http://zeromq.org/ 
+More information on the Google Protocol Buffer API can be found at their developer website: 
+https://developers.google.com/protocol-buffers/ 
+More information on stunnel can be found at their website: www.stunnel.org 
+ 
+  
+
+ 
+4 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Plugin Setup 
+Installation 
+The MT4 Remote Server API Plugin can be installed by running the provided installer. The 
+root installation location is configurable, but the following folder and file structure is used 
+(non-comprehensive): 
+• \OZ.MT4RemoteServerAPIMsgSpec\ - Folder containing all the supported language, 
+pre-compiled bindings. 
+• \OZ.MT4RemoteServerAPIMsgSpec\MT4RemoteServerMessages.proto - The 
+Protobuf message specification used to generate the language bindings. 
+• \OZ.MTPluginResources\ - Supporting applications, binaries, and files that may be 
+required for plugin management. 
+• \MT4RemoteServerAPIPlugin.pkg.ini –  Additional dependencies and resources 
+required by the plugin. The contents of this file are extracted when the plugin is run by 
+the MT4 server. 
+• \OZ.PluginResources\ - Destination for the contents of the 
+MT4RemoteServerAPIPlugin.pkg.ini file. 
+Configuration 
+The following settings can be configured on the MT4 Remote Server API Plugin: 
+• RemoteAccessPassword –  Password to validate the authenticity of all received client 
+messages. 
+• ListenPort –  The port to listen for incoming, client connections. 
+• LogFileSplitSizeMB –  The file size at which a new log file is generated. 
+• LogFileSplitTime –  The server time of day at which a new log file is generated, used 
+in conjunction with LogFileSplitTimeZone. 
+• LogFileSplitTimeZone –  The server time zone at which a new log file is generated, 
+used in conjunction with LogFileSplitTime. 
+Startup 
+The plugin is executed by the MT4 server similar to all other MT4 plugins. On activation, the 
+plugin  starts a remote server. This server listens for incoming connections on the plugin 
+configured ListenPort.  
+
+ 
+5 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Client Application Setup 
+Requirements 
+Client applications connecting to the MT4 Remote Server API Plugin must be provided the 
+following: 
+• RemoteAccessPassword as configured in the plugin settings. 
+• ListenPort as configured in the plugin settings. 
+• Protobuf bindings for the application’s chosen programming language.  
+o Refer to Plugin Setup, Installation. 
+• (Optional) Protobuf message specification file used to generate the language 
+bindings. 
+o Refer to Plugin Setup, Installation. 
+o This is optional since the message bindings are already generated, but it 
+serves as a useful reference when implementing the client application. 
+Connectivity 
+The following are the client application required actions for connecting to the MT4 Remote 
+Server API Plugin: 
+1. Create a ZMQ context. 
+2. Create a ZMQ request-reply socket. 
+3. Connect the socket to the plugin remote server endpoint. 
+A. The ListenPort is configured in the plugin settings. 
+Credentials 
+All messages sent from the client application must include the RemoteAccessPassword to 
+validate message authenticity.  
+  
+
+ 
+6 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Messaging 
+Flow 
+All messaging between the client application and the plugin is initiated by the client 
+application and follows the request-reply message pattern.  
+ 
+Transmission 
+Messages are sent and received using ZMQ Request-Reply Sockets.  
+Encoding 
+All messages are serialized and deserialized using the Google Protocol Buffer library. The 
+protobuf message specification file is provided with the installer and can be used as a 
+reference by the client application. The language bindings included with the installer provide 
+methods for serializing to and from a binary format to use with ZMQ.  
+Type 
+All messages are associated with a single message type. The client application request 
+message has an explicit message type set as a field in the message while the server 
+response message type is implicit. 
+Message Structure 
+The message structure for both the client application and the plugin uses a single message 
+object, one for the client and one for the server, with an optional set of fields and sub objects. 
+The fields within the message are set according to the message type.  
+  
+Request 
+Remote 
+Server 
+Plugin 
+Client 
+Application 
+Response 
+
+ 
+7 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Server Request 
+Server Request 
+Field Name Req. Field Description 
+oz_password Y Should always be set to the RemoteAccessPassword. 
+oz_request_type Y The ‘type’ of the request. 
+group * Dependent on the oz_request_type. 
+name * Dependent on the oz_request_type. 
+password * Dependent on the oz_request_type. 
+password_type * Dependent on the oz_request_type. 
+drop_key * Dependent on the oz_request_type. 
+value * Dependent on the oz_request_type. 
+comment * Dependent on the oz_request_type. 
+user_record * Dependent on the oz_request_type. 
+login_list * Dependent on the oz_request_type. 
+history_last_ticks_request * Dependent on the oz_request_type. 
+symbol_get_request * Dependent on the oz_request_type. 
+ 
+Server Response 
+Server Response 
+Field Name Req. Field Description 
+oz_api_result N Set if there was an error identifying, authorizing, 
+or validating the request.  
+oz_api_result_error_message N Set if oz_api_result is set. Contains additional 
+information regarding the error. 
+additional_error_info N Set if the MT4 Server API returned an unexpected 
+result while processing the request.  
+
+ 
+8 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Server Response 
+mt4api_int_result N Set to the last result received from the MT4 Server 
+API while processing the request. 
+mt4api_group_result * Dependent on the oz_request_type. 
+mt4api_user_record_result * Dependent on the oz_request_type. 
+mt4api_tick_api_result * Dependent on the oz_request_type. 
+mt4symbol_get_result * Dependent on the oz_request_type. 
+trades_margin_info_result * Dependent on the oz_request_type. 
+ 
+Request Validation 
+All received requests are validated before being processed by the remote server. This 
+includes: 
+• Checking the received RemoteAccessPassword. 
+• Identifying the request type. 
+• Validating the request message parameters against the message type. 
+Any issues detected while validating the request result in an oz API failure response. The 
+oz_api_result and oz_api_result_error_message fields are set according to the error. 
+Request Processing 
+Once a request is validated, it is processed by the remote server plugin. The remote server 
+may encounter an issue while attempting to the process the request. Generally, this is due to 
+the MT4 Server API returning an unexpected result (e.g. group not found). These errors result 
+in a processing failure response. The mt4_api_int_result and additional_error_info fields 
+are set according to the error. 
+  
+
+ 
+9 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Message Specification 
+Each message type lists the client application request message, Server Request, and the 
+plugin remote server response message, Server Response.  
+A message type lists the fields from the root message that it uses. An omitted field means 
+that the field is not used and should be ignored. 
+Note: The required root message fields and error response fields have been omitted for 
+brevity, and all server response descriptions assume that no errors were encountered while 
+processing the message. 
+The following are the supported message types: 
+Version 
+Queries the MT4 Server version. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_common/server_api_common_service/cserverinterface_version 
+ 
+Server Restart 
+Restarts the MT4 Server service. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_server_services/cserverinterface_serverrestart 
+ 
+Groups Add 
+Adds a new group. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_config/server_api_config_group/cserverinterface_groupsadd 
+ 
+Server Request 
+Field Name Req. Field Description 
+group Y The group to be added. 
+ 
+Groups Delete 
+Deletes a group. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_config/server_api_config_group/cserverinterface_groupsdelet
+e 
+ 
+Server Request 
+Field Name Req. Field Description 
+
+ 
+10 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Server Request 
+name Y The name of the group to delete. 
+ 
+Groups Get 
+Retrieves a group from the server. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_config/server_api_config_group/cserverinterface_groupsget 
+ 
+Server Request 
+Field Name Req. Field Description 
+name Y The name of the group to retrieve. 
+ 
+Server Response 
+Field Name Req. Field Description 
+mt4api_group_result Y The retrieved group info. 
+ 
+Clients Check Pass 
+Validates a client password. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_user/cserverinterface_clientscheckpass 
+ 
+Server Request 
+Field Name Req. Field Description 
+login Y The user login to check. 
+password Y The password value to check. 
+password_type Y Which password to check (investor or master). 
+ 
+Server Response 
+Field Name Req. Field Description 
+mt4api_group_result Y The retrieved group info. 
+ 
+
+ 
+11 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Clients Change Pass 
+Changes a client password. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_user/cserverinterface_clientschangepass 
+ 
+Server Request 
+Field Name Req. Field Description 
+login Y The user password to change. 
+password Y The password value to check. 
+password_type Y Which password to check (investor or master). 
+drop_key Y Public key removal flag. 
+ 
+Server Response 
+Field Name Req. Field Description 
+mt4api_group_result Y The retrieved group info. 
+ 
+Clients Change Balance 
+Adds a new user. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_user/cserverinterface_clientsadduser 
+ 
+Server Request 
+Field Name Req. Field Description 
+login Y The user login to adjust. 
+value Y The amount to adjust by (i.e. an offset). 
+comment Y The comment to log with the adjustment. 
+ 
+Clients Add User 
+Adds a new user to the server. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_user/cserverinterface_clientsadduser 
+ 
+
+ 
+12 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Server Request 
+Field Name Req. Field Description 
+user_record Y The user info to add. 
+ 
+Server Response 
+Field Name Req. Field Description 
+mt4api_user_record_result Y The newly added user record. 
+ 
+ Note: This request fails if the group specified in the user_record field does not exist. 
+ 
+Clients User Info 
+Retrieves a user from the server. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_user/cserverinterface_clientsuserinfo 
+ 
+Server Request 
+Field Name Req. Field Description 
+login_list Y • The user’s information to retrieve. 
+• Must have at least one entry and less than 256 
+entries. 
+ 
+Server Response 
+Field Name Req. Field Description 
+mt4api_user_record_result Y The retrieved users’ info. 
+ 
+Note: Failure to retrieve any user record or groups results in no user records being returned. 
+  
+History Last Ticks 
+Retrieves the latest symbol quotes since the server was started. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_chart/cserverinterface_historylastticks 
+
+ 
+13 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+ 
+Server Request 
+Field Name Req. Field Description 
+history_last_ticks_request Y The symbol and number of ticks to retrieve. Must 
+have at least one entry and less than 256 entries. The 
+same applies for the ticks per symbol. 
+ 
+Server Response 
+Field Name Req. Field Description 
+mt4api_tick_api_result Y The retrieved symbol ticks. 
+ 
+Notes: 
+• Failure to retrieve any tick results in no ticks being returned. 
+• mt4_api_int_result is set to the total number of ticks retrieved. 
+ 
+Symbol Get 
+Retrieves the symbol info from the server. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_config/server_api_config_symbol/cserverinterface_symbolsget 
+ 
+Server Request 
+Field Name Req. Field Description 
+symbols_get_request Y The symbols to retrieve. Must have at least one entry 
+and less than 256 entries.  
+ 
+Server Response 
+Field Name Req. Field Description 
+mt4symbol_get_result Y The retrieved symbols. 
+ 
+ Note: Failure to retrieve any symbol results in no symbols being returned. 
+
+ 
+14 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+ 
+Trades Margin Info 
+Retrieves the margin info for the specified users. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_trading/server_api_trading_trade/cserverinterface_tradesmargininfo 
+ 
+Server Request 
+Field Name Req. Field Description 
+login_list Y The users’ margin info to retrieve. Must have at least 
+one entry and less than 256 entries. 
+ 
+Server Response 
+Field Name Req. Field Description 
+trades_margin_info_result Y The retrieved margin infos. 
+ 
+ Note: Failure to retrieve any margin info results in no margin infos being returned. 
+ 
+Clients User Update 
+Updates the specified user info. 
+https://support.metaquotes.net/en/docs/mt4/api/server_api/server_api_user/cserverinterface_clientsuserupdate 
+ 
+Server Request 
+Field Name Req. Field Description 
+user_record Y The user record to update. 
+ 
+ Note: The login in the user_record specifies which user to update. 
+ 
+  
+
+ 
+15 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Sample 
+ClientAppScript (Python): 
+import zmq 
+import MT4RemoteServerMessages_pb2 
+ 
+DEFAULT_ENDPOINT_ADDRESS = "tcp://127.0.0.1:5782" 
+DEFAULT_OZ_PASSWORD = "CHANGE_ME" 
+DEFAULT_CLIENT_LOGON = 2989 
+DEFAULT_NEW_GROUP_NAME = "RsApiTestKen" 
+ 
+def RequestTypeToString(in_requestType): 
+    return{ 
+        MT4RemoteServerMessages_pb2.RT_Version : "RT_Version", 
+        MT4RemoteServerMessages_pb2.RT_ServerRestart : "RT_ServerRestart", 
+        MT4RemoteServerMessages_pb2.RT_GroupsAdd : "RT_GroupsAdd", 
+        MT4RemoteServerMessages_pb2.RT_GroupsDelete : "RT_GroupsDelete", 
+        MT4RemoteServerMessages_pb2.RT_GroupsGet : "RT_GroupsGet", 
+        MT4RemoteServerMessages_pb2.RT_ClientsCheckPass : "RT_ClientsCheckPass",  
+        MT4RemoteServerMessages_pb2.RT_ClientsChangePass : "RT_ClientsChangePass",  
+        MT4RemoteServerMessages_pb2.RT_ClientsChangeBalance : "RT_ClientsChangeBalance",  
+        MT4RemoteServerMessages_pb2.RT_ClientsAddUser : "RT_ClientsAddUser",  
+        MT4RemoteServerMessages_pb2.RT_ClientsUserInfo : "RT_ClientsUserInfo",  
+        MT4RemoteServerMessages_pb2.RT_HistoryLastTicks : "RT_HistoryLastTicks",  
+        MT4RemoteServerMessages_pb2.RT_SymbolsGet : "RT_SymbolsGet",  
+        MT4RemoteServerMessages_pb2.RT_TradesMarginInfo : "RT_TradesMarginInfo",  
+        MT4RemoteServerMessages_pb2.RT_ClientsUserUpdate : "RT_ClientsUserUpdate", 
+    }.get(in_requestType.value, "Unknown") 
+ 
+def OzRemoteApiResultToString(in_oZRemoteApiResult): 
+    return{ 
+        MT4RemoteServerMessages_pb2.OZResultOK : "OZResultOK", 
+        MT4RemoteServerMessages_pb2.OZResultInvalidPassword : "OZResultInvalidPassword",  
+        MT4RemoteServerMessages_pb2.OZResultBadProtocol : "OZResultBadProtocol",  
+        MT4RemoteServerMessages_pb2.OZResultNotImplemented : "OZResultNotImplemented",  
+        MT4RemoteServerMessages_pb2.OZResultInvalidParameter : "OZResultInvalidParameter",  
+        }.get(in_oZRemoteApiResult.value, "Unknown") 
+ 
+def ConstructConnectedSocket(in_context): 
+    socket = in_context.socket(zmq.REQ) 
+    socket.connect(DEFAULT_ENDPOINT_ADDRESS) 
+
+ 
+16 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+    return socket 
+ 
+def SendRequest(in_socket, in_request): 
+    print(in_request) 
+    requestString = in_request.SerializeToString() 
+    print('Sending request: ' + RequestTypeToString(in_request.oz_request_type) + ' ' + 
+str(requestString)) 
+    in_socket.send(requestString) 
+    print('Sent') 
+ 
+def WaitForResponse(in_socket): 
+    print('Waiting For Response...') 
+    message = in_socket.recv() 
+    print('Received: ' + str(message)) 
+    response = MT4RemoteServerMessages_pb2.ServerResponse() 
+    response.ParseFromString(message) 
+    print('oz_api_result: ' + OzRemoteApiResultToString(response.oz_api_result)) 
+    print("oz_api_result_error_message: " + str(response.oz_api_result_error_message)) 
+    print("mt4api_int_result: " + str(response.mt4api_int_result)) 
+    print("additional_error_info: " + str(response.additional_error_info)) 
+    return response 
+ 
+def SendRequestAndWaitForResponse(in_socket, in_request): 
+    SendRequest(in_socket, in_request) 
+    return WaitForResponse(in_socket) 
+ 
+def ConstructDefaultServerRequest(in_requestType): 
+    request = MT4RemoteServerMessages_pb2.ServerRequest() 
+    request.oz_request_type.value = in_requestType 
+    request.oz_password.value = DEFAULT_OZ_PASSWORD 
+    return request 
+ 
+def ConstructClientsUserInfoRequest(in_login): 
+    request = ConstructDefaultServerRequest(MT4RemoteServerMessages_pb2.RT_ClientsUserInfo) 
+    request.login_list.append(in_login) 
+    return request 
+ 
+def ConstructClientsUserUpdateRequest(in_userRecord): 
+    request = ConstructDefaultServerRequest(MT4RemoteServerMessages_pb2.RT_ClientsUserUpdate) 
+    request.user_record.CopyFrom(in_userRecord) 
+    return request 
+ 
+def RequestClientUserInfo(in_socket, in_login): 
+
+ 
+17 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+    request = ConstructClientsUserInfoRequest(in_login) 
+    response = SendRequestAndWaitForResponse(in_socket, request) 
+    return response.mt4api_user_record_result.user_record[0] 
+ 
+def RequestUpdateClientUserInfo(in_socket, in_userRecord): 
+    request = ConstructClientsUserUpdateRequest(in_userRecord) 
+    response = SendRequestAndWaitForResponse(in_socket, request) 
+ 
+ 
+print('Connecting To Server...') 
+context = zmq.Context() 
+socket = ConstructConnectedSocket(context) 
+print('Connected') 
+ 
+print('Retrieving user record for login ' + str(DEFAULT_CLIENT_LOGON)) 
+userRecord = RequestClientUserInfo(socket, DEFAULT_CLIENT_LOGON) 
+print('Retrieved user record: ' + str(userRecord.login) + ', ' + str(userRecord.name) + ', ' + 
+str(userRecord.group)) 
+ 
+userRecord.name = DEFAULT_NEW_GROUP_NAME 
+print('Changed user record name to ' + str(DEFAULT_NEW_GROUP_NAME)) 
+ 
+print('Requesting update to user record') 
+RequestUpdateClientUserInfo(socket, userRecord) 
+print('Request Completed') 
+ 
+  
+
+ 
+18 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Version Upgrade Notes 
+Hub: Pre-6.0.0 to 6.0.0 
+• MT4 message object fields were updated to match changes made by MQ to the MT4 
+Server API types to include the following: 
+o MT4Message_ConGroup:  
+ adv_security renamed to otp_mode. 
+o MT4Message_UserRecord:  
+ reserved_0 retyped from int32 to uint32. 
+ reserved_0 renamed to timestamp. 
+ reserved_1 renamed to last_ip.  
+ publickey renamed to deprecated1.  
+ balance_status renamed to mqid.  
+ otp_secret was added.  
+ secure_reserved was added.  
+• Request type RT_ClientsChangeBalance was removed resulting in the following 
+request type enumeration values being decremented by one. 
+• ServerRequest.date was removed resulting in the following field type field ID’s being 
+decremented by one. 
+• All MT4 password fields were changed from protobuf strings to protobuf bytes since 
+the fields correspond to a non-null, non-utf8 hash. 
+Hub: 6.0.0 to 6.1.0 
+• Upgraded from protobuf syntax 2 to protobuf syntax 3, refer to the Protobuf Syntax 2 
+to Syntax 3 section below. 
+• Supported language bindings are included in the installed plugin package file. They are 
+extracted when the plugin is first run. The package file is a 7zip archive, so they can be 
+accessed manually before the plugin is run if required. 
+Hub: 6.1.0 to 6.2.2 
+• All MT4 string fields were changed from protobuf strings to protobuf bytes since they 
+may not be utf8 compliant.  
+
+ 
+19 
+ 
+ 
+ 
+ 
+oneZero MT4 Remote Server API Plugin User Guide 
+Hub: 6.2.2 to 7.0.0 
+• The proto spec file is included in the installed plugin package file. It’s extracted when 
+the plugin is first run. The package file is a 7zip archive, so it can be accessed manually 
+before the plugin is run, if needed. 
+Protobuf Syntax 2 to Syntax 3 
+Review the Protobuf release notes for the initial release of Proto3 (i.e.Syntax3): 
+https://github.com/google/protobuf/releases/tag/v3.0.0 
+Review the Protobuf language guide for Proto3 (i.e. Syntax3):  
+https://developers.google.com/protocol-buffers/docs/proto3 
+The following are the changes that most affect the Remote Server API plugin and client 
+application scripts: 
+• The ‘required’ and ‘optional’ field qualifiers have been removed. Primitive field types 
+will be set to a default value if unspecified.  
+• Field existence methods, i.e. ‘has_xxx’, are only supported for message field types.  
+Optional and Required Fields 
+Messages types have been added to wrap primitive types. This allows for the receiver to 
+query if the field was specified by the sender. The root ServerRequest and ServerResponse 
+messages use these primitive wrappers instead of primitive fields.  
+All messages that reflect MT4 API types do not use the primitive wrappers message types. 
+They were all previously marked as ‘required’, so all client application scripts should be 
+setting these values. If an MT4 message type field is not set, then it is assumed that the 
+type’s default value is expected and valid. 

@@ -1,0 +1,1501 @@
+Taker Order-Side Depletion Feature Booklet
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to 
+customers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever 
+resulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this 
+document by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and 
+organization thereof, and documentation are protected by national copyright and other 
+intellectual property laws and international treaty provisions. This document is subject to U.S. 
+and other national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2026 oneZero Financial Systems, LLC. All Rights Reserved.
+-2-
+
+Table of Contents
+Taker Order-Side Depletion Feature Booklet 1
+Legal Information 2
+Table of Contents 3
+Taker Order-Side Depletion 4
+Taker Order-Side Depletion Settings 5
+Taker Order-Side Depletion Examples 5
+Rule Matching 5
+No Matches 6
+Re-use of Groups / Logins 6
+Use Case | Simple 7
+Use Case | Switching Signs 20
+Use Case | Decay 23
+Use Case | Independent 28
+Use Case | Last Layer Behavior without Offset 31
+Use Case | Last Layer Behavior with Offset 34
+Use Case | Add or Remove Last Layers with Offset 40
+Depletion with Volume Bands 45
+Use Case | Skew with Depletion 46
+Use Case | Depletion with Volume Bands 49
+Use Case | Depletion with Volume Bands on Order Receipt 52
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Taker Order-Side Depletion 
+Taker Order-Side Depletion is a licensable solution that allows you to help manage multiple 
+trades in quick succession. It impacts taker trading on your warehouse book and ensures 
+customers pay the correct spread on their total executed volume. 
+For example, a taker should pay the same price for one trade of 1 million as they would for five 
+trades of 200 thousand in quick succession.
+Taker Order-Side Depletion tracks the executed volume over a configured period and depletes 
+the pricing stack based on that amount. Over time, the depleted book replenishes and returns to 
+normal as takers slow down or stop executing.
+-4-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Taker Order-Side Depletion Settings
+Note: Taker Order-Side Depletion is a licensed feature. To obtain a license, contact oneZero 
+Support.
+To access:
+ 1. Click Settings on the top navigation bar.
+ 2. Select Taker Order Depletion Settings from the dropdown.
+ 3. Configure the settings for Taker Order Depletion Settings Profiles and Taker Order Depletion 
+Pool Rules.
+ 4. Click Save and Apply Dynamic Settings.
+Result: The Taker Depletion settings are configured and saved.
+Taker Order-Side Depletion Examples
+Three Depletion Pool Instance Rules are set up for the Hub. A Taker Entity trader places multiple 
+orders into the Hub for different symbols. 
+In the example below, the first two rules are skipped because the trader is not part of the group or 
+login configured. The orders match the final rule because of the Taker Entity. The trader places 
+orders on different symbols and a separate pool instance is created for each that tracks 
+depletion. 
+Result
+The depletion is not combined across symbols.
+Rule Matching
+Orders are placed via the Taker Entity using the same set of Depletion Pool Instance Rules.
+The first order does not contain a configured group or login, so it matches the final rule. The 
+second order skips the first rule, as it uses the Standard Taker Group, but matches the second 
+rule because of Taker Login matching. Between the second and third order, the broker switches 
+the Taker Group that Login “123” belongs to from Standard to EA-Takers.
+-5-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Result
+When the Taker Login (123) has a defined rule and its Taker Group (EA-Takers), the Hub uses 
+the Standard rule matching process to find the first best match (Taker Group) and selects the 
+first matching Depletion Pool Instance Rule. This creates a distinct Pool Instance for the order as 
+each rule represents an instance.
+The pool instance created from Order #2 remains active until the instance is fully decayed.
+No Matches
+A broker may decide certain trades should not contribute to or use depletion. When an order 
+comes in from MetaTakerEntity, and there are no matching rules for the parameters, it does not 
+generate an instance.  
+Re-use of Groups / Logins
+The broker may re-use TakerEntity and MetaTakerEntity so that orders from different entities are 
+combined for order routing. The EA-Taker’s order contributes to the same pool instance even 
+though they originate from different entities.
+-6-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Use Case | Simple 
+To understand how depletion works, let's take a look at a business case.
+This example shows: how depletion is aggregated, which value to use when applying depletion 
+to quotes, what happens after a decay period, and step-size impact.
+Depletion Decay Amount 100,000
+Depletion Decay Period (seconds) 1
+Depletion Step Size 100,000
+Note: The Hub has quotes but no orders have been placed.
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 100,000
+250,000 1.08522 8 1.08530 75,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Incoming Order from Taker Executions
+ Market Buy 200,000 100,000 1.08528 108,528.00  
+Aggregate Depletion Value 75,000 1.08530 81,397.50  
+ -200,000 25,000 1.08535 27,133.75
+Observed Depletion Value     
+ -200,000 200,000 1.08530 217,059.25  
+Result:
+The order is added to the aggregate depletion value and is rounded toward zero to the 
+configured step size to calculate the observed depletion. These values are the same. The first 
+two quotes are depleted as the sum of the quote volume is less than the observed depletion. 
+-7-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Aggregate Depletion -200,000
+Observed Depletion -200,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 100,000
+250,000 1.08522 8 1.08530 75,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Incoming Order from Taker Executions
+ Market Buy 150,000150,000 1.08535 162,802.50  
+Aggregate Depletion Value    
+ -350,000 150,000 1.08535 162,802.50  
+Observed Depletion Value     
+ -300,000    
+Result:
+A new order comes in and increases the aggregate depletion. This is rounded toward zero by the 
+step size, resulting in an observed depletion. The first two quotes are still depleted, but the third 
+quote is ignored because the sum of all three is greater than the observed depletion.
+Aggregate Depletion -350,000
+Observed Depletion -300,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 100,000
+250,000 1.08522 8 1.08530 75,000
+-8-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Maker Quote Updates
+A quote update comes in and updates the quotes. The observed depletion is still applied to these 
+quotes. The quote refresh does not impact how depletion is applied.
+Aggregate Depletion -350,000
+Observed Depletion -300,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08527 1 1.08528 100,000
+250,000 1.08524 7 1.08531 75,000
+300,000 1.08519 13 1.08532 300,000
+425,000 1.08517 18 1.08535 375,000
+500,000 1.08515 25 1.08540 500,000
+Depletion Decay Period Ticks (1)  Amount New Total
+Decrease Aggregate by Depletion Decay  100,000 -250,000
+Result:
+When the depletion decay timer is triggered, the decay amount reduces the aggregate depletion. 
+The observed value is then rounded toward zero based on the step size, quotes are refreshed 
+and depletion is re-applied. The top two quotes are still depleted as the sum of their volume is 
+less than the observed depletion.
+Aggregate Depletion -250,000
+Observed Depletion -200,000
+-9-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08527 1 1.08528 100,000
+250,000 1.08524 7 1.08531 75,000
+300,000 1.08519 13 1.08532 300,000
+425,000 1.08517 18 1.08535 375,000
+500,000 1.08515 25 1.08540 500,000
+Maker Quote Updates
+A new quote is received from a maker that impacts the quote volume. The observed depletion is 
+applied to these new quotes and only the top-of-book is depleted this time. 
+Aggregate Depletion -250,000
+Observed Depletion -200,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 3 1.08532 150,000
+100,000 1.08526 7 1.08533 100,000
+175,000 1.08525 13 1.08538 175,000
+200,000 1.08520 21 1.08541 200,000
+300,000 1.08519 24 1.08543 300,000
+Incoming Order from Taker Executions
+ Market Buy 600,000 100,000 1.08533 108,533 
+Aggregate Depletion Value 175,000 1.08538 189,941.50
+ -850,000 200,000 1.08541 217,082 
+Observed Depletion Value  125,000 1.08543 135,678.75
+ -800,000    
+  600,000 1.08539 651,235.25
+-10-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Result:
+A new order comes in and increases the aggregate depletion. This is rounded toward zero by the 
+step size, resulting in an observed depletion. The sum of the available volume (925,000) is 
+greater than the observed depletion (800,000). As a result, this leaves the last quote active since 
+it’s the one that pushes the sum of available volume above the observed depletion.
+Aggregate Depletion -850,000
+Observed Depletion -800,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 3 1.08532 150,000
+100,000 1.08526 7 1.08533 100,000
+175,000 1.08525 13 1.08538 175,000
+200,000 1.08520 21 1.08541 200,000
+300,000 1.08519 24 1.08543 300,000
+Warehouse Book for Execution
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 14 1.08543 300,000
+100,000 1.08526 --   
+175,000 1.08525 --   
+200,000 1.08520 --   
+300,000 1.08519 --   
+Depletion Decay Period Ticks (2)  Amount New Total
+Decrease Aggregate by Depletion Decay  100,000 -750,000
+Result:
+The depletion decay timer triggers again and the aggregate depletion amount is again reduced 
+by the decay amount, which is then rounded to a step size to calculate the observed depletion.
+-11-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Aggregate Depletion -750,000
+Observed Depletion -700,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 3 1.08532 150,000
+100,000 1.08526 7 1.08533 100,000
+175,000 1.08525 13 1.08538 175,000
+200,000 1.08520 21 1.08541 200,000
+300,000 1.08519 24 1.08543 300,000
+Warehouse Book for Execution
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 14 1.08543 300,000
+100,000 1.08526 --   
+175,000 1.08525 --   
+200,000 1.08520 --   
+300,000 1.08519 --   
+Depletion Decay Period Ticks (3)  Amount New Total
+Decrease Aggregate by Depletion Decay  100,000 -650,000
+Result:
+The depletion decay timer is triggered again, further adjusting the aggregate depletion amount, 
+then rounded to a step size to calculate the observed depletion.
+Aggregate Depletion -650,000
+Observed Depletion -600,000
+-12-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 3 1.08532 150,000
+100,000 1.08526 7 1.08533 100,000
+175,000 1.08525 13 1.08538 175,000
+200,000 1.08520 21 1.08541 200,000
+300,000 1.08519 24 1.08543 300,000
+Warehouse Book for Execution
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 12 1.08541 200,000
+100,000 1.08526 17 1.08543 300,000
+175,000 1.08525 --   
+200,000 1.08520 --   
+300,000 1.08519 --   
+Depletion Decay Period Ticks (4)  Amount New Total
+Decrease Aggregate by Depletion Decay  100,000 -550,000
+Result:
+The depletion decay timer triggers and the aggregate depletion amount is reduced by the decay 
+amount, which is then rounded to a step size to calculate the observed depletion.
+Aggregate Depletion -550,000
+Observed Depletion -500,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 3 1.08532 150,000
+100,000 1.08526 7 1.08533 100,000
+-13-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+175,000 1.08525 13 1.08538 175,000
+200,000 1.08520 21 1.08541 200,000
+300,000 1.08519 24 1.08543 300,000
+Warehouse Book for Execution
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 12 1.08541 200,000
+100,000 1.08526 17 1.08543 300,000
+175,000 1.08525 --   
+200,000 1.08520 --   
+300,000 1.08519 --   
+Depletion Decay Period Ticks (5)  Amount New Total
+Decrease Aggregate by Depletion Decay  100,000 -450,000
+Result:
+The depletion decay timer triggers and the decay amount reduces the aggregate depletion, 
+which is then rounded toward zero to calculate the observed depletion.
+Aggregate Depletion -450,000
+Observed Depletion -400,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 3 1.08532 150,000
+100,000 1.08526 7 1.08533 100,000
+175,000 1.08525 13 1.08538 175,000
+200,000 1.08520 21 1.08541 200,000
+-14-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+300,000 1.08519 24 1.08543 300,000
+Warehouse Book for Execution
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 9 1.08538 175,000
+100,000 1.08526 15 1.08541 200,000
+175,000 1.08525 18 1.08543 300,000
+200,000 1.08520 --   
+300,000 1.08519 --   
+Depletion Decay Period Ticks (6)  Amount New Total
+Decrease Aggregate by Depletion Decay  100,000 -350,000
+Result:
+The depletion decay timer triggers and the decay amount reduces the aggregate depletion, 
+which is then rounded toward zero to calculate the observed depletion.
+Aggregate Depletion -350,000
+Observed Depletion -300,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 3 1.08532 150,000
+100,000 1.08526 7 1.08533 100,000
+175,000 1.08525 13 1.08538 175,000
+200,000 1.08520 21 1.08541 200,000
+300,000 1.08519 24 1.08543 300,000
+Warehouse Book for Execution
+-15-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 9 1.08538 175,000
+100,000 1.08526 15 1.08541 200,000
+175,000 1.08525 18 1.08543 300,000
+200,000 1.08520 --   
+300,000 1.08519 --   
+Depletion Decay Period Ticks (7)  Amount New Total
+Decrease Aggregate by Depletion Decay  100,000 -250,000
+Result:
+The depletion decay timer triggers and the decay amount reduces the aggregate depletion, 
+which is then rounded toward zero to calculate the observed depletion.
+Even though the aggregate depletion of 250,000 would cover the first two quotes, the observed 
+depletion is 200,000 so only top-of-book is filtered.
+Aggregate Depletion -250,000
+Observed Depletion -200,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 3 1.08532 150,000
+100,000 1.08526 7 1.08533 100,000
+175,000 1.08525 13 1.08538 175,000
+200,000 1.08520 21 1.08541 200,000
+300,000 1.08519 24 1.08543 300,000
+Warehouse Book for Execution
+-16-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 7 1.08533 100,000
+100,000 1.08526 13 1.08538 175,000
+175,000 1.08525 21 1.08541 200,000
+200,000 1.08520 24 1.08543 300,000
+300,000 1.08519 --   
+Depletion Decay Period Ticks (8)  Amount New Total
+Decrease Aggregate by Depletion Decay  100,000 -150,000
+Result:
+The depletion decay timer triggers and the decay amount reduces the aggregate depletion, 
+which is then rounded toward zero to calculate the observed depletion.
+Aggregate Depletion -150,000
+Observed Depletion -100,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 3 1.08532 150,000
+100,000 1.08526 7 1.08533 100,000
+175,000 1.08525 13 1.08538 175,000
+200,000 1.08520 21 1.08541 200,000
+300,000 1.08519 24 1.08543 300,000
+Warehouse Book for Execution
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 3 1.08532 150,000
+100,000 1.08526 7 1.08533 100,000
+-17-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+175,000 1.08525 13 1.08538 175,000
+200,000 1.08520 21 1.08541 200,000
+300,000 1.08519 24 1.08543 300,000
+Depletion Decay Period Ticks (9)  Amount New Total
+Decrease Aggregate by Depletion Decay  100,000 -50,000
+Result:
+The depletion decay timer triggers and the decay amount reduces the aggregate depletion, 
+which is then rounded toward zero to calculate the observed depletion.
+As the observed depletion is 0, the book no longer has filtering applied.
+Aggregate Depletion -50,000
+Observed Depletion 0
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 3 1.08532 150,000
+100,000 1.08526 7 1.08533 100,000
+175,000 1.08525 13 1.08538 175,000
+200,000 1.08520 21 1.08541 200,000
+300,000 1.08519 24 1.08543 300,000
+Warehouse Book for Execution
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+50,000 1.08529 3 1.08532 150,000
+100,000 1.08526 7 1.08533 100,000
+-18-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+175,000 1.08525 13 1.08538 175,000
+200,000 1.08520 21 1.08541 200,000
+300,000 1.08519 24 1.08543 300,000
+-19-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Use Case | Switching Signs
+To understand how depletion works, let's take a look at a business case.
+This example shows: how Buy vs Sell impacts the depletion value and determines if the Bid or 
+Ask quotes are depleted. 
+Depletion Decay Amount 100,000
+Depletion Decay Period (seconds) 1
+Depletion Step Size 100,000
+Note: The Hub has quotes but no orders have been placed.
+Aggregate Depletion 0.00
+Observed Depletion 0.00
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 100,000
+150,000 1.08522 8 1.08530 175,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Incoming Order from Taker Executions
+ Market Buy 200,000 100,000 1.08528 108,528 
+Aggregate Depletion Value 100,000 1.08530 108,530
+ -200,000    
+Observed Depletion Value     
+ -200,000 200,000 1.08529 217,058 
+Result:
+-20-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+A Buy order comes in and adds a negative to the aggregate depletion value. It’s rounded  toward 
+zero to the configured step size to calculate observed depletion. These values are the same. The 
+top-of-book Ask quote is depleted.
+Aggregate Depletion -200,000
+Observed Depletion -200,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 100,000
+150,000 1.08522 8 1.08530 175,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Incoming Order from Taker Executions
+ Market Sell 400,000 100,000 1.08525 108,525
+Aggregate Depletion Value 150,000 1.08522 162,783
+ +200,000 150,000 1.08518 162,777
+Observed Depletion Value     
+ +200,000 400,000 1.08521 434,085
+Depletion Decay Period Ticks (1)  
+Aggregate Depletion after Decay +100,000
+Result:
+A Sell order comes in and moves the depletion amount through zero to result in a positive 
+aggregate depletion. This means that bid quotes should be depleted. As a result, the top-of-book 
+bid quote is depleted.
+Aggregate Depletion +100,000
+Observed Depletion +100,000
+-21-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 100,000
+150,000 1.08522 8 1.08530 175,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Warehouse Book for Execution
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+150,000 1.08522 6 1.08528 100,000
+300,000 1.08518 12 1.08530 175,000
+425,000 1.08517 18 1.08535 300,000
+500,000 1.08510 27 1.08537 375,000
+  -- 1.08542 500,000
+-22-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Use Case | Decay
+To understand how depletion works, let's take a look at a business case.
+This example shows: what happens when the depletion decay amount is set to a smaller value 
+than the step size. As the decay period ticks on, and aggregate depletion moves toward zero by 
+decay amount. The observed depletion may or may not change at each decay tick. 
+Depletion Decay Amount 25,000
+Depletion Decay Period (seconds) 1
+Depletion Step Size 100,000
+Note: The Hub has quotes but no orders have been placed.
+Aggregate Depletion 0.00
+Observed Depletion 0.00
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 225,000
+250,000 1.08522 8 1.08530 175,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Incoming Order from Taker Executions
+  Market Buy 200,000 200,000 1.08528 217,056
+Aggregate Depletion Value
+-200,000  
+Observed Depletion Value  
+  -200,000 200,000 1.08528 217,056
+Aggregate Depletion -200,000
+-23-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Observed Depletion -200,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 25,000
+250,000 1.08522 8 1.08530 175,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Result:
+After the first order, 25,000 remains at 1.08528. Applying the observed depletion removes the 
+remaining 25,000 at 1.08528 and 175,000 at 1.08530. The next executable Ask quote is 
+therefore 1.08535.
+Incoming Order from Taker Executions
+  Market Buy 150,000 150,000 1.08535 162,802.50
+Aggregate Depletion Value
+  -350,000 150,000 1.08535 162,802.50
+Observed Depletion Value  
+  -300,000   
+Aggregate Depletion -350,000
+Observed Depletion -300,000
+Maker Quote Refresh
+After the 150,000 Buy is completed, the maker refreshes the quote stack. The Ask volume at 
+1.08528 is restored to 225,000. The current observed depletion of 300,000 is then reapplied to 
+the refreshed quotes.
+-24-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 225,000
+250,000 1.08522 8 1.08530 175,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Maker Quote Updates
+Aggregate Depletion -350,000
+Observed Depletion -300,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08527 1 1.08528 225,000
+250,000 1.08524 7 1.08531 175,000
+300,000 1.08519 13 1.08532 300,000
+425,000 1.08517 18 1.08535 375,000
+500,000 1.08515 25 1.08540 500,000
+Depletion Decay Period Ticks (1)  
+Aggregate Depletion after Decay -325,000
+Aggregate Depletion -325,000
+Observed Depletion -300,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08527 1 1.08528 225,000
+250,000 1.08524 7 1.08531 175,000
+-25-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+300,000 1.08519 13 1.08532 300,000
+425,000 1.08517 18 1.08535 375,000
+500,000 1.08515 25 1.08540 500,000
+Depletion Decay Period Ticks (2)  
+Aggregate Depletion after Decay -300,000
+Aggregate Depletion -300,000
+Observed Depletion -300,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08527 1 1.08528 225,000
+250,000 1.08524 7 1.08531 175,000
+300,000 1.08519 13 1.08532 300,000
+425,000 1.08517 18 1.08535 375,000
+500,000 1.08515 25 1.08540 500,000
+Depletion Decay Period Ticks (3)  
+Aggregate Depletion after Decay -275,000
+Aggregate Depletion -275,000
+Observed Depletion -200,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08527 1 1.08528 225,000
+250,000 1.08524 7 1.08531 175,000
+-26-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+300,000 1.08519 13 1.08532 300,000
+425,000 1.08517 18 1.08535 375,000
+500,000 1.08515 25 1.08540 500,000
+-27-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Use Case | Independent
+Let's take a look at the following use case to understand how depletion works in Independent 
+mode, where the Buys and Sells contribute to different depletion values that are tracked 
+separately.
+This example shows: how a Buy vs Sell impacts the depletion value and determines whether 
+bid or ask quotes are depleted. The Hub has quotes, but no orders have been placed.
+Depletion Decay Amount 200,000
+Depletion Decay Period (seconds) 0.1
+Depletion Step Size 100,000
+Mode Independent
+Note: The Hub has quotes but no orders have been placed.
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 100,000
+150,000 1.08522 8 1.08530 175,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Incoming Order from Taker Executions
+  Market Buy 200,000
+100,000 1.08528 108,528
+100,000 1.08530 108,530
+ 200,000 1.08529  217,058
+Bid Depletion Value  0.00
+Ask Depletion Value 200,000
+Result:
+-28-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+The Buy order adds to the Aggregate Ask depletion value and is rounded toward zero to the 
+configured step-size to calculate observed depletion. These are the same. Ask quotes are 
+depleted. The first Ask quote is depleted as the sum of the quote volume is less than the 
+observed depletion. The Bid quotes remain unchanged.
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 100,000
+150,000 1.08522 8 1.08530 175,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Incoming Order from Taker Executions
+Market Sell 400,000
+100,000 1.08525 108,525
+150,000 1.08522 162,783
+150,000 1.08518 162,777
+400,000 1.08521 434,085
+Bid Depletion Value  400,000
+Ask Depletion Value 200,000
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 100,000
+150,000 1.08522 8 1.08530 175,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Result:
+-29-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+The Sell order adds to the Aggregate Bid depletion value and is rounded toward zero to the 
+configured step size to calculate observed depletion. These are the same. Bid quotes are 
+depleted. The first two Bid quotes are   depleted as the sum of the quote volume is less than the 
+observed depletion. The Ask quotes remain depleted.
+Depletion Decay Period Ticks (1)  
+Bid Depletion Value 200,000
+Ask Depletion Value 0
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 100,000
+150,000 1.08522 8 1.08530 175,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Result: Decay Period Ticks
+Decay moves both the Bid and Ask depletion toward zero by the configured decay amount 
+(200,000). The values are independent of each other. As a result, the Bid quote is depleted but 
+all Ask quotes become available.
+-30-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Use Case | Last Layer Behavior without Offset
+To understand how depletion works, let's take a look at a business case.
+This example shows: how the Order Routing Setting, Fill Remainder Using Price From Last 
+Layer, is used when offset is not configured for the pool instance.
+Note: When the setting, When Requested Quantity Exceeds Book Quantity is set to Fill 
+Remainder Using Price From Last Layer the Hub ensures that taker orders are filled even 
+when all quotes have been depleted. Orders filled using the price from the last layer will 
+contribute to the depletion value of the pool instance, even when all quotes have been 
+exhausted.
+Depletion Decay Amount 100,000
+Depletion Decay Period (seconds) 0.1
+Depletion Step Size 50,000
+Mode Independent
+Offset -
+Note: The Hub has quotes but no orders have been placed.
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 100,000
+250,000 1.08522 8 1.08530 75,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+-31-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Incoming Order from Taker Executions
+  Market Buy 850,000
+100,000 1.08528 108,528.00
+75,000 1.08530 81,397.50
+300,000 1.08535 325,605.00
+375,000 1.08537 407,013.75
+850,000 1.08535 922,544.25
+Bid Depletion Value  0.00
+Ask Depletion Value 850,000
+Result:
+The current depletion was 0.00. The market Buy adds 850,000 to the Ask depletion. The first four 
+layers are depleted.
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 100,000
+250,000 1.08522 8 1.08530 75,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Incoming Order from Taker Executions
+  Market Buy 850,000
+500,000 1.08542 542,710
+350,000 1.08542 379,897
+850,000 1.08542 922,607
+Bid Depletion Value  0
+Ask Depletion Value 1,700,000
+Result:
+-32-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+The current depletion was 850,000. The market Buy adds 850,000 to the Ask depletion, bringing 
+it to 1,700,000. All layers are now depleted.
+Bid Volume Bid Rate Spread Ask Rate Ask 
+Volume
+100,000 1.08525 3 1.08528 100,000
+250,000 1.08522 8 1.08530 75,000
+300,000 1.08518 17 1.08535 300,000
+425,000 1.08517 20 1.08537 375,000
+500,000 1.08510 32 1.08542 500,000
+Incoming Order from Taker Executions
+Market Buy 850,000 850,000 1.08542 922,607
+Bid Depletion Value  0
+Ask Depletion Value 2,550,000
+Result:
+The current Ask depletion was 1,700,000. The Buy adds 850,000, increasing Ask depletion to 
+2,550,000.
+-33-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Use Case | Last Layer Behavior with Offset
+To understand how depletion works, let's take a look at a business case.
+This example shows: how the Order Routing Setting,  Fill Remainder Using Price From Last 
+Layer, is used when offset is configured for the pool instance.
+Note: When the setting, When Requested Quantity Exceeds Book Quantity is set to Fill 
+Remainder Using Price From Last Layer the Hub ensures that taker orders are filled even 
+when all quotes have been depleted. Orders filled using the price from the last layer will 
+contribute to the depletion value of the pool instance, even when all quotes have been 
+exhausted.
+When an offset is configured, fills at the final-layer price are limited by Available for Trade. 
+Orders exceeding that amount are not attempted.
+Depletion Decay Amount 50,000
+Depletion Decay Period (seconds) 0.1
+Depletion Step Size 50,000
+Mode Independent
+Offset 500,000
+Note: The Hub has quotes but no orders have been placed.
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,0001.085253 1.08528100,000    
+250,0001.085228 1.0853075,000     
+300,0001.0851817 1.08535300,000    
+425,0001.0851720 1.08537375,000    
+500,0001.0851032 1.08542500,000500,0001,000,0001,000,0001,850,000
+Incoming Order from Taker Executions
+ Market Buy 850,000 100,000 1.08528 108,528.00
+  75,000 1.08530 81,397.50
+-34-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Incoming Order from Taker Executions
+  300,000 1.08535 325,605.00
+  375,000 1.08537 407,013.75
+  850,000 1.08535 922,544.25
+Bid Depletion Value  0.00
+Ask Depletion Value 850,000
+Result:
+Current depletion was 0.00. The market Buy adds 850,000 to the Ask depletion. The first four 
+layers are depleted.
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,000 1.085253 1.08528100,000     
+250,000 1.085228 1.0853075,000     
+300,000 1.0851817 1.08535300,000     
+425,000 1.0851720 1.08537375,000     
+500,000 1.0851032 1.08542500,000 500,0001,000,0001,000,0001,850,000
+Incoming Order from Taker Executions
+ Market Buy 850,000 500,000 1.08542 542,710
+  350,000 1.08542 379,897
+  850,000 1.08542 922,607
+Bid Depletion Value  0
+Ask Depletion Value 1,700,000
+-35-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,000 1.085253 1.08528100,000     
+250,000 1.085228 1.0853075,000     
+300,000 1.0851817 1.08535300,000     
+425,000 1.0851720 1.08537375,000     
+500,000 1.0851032 1.08542500,000 500,0001,000,000150,000 1,850,000
+Incoming Order: Market Buy 850,000
+Result:
+The current Ask Depletion is 1,700,000. The incoming order would result in Depletion being 
+2,550,000. The available liquidity at the final layer is 150,000.
+The Hub does not attempt execution because the requested quantity exceeds the 150,000 
+available for trade.
+Because the order is not executed, Ask Depletion remains 1,700,000.
+The underlying maker quotes and the available-for-trade amount remain unchanged at 150,000.
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,000 1.085253 1.08528100,000     
+250,000 1.085228 1.0853075,000     
+300,000 1.0851817 1.08535300,000     
+425,000 1.0851720 1.08537375,000     
+500,000 1.0851032 1.08542500,000 500,0001,000,000150,000 1,850,000
+Incoming Order from Taker Executions
+ Market Buy 100,000100,000 1.08542 108,542
+Bid Depletion Value  0
+Ask Depletion Value 1,800,000
+-36-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Result:
+The current Ask Depletion is 1,700,000. The 100,000 order is within the 150,000 Available for 
+Trade, so the Hub fills it at the final-layer price of 1.08542. Ask Depletion increases to 1,800,000. 
+The underlying maker quotes remain unchanged, while Available for Trade decreases from 
+150,000 to 50,000.
+The underlying order book remains unchanged, and all Ask quotes up to the final layer remain 
+depleted. The current depletion is less than the total book liquidity.
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,000 1.085253 1.08528100,000     
+250,000 1.085228 1.0853075,000     
+300,000 1.0851817 1.08535300,000     
+425,000 1.0851720 1.08537375,000     
+500,000 1.0851032 1.08542500,000 500,0001,000,00050,000 1,850,000
+Incoming Order from Taker Executions
+ Market Buy 50,00050,000 1.08542 54,271
+Bid Depletion Value  0
+Ask Depletion Value 1,850,000
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,000 1.085253 1.08528100,000     
+250,000 1.085228 1.0853075,000     
+300,000 1.0851817 1.08535300,000     
+425,000 1.0851720 1.08537375,000     
+500,000 1.0851032 1.08542500,000 500,0001,000,0000 1,850,000
+Result:
+-37-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+The current Ask depletion is 1,800,000. The incoming order would result in the depletion being 
+1,850,000. The available liquidity at the final layer is 50,000. The Hub attempts and fills the 
+50,000 order at the final-layer price. Available-for-trade decreases from 50,000 to 0.
+Depletion Decay Period Ticks (1)  
+Aggregate Depletion after Decay 1,800,000
+Observed Depletion 1,800,000
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,0001.085253 1.08528100,000    
+250,0001.085228 1.0853075,000     
+300,0001.0851817 1.08535300,000    
+425,0001.0851720 1.08537375,000    
+500,0001.0851032 1.08542500,000500,0001,000,00050,000 1,850,000
+Result:
+The depletion decay period ticks. Depletion is decayed by 50,000 to 1,800,000. 
+This is an exact step-size boundary, so depletion is reassessed and 50,000 becomes available 
+for trade at the final layer.
+Depletion Decay Period Ticks (2)  
+Aggregate Depletion after Decay 1,750,000
+Observed Depletion 1,750,000
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,000 1.085253 1.08528100,000     
+250,000 1.085228 1.0853075,000     
+300,000 1.0851817 1.08535300,000     
+425,000 1.0851720 1.08537375,000     
+500,000 1.0851032 1.08542500,000 500,0001,000,000100,000 1,850,000
+-38-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Result:
+The depletion decay period ticks. Depletion is decayed by 50,000 to 1,750,000. The observed 
+depletion is 1,750,000. This is also an exact step-size boundary, so depletion is reassessed and 
+100,000 becomes available for trade at the final layer.
+-39-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Use Case | Add or Remove Last Layers with 
+Offset
+To understand how depletion works, let's take a look at a business case.
+This example shows: how the Order Routing Setting, Fill Remainder Using Price From Last 
+Layer, is used when offset is configured for the pool instance.
+Note: When the setting, When Requested Quantity Exceeds Book Quantity is set to Fill 
+Remainder Using Price From Last Layer the Hub ensures that taker orders are filled even 
+when all quotes have been depleted. Orders filled using the price from the last layer will 
+contribute to the depletion value of the pool instance, even when all quotes have been 
+exhausted.
+When an offset is configured, fills at the final-layer price are limited by Available for Trade. 
+Orders exceeding that amount are not attempted.
+Depletion Decay Amount 50,000
+Depletion Decay Period (seconds) 0.1
+Depletion Step Size 50,000
+Mode Independent
+Offset 500,000
+Note: The Hub has quotes but no orders have been placed.
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,0001.085253 1.08528100,000    
+250,0001.085228 1.0853075,000     
+300,0001.0851817 1.08535300,000    
+425,0001.0851720 1.08537375,000    
+500,0001.0851032 1.08542500,000500,0001,000,0001,000,0001,850,000
+-40-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Incoming Order from Taker Executions
+  Market Buy 850,000
+100,000 1.08528 108,528
+75,000 1.08530 81,397.50
+300,000 1.08535 325,605
+375,000 1.08537 407,013.75
+850,000 1.08535 922,544.25
+Aggregate Bid Depletion  0.00
+Aggregate Ask Depletion 850,000
+Result:
+The current depletion was 0.00. The market Buy adds 850,000 to the Ask depletion and the first 
+four layers are depleted.
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,000 1.085253 1.08528100,000     
+250,000 1.085228 1.0853075,000     
+300,000 1.0851817 1.08535300,000     
+425,000 1.0851720 1.08537375,000     
+500,000 1.0851032 1.08542500,000 500,0001,000,0001,000,0001,850,000
+Maker Quote Updates: Volume Updated for Layer 4
+Result:
+The Layer 4 Ask volume increases from 375,000 to 500,000. Cumulative volume through Layer 
+3 is 475,000, while cumulative volume through Layer 4 is 975,000. Therefore, only the first three 
+layers remain depleted and Layer 4 becomes available. Total Book Liquidity increases from 
+1,850,000 to 1,975,000.
+-41-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,0001.085253 1.08528100,000    
+250,0001.085228 1.0853075,000     
+300,0001.0851817 1.08535300,000    
+425,0001.0851720 1.08537500,000    
+500,0001.0851032 1.08542500,000500,0001,000,0001,000,0001,975,000
+Depletion Decay Period Ticks (1)  
+Aggregate Depletion after Decay 800,000
+Observed Depletion 800,000
+Result:
+Observed depletion decreases to 800,000. Because it remains between 475,000 and 975,000, 
+the same first three layers remain depleted.
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,000 1.085253 1.08528100,000     
+250,000 1.085228 1.0853075,000     
+300,000 1.0851817 1.08535300,000     
+425,000 1.0851720 1.08537500,000     
+500,000 1.0851032 1.08542500,000 500,0001,000,0001,000,0001,975,000
+Maker Quote Updates: Changes to Volume and new Layer Added
+Result:
+Offset is pushed to new final layer. Increase in Total Book liquidity and Available for Trade. 
+-42-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,000 1.085253 1.08528100,000     
+250,000 1.085228 1.0853075,000     
+300,000 1.0851817 1.08535300,000     
+425,000 1.0851720 1.08537375,000     
+500,000 1.0851032 1.08542500,000     
+750,000 1.0850540 1.08545750,000 500,0001,250,0001,250,0002,600,000
+Incoming Order from Taker Executions
+  Market Buy 2,000,000
+375,000 1.08537 407,013.75
+500,000 1.08542 542,710.00
+750,000 1.08545 814,087.50
+375,000 1.08545 407,043.75 
+(offset layer)
+   
+2,000,000 1.08543 2,170,855
+Result:
+The order fills against the first two layers available for 875,000, leaving a remainder of 
+1,125,000. The final layer has 1,250,000 available for trade. Order can be filled in one go. The 
+Taker gets the full 2,000,000 and depletion is updated to 2,800,000. As a result, all quotes are 
+depleted since the current depletion is greater than the Total Book Liquidity.
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,000 1.085253 1.08528100,000     
+250,000 1.085228 1.0853075,000     
+300,000 1.0851817 1.08535300,000     
+425,000 1.0851720 1.08537375,000     
+-43-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+500,000 1.0851032 1.08542500,000     
+750,000 1.0850540 1.08545750,000 500,0001,250,0001,250,0002,600,000
+Maker Quote Updates: Maker removes layers
+Aggregate Bid Depletion  0.00
+Aggregate Ask Depletion 2,800,000
+Bid 
+Volume
+Bid 
+Rate SpreadAsk 
+Rate
+Ask 
+VolumeOffset Final 
+Layer
+Available 
+for Trade
+Total 
+Book 
+Liquidity
+100,000 1.085253 1.08528100,000     
+250,000 1.085228 1.0853075,000     
+300,000 1.0851817 1.08535300,000 500,000800,000800,000 975,000
+Result:
+The quote updates remove layers. The depletion remains unchanged and the offset moves up to 
+the new final layer. To continue placing orders, depletion must decay to a level below 975,000.
+-44-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Depletion with Volume Bands 
+When volume bands are configured for a taker stream, smaller orders are sent in rapid 
+succession and the top-of-book band is selected. This results in the taker always receiving the 
+best price. Ideally, these types of orders should be pushed further down the taker stream to 
+capture the increased markup. For example, a taker should pay the same price for a single trade 
+of 1 million as they would for five trades of 200,000 executed in rapid succession. 
+When orders are placed against a volume banded book with a depletion pool instance, the Hub 
+selects the band with a volume that can fill the entire requested volume, plus the current 
+depletion value for the quote depletion instance. 
+Depletion is used to select the appropriate volume-banded quote in the taker stream. It is not 
+used to select maker quotes for execution; standard maker-side depletion is used for maker 
+execution. If skew changes a Synch Hedge order to warehouse routing, the warehouse 
+execution path applies.
+-45-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Use Case | Skew with Depletion 
+To understand how skew with depletion works for Volume Bands, let's take a look at the 
+following business case and configuration.
+Maker Quotes XAU/USD.CFD
+Bid MakerBid VolumeBid Price Spread Ask Price Ask VolumeAsk Maker
+Maker A 200 2657.27 0.16 2657.43 250 Maker A
+Maker A 250 2657.22 0.23 2657.45 500 Maker A
+Maker A 500 2657.20 0.32 2657.52 200 Maker A
+Volume Band Configuration
+Type: VWAP 
+Bid Volume Spread Ask 
+100 0.06 -0.06
+200 -0.01 0.01
+500 -0.04 0.04
+Taker Stream
+Bid Volume Bid Price Spread Ask Price Ask Volume
+100 2657.33 0.04 2657.37 100
+200 2657.26 0.18 2657.44 200
+500 2657.20 0.28 2657.48 500
+Depletion Settings
+Depletion Decay Amount 1000
+Depletion Decay Period 0:00:10
+Depletion Step Size 10
+Tracking Mode Combined
+-46-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Final Layer Offset --
+Order Routing Mapping
+Order Routing Mode Synch Hedge
+Portfolio FX-Metals
+Skew Profile
+Core Symbol XAU/USD
+Type one-sided
+Minimum Position 0
+Maximum Position 2500
+Maximum Applied Spread 2
+Spread Percentage Check 50%
+Skew Position 205
+Taker Stream
+Bid Volume Bid Price Spread Ask Price Ask Volume  
+100 2657.33 0.05 2657.38 100 Skewed
+200 2657.26 0.19 2657.45 200 Skewed
+500 2657.20 0.28 2657.48 500  
+Example   
+The following example consists of a Buy of 100 followed by a Buy of 105.
+Market Buy 100 - Order #1 
+Result
+ l The Hub attempts to find the Taker quote where the quote volume is equal to or greater 
+than the requested volume plus depletion. l The Hub use the ToB quote of 100 = Requested of 100 + Depletion of 0. l The order matches the layer offering of 100 @ 2657.38.
+-47-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+ l Based on the Order Routing Mapping, the order is initially selected for Synch Hedge 
+routing. l This quote is marked as skewed and the Hub snapshots the Skew Markup: 0.01. l The Hub snapshots the VB markup: -0.06. l The Skew Position is 205, and the Hub calculates the VWAP used for the skew evaluation. l Applied Skew: 0.01 l Skewed Volume: 200 l Total Order Quantity: 100 l Percentage Skewed: 100.00% l Skew Markup: 0.01 l The applied skew is greater than 0 and Synch Hedge is changed to warehouse. l The Hub attempts to execute in the maker quotes: 100 at 2657.43. l The order is filled by the warehouse. l The Hub applies the skew markup: 2657.43 + 0.01 = 2657.44. l The Hub applies the VB markup: 2657.44 - 0.06 = 2657.38. l The taker receives the fill of 100 at 2657.38 and the Taker Pool Depletion value is updated 
+to 100. l The Warehouse Position changes to 105 and the Risk module does not update the quotes. l The 100 and 200 volume bands remain flagged as skewed.
+Market Buy 105 - Order #2
+Result
+ l The Hub attempts to find the Taker quote where the quote volume is equal to or greater 
+than the  requested volume plus depletion. l The   ToB quote is skipped. The quote of 100 is less than the request of 105 + depletion of 
+100.  l The  2nd layer quote is skipped.  l The quote of 200 is less than the request of 105 + depletion of 100.  l The  3rd layer quote can be used.  l The quote of 500 is greater than the request of 105 + depletion of 100.    l The order matches the layer offering of 500 at 2657.48.  l The order should be Synch Hedged based on order routing mapping. l The quote is not marked as skewed and no changes are made to order routing. l The  Hub snapshots the VB markup: 0.04.  l The Hub attempts to execute in maker quotes at 2657.43. l The order is filled by Maker A. l Hub adds in the VB Markup: 2657.43 + 0.04 = 2657.47. l The taker receives the fill of 105 at 2657.47. l The taker pool depletion value is updated: 205.    l The warehouse position remains unchanged: 105.  l Eventually the Risk Module updates the quotes. 
+-48-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Use Case | Depletion with Volume Bands 
+To understand how depletion with Volume Bands works, let's take a look at the following 
+business case and configuration.
+Maker Quotes XAU/USD.CFD
+Bid MakerBid VolumeBid Price Spread Ask Price Ask VolumeAsk Maker
+Maker A 200 2657.27 0.16 2657.43 250 Maker A
+Maker A 250 2657.22 0.23 2657.45 500 Maker A
+Maker A 500 2657.20 0.32 2657.52 200 Maker A
+Volume Band Configuration
+Type: VWAP 
+Bid Volume Spread Ask 
+100 0.06 -0.06
+200 -0.01 0.01
+500 -0.04 0.04
+1000 -0.07 0.07
+5000 -0.20 0.20
+10000 -0.40 0.40
+Taker Stream
+Bid Volume Bid Price Spread Ask 
+Price
+Ask 
+Volume
+100 2657.33 0.04 2657.37 100
+200 2657.26 0.18 2657.44 200
+500 2657.20 0.28 2657.48 500
+950 2657.15 0.38 2657.53 950
+Depletion Settings
+-49-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Depletion Decay Amount 1000
+Depletion Decay Period 0:00:10
+Depletion Step Size 10
+Tracking Mode Combined
+Final Layer Offset --
+Note:  Depletion is used to select a quote in the taker stream that has been volume banded. It is 
+not used when selecting quotes to execute the order. Standard maker side depletion is used.
+Order Routing Mapping
+Order Routing Mode Synch Hedge
+Portfolio FX-Metals
+Example 
+The following example consists of three Market IOC Buy orders of 100.
+Market IOC Buy 100 - Order #1
+Result
+ l The Hub attempts to find a taker quote whose volume is greater than or equal to the 
+requested quantity plus the current depletion. l The Hub selects the top-of-book quote because its volume of 100 equals the requested 
+quantity of 100 plus the current depletion of 0. l The Hub snapshots the VB markup of -0.06. l The Hub attempts to execute 100 at 2657.43. l Maker A fills 100 at  2657.43 and the Hub adds in the VB markup: 2657.43 + (-0.06). l The taker fills 100 at  2657.37. l The current depletion is 100. l STP depletion updates quote 1 from Maker A: 250 - 100 = 150. l The taker stream updates.
+Bid Volume Bid Price Spread Ask Price Ask Volume
+100 2657.33 0.04 2657.37 100
+200 2657.26 0.19 2657.45 200
+500 2657.20 0.28 2657.48 500
+Market IOC Buy for 100 - Order #2
+-50-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Result
+ l The Hub attempts to find a Taker Quote where the quote volume is equal to or greater than 
+the requested volume plus depletion. l The Hub skips the top-of-book quote and selects the 2nd quote: 200 at 2657.45. l The Hub snapshots VB markup: 0.01 and attempts to execute 100 at 2657.43. l Maker A fills 100 at  2657.43 and the Hub adds in the VB markup: 2657.43 + 0.01. l The taker fills 100 at 2657.44 and the current depletion is 200. l STP depletion updates quote 1 from Maker A: 150 - 100 = 50. l The taker stream updates.
+Bid Volume Bid Price Spread Ask Price Ask Volume
+100 2657.33 0.05 2657.38 100
+200 2657.26 0.20 2657.46 200
+500 2657.20 0.29 2657.49 500
+900 2657.15 0.39 2657.54 750
+Market IOC Buy for 100 - Order #3 
+Result
+ l The Hub attempts to find the taker quote where the quote volume is equal to or greater 
+than the requested volume plus depletion.   l The Hub skips both the top-of-book quote and the layer 2 quote. l The Hub selects the 3rd quote: 500 at 2657.49  and snapshots the VB markup: 0.04.   l The Hub attempts to execute  50 at 2657.43 and  50 at 2657.45.  l Maker A fills 50 at 2657.43 and 50 at 2657.45. The volume-weighted maker fill rate is 
+2657.44.  l The Hub adds in the VB markup: 2657.44 + 0.04.  l The taker fills 100 at 2657.48.  l Current taker depletion increases from 200 to 300. Standard maker-side depletion 
+consumes the remaining 50 at 2657.43 and 50 at 2657.45, leaving 450 available at 
+2657.45. The taker stream is then recalculated.
+-51-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Use Case | Depletion with Volume Bands on 
+Order Receipt
+To understand how depletion with Volume Bands on Order Receipt works, let's take a look at the 
+following business case and configuration.
+Maker Quotes XAU/USD.CFD
+Bid MakerBid VolumeBid Price Spread Ask Price Ask VolumeAsk Maker
+Maker A 200 2657.27 0.16 2657.43 250 Maker A
+Maker A 250 2657.22 0.23 2657.45 500 Maker A
+Maker A 500 2657.20 0.32 2657.52 200 Maker A
+Volume Band Configuration
+Type: VWAP 
+Bid Volume Spread Ask 
+100 0.06 -0.06
+200 -0.01 0.01
+500 -0.04 0.04
+1000 -0.07 0.07
+5000 -0.20 0.20
+10000 -0.40 0.40
+Taker Stream
+Bid Volume Bid Price Spread Ask Price Ask Volume
+100 2657.33 0.04 2657.37 100
+200 2657.26 0.18 2657.44 200
+500 2657.20 0.28 2657.48 500
+950 2657.15 0.38 2657.53 950
+-52-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Depletion Settings
+Depletion Decay Amount 1000
+Depletion Decay Period 0:00:10
+Depletion Step Size 10
+Tracking Mode Combined
+Final Layer Offset --
+Note:  Depletion is used to select a quote in the taker stream that has been volume banded. It is 
+not used when selecting quotes to execute the order. Standard maker side depletion is used.
+Order Routing Mapping
+Order Routing Mode Synch Hedge
+Portfolio FX-Metals
+Example
+The following example is set up with four Buy orders with increasing quantities.
+Note: For each order, quote selection uses the depletion value immediately before that order’s 
+contribution. “Depletion after increment” shows the updated total after the current order is 
+received.
+ Order A: Market Buy 100
+Depletion after increment: 100
+Result
+ l The Hub attempts to find a taker quote whose volume is greater than or equal to the 
+requested quantity plus the current depletion. l The top-of-book quote can be used because its volume of 100 equals the requested 
+quantity of 100 plus the current depletion of 0. l The Hub snapshots the VB markup of -0.06.
+Order B: Market Buy 200 
+Depletion after increment: 300
+Result
+ l The Hub attempts to find a taker quote whose volume is greater than or equal to the 
+requested quantity plus the current depletion.
+-53-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+ l Layer 3 can be used because its quote volume of 500 is greater than or equal to the 
+requested quantity of 200 plus the current depletion of 100. l The Hub snapshots the VB markup of 0.04.
+Order C: Market Buy 300 
+Depletion after increment: 600
+Result
+ l The Hub attempts to find a taker quote whose volume is greater than or equal to the 
+requested quantity plus the current depletion. l Layer 4 can be used because its quote volume of 950 is greater than or equal to the 
+requested quantity of 300 plus the current depletion of 300. l The Hub selects the Layer 4 quote and snapshots the VB markup of 0.07.
+Execution Results for Orders A, B, and C
+The Hub processes Orders A, B, and C. The resulting maker-side execution attempts are:
+Order A
+ l The Hub attempts to execute 100 at 2657.43. l The Maker fills Order A: 100 at 2657.43. l The Hub applies the VB markup of -0.06. l The Taker fills Order A: 100 at 2657.37.
+Order B
+ l The Hub attempts to execute 150 at 2657.43 and the remaining 50 at 2657.45. l The Maker fills Order B across two price levels: 150 at 2657.43 and 50 at 2657.45. l The volume-weighted maker fill rate is 2657.435, displayed as 2657.44. l The Hub applies the VB markup of 0.04. l The Taker fills Order B: 200 at 2657.48.
+Order C
+ l The Hub attempts to execute 300 at 2657.45. l The Maker rejects Order C: 300 at 2657.45. l No VB markup is applied to the rejected order. l The Taker order is rejected, and Order C's contribution of 300 is removed from the 
+depletion value. l Depletion therefore decreases from 600 to 300.
+Order D: Market Buy 400
+The Hub attempts to find a taker quote whose volume is greater than or equal to the requested 
+quantity plus the current depletion.
+-54-
+
+TakerOrder-SideDepletionFeatureBookletFeatureBooklet
+Result
+ l Layer 4 is used because its quote volume of 950 is greater than or equal to the requested 
+quantity of 400 plus the current depletion of 300. l The Hub snapshots the VB markup of 0.07 and attempts execution. l The Maker fills 400 at 2657.45. l The Hub applies the VB markup of 0.07. l The Taker fills 400 at 2657.52. l Depletion increases from 300 to 700.
+-55-

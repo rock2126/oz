@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Setting Up Layered Systematic Hedge</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Setting Up Layered Systematic Hedge</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Layered%20Systematic%20Hedge/LayeredSysHedge_SettingsProcedure.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Layered%20Systematic%20Hedge/LayeredSysHedge_SettingsProcedure.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Setting Up Layered Systematic Hedge</h1>
+                                        <p><a name="kanchor1695"></a><a name="kanchor1696"></a><a name="kanchor1697"></a>To automatically hedge exposure across different notional ranges, you must configure a number of settings and rules to regulate how and when trading is triggered. First, confirm that the Hub is licensed for Layered Systematic Hedge and that the required instruments, currencies, core hedge symbols, and makers are configured. Layered Currency Hedging also requires the Currency Systematic Hedge and currency risk-measure licenses. If your hedge methods will use algo strategies, the Algo Trading Framework must also be available.</p>
+                                        <p>To set up Layered Systematic Hedge:</p>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Configure <b>Algo Trading settings</b><a href="e92163a5746154.html" data-mc-conditions="Default.ScreenOnly">Algo Trading settings</a>, when applicable. Your algo strategies might include internal TWAP strategies and external algo strategies, as needed. To configure these settings: </p>
+                                                <ol>
+                                                    <li value="1">
+                                                        <p>Under <a href="3267dc114239b0.html" data-mc-conditions="Default.ScreenOnly">External Trade Strategy Instances</a> or <b>TWAP Trade Strategy Instances</b><a href="f63d7cb270f616.html" data-mc-conditions="Default.ScreenOnly">TWAP Trade Strategy Instances</a>, create each algo instance that will be used for layered hedge trades. </p>
+                                                    </li>
+                                                    <li value="2">
+                                                        <p>Configure the instance name, display name, maker, maker strategy, timeout behavior, and timeout. These instances are then available for selection later in the <a href="1056d7f21d6bea.html">Layered Hedge Trade Method Profile</a>.</p>
+                                                    </li>
+                                                </ol>
+                                            </li>
+                                            <li value="2">
+                                                <p>Go to <b>Systematic Hedge Settings &gt;</b> <a href="1056d7f21d6bea.html">Layered Hedge Trade Method Profiles</a> and configure a profile. Each notional layer in your layered hedge rules configured in step 3b references one of these profiles to determine how its hedge orders are executed. To configure these settings:</p>
+                                                <ol>
+                                                    <li value="1">
+                                                        <p>Create a profile for each hedge execution method you want to use.</p>
+                                                    </li>
+                                                    <li value="2">
+                                                        <p>Configure the maker routing, optional trade strategy instance and parameters, order type, time in force, and step-size rules. </p>
+                                                    </li>
+                                                </ol>
+                                            </li>
+                                            <li value="3">
+                                                <p>Go to <b>Systematic Hedge Settings &gt; Profiles &gt;</b> <a href="252e8eb484bd25.html">Layered Position Hedging</a> or <a href="8277ba50bd009b.html">Layered Currency Hedging</a> and configure the layered hedge rules as follows:</p>
+                                                <ol>
+                                                    <li value="1">
+                                                        <p>For position hedging, select the instrument, tenor, and hedge symbol. For currency hedging, select the position currency, limit currency, and hedge symbol. </p>
+                                                    </li>
+                                                    <li value="2">
+                                                        <p>Expand the row and define each rule’s Layered Hedge Trade Method and the notional range, by configuring Start Value, optional End Value, Order Size, Target Value, and Cancel Outstanding behavior.</p>
+                                                    </li>
+                                                </ol>
+                                            </li>
+                                            <li value="4">
+                                                <p>Go to <b>Order Routing Settings &gt;</b><a href="958676d1ddb6f4.html" data-mc-conditions="Default.ScreenOnly">Portfolio Settings</a>, associate the Systematic Hedge Profile with the portfolio that will hold the exposure. Configure the applicable Order Routing Profile and mappings so that the intended trades are assigned to that portfolio.</p>
+                                            </li>
+                                        </ol>
+                                    </div>
+                                    </article></html>

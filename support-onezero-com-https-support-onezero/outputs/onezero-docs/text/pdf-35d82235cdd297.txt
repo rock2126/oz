@@ -1,0 +1,55 @@
+ 
+ 
+Classification and Conviction
+ Quick Reference Card
+NOVEMBER 2022
+Classification and Conviction |  Overview
+Data Source classifies every trade that it receives based on its markout, or the decay of your PnL over time. It 
+also provides a conviction, or sureness of the classification, for each trade. These classifications can be seen 
+on the Maker Stream, Taker Stream, and Taker Login Classification dashboards in the Advanced package.
+Classification
+The main classifications are as follows:
+ z Soft: The Markout graph trends up, generally getting better with time.
+ z Passive: The Markout graph is relatively unchanged throughout the time horizon.
+ z Sharp: The Markout graph trends down, usually crossing the x-axis.
+At the incoming  trade level, Data Source includes Sharpest and Softest classifications as well:
+Important: In order for Data Source to provide a Classification for a Maker Stream, Taker Stream, or 
+Taker Login, at least 15 non-rejected trades must be received for a given symbol.
+           Tip: Trade Level Classifications    
+To see individual trade classifications, click ... next to any classification on the Taker Login Classification 
+dashboard and select Link out to Trade Level Classification Dash. You can see every trade with the same 
+classification you selected, including Sharpest and Softest trades.
+
+oneZero | Classification and Conviction Quick Reference Card
+2
+©  2022 oneZero Financial Systems. All rights reserved. 
+This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.
+www.onezero.com | sales@onezero.com
+Conviction
+Every classification given by Data Source is also given a Conviction to show the strength of the Hub’s 
+classification for each Maker Stream, Taker Stream, and Taker Login. The more orders that fit the given 
+classification, the higher the conviction.
+The conviction levels are as follows, based on the classification of the Taker Login, Maker Stream, or Taker 
+Stream:
+ z Low: Between 0% and 30% of individual trade classifications match the classification given to 
+the Taker Login, Maker Stream, or Taker Stream.
+ z Medium: Between 31% and 60% of individual trade classifications match the classification given 
+to the Taker Login, Maker Stream, or Taker Stream.
+ z High: Between 61% and 80% of individual trade classifications match the classification given to 
+the Taker Login, Maker Stream, or Taker Stream.
+ z Very High: Over 80% of individual trade classifications match the classification given to the 
+Taker Login, Maker Stream, or Taker Stream.
+ Snapshot: Using Classifications to Evaluate Risk
+Classifications help you to identify clients or Taker Logins that don’t match your risk management 
+tolerances. They describe generally how long you have until the trade becomes unprofitable for you. 
+ z You can use classifications to decide whether to take on the risk from a trader yourself, or send the risk 
+along to a Liquidity Provider. For example, a Taker that consistently sends sharp flow may not be worth 
+keeping on your own books, since their trades tend to quickly become unprofitable for you. 
+ z Because Liquidity Providers tailor your prices based on your least-profitable Takers, once you see that 
+a Taker is consistently classified as Sharp, you could move them out of your pool  to ensure that your 
+prices are based on soft Takers only.
+Aggregation
+As incoming trades enter Data Source, they’re classified as Softest, Soft, Passive, Sharp, or Sharpest. Once 
+they reach the Classification dashboards, Sharpest trades are aggregated with Sharp trades, and Softest 
+trades with Soft trades, to create three classifications: Sharps, Passive, and Softs. The markout graphs on the 
+Classification dashboards only show these three classifications.

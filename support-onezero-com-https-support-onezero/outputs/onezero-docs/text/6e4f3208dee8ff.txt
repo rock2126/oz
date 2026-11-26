@@ -1,0 +1,90 @@
+# Use Case: Buying Relative to the Bid with a Positive Peg Distance
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/PegLimitOrders/PegLimitUseCase1.htm
+
+Use Case: Buying Relative to the Bid with a Positive Peg Distance
+
+This use case shows how a Peg Limit buy order’s Peg Rate changes with the market and when the order may be eligible to fill.
+
+Note: If the order is partially filled, a new rested Peg Limit order is generated for the remainder of the order amount at the external venue. The new order rests at the external venue and may be filled at a different price than the first partial fill.
+
+For buy orders, the peg rate is determined by the formula:
+
+Peg Rate = Current Bid/Ask/Mid Rate + Peg Distance
+
+You place a Peg Limit order to buy 100,000 EUR/USD at an external venue. The Hub passes the Peg Limit order to the external venue, where it is placed relative to the Bid with a positive peg distance of 0.03 as follows:
+
+Peg Type Peg Distance Limit Rate Bid Mid Ask Peg Rate
+
+Bid 0.03 115.21 115.17 115.19 115.22 115.20
+
+The Order is Placed
+
+The order is placed with the external venue.
+
+The order is placed with the external venue.
+
+The Peg Distance 0.03 is added to the Bid of 115.17, resulting in a Peg Rate of 115.20. At 115.20, the Peg Rate is less than the Ask of 115.22, so the buy for 100,000 EUR/USD rests at the external venue. 115.20 is a better price for the external venue than the current Bid rate of 115.17, so the order rests at top-of-book. As long as the Peg Rate stays less than or equal to the Limit Rate of 115.21, the order is eligible to be filled.
+
+The Peg Distance 0.03 is added to the Bid of 115.17, resulting in a Peg Rate of 115.20.
+
+At 115.20, the Peg Rate is less than the Ask of 115.22, so the buy for 100,000 EUR/USD rests at the external venue.
+
+At 115.20, the Peg Rate is less than the Ask of 115.22, so the buy for 100,000 EUR/USD rests at the external venue.
+
+115.20 is a better price for the external venue than the current Bid rate of 115.17, so the order rests at top-of-book.
+
+115.20 is a better price for the external venue than the current Bid rate of 115.17, so the order rests at top-of-book.
+
+As long as the Peg Rate stays less than or equal to the Limit Rate of 115.21, the order is eligible to be filled.
+
+As long as the Peg Rate stays less than or equal to the Limit Rate of 115.21, the order is eligible to be filled.
+
+Market Condition Change 1
+
+While the order is resting at the venue, the Bid price for EUR/USD goes up to 115.19, and the Ask price goes up to 115.23.
+
+Peg Type Peg Distance Limit Rate Bid Mid Ask Peg Rate
+
+Bid 0.03 115.21 115.19 115.21 115.23 115.22
+
+The Peg Distance 0.03 is added to the new Bid of 115.19, resulting in a Peg Rate of 115.22.
+
+The Peg Distance 0.03 is added to the new Bid of 115.19, resulting in a Peg Rate of 115.22.
+
+115.22 is greater than the 1115.21 Limit Rate, so the order cannot be filled until the market changes and the Peg Rate lowers.
+
+115.22 is greater than the 1115.21 Limit Rate, so the order cannot be filled until the market changes and the Peg Rate lowers.
+
+Market Condition Change 2
+
+The Bid price then goes down to 115.18 and the Ask price goes down to 115.22.
+
+Peg Type Peg Distance Limit Rate Bid Mid Ask Peg Rate
+
+Bid 0.03 115.21 115.18 115.20 115.22 115.21
+
+The Peg Distance 0.03 is added to the new Bid of 115.18, resulting in a Peg Rate of 115.21.
+
+The Peg Distance 0.03 is added to the new Bid of 115.18, resulting in a Peg Rate of 115.21.
+
+115.21 is equal to the Limit Rate, and the 100,000 EUR/USD buy order is now eligible to be filled at this rate.
+
+115.21 is equal to the Limit Rate, and the 100,000 EUR/USD buy order is now eligible to be filled at this rate.
+
+Market Condition Change 3
+
+The Bid price then goes down to 115.17, and the Ask price goes down to 115.21.
+
+Peg Type Peg Distance Limit Rate Bid Mid Ask Peg Rate
+
+Bid 0.03 115.21 115.17 115.19 115.21 115.21
+
+The Peg Rate for the order (115.21) is now equal to the Ask. The order can now be partially or fully filled at 115.21. Note: For Peg Limit orders, as soon as the Peg Rate is better or equal to the market Ask, the order can be filled.
+
+The Peg Rate for the order (115.21) is now equal to the Ask. The order can now be partially or fully filled at 115.21.
+
+Note: For Peg Limit orders, as soon as the Peg Rate is better or equal to the market Ask, the order can be filled.
+
+Note: For Peg Limit orders, as soon as the Peg Rate is better or equal to the market Ask, the order can be filled.
+
+Result: The rested order is filled for 100,000 EUR/USD at 115.21.

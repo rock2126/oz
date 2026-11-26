@@ -1,0 +1,204 @@
+# Use Case | Competitive Spreads with Cross-Rate Symbol Mappings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SystematicHedge10.2/Use%20Cases/UseCase_CompetitiveSpreads.htm
+
+Use Case | Competitive Spreads with Cross-Rate Symbol Mappings
+
+You have a significant trading business in the major currencies. Splitting cross-rate pairs into major symbols gives you the ability to net existing open exposure, potentially earn a larger cross-rate spread, reduce the number of tickets sent to your liquidity provider or prime broker, and reduce the overall number of open buckets. Systematic Hedge cross-rate symbol mappings also provides a vehicle to take advantage of increased liquidity on major currencies.
+
+Example: You want to take advantage of netting opportunities and hedge through the increased liquidity available with major symbols. You add the corresponding currency pairs to the cross-rate mappings to ensure trades are processing into the symbol buckets with the USD reference currency.
+
+Configure the following settings:
+
+*Convert profit of NZD 576 to USD @ NZD/USD Bid with current price 0.65500 / 0.65505
+
+Group Settings Group Values Bucket Settings Values per bucket Cross-Rate Buckets
+
+Group Settings
+
+Group Values
+
+Bucket Settings
+
+Values per bucket
+
+Cross-Rate Buckets
+
+Name Majors Core Symbol AUD/USD NZD/USD AUD/NZD
+
+Name
+
+Majors
+
+Core Symbol
+
+AUD/USD
+
+NZD/USD
+
+AUD/NZD
+
+P&L Denomination USD
+
+P&L Denomination
+
+USD
+
+Incoming Trades / Current Market Rates
+
+Incoming Trades / Current Market Rates
+
+Trades Market Rates Note Bid Ask
+
+Trades
+
+Market Rates
+
+Note
+
+Bid
+
+Ask
+
+Buy 5M AUD/USD 0.71918 0.71922 0.71927
+
+Buy 5M AUD/USD
+
+0.71918
+
+0.71922
+
+0.71927
+
+Sell 4M NZD/USD 0.65508 0.655 0.65505
+
+Sell 4M NZD/USD
+
+0.65508
+
+0.655
+
+0.65505
+
+Sell 2M AUD/NZD 1.09841 Legs: AUD/USD 0.7198 NZD/USD 0.654746 1.097962 1.098122137
+
+Sell 2M AUD/NZD
+
+1.09841
+
+Legs:
+
+AUD/USD 0.7198
+
+NZD/USD 0.654746
+
+1.097962
+
+1.098122137
+
+Buckets without Cross-Rate Mapping
+
+Buckets without Cross-Rate Mapping
+
+Bucket Position VWAP Current Market Rate P&L USD
+
+Bucket
+
+Position
+
+VWAP
+
+Current Market Rate
+
+P&L USD
+
+AUD/USD 5,000,000 0.71918 0.71922 200.00
+
+AUD/USD
+
+5,000,000
+
+0.71918
+
+0.71922
+
+200.00
+
+NZD/USD -4,000,000 0.65508 0.65505 120.00
+
+NZD/USD
+
+-4,000,000
+
+0.65508
+
+0.65505
+
+120.00
+
+AUD/NZD -2,000,000 1.09841 1.098122 377.28*
+
+AUD/NZD
+
+-2,000,000
+
+1.09841
+
+1.098122
+
+377.28*
+
+Result +697.28
+
+Result
+
++697.28
+
+Buckets with Cross-Rate Mapping
+
+Buckets with Cross-Rate Mapping
+
+Bucket Position VWAP Current Market Rate P&L USD
+
+Bucket
+
+Position
+
+VWAP
+
+Current Market Rate
+
+P&L USD
+
+AUD/USD 3,000,000 0.71918 0.71922 120.00
+
+AUD/USD
+
+3,000,000
+
+0.71918
+
+0.71922
+
+120.00
+
+NZD/USD -1,803,180 0.6554864 0.65505 786.90
+
+NZD/USD
+
+-1,803,180
+
+0.6554864
+
+0.65505
+
+786.90
+
+Result +906.90
+
+Result
+
++906.90
+
+Explanation:
+
+The P&L on the trade using Cross-Rate Symbol Mappings shows a greater profit by $209.62, versus using the traditional buckets by symbol. In this example there were netting advantages, as there were only two symbols to close as opposed to three, which demonstrates that the spread doesn’t have to be paid more times than is necessary.

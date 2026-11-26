@@ -1,0 +1,72 @@
+     
+ 
+ 
+oneZero Symbol 
+Price History File 
+Specification 
+ 
+Confidential and Proprietary 
+ 
+All information contained in this document is proprietary information of oneZero Financial Systems LLC and should 
+only be distributed, shared, or otherwise made available to customers and partners of oneZero Financial Systems 
+under an existing NDA agreement.
+
+
+  
+ 
+Revision History 
+ 
+ 
+Version Change Description 
+1.0 All fields added. 
+ 
+Symbol Price History File Specification 
+ 
+Description 
+This view allows consistent and efficient external access to the latest symbol prices as of the DB Symbol Price History 
+Capture Time, through a .csv file. 
+ 
+Data Types:  
+• Number (38,0): Allows 38 digits total, with 0 digits allowed after the decimal point.  
+• Number (24,8): Allows 24 digits total, including up to 8 digits after the decimal point.  
+• Timestamp without time zone (9): Allows a timestamp but does not include the time zone, uses UTC.  
+• Varchar (16777216): Allows a mix of letters and numbers.  
+• Date: Allows a date.  
+• Boolean: Allows yes or no.  
+ 
+ 
+Field Version 
+Added 
+Type Description 
+ID v1 number (38,0) The primary key used in the SymbolPriceHistory table in the Hub 
+database. 
+provider_type v1 number (38,0) The source where this price originates. 
+• 0: Maker 
+• 1: Taker 
+• 2: Risk Management 
+• 3: Unknown 
+adapterid v1 varchar The maker or taker adapter ID, if the price originates from maker or taker 
+quotes. 
+entityid v1 varchar 
+ 
+The entity with which this maker, taker, or broker source is associated. 
+portfolioid v1  number (38,0) The ID of the portfolio to which this symbol belongs, if applicable. 
+symbol v1  varchar The Hub or taker symbol which is being priced. 
+bidprice v1  number (24,8) The buy-side price. 
+
+  
+ 
+ 
+ 
+             
+ 
+askprice v1  number (24,8) The sell-side price. 
+precision v1  number (38,0) The number of digits used to represent the prices. 
+midprice v1  number (24,8) The mid-point (average) between the bid and ask prices. 
+timestamp v1 timestamp 
+without time 
+zone 
+The time at which this symbol price history was recorded. 
+Note: This is not the time at which the price was generated or received. 
+broker_name v1 varchar The broker that this row is associated with. 
+machine_name v1 varchar The Hub that this row is associated with. 

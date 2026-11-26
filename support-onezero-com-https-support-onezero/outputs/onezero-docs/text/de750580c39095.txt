@@ -1,0 +1,312 @@
+# Order Rejection Management Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/HubAppSettings/Hub_App_OrderRejectMngmtSettings.htm
+
+Order Rejection Management Settings
+
+These rules determine how the Hub should handle Makers that send too many trade rejections for a particular symbol or symbol group on a Taker Stream. You can also set default order rejection rules, as well as configure email alerts for when a limit on rejections is reached by a Maker.
+
+Each rule defines Level 1 and Level 2 configurations, which are evaluated by the Hub as follows:
+
+The rule starts out in Level 1; if the Level 1 Rejection Count is reached during the Level 1 Rejection Period, then Level 1 Maker Suppression goes into effect.
+
+When Level 1 Maker Suppression ends, the rule is then evaluated for the Level 2 rules.
+
+When the Level 2 Rejection Count is reached during the Level 2 Rejection Period, then Level 2 Maker Suppression goes into effect.
+
+When the Level 2 Maker Suppression period ends, the Hub evaluates trade rejections for the Level 1 rules again.
+
+Notes:
+
+The Rejection Count and Rejection Period values do not define a per-second rejection rate limit. The system allows trade rejections to occur at any rate as long as fewer than the allowed number of rejections occur within the rejection period.
+
+Though rules can be defined using wildcards and regular expressions to map to multiple different categories of trades, rejections and suppressions are tracked individually, based on Maker, Symbol, and Taker Stream.
+
+Configure these settings so that when a series of trade rejections occur that match the rule set you create, the Maker is no longer sent trades on the core symbol or symbol group path, via the configured Taker Stream.
+
+Setting Description
+
+Setting
+
+Description
+
+Trade Maker Stream ID Identifier for the Maker from which trades are rejected.
+
+Trade Maker Stream ID
+
+Identifier for the Maker from which trades are rejected.
+
+Core Symbol Core symbol on which rejected trade requests are attempting to trade.
+
+Core Symbol
+
+Core symbol on which rejected trade requests are attempting to trade.
+
+Symbol Group Path (missing or bad snippet)
+
+Symbol Group Path
+
+(missing or bad snippet)
+
+Taker Stream ID Identifies the Taker Stream routing the trades to the Maker.
+
+Taker Stream ID
+
+Identifies the Taker Stream routing the trades to the Maker.
+
+Enabled If enabled, enables the rejection rule. If disabled, the rule is turned off.
+
+Enabled
+
+If enabled, enables the rejection rule.
+
+If disabled, the rule is turned off.
+
+Level 1 Rejection Count Specifies the maximum number of trade requests the Maker may reject within the Level 1 Rejection Period before the Hub stops sending trades to the Maker.
+
+Level 1 Rejection Count
+
+Specifies the maximum number of trade requests the Maker may reject within the Level 1 Rejection Period before the Hub stops sending trades to the Maker.
+
+Level 1 Rejection Period If the Level 1 Rejection Count is reached during the amount of time set here, the Hub stops sending trades that fulfill this rule to the Maker.
+
+Level 1 Rejection Period
+
+If the Level 1 Rejection Count is reached during the amount of time set here, the Hub stops sending trades that fulfill this rule to the Maker.
+
+Level 1 Maker Suppression Duration The amount of time that trades matching this rule are not sent to the Maker after this rule is triggered.
+
+Level 1 Maker Suppression Duration
+
+The amount of time that trades matching this rule are not sent to the Maker after this rule is triggered.
+
+Level 1 Suppression Alert Config Select an alert configuration from the dropdown to determine who receives emails when Level 1 settings are triggered. Guideline: Set alert configurations in Rejection Management Alert Email Configurations.
+
+Level 1 Suppression Alert Config
+
+Select an alert configuration from the dropdown to determine who receives emails when Level 1 settings are triggered.
+
+Guideline: Set alert configurations in Rejection Management Alert Email Configurations.
+
+Level 2 Rejection Count After a Maker's Level 1 Suppression Duration elapses, Level 2 Rejection Count specifies the maximum number of trade requests the Maker may reject within the Level 2 Rejection Period before the Hub stops sending trades requests to the Maker again.
+
+Level 2 Rejection Count
+
+After a Maker's Level 1 Suppression Duration elapses, Level 2 Rejection Count specifies the maximum number of trade requests the Maker may reject within the Level 2 Rejection Period before the Hub stops sending trades requests to the Maker again.
+
+Level 2 Rejection Period If the Level 2 Rejection Count is reached during this amount of time, the Hub stops sending trades that to the Maker.
+
+Level 2 Rejection Period
+
+If the Level 2 Rejection Count is reached during this amount of time, the Hub stops sending trades that to the Maker.
+
+Level 2 Maker Suppression Duration The amount of time that trades matching this rule are not sent to the Maker after this rule is triggered.
+
+Level 2 Maker Suppression Duration
+
+The amount of time that trades matching this rule are not sent to the Maker after this rule is triggered.
+
+Level 2 Suppression Alert Config Select an alert configuration from the dropdown to determine who receives emails with Level 2 settings are triggered. Guideline: Set alert configurations in Rejection Management Alert Email Configurations.
+
+Level 2 Suppression Alert Config
+
+Select an alert configuration from the dropdown to determine who receives emails with Level 2 settings are triggered.
+
+Guideline: Set alert configurations in Rejection Management Alert Email Configurations.
+
+These settings define a Level 1 and Level 2 trade rejection rule for all symbol, Maker, and Taker Stream combinations not specifically defined in the Order Rejection Management Mappings.
+
+Note: Rejections are tracked individually, based on symbol, Maker, and Taker Stream combinations. These limits do not cover all undefined combinations as a whole.
+
+Example: Trade rejections on the symbol AUD/CAD by Maker FXCM on Taker Stream 1 must reach the Level 1 Rejection Count before Level 1 Suppression occurs. A trade rejection on GBP/USD by Maker FXCM on Taker Stream 1 does not contribute to the Rejection Count.
+
+Setting Description
+
+Setting
+
+Description
+
+Enabled If enabled, the Default Order Rejection Management Settings are enabled and apply to successive trade rejections that do not match a rule. If disabled, these settings are not enabled.
+
+Enabled
+
+If enabled, the Default Order Rejection Management Settings are enabled and apply to successive trade rejections that do not match a rule.
+
+If disabled, these settings are not enabled.
+
+Level 1 Rejection Count Specifies the maximum number of trade requests the Maker may reject within the Level 1 Rejection Period before the Hub stops sending trades to the Maker.
+
+Level 1 Rejection Count
+
+Specifies the maximum number of trade requests the Maker may reject within the Level 1 Rejection Period before the Hub stops sending trades to the Maker.
+
+Level 1 Rejection Period If the Level 1 Rejection Count is reached during the amount of time set here, the Hub stops sending trades to the Maker.
+
+Level 1 Rejection Period
+
+If the Level 1 Rejection Count is reached during the amount of time set here, the Hub stops sending trades to the Maker.
+
+Level 1 Maker Suppression Duration The amount of time that trades are not sent to the Maker after this rule is triggered.
+
+Level 1 Maker Suppression Duration
+
+The amount of time that trades are not sent to the Maker after this rule is triggered.
+
+Level 1 Suppression Alert Config Select an alert configuration from the dropdown to determine who receives emails when Level 1 settings are triggered. Guideline: Set alert configurations in Rejection Management Alert Email Configurations.
+
+Level 1 Suppression Alert Config
+
+Select an alert configuration from the dropdown to determine who receives emails when Level 1 settings are triggered.
+
+Guideline: Set alert configurations in Rejection Management Alert Email Configurations.
+
+Level 2 Rejection Count After a Maker's Level 1 Suppression Duration elapses, Level 2 Rejection Count specifies the maximum number of trade requests the Maker may reject within the Level 2 Rejection Period before the Hub stops sending trades requests to the Maker again.
+
+Level 2 Rejection Count
+
+After a Maker's Level 1 Suppression Duration elapses, Level 2 Rejection Count specifies the maximum number of trade requests the Maker may reject within the Level 2 Rejection Period before the Hub stops sending trades requests to the Maker again.
+
+Level 2 Rejection Period If the Level 2 Rejection Count is reached during this amount of time, the Hub stops sending trades to the Maker.
+
+Level 2 Rejection Period
+
+If the Level 2 Rejection Count is reached during this amount of time, the Hub stops sending trades to the Maker.
+
+Level 2 Maker Suppression Duration The amount of time that trades matching this rule are not sent to the Maker after the Level 2 Rejection Count is reached during the Level 2 Rejection Period.
+
+Level 2 Maker Suppression Duration
+
+The amount of time that trades matching this rule are not sent to the Maker after the Level 2 Rejection Count is reached during the Level 2 Rejection Period.
+
+Level 2 Suppression Alert Config Select an alert configuration from the dropdown to determine who receives emails when Level 2 settings are triggered. Guideline: Set alert configurations in Rejection Management Alert Email Configurations.
+
+Level 2 Suppression Alert Config
+
+Select an alert configuration from the dropdown to determine who receives emails when Level 2 settings are triggered.
+
+Guideline: Set alert configurations in Rejection Management Alert Email Configurations.
+
+These settings define a Level 1 and Level 2 trade rejection rule for all symbol, Maker, and Taker Stream combinations not specifically defined in the Order Rejection Management Mappings.
+
+Note: Rejections are tracked individually, based on symbol, Maker, and Taker Stream combinations. These limits do not cover all undefined combinations as a whole.
+
+Example: Trade rejections on the symbol AUD/CAD by Maker FXCM on Taker Stream 1 must reach the Level 1 Rejection Count before Level 1 Suppression occurs. A trade rejection on GBP/USD by Maker FXCM on Taker Stream 1 does not contribute to the Rejection Count.
+
+Setting Description
+
+Setting
+
+Description
+
+Enabled If enabled, the Default Order Rejection Management Settings are enabled and apply to successive trade rejections that do not match a rule. If disabled, these settings are not enabled.
+
+Enabled
+
+If enabled, the Default Order Rejection Management Settings are enabled and apply to successive trade rejections that do not match a rule.
+
+If disabled, these settings are not enabled.
+
+Level 1 Rejection Count Specifies the maximum number of trade requests the Maker may reject within the Level 1 Rejection Period before the Hub stops sending trades to the Maker.
+
+Level 1 Rejection Count
+
+Specifies the maximum number of trade requests the Maker may reject within the Level 1 Rejection Period before the Hub stops sending trades to the Maker.
+
+Level 1 Rejection Period If the Level 1 Rejection Count is reached during the amount of time set here, the Hub stops sending trades to the Maker.
+
+Level 1 Rejection Period
+
+If the Level 1 Rejection Count is reached during the amount of time set here, the Hub stops sending trades to the Maker.
+
+Level 1 Maker Suppression Duration The amount of time that trades are not sent to the Maker after this rule is triggered.
+
+Level 1 Maker Suppression Duration
+
+The amount of time that trades are not sent to the Maker after this rule is triggered.
+
+Level 1 Suppression Alert Config Select an alert configuration from the dropdown to determine who receives emails when Level 1 settings are triggered. Guideline: Set alert configurations in Rejection Management Alert Email Configurations.
+
+Level 1 Suppression Alert Config
+
+Select an alert configuration from the dropdown to determine who receives emails when Level 1 settings are triggered.
+
+Guideline: Set alert configurations in Rejection Management Alert Email Configurations.
+
+Level 2 Rejection Count After a Maker's Level 1 Suppression Duration elapses, Level 2 Rejection Count specifies the maximum number of trade requests the Maker may reject within the Level 2 Rejection Period before the Hub stops sending trades requests to the Maker again.
+
+Level 2 Rejection Count
+
+After a Maker's Level 1 Suppression Duration elapses, Level 2 Rejection Count specifies the maximum number of trade requests the Maker may reject within the Level 2 Rejection Period before the Hub stops sending trades requests to the Maker again.
+
+Level 2 Rejection Period If the Level 2 Rejection Count is reached during this amount of time, the Hub stops sending trades to the Maker.
+
+Level 2 Rejection Period
+
+If the Level 2 Rejection Count is reached during this amount of time, the Hub stops sending trades to the Maker.
+
+Level 2 Maker Suppression Duration The amount of time that trades matching this rule are not sent to the Maker after the Level 2 Rejection Count is reached during the Level 2 Rejection Period.
+
+Level 2 Maker Suppression Duration
+
+The amount of time that trades matching this rule are not sent to the Maker after the Level 2 Rejection Count is reached during the Level 2 Rejection Period.
+
+Level 2 Suppression Alert Config Select an alert configuration from the dropdown to determine who receives emails when Level 2 settings are triggered. Guideline: Set alert configurations in Rejection Management Alert Email Configurations.
+
+Level 2 Suppression Alert Config
+
+Select an alert configuration from the dropdown to determine who receives emails when Level 2 settings are triggered.
+
+Guideline: Set alert configurations in Rejection Management Alert Email Configurations.
+
+Configure alert email groups and manage notification settings. Each configuration can be applied to the any individual Order Rejection Management rule set.
+
+Setting Description
+
+Setting
+
+Description
+
+Config Name Identifier for the configuration, which is used to link email configuration rule sets to Order Rejection Management mappings.
+
+Config Name
+
+Identifier for the configuration, which is used to link email configuration rule sets to Order Rejection Management mappings.
+
+Enabled If enabled, the alert configuration is enabled. If disabled, the alert configuration is not enabled.
+
+Enabled
+
+If enabled, the alert configuration is enabled.
+
+If disabled, the alert configuration is not enabled.
+
+Notify Recipients Individually If enabled, sends alert emails independently to each recipient. If disabled, alert emails are sent to all recipients in a single email.
+
+Notify Recipients Individually
+
+If enabled, sends alert emails independently to each recipient.
+
+If disabled, alert emails are sent to all recipients in a single email.
+
+Recipients Enter recipient email addresses in the editing window.
+
+Recipients
+
+Enter recipient email addresses in the editing window.
+
+Include Diagnostic Footer If enabled, information such as the machine name, process name, user name, and application version are included in alert emails. If disabled, this information is not included.
+
+Include Diagnostic Footer
+
+If enabled, information such as the machine name, process name, user name, and application version are included in alert emails.
+
+If disabled, this information is not included.
+
+Prevent Warehouse Execution If Trade Maker Would Be Suppressed For Hedging Some Makers are prevented from participating in hedge trades due to violating rejection limits. This setting determines whether warehouse executions should also be prevented if, were they hedge trades, they would have been routed to these Makers. If enabled, warehouse executions for these trades are suppressed as well. If disabled, warehouse executions are executed.
+
+Prevent Warehouse Execution If Trade Maker Would Be Suppressed For Hedging
+
+Some Makers are prevented from participating in hedge trades due to violating rejection limits. This setting determines whether warehouse executions should also be prevented if, were they hedge trades, they would have been routed to these Makers.
+
+If enabled, warehouse executions for these trades are suppressed as well.
+
+If disabled, warehouse executions are executed.

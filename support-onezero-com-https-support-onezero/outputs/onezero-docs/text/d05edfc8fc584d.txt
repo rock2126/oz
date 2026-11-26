@@ -1,0 +1,140 @@
+# Use Case | Switching Signs
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/UseCase2_DepSwitching.htm
+
+Use Case | Switching Signs
+
+To understand how depletion works, let's take a look at a business case.
+
+This example shows: how Buy vs Sell impacts the depletion value and determines if the Bid or Ask quotes are depleted.
+
+Depletion Decay Amount 100,000
+
+Depletion Decay Period (seconds) 1
+
+Depletion Step Size 100,000
+
+Note: The Hub has quotes but no orders have been placed.
+
+Aggregate Depletion 0.00
+
+Observed Depletion 0.00
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 100,000
+
+150,000 1.08522 8 1.08530 175,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 200,000 100,000 1.08528 108,528
+
+Aggregate Depletion Value 100,000 1.08530 108,530
+
+-200,000
+
+Observed Depletion Value
+
+-200,000 200,000 1.08529 217,058
+
+Result:
+
+A Buy order comes in and adds a negative to the aggregate depletion value. It’s rounded toward zero to the configured step size to calculate observed depletion. These values are the same. The top-of-book Ask quote is depleted.
+
+Aggregate Depletion -200,000
+
+Observed Depletion -200,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 100,000
+
+150,000 1.08522 8 1.08530 175,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Incoming Order from Taker Executions
+
+Market Sell 400,000 100,000 1.08525 108,525
+
+Aggregate Depletion Value 150,000 1.08522 162,783
+
++200,000 150,000 1.08518 162,777
+
+Observed Depletion Value
+
++200,000 400,000 1.08521 434,085
+
+Depletion Decay Period Ticks (1)
+
+Aggregate Depletion after Decay +100,000
+
+Result:
+
+A Sell order comes in and moves the depletion amount through zero to result in a positive aggregate depletion. This means that bid quotes should be depleted. As a result, the top-of-book bid quote is depleted.
+
+Aggregate Depletion +100,000
+
+Observed Depletion +100,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 100,000
+
+150,000 1.08522 8 1.08530 175,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Warehouse Book for Execution
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+150,000 1.08522 6 1.08528 100,000
+
+300,000 1.08518 12 1.08530 175,000
+
+425,000 1.08517 18 1.08535 300,000
+
+500,000 1.08510 27 1.08537 375,000
+
+-- 1.08542 500,000
+
+Use Cases
+
+Use Case | Simple
+
+Use Case | Simple
+
+Use Case | Decay
+
+Use Case | Decay
+
+Use Case | Independent
+
+Use Case | Independent
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Last Layer Behavior with Offset
+
+Use Case | Last Layer Behavior with Offset
+
+Use Case | Add or Remove Last Layers with Offset
+
+Use Case | Add or Remove Last Layers with Offset

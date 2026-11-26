@@ -1,0 +1,420 @@
+Hub 9.5.1 Release Notes
+April 2022
+Release Summary
+
+The oneZero 9.5 release provides you with support for external credit checks on incoming trade requests with the rollout of Credit Hubs. Expanded Trade montages have also been added as we continue to increase trading capacity with each new release. This includes support for Stop Limit orders with the addition of the Order Monitor tile and other options throughout the Hub. Read on to find out more.
+Release Details
+
+NEW | Credit Hubs
+
+Using Credit Entities, external credit checks can be performed with Credit Hubs to either authorize or decline credit on an incoming trade request.
+
+Contact Support for more information on Credit Hubs.
+
+Download your copy of the Credit Entities QRG for more information.
+ 
+
+NEW | Trade Montages
+
+Trading in the Hub just got easier and more convenient with the introduction of a new Trade dashboard and Trade montages. The Trade dashboard, which serves as a template for your trading tiles, can be readily added from the sidebar on the Hub. On the dashboard you’ll find Trade montages, which are your means of placing trades in the Hub. As with any other dashboard, you can add multiple instances of the montages, along with other tiles for monitoring your trading activity.
+
+Trading montages come in three sizes: small, medium, and large. The small montage contains all of the basic trading functionality, while the larger sizes add pricing depth. You can have up to 50 instances of the Trade Montage tile on your dashboard for extensive capacity and coverage.
+Download your copy of the oneZero Trade Dashboard User Guide from the Client Portal.
+ 
+
+NEW | Stop Limit Orders
+
+From the Trading montage on your Trade dashboard, you can submit a Stop Limit Order Type by clicking + (see image) to open the New Order popout. Within the Hub you’ll find there are multiple mechanisms for either suspending or reinstating the order as needed based on market conditions. There is also a new Stop Order Monitor tile that allows you to monitor activity on your Stop Limit orders.
+
+The recently enhanced Order Blotter tile can be used to handle your Stop Limit Orders with the addition of new functionality. Options across the top of the blotter allow you to Suspend and Reinstate Stops with a single click. You can also manually fill your Stop Limit Orders via the blotter, making this a quick solution for handling orders on the fly.
+
+Download your copy of the oneZero Trade Dashboard User Guide from the Client Portal.
+ 
+
+ENHANCED | Quote Compatibility Filter
+
+A new Quote Compatibility Filter has been added to the Maker Pools settings. If the Include Indicative Quotes option is selected, the Maker Pool aggregated book will include both non-Indicative and Indicative quotes. The Liquidity Type Filter constrains the range of liquidity stream types the Maker Pools will accept.
+These new options allow for additional control over the types and sources of quotes that are accepted by the Maker Pool.
+
+GO TO: Settings >> Symbol Settings >> Maker Pools
+
+UPDATED | MT5
+
+The oneZero Omni Gateway has been upgraded to MT4 build 3211.
+
+UPDATED | REST API
+
+REST API version v1.16 is now available. The REST API documentation can be accessed on the Client Portal.
+
+FIXED | Data Source
+
+The Margin Data Export in the Hub now exports all files at the same time, at the end of each trading day.
+
+FIXED | Hub
+
+Fixed an isolated issue causing the Hub to crash while waiting for the Take to connect.
+Fixed an isolated issue causing the Hub to crash when using Non-Sweepable Hedge Liquidity Type.
+Fixed an issue that incorrectly caused a value to be set for the Price field (tag 44) of Market Orders in the OZ External FIX Maker Adapter.
+Fixed an issue that caused Systematic Hedge to incorrectly realize P&L at the end of day.
+Fixed an autoroll issue causing discrepancies between currency pair exposure and actual filled volume in the Hub under isolated circumstances.
+Fixed an isolated issue causing an incorrect validation to occur when configuring a Taker symbol for Synthetic Symbols.
+Fixed an isolated issue preventing an On Behalf Of Taker using a Margin account from accessing the Trade Dashboard.
+Fixed an issue causing the Hub to crash after saving and applying changes under isolated circumstances.
+Fixed an issue causing Margin montages to momentarily lose pricing after switching between Margin accounts.
+Fixed an isolated issue where OZSBE quote only sessions were marking tradable quotes as indicative.
+Fixed an issue causing the Post Trade Reporter to fail to send drop copies for adjustment trades.
+New and Updated Documents
+
+Download your copies of our latest documentation from the oneZero Client Portal.
+
+oneZero Credit Entities Quick Reference Guide
+oneZero Instruments User Guide
+oneZero Order Blotters Quick Reference Guide
+oneZero Risk Management Portfolios Quick Reference Card for Institutions
+oneZero Trade Dashboard User Guide
+
+9.5.2 Release | May 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | The oneZero OmniGateway has been upgraded to MT5 build 3280.
+
+9.5.3 Release | May 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue causing the Hub to fail saving certain settings due to data size.
+FIXED | Functions that rely on Positions and Exposures including but not limited to Credit, Margin, P/L, Systematic hedging, and views of those variables may be incorrect if (a) a hub has been restarted and (b) multiple fills have occurred from the same taker order. In addition, if these conditions occur, Margin system P&L is incorrect and the incorrect amount will permanently settle to accounts on end of day roll. In 9.5.3, this error has been fixed.
+FIXED | Value “X” added to tag 281 (MDReqRejReason) for certain Maker FIX connections.
+
+9.5.4 Release | June 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | The oneZero OmniGateway has been upgraded to MT5 build 3300.
+UPDATED | Broker Entities can now be selected from the list of Maker IDs in FIX Post Trade Reporter Adapter >> Enable Trade Capture Configuration Profiles >>Trade Capture Settings.
+
+9.5.5 Release | June 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue when REST API users initiate a call to the function /risk-trade/order/{request_new_id} it will result in a system crash. This REST call is used to get the status of a risk management order which was previously placed by the broker even if it was not originally placed over REST.
+
+9.5.6 Release | June 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+NEW | Support added for Wintermute Maker adapter.
+FIXED | Fixed an isolated issue that would cause trade events to be dropped if multiple were received in one message.
+FIXED | Fixed an issue causing the Greatest Available Quantity at Price button to fail for Full Amount trades.
+
+9.5.7 Release | June 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | The oneZero OmniGateway has been upgraded to MT5 build 3320.
+UPDATED | Support added for Binance Crypto Exchange.
+FIXED | Fixed an isolated issue involving Maker Stream overrides that caused Maker exposure not to match Hub positions.
+FIXED | Improved error logging for Systematic Hedge.
+FIXED | Fixed an isolated issue causing value date roll times for T+0 trades to incorrectly handle a US holiday.
+
+9.5.8 Release | July 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | Taker Connection ID resets to * when the Taker Entity in changed in Order Routing and Gap Level Settings.
+
+9.5.9 Release | July 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Changes made to Hub 9.1 upgrade of Order Routing Rules to properly handle virtual Taker IDs.
+FIXED | Taker Connection ID added to validation for Order Routing Mappings.
+FIXED | Fixed an isolated issue involving the CBOEPitchMakerAdapter causing Hub to crash due to malformed data received from the network.
+
+9.5.10 Release | July 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | Integration completed with SaxoDirectMakerAdapter using FIX 4.4.
+UPDATED | Adapter-level Symbol Settings added for REST in the Binance Maker adapter.
+FIXED | Fixed an issue preventing view-only REST API calls from retrieving Margin Account quotes and orders.
+FIXED | Fixed an issue causing problems with adding the Margin Taker montage to a Trade Dashboard. FIXED | Fixed an isolated issue causing the MT4Gen2TradeCapturePlugin to report incorrect volume. FIXED | Fixed an isolated issue causing Post Trade Reporter not to send a message after Hub restart.
+
+9.5.11 Release | July 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | Integration completed with SaxoDirectMakerAdapter using FIX 4.4.
+FIXED | An isolated issue that incorrectly processed a rejected order cancellation request from the Hub has been fixed.
+FIXED | An issue has been fixed that caused the Portfolio tile on the Risk dashboard not to display all instruments.
+FIXED | An issue has been fixed that caused the Order Log to sometimes omit the spot rate on a forward. FIXED | Fixed a rare issue in the FIX Log Viewer that would cause OZSBE message log files to fail to load. FIXED | Fixed a rare edge case that could cause database corruption under extreme load conditions.
+
+9.5.12 Release | August 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | Added equity information to Margin auto-liquidation alert messages.
+UPDATED | Adjusted the default connection limits used to save settings, and the associated error messages, to ensure Hub performance.
+
+9.5.13 Release | August 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue causing incorrect application of Volume Band Target Spread when price improving the top-of-book layer.
+UPDATED | Hub App settings for Taker Stream Recording Rules now disable recording by default.
+FIXED | An isolated issue has been fixed that caused dashboard export to omit the current tile configuration if the dashboard was edited after it was originally opened and prior to initiating the export.
+UPDATED | Asset and bucket systematic hedging can now be run concurrently, and buckets support instruments with a contract size.
+UPDATED | Warnings and errors for Symbol settings have been improved for clarity.
+
+9.5.14 Release | August 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue that caused unsaved changes to disappear when moving from page to page in the Hub.
+FIXED | Fixed an issue that caused splits to trigger twice in systematic hedge.
+FIXED | Fixed an issue that caused Post Trade Reporters to crash the Hub.
+
+9.5.15 Release | August 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue causing margin valuation to fail for some CFDs due to incorrect handling of base currency.
+FIXED | Symbol conversion status information added to error message for instances when a trade is rejected due to missing pricing.
+
+9.5.16 Release | September 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+NEW | Created custom Post Trade Report to support Natwest Prime Broker drop copy message workflow.
+UPDATED | Added backwards compatibility options for OZFIX takers that are sending unknown fields or put header fields outside the header.
+UPDATED | Improved reliability of Entity position migration between Margin Accounts.
+FIXED | Fixed pricing issue in UI Margin Trade Tiles when a Taker Entity maps to multiple Taker streams.
+FIXED | Fixed multiple types of memory leaks in the Taker quote recording function.
+
+9.5.17 Release | September 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+NEW | Support added for OMS Trafix Maker adapter.
+FIXED | Re-enabled support for using Virtual Taker IDs in Order Routing and Order Classification rules.
+FIXED | Fixed an issue causing the database not to update correctly when using the Update Symbol Price in DB action.
+FIXED | An issue has been fixed that caused decreased load speed on the Risk Management dashboard due to a memory error.
+FIXED | Fixed an isolated issue causing the Hub to mishandle order routing and reporting for orders placed via the Trade Dashboard that did not specify a Taker Entity and Taker ID.
+FIXED | An isolated issue that erroneously generated a Risk alert for EUR exposure has been fixed.
+FIXED | Fixed an isolated permissioning issue that caused Hub users with full access to the Market Watch tile to be unable to view some Takers.
+FIXED | Fixed an issue causing discrepancies in P&L calculations for splits against Systematic Hedge Buckets.
+FIXED | Fixed a case where a bulk trade adjustment with many data validations could cause the Chrome web browser to crash.
+
+9.5.18 Release | September 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | Position and Margin columns in the Account Details tile for Margin accounts are now sortable.
+UPDATED | Maker Response to Cancel Request Timeout, which can be found in the Hub App settings, can now be set to less than 1 second.
+FIXED | Fixed an isolated issue that caused a Post Trade Reporter not to send one side of a trade when two separate sides were expected.
+FIXED | Fixed an issue that caused a warehoused best-price-for-volume order to execute against a quote that has insufficient volume.
+FIXED | Fixed an isolated issue causing the Hub to count unfilled orders as positions in P&L calculations for Margin accounts.
+
+9.5.19 Release | October 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue where the Margin order log did not show the correct Taker Entities in the filter dropdown when multiple Margin accounts were set up with different Taker Entities.
+
+9.5.20 Release | October 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | Added support for On Behalf Of trading to the State Street Maker adapter.
+FIXED | Fixed edge case where suppression of a trade Maker was sometimes not respected if the order already received fills from that Maker.
+
+9.5.22 Release | October 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+9.5.23 Release | October 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue preventing some Margin users from trading via the Hub user interface.
+FIXED | Fixed an isolated issue causing the Trade Dashboard not to show symbols for On Behalf Of Takers assigned to a Margin account.
+FIXED | An issue has been fixed that caused some filled order statuses to incorrectly display as “canceled” in the Risk Management Order Log.
+IMPROVED | Pass-through Takers now support Quote ID (FIX tag 117) on new limit orders.
+FIXED | Fixed an isolated issue causing the OZFIX Adjustment Trade Capture Adapter to incorrectly filter for core symbol and symbol group path.
+IMPROVED | Maker-specific Value Date Configuration rules can now be further constrained based on Core Symbol and Symbol Group.
+
+9.5.24 Release | November 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue causing the OZFIX Adjustment Trade Capture Adapter to incorrectly filter for core symbol and symbol group path.
+FIXED | Fixed a rare stability issue in Quanthouse Maker Adapter.
+FIXED | Fixed an issue that caused some target spreads on Taker Stream volume bands to be ignored.
+
+9.5.25 Release | November 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue causing incorrect entity exposure to be displayed after using a Migrate Maker Entity Position scheduled action.
+FIXED | An issue has been fixed that caused stale quotes to populate from certain Makers after a settings save-and-apply.
+
+9.5.26 Release | November 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | The Hub now performs a Quote ID lookup for all passthrough order types.
+
+9.5.27 Release | November 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue causing a quote subscription error for State Street Maker adapter.
+
+9.5.28 Release | December 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue that caused the Systematic Hedge Portfolio to show the incorrect profile after the profile was removed.
+UPDATED | Several new changes have been made to version 1.16 of the REST API. The REST API documentation can be accessed on the Client Portal.
+IMPROVED | In the Order Routing Mappings the Taker Entity has been updated to now allow numerous entities to be specified within one rule.
+IMPROVED | The Order Rejection Management Setting now has a default value enabled.
+
+9.5.29 Release | December 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue with the Hub cancelling orders from Takers with the same entity as a disconnected Taker.
+
+9.5.30 Release | December 2022
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+IMPROVED | Improved handling of incoming Stop Limit orders to prevent unexpected behavior caused by missing required parameters.
+FIXED | Fixed an issue that caused the Quanthouse Maker adapter from properly updating trading symbols.
+
+9.5.31 Release | January 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue that caused Trade Volume Min Quantity on non-sweepable quotes to create an occasional error log.
+UPDATED | The Total P&L column for Systematic Hedge Buckets is now sortable.
+
+9.5.32 Release | January 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue with HKEX Trading Status that caused Continuous Trading to be marked as undefined.
+FIXED | Fixed an issue that could cause delays in reporting trades to Traiana under certain conditions.
+
+9.5.33 Release | January 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue with settlement that sometimes caused a retail System Hedge Bucket alert on restart.
+FIXED | An isolated issue has been fixed that caused Margin Dashboard export to omit dashboard properties required for a successful import.
+UPDATED | The oneZero OmniGateway has been upgraded to MT5 API version 3550.
+
+9.5.34 Release | January 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue with Systematic Hedge buckets that caused the Hub to crash during a 9.1 to
+9.5 upgrade.
+
+9.5.35 Release | February 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue preventing an unsolicited fill from sending an alert.
+FIXED | Fixed an issue with the Behavior Controls setting page so that the Limit Level Controls table now filters on Core Symbol.
+
+9.5.36 Release | February 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed a Margin account UI issue that prevented the user interface from properly sorting all available data.
+
+9.5.37 Release | February 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed a rare timing-dependent crash that could occur when new settings are applied while portfolio positions are being queried via REST.
+FIXED | Fixed an isolated issue that caused inconsistent rounding on small spreads between VB layers.
+FIXED | Fixed an isolated issue with the Quanthouse adapter that could cause incorrect pricing to be sent to takers.
+
+9.5.38 Release | February 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue in the MT4 Gen1 Trade Capture Plugin that could prevent netting of positions if a configured account had been removed from the MT4 server.
+
+9.5.39 Release | March 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue with passthrough orders that could cause persistent partial quotes to be added to the maker book.
+
+9.5.40 Release | March 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue in the Hub that caused the ASX Symbol to show as indicative.
+ENHANCED | Added a new File Split Interval Override setting to allow splits on trade and quote recordings.
+
+9.5.41 Release | March 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed a stability issue in the Quanthouse Maker Adapter that caused the Hub to crash.
+FIXED | Fixed an issue in the MT4 Omni Plugin that prevented partially filled orders with fractional remainders from being booked correctly to the Cancel With Remainder Risk Account when Take Risk On Cancel With Remainder was enabled.
+FIXED | Fixed an isolated issue with queued emails causing delayed shutdown of the Hub under certain conditions.
+
+9.5.42 Release | March 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+IMPROVED | Reduced time required to save-and-apply of settings for complex configurations.
+FIXED | Fixed an isolated issue with the Credit Taker Montage that caused trades to be rejected when Limit Level Controls were enabled.
+
+9.5.43 Release | March 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+IMPROVED | The Hub has been updated to now log details on which Volume Band is selected for an order or trade.
+FIXED | Fixed an isolated decoding issue with the Thompson Reuters Maker adapter.
+
+9.5.44 Release | April 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+9.5.45 Release | April 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | A new Max Price Layers Per Symbol setting has been added to WebUISettings that limits the number of layers in a book.
+
+9.5.46 Release | April 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | Updates have been made to the Maker Quote Tile that now limits the query depth to 1 when any dropdown filter in the Quote Monitor is set to a wildcard.
+FIXED | Fixed an isolated issue causing margin position to drop when the symbol price expires on a Margin account.
+FIXED | Fixed an isolated issue that caused quotes with Bid/AskTimeReceived to be skipped and filtered incorrectly.
+
+9.5.47 Release | April 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue in the Hub that prevented a manual roll from occurring when the leg value was not specified.
+
+9.5.48 Release | May 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | Added a new Origination column to the Risk Management Order Log to identify orders generated from the Trade Legacy Tile or the Trade Montage.
+
+9.5.49 Release | May 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue that in some circumstances prevented recording files from being created for Data Source records.
+
+9.5.50 Release | May 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue that caused the warehouse portion of Percentage-Controlled Warehouse trades from being filled.
+
+9.5.51 Release | June 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | The oneZero OmniPlugin has been upgraded to MT4 API version 1380.
+UPDATED | The oneZero OmniGateway has been upgraded to MT5 API version 3660.
+FIXED | Fixed an issue wherein the UI could incorrectly state that the Hub failed to restart even though it had done so.
+
+9.5.52 Release | June 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue that prevented risk management adjustments from using a higher precision than that of the symbol’s configured trading precision.
+
+9.5.53 Release | June 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | The MT5 Omni Gateway now allows indicative quotes to be passed to MT5.
+UPDATED | Improved readability of Bucket Position text on the Systematic Hedge UI.
+FIXED | Added missing validation on Bulk Adjustments that incorrectly allowed Taker Entities to be used as Maker Entities.
+
+9.5.54 Release | June 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue that caused the Show Quote setting to be disabled on the Market Watch Tile on refresh.
+
+9.5.55 Release | June 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue that caused the Single Quote filter to send some quotes as one-sided.
+FIXED | Fixed an issue with User Permission Settings that caused a null password to be set after a password reset.
+
+9.5.56 Release | July 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue with the Trade Capture Plugin that caused the incorrect timestamp to show for closed trades.
+
+9.5.57 Release | June 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue in the Hub where Account Summary sometimes shows information for Margin Accounts that are not permissioned to a Permission Group.
+
+9.5.58 Release | July 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue with Credit Entity Mappings that caused the Maker Entities dropdown to disable when updating a specific Maker Entity within the Credit Entity Relationship Mapping.
+FIXED | Fixed an issue causing discrepancies with Entity ID between the Hub UI and Hub Logs Warning Message.
+
+9.5.59 Release | July 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+9.5.60 Release | August 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | The oneZero OmniGateway has been upgraded to MT5 API version 3802.
+FIXED | Fixed an issue causing margin orders to display incorrectly in the Margin Order Log.
+IMPROVED | Improved logging of status updates when a Corporate Action in the MT5 OmniGateway is taking a long time to process.
+FIXED | Fixed a rare issue that could cause the Hub to become unresponsive upon saving settings.
+FIXED | Fixed an issue with MT5 that partially filled orders when the order was adjusted to match the filled volume and canceled.
+
+9.5.61 Release | August 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+9.5.62 Release | August 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | The log message related to fallback pricing has been amended to include explanatory information and suggestions for remediation.
+FIXED | Fixed an isolated stability issue that could occur when the UI attempted to display pricing from a hybrid maker that had multiple quote makers.
+
+9.5.63 Release | September 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+
+9.5.70 Release | October 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios.
+FIXED | Fixed an isolated issue with Margin accounts that caused the Position to disappear from the UI when changing volume precision on symbols.
+FIXED | Fixed an isolated issue that prevented Taker session timings from being changed dynamically.
+
+9.5.80 Release | November 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an isolated issue with the Margin Montage that prevented the market rate from properly applying spread.
+
+9.5.90 Release | December 2023
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+UPDATED | Data Source Quote Recording has been updated to capture unsubscribe events.
+
+9.5.100 Release | January 2024
+A number of miscellaneous bug fixes have been implemented in the Hub to address specific operational scenarios, in addition to the following:
+FIXED | Fixed an issue with the Hub that sometimes caused the Web UI not to show the default dashboards after a fresh install.
+
+What's new in this release?
+
+NEW | External credit checks on incoming trades are now supported with the rollout of Credit Hubs.
+NEW | Sophisticated Trade montages for placing trades in the Hub.
+NEW | Support for Stop Limit Orders is available via Trading montages and a new Stop Order Monitor tile.
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

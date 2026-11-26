@@ -1,0 +1,78 @@
+# MarginPlus Margin Profiles
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusSetUp/MarginPlusMarginProfiles.htm
+
+MarginPlus Margin Profiles
+
+Margin Profiles allow you to configure the margin requirements on a given symbol. These requirements then extend to all User Accounts in the Account Group to which you assign the profile.
+
+Example: Margin Profile Setup
+
+Settings: You set margin percentage to 1%, or 100:1 leverage, on all core symbols (*).
+
+Client 1 deposits $50,000 and places an order for 1,000,000 EUR/USD.
+
+Margin Requirement: MarginPlus checks the current market price and available free margin before attempting to open a ticket. In this case, the market price is 1.10, so the margin requirement on the ticket is 1% of 1,100,000, or $11,000.
+
+Client 1 has $50,000 of available free margin, so this attempt to open a ticket passes the margin check.
+
+Result: Client 1 opens a ticket for 1,000,000 EUR/USD. The open ticket uses $11,000 of the available $50,000 in free margin, leaving $39,000.
+
+Important:
+
+Floating P&L losses, widening spreads, swaps, and dividends can all affect your equity, which can cause your margin level to drop below 100%.
+
+Floating P&L losses, widening spreads, swaps, and dividends can all affect your equity, which can cause your margin level to drop below 100%.
+
+Margin requirements may fluctuate due to exchange rate changes for the symbols that are used to calculate the account position and the account currency.
+
+Margin requirements may fluctuate due to exchange rate changes for the symbols that are used to calculate the account position and the account currency.
+
+MarginPlus Settings > Margin Profiles
+
+Column Description
+
+Name The name of the margin profile to be used when configuring the Account Group.
+
+Core Symbol The core symbol to which this rule applies. Values in this field must exist in the Core Symbol column of the Symbols table.
+
+Symbol Group Path The Symbol Group Path to which this rule applies. Symbol Group Paths are configured in the core Symbol settings.
+
+Margin Pct The margin requirement for the symbol expressed as a percentage. Example: 2.5% = 40:1 leverage.
+
+The margin requirement for the symbol expressed as a percentage.
+
+Example: 2.5% = 40:1 leverage.
+
+Margin Calculation Mode Determines whether the trade server calculates an account's margin requirement from the net position or from the gross long and short positions for each symbol. Options: Margin Net Position: The trade server calculates margin from the net open position for each symbol. Opposite long and short positions in the same symbol offset each other, and the applicable margin is calculated from the remaining net open position. Margin Gross Positions: The trade server calculates margin for the aggregated long position and aggregated short position independently for each symbol, then adds the resulting margin requirements. Long and short positions in the same symbol do not offset each other for margin calculation. Notes: The default is Margin Net Position. When Margin Gross Positions requires currency conversion to the account currency, the trade server converts the long and short positions independently using the appropriate side before adding their margin requirements.
+
+Determines whether the trade server calculates an account's margin requirement from the net position or from the gross long and short positions for each symbol.
+
+Options:
+
+Margin Net Position: The trade server calculates margin from the net open position for each symbol. Opposite long and short positions in the same symbol offset each other, and the applicable margin is calculated from the remaining net open position.
+
+Margin Net Position: The trade server calculates margin from the net open position for each symbol. Opposite long and short positions in the same symbol offset each other, and the applicable margin is calculated from the remaining net open position.
+
+Margin Gross Positions: The trade server calculates margin for the aggregated long position and aggregated short position independently for each symbol, then adds the resulting margin requirements. Long and short positions in the same symbol do not offset each other for margin calculation.
+
+Margin Gross Positions: The trade server calculates margin for the aggregated long position and aggregated short position independently for each symbol, then adds the resulting margin requirements. Long and short positions in the same symbol do not offset each other for margin calculation.
+
+Notes:
+
+The default is Margin Net Position.
+
+The default is Margin Net Position.
+
+When Margin Gross Positions requires currency conversion to the account currency, the trade server converts the long and short positions independently using the appropriate side before adding their margin requirements.
+
+When Margin Gross Positions requires currency conversion to the account currency, the trade server converts the long and short positions independently using the appropriate side before adding their margin requirements.
+
+Notes:
+
+• Margin requirements apply to the client's overall Net Open Position (NOP) in the given symbol. The margin requirement is not calculated on a per-ticket basis.
+
+• Any new open ticket request that would cause margin utilization to fall below 100% upon execution is rejected due to a failed margin check.
+
+• New open tickets that increase margin utilization are always accepted, even if margin utilization is currently below 100%.
+
+• It's always possible to close open tickets regardless of margin utilization. Closing open tickets may increase the margin requirement if the MarginPlus Hub has hedged positions in the opposite direction.

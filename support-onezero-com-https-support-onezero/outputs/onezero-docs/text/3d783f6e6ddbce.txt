@@ -1,0 +1,110 @@
+# Setting Up Native RFQ Streams
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/RFQ/Pricing/RFQ_Pricing_Native.htm
+
+Setting Up Native RFQ Streams
+
+To set up native RFQ streams in the Hub, you'll create an RFQ symbol, and route liquidity for it in the RFQ Price Channel Rules.
+
+Note: Some of the example tables may contain blank fields that are not relevant to the basic configuration procedure described.
+
+Setting Up Assets, Instruments, and Symbols
+
+To price an RFQ instrument, set up the following:
+
+An underlying asset
+
+An underlying outright instrument
+
+Two symbols: one spot, and one RFQ
+
+Example:
+
+To set up an RFQ for EUR/USD, you do the following:
+
+Go to Instrument Settings > Assets and set up the following underlying asset: NameAsset ClassSub Asset ClassIs IndexBase CurrencyTerm CurrencyEUR/USDFXNAdisabledEURUSD
+
+NameAsset ClassSub Asset ClassIs IndexBase CurrencyTerm Currency
+
+EUR/USDFXNAdisabledEURUSD
+
+Create the following instrument in the Instrument Definitions section: NameAsset NameTypePrice Precision Decimal PlacesVolume Precision Decimal PlacesEUR/USDEUR/USDOutright50
+
+NameAsset NameTypePrice Precision Decimal PlacesVolume Precision Decimal Places
+
+EUR/USDEUR/USDOutright50
+
+Go to Symbol Settings > Symbols and create the following symbols: Core SymbolInstrument DefinitionStream TypeTenor ValueSymbol Group PathReference CurrencyEUR/USDEUR/USDMarket DataSpotFX/SpotUSDEUR/USD-RFQEUR/USDRFQNARFQUSDNotes: It is important to set the Stream Type for the RFQ symbol. This stream type allows the the Hub to open temporary RFQ instances in response to a taker request for one. Creating an RFQ Symbol Group Path allows you to set rules for your RFQ symbols with greater precision in later steps.
+
+Core SymbolInstrument DefinitionStream TypeTenor ValueSymbol Group PathReference Currency
+
+EUR/USDEUR/USDMarket DataSpotFX/SpotUSD
+
+EUR/USD-RFQEUR/USDRFQNARFQUSD
+
+Notes:
+
+It is important to set the Stream Type for the RFQ symbol. This stream type allows the the Hub to open temporary RFQ instances in response to a taker request for one.
+
+Creating an RFQ Symbol Group Path allows you to set rules for your RFQ symbols with greater precision in later steps.
+
+Routing Liquidity
+
+To route liquidity for the RFQ symbol, you do the following:
+
+Set up taker related rules that create specific downstream Taker Streams that can open RFQs.
+
+Set up a Maker Pool that sources liquidity for the symbol that you will offer as an RFQ.
+
+Connect the Taker Stream and the Maker Pool in the Price Channel Rules.
+
+Configure Taker Stream Routing
+
+Go to Symbol Settings > Taker Related Settings > Taker Streams, and create a Taker Stream for RFQ symbols. For example: Taker Stream IDTaker Stream NameSymbol SuffixInternal Trades OnlyInstitutional TradeMax Subscription DepthRFQTakerStreamRFQTakerStream-RFQdisabledenabledN/A
+
+Taker Stream IDTaker Stream NameSymbol SuffixInternal Trades OnlyInstitutional TradeMax Subscription Depth
+
+RFQTakerStreamRFQTakerStream-RFQdisabledenabledN/A
+
+Go to RFQ Taker Stream Routing in the same settings section and associate a taker connection with the stream you created. Associate the taker connection with the stream:Entity NameTaker Connection or OBO IDTaker Stream IDTakerEntityOZSBETakerRFQTakerStream
+
+Entity NameTaker Connection or OBO IDTaker Stream ID
+
+TakerEntityOZSBETakerRFQTakerStream
+
+Configure Maker Related Settings
+
+Go to Symbol Settings > Maker Related Settings > Maker Pools, and create a new Maker Pool. For example: Maker Pool NameAggregation PriorityAdditional Hedge Symbols EnabledTypeRFQMakerPoolMaker PrioritydisabledAdvanced Aggregation
+
+Maker Pool NameAggregation PriorityAdditional Hedge Symbols EnabledType
+
+RFQMakerPoolMaker PrioritydisabledAdvanced Aggregation
+
+Expand the row, set the Liquidity Type Filter to match the type of liquidity provided by your upstream liquidity providers, and add the Maker Entities that send RFQ instruments to your Hub. Example: You set the Liquidity Type Filter to Full Amount and set the Maker Entities in the Pool to include the liquidity provider ABC Liquidity with the Maker Stream ID ABC_Quotes.
+
+Go to the RFQ Maker Stream Rules in the same settings section and, if necessary, create rules for the ABC_Quotes Maker Stream. Example: If necessary, you can add rules for all symbols coming from the ABC_Quotes Maker Stream that disable quotes with incorrect forward pricing and missing mid market rates, as follows: Maker Stream IDCore SymbolSymbol Group PathDisable Quotes with Incorrect Forward PricingDisable Quotes with Missing Mid Market Rates for ForwardsDisable Date ValidationDisable Quotes with Incorrect Spot Rate PrecisionABC_Quotes**enabledenableddisabledenabled
+
+Maker Stream IDCore SymbolSymbol Group PathDisable Quotes with Incorrect Forward PricingDisable Quotes with Missing Mid Market Rates for ForwardsDisable Date ValidationDisable Quotes with Incorrect Spot Rate Precision
+
+ABC_Quotes**enabledenableddisabledenabled
+
+Configure Price Channel Rules
+
+Using the RFQ Price Channel Rules, you route liquidity from the RFQ Maker Pool to the RFQ Taker Stream you set up in the preceding steps.
+
+Before you can configure the RFQ Price Channel Rules, you create a Forward Notional Range Profile and a Spot Notional Range Profile. The Forward Notional Range Profile allows you to set rules about how spread is calculated for RFQ Price Channels. For instance, you might set bid and ask spreads to 2 points for a tenor value of Today, and 5 points for a Tenor value of 1 week. The Spot Notional Range Profile allows you to set rules about how spread is applied to spot instruments.
+
+Before you can configure the RFQ Price Channel Rules, you create a Forward Notional Range Profile and a Spot Notional Range Profile.
+
+The Forward Notional Range Profile allows you to set rules about how spread is calculated for RFQ Price Channels. For instance, you might set bid and ask spreads to 2 points for a tenor value of Today, and 5 points for a Tenor value of 1 week.
+
+The Spot Notional Range Profile allows you to set rules about how spread is applied to spot instruments.
+
+To add a rule routing liquidity from the RFQ Maker Pool to the RFQ Taker Stream, you go to Symbol Settings > Taker Related Settings > RFQ Price Channel Rules. In our example, the rule would be as follows: Asset Name  Core Symbol Symbol Group Path Taker Stream ID Maker Pool Forward Notional Range Profile Spot Notional Range Profile * RFQ RFQTakerStream RFQMakerPool RFQ Forward Prof RFQ Spot Prof Note: You can also Minimum and Maximum Tenor Range (for example, from Spot to 1 year), as well as a minimum and maximum value to match RFQs passing through this price channel rule.
+
+To add a rule routing liquidity from the RFQ Maker Pool to the RFQ Taker Stream, you go to Symbol Settings > Taker Related Settings > RFQ Price Channel Rules. In our example, the rule would be as follows:
+
+Asset Name  Core Symbol Symbol Group Path Taker Stream ID Maker Pool Forward Notional Range Profile Spot Notional Range Profile
+
+* RFQ RFQTakerStream RFQMakerPool RFQ Forward Prof RFQ Spot Prof
+
+Note: You can also Minimum and Maximum Tenor Range (for example, from Spot to 1 year), as well as a minimum and maximum value to match RFQs passing through this price channel rule.

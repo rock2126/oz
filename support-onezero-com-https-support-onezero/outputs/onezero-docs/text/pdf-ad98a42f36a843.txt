@@ -1,0 +1,180 @@
+Warehouse Liquidity Depletion
+Feature Booklet 
+Confidential and Proprietary
+All information contained in this document is proprietary information of oneZero Financial 
+Systems LLC and should only be distributed, shared, or otherwise made available to cus-
+tomers and partners of oneZero Financial Systems under an existing NDA agreement.
+
+
+Warehouse Liquidity Depletion Feature Booklet
+Legal Information
+oneZero Financial Systems, LLC (oneZero), by publishing this document, does not guarantee 
+that any information contained herein is and will remain accurate or that use of the information 
+will ensure correct and faultless operation of the relevant services. oneZero, its agents and 
+employees, shall not be held liable to or through any user for any loss or damage whatsoever res-
+ulting from reliance on the information contained herein. 
+This document contains information that is confidential and proprietary to oneZero and may not 
+be reproduced, disclosed, or used in whole or in part without the express written permission of 
+oneZero. If oneZero approves a disclosure, then this document can only be shared or otherwise 
+made available as approved by oneZero and under a reasonable nondisclosure agreement 
+(NDA), and you shall be responsible for any breaches of confidentiality in relation to this doc-
+ument by the persons to whom you disclose this document. 
+Any software, including but not limited to, the code, screen, structure, sequence, and organ-
+ization thereof, and documentation are protected by national copyright and other intellectual 
+property laws and international treaty provisions. This document is subject to U.S. and other 
+national export regulations. 
+Nothing in this document is intended, nor does it, alter the legal obligations, responsibilities or 
+relationship between yourself and oneZero as set out in any written contract(s) existing between 
+us.
+© 2025 oneZero Financial Systems, LLC. All Rights Reserved.
+- 2 -
+
+Table of Contents
+2
+3
+4
+5
+7
+Legal Information
+Table of Contents
+Warehouse Liquidity Depletion
+How does Warehouse Liquidity Depletion work?
+Setting Up Warehouse Liquidity Depletion 
+Use Case | Warehouse Liquidity Depletion   9
+
+Warehouse Liquidity Depletion Feature Booklet
+Warehouse Liquidity Depletion 
+Warehouse Liquidity Depletion is a practical solution for managing the risk on your warehoused 
+trades. Enabled by Taker Streams, warehouse trades are executed against the quote book, 
+thereby depleting the tradable liquidity, much in the same way hedge liquidity depletion func-
+tions. To ensure that the quote book for the Taker Stream is kept closely in line with the market, 
+the Warehouse Quotes (Liquidity) have their tradable liquidity synced up with the Maker Quotes 
+(Liquidity), at a configurable frequency or when a quote update refreshes the warehouse quote 
+book.
+These measures help you to manage your risk against traders or robots reading execution report 
+signals and then rapidly replicating trades, or against traders executing small lot “machine gun” 
+trades with the goal of filling a large amount of liquidity at the TOB price. Warehouse Liquidity 
+Depletion also helps to ensure that positions built up in the warehouse more accurately reflect 
+what is available in the market when liquidating warehoused positions.
+Important: Taker Streams using Warehouse Liquidity Depletion must have Order Routing Pro-
+files set to 100% Warehoused.
+- 4 -
+
+Warehouse Liquidity Depletion Feature Booklet
+How does Warehouse Liquidity Depletion work?
+Similarly to the way liquidity is depleted when hedged trades are executed against the quote 
+book, warehoused liquidity can also be depleted. The following example shows both ware-
+housed and hedge liquidity depleted by trades executed against the quote books by Taker 400 
+on Taker Stream 10 (as enabled in the Settings Rules for Warehouse Liquidity Depletion).
+Taker Stream Quote Book
+Layer Price Hedge Liquidity WH Liquidity
+1 1.1 1M 1M
+2 1.2 2M 2M
+3 1.3 3M 3M
+4 1.4 4M 4M
+5 1.5 5M 5M
+Taker Stream Quote Books: synchronous hedging and warehouse
+q
+Taker Stream Quote Book
+Layer Price Hedge Liquidity WH Liquidity
+1 1.1 1M DEPLETED
+2 1.2 2M DEPLETED
+3 1.3 3M 3M
+4 1.4 4M 4M
+5 1.5 5M 5M
+Warehouse Execution Depletes Warehouse Liquidity (based on settings for Taker Stream 10)
+Warehouse Tradable Liquidity Taker Stream 10—Taker 400: Trades 3M
+- 5 -
+
+Warehouse Liquidity Depletion Feature Booklet
+q
+Taker Stream Quote Book
+Layer Price Hedge Liquidity WH Liquidity
+1 1.1 DEPLETED DEPLETED
+2 1.2 DEPLETED DEPLETED
+3 1.3 1M 1M
+4 1.4 4M 4M
+5 1.5 5M 5M
+Hedge Trade Depletes from Maker/Hedge Liquidity Trade sweeps through Maker Quote layers 
+(same Taker Stream 10 and Taker)
+Hedge Tradable Liquidity Taker Stream 10—Taker 400: Trades 5M
+- 6 -
+
+Warehouse Liquidity Depletion Feature Booklet
+Setting Up Warehouse Liquidity Depletion
+To configure Warehouse Liquidity Depletion settings in the Settings Rules on the Hub:
+1. Click Settings > Symbol Settings and scroll to Settings Rules.
+2. Locate the rule in the table scheduled for Warehouse Volume Depletion and configure as fol-
+lows:
+Setting Do this...
+Enable Warehouse 
+Liquidity Depletion
+Select to deplete the quote volume on this Taker Stream’s quote 
+book as a result of Warehouse executions.
+Warehouse Liquidity 
+Replenishment Interval
+Indicate in milliseconds how often the available warehouse 
+volume should be resynced to match the available hedge volume.
+Guidelines: The default is 1 second; the minimum allowed is 100 
+milliseconds.
+3. Click Save and Apply Dynamic Settings.
+Result: The Warehouse Liquidity Depletion Settings for the symbol or symbols and cor-
+responding Taker Stream are configured and saved.
+How does the Warehouse Liquidity Replenishment Interval work?
+The liquidity depleted, due to Warehouse executions, refreshes when either:
+l There is a quote update from the Maker that would normally update the synchronous
+hedge tradable volume.
+l The configured Warehouse Refresh Interval timer hits.
+Result: This causes the warehouse tradable quote liquidity to resynchronize to the hedge trad-
+able quote liquidity.
+Implementing Warehouse Liquidity Depletion
+To implement Warehouse Liquidity Depletion, the Order Routing Profile in the Warehouse set-
+tings must be configured to be 100% Warehoused. Apply the Order Routing Profile (from the 
+Order Routing Mappings) for the corresponding Taker.
+To configure Warehouse settings: 
+- 7 -
+
+Warehouse Liquidity Depletion Feature Booklet
+1. Click Settings > Warehouse and scroll to Order Routing Profiles.
+2. Add or modify a profile with the following configuration:
+l Order Routing Mode > Warehouse
+l Percent for Hedge > 0
+3. Scroll to Order Routing Mappings and add or modify to have the following configuration:
+l Core Symbol > * (wildcard), regular expression, or symbol value.
+l Symbol Group Path > * (wildcard), regular expression, or symbol group.
+l Order Routing Profile Name > Profile with 100% Warehoused.
+4. Click Save and Apply Dynamic Settings.
+Result: The Warehouse settings for implementing Warehouse Liquidity Depletion are configured 
+and saved.
+Tip: A Maker Quotes tab for Taker Quotes on the Status page lets you compare the liquidity in 
+the Warehouse (Quotes tab) with available Maker liquidity.
+- 8  -
+
+Warehouse Liquidity Depletion Feature Booklet
+Use Case | Warehouse Liquidity Depletion 
+Traders and/or robots reading execution report signals can implement rapid trading against the 
+warehouse for TOB pricing. Because the warehouse doesn’t deplete liquidity the way hedged 
+tradable liquidity does, traders can take advantage of choice pricing on warehoused trades. 
+Warehouse Liquidity Depletion provides an elegant solution to the problem of incurring losses 
+due to toxic traders.
+Example: You do a large part of your trading activity through your warehoused liquidity. Lately 
+you have suffered some losses because of what’s called “machine-gunning,” that is, high liquid-
+ity, small lot trades that are submitted at a very rapid pace for TOB prices. In order to mitigate 
+your risk on your warehoused trades, you perform an analysis of trading activity against your 
+warehouse in order to identify the traders in question. Once identified, you add them to a Taker 
+Stream in the Hub. In the Settings Rules, you enable Warehouse Liquidity Depletion for the 
+Taker Stream.
+- 9 -
+
+Warehouse Liquidity Depletion Feature Booklet
+Explanation:
+1. Trade from Taker 400 for 1M depletes the first layer of the quote book at TOB price.
+2. Takers 450 and 500 both submit trades for 1M each to deplete layer 2 of the quote book.
+3. Takers 100 - 375 read execution price signals and submit several smaller trades between 1K
+and 5K a rapid pace (within milliseconds), hoping to obtain choice TOB pricing.
+4. The warehouse implements volume depletion which executes the rapid-fire trades at layer 3
+pricing of the quote book.
+Result: 
+Liquidity in the warehouse was depleted as trades were received, mitigating your risk and pro-
+tecting against losses.
+- 10 -

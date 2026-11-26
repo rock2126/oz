@@ -1,0 +1,56 @@
+# Configuring Risk Streams
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SymbolSettings_StartUp/SymbolSettingsStartUp_RiskStreams.htm
+
+Configuring Risk Streams
+
+The Risk Related Settings on the Symbol Settings page allow you to manage how the Hub valuates risk on its positions. Risk Stream Price Channel Rules are used to link your portfolios to specific Maker Pools. Global Valuation Price Channel Rules to designate a maker pool to use to valuate risk on credit, risk, and margin positions.
+
+Note: Risk Related Settings also allow you to set up broker stream routing so that a broker entity can offer liquidity as a maker entity. However, this is an advanced set up not covered in this guide.
+
+This example connects your sweepable and full amount maker pools to your portfolios, and indicates which maker pools should be used for global valuation.
+
+Configuring Risk Stream Price Channels
+
+In Symbol Settings > Risk Related Settings > Risk Stream Price Channel Rules, do the following:
+
+Click Add Row to create a new row.
+
+Leave all the wildcards in place from Asset to Portfolio, meaning that this rule will handle all assets, instruments, and symbols in every portfolio.
+
+Set the Sweepable Maker Pool to the Sweepable Maker Pool you created.
+
+Set the Full Amount Maker Pool to the Full Amount Maker Pool you created.
+
+Set the Valuation Maker Pool to Sweepable, meaning that all positions in all portfolios are valued based on the sweepable maker pool.
+
+Example: Using Risk Stream Price Channels to Valuate CFDs
+
+Risk Stream Price Channel Rules allow you to assign different Maker Pools to different portfolios.
+
+In this example, a CFD Portfolio is configured to receive prices from a Sweepable CFD Maker Pool and a Full Amount CFD Maker Pool, rather than the default Sweepable and Full Amount Maker Pools used for other symbols and portfolios.
+
+Important: Rule order matters. The CFD-specific rule must appear above the general rule that applies to all symbols and portfolios. The Hub processes rules top to bottom and stops at the first match. If the general rule comes first, the CFD portfolio would be priced using the wrong Maker Pools.
+
+Configuring Global Valuation Price Channel Rules
+
+In Symbol Settings > Risk Related Settings > Global Valuation Channel Rules, do the following:
+
+Click Add Row to create a new row.
+
+Leave all the wildcards in place from Asset Name to Symbol Group Path, meaning that this rule handles all assets, instruments, and symbols in the Hub.
+
+Set the Maker Pool to the Sweepable Maker Pool you created, meaning that credit, risk, and margin calculations are made using prices from this maker pool.
+
+Example: Valuating CFDs for Credit, Risk, and Margin Purposes in the Hub
+
+You can configure Global Valuation Price Channel Rules to have the Hub retrieve valuation prices from specific Maker Pools.
+
+As with the Risk Stream Price Channel example, you might configure the Hub to use a dedicated CFD Maker Pool for valuating CFD positions. This ensures that CFDs are priced using a source tailored to their specific characteristics, rather than relying on the general Maker Pools used for other instruments.
+
+The example below shows how such a setup might look in practice.
+
+What's Next?
+
+Create your Taker Streams to take in liquidity so you can trade on it.
+
+Create your Taker Streams to take in liquidity so you can trade on it.

@@ -1,0 +1,80 @@
+# MarginPlus Partial Close By
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusTickets/MarginPlusPartialCloseBy.htm
+
+MarginPlus Partial Close By
+
+It is possible to perform a Close By using tickets that do not net to 0 volume. The process is similar to a fully netted Close By, with the following differences:
+
+The Close By ticket must have a greater volume than the sum of all of the tickets it’s being closed against.
+
+The Close By ticket must have a greater volume than the sum of all of the tickets it’s being closed against.
+
+MarginPlus creates a new open ticket for the remaining volume, using the open executed rate of the original Close By ticket.
+
+MarginPlus creates a new open ticket for the remaining volume, using the open executed rate of the original Close By ticket.
+
+The new ticket has its own ticket ID, but the linked ticket ID is set to the Close By ticket’s ID.
+
+The new ticket has its own ticket ID, but the linked ticket ID is set to the Close By ticket’s ID.
+
+Scenarios
+
+A Partially Netted Close By can be performed in the following scenarios:
+
+One Buy ticket against one Sell ticket
+
+One Buy ticket against one Sell ticket
+
+One Buy ticket against multiple Sell tickets
+
+One Buy ticket against multiple Sell tickets
+
+One Sell ticket against One Buy ticket
+
+One Sell ticket against One Buy ticket
+
+One Sell ticket against multiple Buy tickets
+
+One Sell ticket against multiple Buy tickets
+
+Profit and Loss
+
+Profit and Loss on Partially Netted Close By tickets follows the existing MarginPlus standards. However, the final realized P&L on tickets involved in a Close By can be different than it would be if they were closed individually, as the tickets in a Close By do not cross the spread. Instead, they use the Close By Price rules listed here.
+
+Commission and Swap Charges
+
+Commission and Swap Charges on Partially Netted Close By tickets follow the existing MarginPlus procedures for Close By operations.
+
+Partial Close By Example: One Buy Ticket Against One Sell Ticket
+
+Before Close By: A client has two open tickets on symbol AAPL, one buy and one sell:
+
+Ticket ID Status Side Volume Symbol Open Executed Rate Symbol Price Ticket Trade P&L
+
+123 Open Buy 100,000 AAPL 220 223 +300,000
+
+456 Open Sell 50,000 AAPL 215 225 -500,000
+
+The client’s total Ticket Trade P&L for AAPL is -200,000.
+
+Note:
+
+Buy Ticket Total Trade P&L = (Symbol Price - Open Executed Rate) x Volume
+
+Buy Ticket Total Trade P&L = (Symbol Price - Open Executed Rate) x Volume
+
+Sell Ticket Total Trade P&L = - (Symbol Price - Open Executed Rate) x Volume
+
+Sell Ticket Total Trade P&L = - (Symbol Price - Open Executed Rate) x Volume
+
+Close By: The client attempts to Close By the Buy ticket against the Sell ticket. Because the Sell ticket has a smaller volume than the Buy ticket, this is a Close By on partially netted tickets. MarginPlus follows the standard partial close process, but uses the open executed rate of the Buy ticket to close both tickets:
+
+Ticket ID Status Side Volume Symbol Open Executed Rate Symbol Price Close Executed Rate Realized Ticket Trade P&L Unrealized Ticket Trade P&L
+
+123 Closed Buy 100,000 AAPL 220 220 0
+
+456 Closed Sell 50,000 AAPL 215 220 -250,000
+
+789 Open Buy 50,000 AAPL 220 223 +150,000
+
+Result: The Buy ticket is closed at the same rate it was opened, giving it a realized P&L of 0. Because the Sell ticket is closed using the open executed rate of the Buy ticket, its realized P&L is -250,000. MarginPlus opens a Buy ticket with the remaining volume at the open executed rate of the Close By Buy ticket.

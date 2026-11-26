@@ -1,0 +1,135 @@
+Hub 10.16.0 Release Notes
+July 2026
+Release Summary
+
+
+The oneZero 10.16.0 release introduces a new Spot Rate Manager tile that allows you to configure pricing models for currency pairs, monitor active pricing behavior, and quickly adjust outgoing prices in the Hub. Additionally, a new Forward Points Quote Monitor tile has been added to the Hub, along with several new settings, feature enhancements, and miscellaneous bug fixes. 
+
+Release Details
+
+
+NEW | Added a new Spot Rate Manager tile that allows you to configure pricing models for currency pairs, monitor active pricing behavior, and quickly adjust outgoing prices in the Hub. 
+
+Spot Rate Manager is a licensed feature. Contact oneZero support to learn more. 
+
+NEW | Added a new Forward Points Quote Monitor tile that does the following:
+
+displays bid and ask forward points by provider
+
+lets you filter the tile to show only the currency pairs you want to monitor
+
+highlights the two-digit pips in a larger, bold font on a spot rate row
+
+shows the best bid and best ask price
+
+highlights the relationship between the best bid and best ask: dark yellow indicates when the best ask is less than the best bid, light yellow indicates when the best ask is equal to the best bid, and no highlight indicates when the best ask is greater than the best bid
+
+NEW | Added a new BNP RFQ Maker Adapter. 
+
+NEW | Added a new Event Status tile that displays a list of active events for each asset in the Hub.
+
+NEW | Added a new setting, PTR Status, to the Order Blotter Permission Settings. When enabled, the PTR Status shows in the Order Log. This is a licensed feature. Contact oneZero support for more information.
+
+NEW | Added a new Capture Base Rates On Execution setting to the Hub App Settings. When enabled, base rates are captured and stored on the order upon completion of an ESP or RFQ order.
+
+NEW | Added a new Submit Pegs as Dark setting to the Hotspot Maker Adapter settings. When enabled, peg orders are submitted dark, so they exist in the order book but do not appear in the market data feed.
+
+NEW | Added a new set of Order Ticket permissions for Order Type, Time-in-Force, and Liquidity Type, where the default order ticket behavior can now be configured separately from Trade Montage permissions.
+
+NEW | Updated the Spot Rate Manager tile to display the active pricing model name for each symbol.
+
+NEW | Added a Continuous Linked Settlement (CLS) Eligibility Rules table in Order Routing settings that allows you to define which executed trades are CLS eligible based on entity, currency match type, currency, and tenor range criteria. 
+
+NEW | Added POSITION_MODIFIED and ORDER_MODIFIED event types to MarginPlus. These events are now available from GET /marginplus-account/events when open positions or pending orders are successfully modified.
+
+Updates & Improvements
+
+UPDATED | Post Trade Reporter
+
+Modified the format of TradeReportID (571) for the FIX PTR and Institutional PTR to guarantee uniqueness.
+
+Added the ability for FIX PTR and Institutional PTR to process and record TradeCaptureReportAck messages.
+
+UPDATED | Added support for trade acknowledgement messages to the PTR ACK Trade Capture Adapter.
+
+UPDATED | Updated the Institutional PTR specification to include new tags.
+
+UPDATED | Several new base rate columns have been added to the Institutional Order Log. 
+
+UPDATED | Improved logging for Spread Betting orders with missing originating taker IDs. Missing originating taker IDs are now logged as <empty> instead of a blank value.
+
+UPDATED | Spread multipliers can now be configured for each currency pair and tenor in the ESP to RFQ price construction tool.
+
+UPDATED | Improved cross-settings validation performance, significantly reducing validation time for large and complex configurations.
+
+UPDATED | Hub REST API users can now change their own passwords via the REST API, helping service users maintain access before password expiry.
+
+UPDATED | Added a new MarginPlus Account Groups setting that automatically closes open tickets when an account is fully hedged, has no margin requirement, and falls into negative equity.
+
+UPDATED | Added support for administering MarginPlus Margin Swaps Profiles through the REST Admin API Settings endpoint, including GET, PATCH, POST, PUT, and DELETE operations.
+
+UPDATED | You can now specify order type and time-in-force when building Hedge Trade Profiles in the Systematic Hedge settings.
+
+UPDATED | Added ESP NDF and Forwards support to the Morgan Stanley Maker Adapter to support Spray Laddered quoting.
+
+UPDATED | Decommissioned the DBDMA Maker Adapter.
+
+ 
+
+Fixes
+
+FIXED | Fixed a Hub stability issue that could occur when filtering the Order Log tile on an empty value “--”.
+
+FIXED | Fixed an issue with the RFQ Montage where changing the tenor value caused the instrument type to change from NDF to NDS before submission.
+
+FIXED | Fixed a validation issue where the Hub incorrectly searched for spot symbol conflicts across Systematic Hedge Profiles between position and asset hedging rules.
+
+FIXED | Fixed an isolated issue that prevented the Hub from performing Margin checks on ZAR-denominated symbols. 
+
+FIXED | Fixed an issue with Spread Bets that could prevent a partially filled order from timing out correctly.
+
+FIXED | Fixed an issue that could cause an incorrect far-leg value date on some RFQ Swap trades.
+
+FIXED | Fixed an issue where REST POST /marginplus-account/{id}/ledger calls did not return the authoritative account balance and account credit after deposits or withdrawals were placed.
+
+FIXED | Fixed an issue that caused RFQ Makers to show on the Spot Quote Monitor.
+
+FIXED | Fixed an issue where the Modify button in the Taker Order Log was incorrectly available for takers without margin account permissions.
+
+FIXED | Fixed an issue that caused RFQ Makers to show on the Spot Quote Monitor.
+
+FIXED | Fixed an issue with percentage-controlled warehouse orders that caused some orders to show the incorrect value date.
+
+FIXED | Fixed a minor display issue that could occur when a symbol net position of zero reported floating PnL as unavailable.
+
+ 
+
+What's new in this release?
+
+Spot Rate Manager tile
+Forward Points Quote Monitor tile
+Event Status tile
+BNP RFQ Maker Adapter
+Related Hotfixes
+
+Hub 10.16.17 Release Notes - October 2026
+Hub 10.16.16 Release Notes - October 2026
+Hub 10.16.15 Release Notes - October 2026
+Hub 10.16.14 Release Notes - October 2026
+Hub 10.16.13 Release Notes - October 2026
+Hub 10.16.12 Release Notes - September 2026
+Hub 10.16.11 Release Notes - September 2026
+Hub 10.16.10 Release Notes - September 2026
+Hub 10.16.9 Release Notes - September 2026
+Hub 10.16.8 Release Notes - August 2026
+Hub 10.16.7 Release Notes - August 2026
+Hub 10.16.6 Release Notes - August 2026
+Hub 10.16.5 Release Notes - August 2026
+Hub 10.16.4 Release Notes - July 2026
+Hub 10.16.3 Release Notes - July 2026
+Hub 10.16.2 Release Notes - July 2026
+Hub 10.16.1 Release Notes - July 2026
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

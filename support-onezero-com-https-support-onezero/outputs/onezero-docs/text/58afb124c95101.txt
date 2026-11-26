@@ -1,0 +1,184 @@
+# Credit Taker RFQ Streams
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/RFQ/RFQStreamWatch/RFQStream_Credit.htm
+
+Credit Taker RFQ Streams
+
+Credit RFQ streams show information about RFQ parameters and pricing in two tabs: the Taker tab and the Maker tab. Use the Taker tab to monitor the pricing and RFQ details for the initial RFQ from the taker to the broker. Use the Maker tab to monitor pricing and RFQ details for the RFQ from the broker to the maker, which is generated automatically by the synchronous hedge system.
+
+Status and Utility Bar
+
+The top bar of the RFQ stream contains information about the status of the RFQ stream as well as the settings utility, which is used to delete the stream.
+
+Statuses:
+
+Pricing - Indicates that the pricing session for the RFQ is active. During pricing, the status bar also displays a countdown showing how much time is left in the session.
+
+Pricing - Indicates that the pricing session for the RFQ is active. During pricing, the status bar also displays a countdown showing how much time is left in the session.
+
+Filled - Indicates that the RFQ was filled during its session.
+
+Filled - Indicates that the RFQ was filled during its session.
+
+Nothing Done - Indicates that an order was not placed for the RFQ.
+
+Nothing Done - Indicates that an order was not placed for the RFQ.
+
+RFQ Parameters
+
+The fields below the status bar display the parameters specified for the RFQ.
+
+Fields Description
+
+Instrument The requested instrument.
+
+Instrument Type The requested instrument type. Options: Spot Outright Non Deliverable Forward (NDF) Even Swaps Uneven Swaps
+
+The requested instrument type.
+
+Options:
+
+Spot
+
+Spot
+
+Outright
+
+Outright
+
+Non Deliverable Forward (NDF)
+
+Non Deliverable Forward (NDF)
+
+Even Swaps
+
+Even Swaps
+
+Uneven Swaps
+
+Uneven Swaps
+
+Quantity The requested quantity.
+
+Side The requested side. Options: Buy Sell
+
+The requested side.
+
+Options:
+
+Buy
+
+Buy
+
+Sell
+
+Sell
+
+Dealt Currency The requested currency.
+
+Tenor The amount of time before the instrument settles.
+
+Value Date The date when the trade is settled.
+
+Entity Displays the entity that placed the RFQ.
+
+Portfolio Displays the risk portfolio the trade belongs to.
+
+Request ID Displays a unique identifier for the RFQ.
+
+Pricing
+
+Pricing in the RFQ Stream Watch tile is view-only. Pricing displays differ depending whether you are viewing the RFQ stream for the taker or maker.
+
+Taker Tab Pricing
+
+Pricing in the Taker tab displays the real time prices offered to the taker that placed the RFQ. Bid and ask prices are displayed in a table with the following details available:
+
+Field Description
+
+Client The current rate for the instrument with markup applied.
+
+The current rate for the instrument with markup applied.
+
+Markup The markup applied to the price.
+
+Trader The current rate for the instrument offered by the Maker Pool.
+
+The current rate for the instrument offered by the Maker Pool.
+
+Mid The mid spot rate is displayed underneath the table.
+
+Below: The Taker tab of a Credit Taker RFQ stream
+
+Maker Tab Pricing
+
+Pricing in the Maker tab displays the real time prices for the hedge trade offered by each maker. The Maker tab displays the top-of-book price in a bid and offer panel like the one a trader might see on the Risk RFQ montage in the HUB UI.
+
+Underneath the top-of-book price is a pricing table which shows the rates offered by each maker.
+
+For spot trades, the spot rate is displayed.
+
+For spot trades, the spot rate is displayed.
+
+For forwards, the spot rate, tenor rate, and forward points are displayed.
+
+For forwards, the spot rate, tenor rate, and forward points are displayed.
+
+Below: The Maker tab of a Credit Taker RFQ stream (both Summary and Detail views).
+
+Pricing Diagnostics
+
+Makers Status
+
+Click Makers Status to view the Makers status and last quote window, which contains pricing diagnostic information. The window has two tabs: Status and Last Quote.
+
+Status Tab
+
+Shows per-maker RFQ participation/status information:
+
+Maker ID: Maker identifier.
+
+Status: Maker status for the RFQ lifecycle (for example, RFQ submitted/acknowledged/rejected/canceled; order submitted/filled/rejected; disengaged).
+
+Detailed Status: Displays more detailed reasons for a maker's status. For instance, if an RFQ was rejected, the Detailed Status field might explain why.
+
+Quoted: Indicates whether the maker submitted a quote transaction for the RFQ. Note: This column does not show the number of quotes. If true, the quote transactions are greater than 0. If false, no quote transactions occurred.
+
+Last Quote
+
+Shows each maker’s most recently received quote for the RFQ (bid/ask as applicable). The view is configured to display raw prices and a quote timestamp, and columns may vary depending on the instrument type.
+
+For spot trades:
+
+Maker ID: The identifier for the maker.
+
+Spot: The most recently quoted spot rate.
+
+Timestamp: The time at which the quote was received.
+
+For forward/outrights:
+
+Maker ID: The identifier for the maker.
+
+Spot: The most recently quoted spot rate.
+
+Points: The most recently received quote for forward points.
+
+All-in: The most recently calculated all-in rate based on spot and forward points.
+
+Timestamp: The time at which the quote was received.
+
+Pricing Tool Tips
+
+You can hover over bid and ask trader prices in the spot rate and all-in rate fields to view a table displaying how the rates were calculated. Columns may vary depending on the instrument type. For instance, a straightforward RFQ for a major currency like EUR/USD displays the currency, side, amount, and weight of the underlying quote on offer. However, quotes for instruments that must be calculated using cross rates display rates for both underlying quotes used in the calculation.
+
+Example: Viewing Prices for a Cross Rate Instrument
+
+You are viewing a risk stream for an RFQ for 1,000,000 EUR/GBP 1 month forward. The ask rate for spot is 0.825060. When you hover over the rate, you are shown two tables displaying the cross rates used to calculate the rate:
+
+Currency Side Amount Weight
+
+EUR/USD ASK 1.0M 1
+
+Currency Side Amount Weight
+
+GBP/USD BID 10.0M 1

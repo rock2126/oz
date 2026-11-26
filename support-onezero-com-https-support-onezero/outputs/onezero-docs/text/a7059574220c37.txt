@@ -1,0 +1,58 @@
+# Use Case | On Behalf Of
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/OrderClassifierMappings/UseCase_OnBehalfOF.htm
+
+Use Case | On Behalf Of
+
+Another common use case where the Order Classifier Mappings saves time, is for transmitting to a specific underlying account for one of your clients, for example: One Taker Login on an MT4 server is an Institutional client who needs to be mapped to a specific OnBehalfOf account at the Maker.
+
+Important: The OnBehalfOf FIX tag was added to the universe of accepted FIX tags with the 6.1 release. FIX tag 115 can now be submitted to accommodate On BehalfOf functionality.
+
+Example: You want to map all trades from Taker Group 12 to the OnBehalfOf account InstitutionalTaker, regardless of the Maker symbol. The settings for this output behavior are as follows:
+
+Order Classification Settings OnBehalfOfCompID Settings >> Mappings
+
+Order Classification Settings
+
+OnBehalfOfCompID Settings >> Mappings
+
+Taker Connection ID * Classification ID MT4Institutional
+
+Taker Connection ID
+
+*
+
+Classification ID
+
+MT4Institutional
+
+Taker Login * Value InstitutionalTaker
+
+Taker Login
+
+*
+
+Value
+
+InstitutionalTaker
+
+Taker Group 12
+
+Taker Group
+
+12
+
+Maker Symbol *
+
+Maker Symbol
+
+*
+
+Classification ID MT4Institutional
+
+Classification ID
+
+MT4Institutional
+
+Explanation: When a trade request from your client comes into the Hub, it is matched against the Order Classification Settings and then against the output settings like OnBehalfOfCompID.
+
+When there is a match, the output method is translated to the values in your settings, in this case OnBehalfOfCompID = InstitutionalTaker.

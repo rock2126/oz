@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Taker Connection Rules</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Taker Connection Rules</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Taker%20Related%20Settings/Taker_Connection_Rules.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Taker%20Related%20Settings/Taker_Connection_Rules.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor1600"></a>Taker Connection Rules</h1>
+                                        <p>Use Taker Connection Rules to set the contract size for financial instruments (e.g. CFDs), add price multipliers, and assign session profiles by Taker.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadF-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Value / Example</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Taker Connection ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Takers to which this rule applies.</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>regex[&lt;expr&gt;]</li>
+                                                            <li>*</li>
+                                                            <li>&lt;value&gt;</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p><a name="kanchor1601"></a>Core Symbol</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyF-Column2-Body1">
+                                                        <p>The core symbol  that the rule applies to. Values in this field must exist in the Core Symbol column of the Symbols table.</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>* = any symbol</li>
+                                                            <li>regex[&lt;expr&gt;] = match symbol to regular expression</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Symbol Group Path</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyF-Column2-Body1">
+                                                        <p>The Symbol Group Path  that the rule applies to. </p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>* = matches all groups and sub-groups</li>
+                                                            <li>FOREX = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups.</li>
+                                                            <li>FOREX/* = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-broup of FOREX (e.g. FOREX/BAML/MINOR)</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Contract Size</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Defines the size of the contract (in raw units of the underlying instrument) in which the Taker is quoting a symbol.</p>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li class="OZlist">Value must exceed 0.</li>
+                                                            <li class="OZlist">A value of 1.0 should be used if no volume conversion is required.</li>
+                                                            <li class="OZlist">A value of 1.0 is assumed for a symbol if field is left blank.</li>
+                                                        </ul>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <h5>Example:</h5>
+                                                        <p><a name="kanchor1602"></a>A Taker quotes .BRENT (oil) in contracts of 100, meaning a quote with a volume of 1 contains 100 units of .BRENT. In this case, the symbol multiplier for .BRENT should be set to 100.</p>
+                                                        <p>This means:</p>
+                                                        <ul>
+                                                            <li class="OZlist">When a quote with a volume of 400 comes from the <span class="mc-variable Variables.ProductName variable">Hub</span>, it is divided by 100 so that the Taker sees a quote with a volume of 4 .BRENT.</li>
+                                                            <li class="OZlist">When an order is placed through the <span class="mc-variable Variables.ProductName variable">Hub</span> for .BRENT at a volume of 4, the volume is multiplied by 100 when provided to Makers, resulting in an order of 400 units of .BRENT.</li>
+                                                            <li class="OZlist">If a Maker confirms it has filled 300 out of the requested 400 units, the units are divided by 100 and reported to the Taker as a volume of 3 .BRENT filled out of the requested 4.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Price Multiplier</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Outgoing Taker prices are divided by this value (greater than 0) before receiving prices coming from the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li class="OZlist">Value must be greater than 0.</li>
+                                                            <li class="OZlist">A value of 1.0 should be used if no volume conversion is required.</li>
+                                                            <li class="OZlist">A value of 1.0 is assumed for a symbol if field is left blank.</li>
+                                                        </ul>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <h5>Example:</h5>
+                                                        <p><a name="kanchor1603"></a>A Taker should view .GOLD quotes at an ask of $50.08, but the quoted price is $5.08. To correct the price, enter a price multiplier of 0.1.</p>
+                                                        <h5>Note:</h5>
+                                                        <p>The price multiplier is most often used in tangent with changes to the contract size.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="General.Instruments">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">CFD</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyF-Column2-Body1">
+                                                        <p>If enabled, opens a CFD position for Taker-to-Broker trades and  a non-CFD position for Broker-to-Maker trades. </p>
+                                                        <p><b>Note:</b> We recommend enabling this feature when using a non-CFD Maker to price and trade CFD products to Takers.</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">Boolean</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Session Profile Name</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyC-Column2-Body1">
+                                                        <p>Session Profile associated with this Taker Connection Rule.</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p><a href="4670f4d1e9867d.html" target="_self">Session Profile</a>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

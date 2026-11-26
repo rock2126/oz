@@ -1,0 +1,56 @@
+# Taker Stream Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SpotRateManagerSettings/SRM_TakerStreamsSettings.htm
+
+Taker Stream Settings
+
+Taker Stream Settings define the taker streams, which represent the outbound pricing streams delivered to clients, are managed by the Spot Rate Manager, and determine how each taker stream relates to the core stream.
+
+Taker stream settings also define the pricing controls that can be adjusted from the Spot Rate Manager tile, such as status, spread multiplier, and max notional. These values can affect the pricing tiers that the Hub returns.
+
+Configure the following Taker Stream Settings:
+
+Field Description
+
+Stream Display Name Name of the Stream on the Spot Rate Manager tile (e.g., Silver, Gold).
+
+Taker Stream ID The Taker Stream ID of the output Taker Stream. Note: Must match a Taker Stream ID configured in Symbol Settings.
+
+The Taker Stream ID of the output Taker Stream.
+
+Note: Must match a Taker Stream ID configured in Symbol Settings.
+
+Input Taker Stream ID Name of the Input Taker Stream ID as defined in Symbol Settings.
+
+Spread Multiplier Optional taker stream multiplier used to widen or tighten spreads before publishing prices. The default value is 1.0 and the spread is unchanged. Values below 1.0 tighten the spread; values above 1.0 widen the spread.
+
+Optional taker stream multiplier used to widen or tighten spreads before publishing prices. The default value is 1.0 and the spread is unchanged. Values below 1.0 tighten the spread; values above 1.0 widen the spread.
+
+Max Amount Optional taker stream maximum notional amount. If multiple levels define a max, the smallest applicable value is used.
+
+Optional taker stream maximum notional amount. If multiple levels define a max, the smallest applicable value is used.
+
+Enabled Enables the SRM pricing definition for the stream which determines whether the taker stream, symbol, or pricing tier is active, disabled, or indicative.
+
+Enables the SRM pricing definition for the stream which determines whether the taker stream, symbol, or pricing tier is active, disabled, or indicative.
+
+Symbol Settings
+
+Symbol Settings are located in the Taker Stream Settings when you expand a row.
+
+Symbol Settings allow you to define symbol-level pricing controls for the taker stream. These settings are combined with stream-level and core-stream settings to determine the effective taker stream output.
+
+Configure the following Symbol Settings:
+
+Field Description
+
+Symbol The core symbol to which this rule applies.
+
+Spread Multiplier Optional symbol-level multiplier used to widen or tighten spreads before publishing prices. The default value is 1.0, which leaves the spread unchanged. Values below 1.0 tighten the spread. Values above 1.0 widen the spread. Note: When stream-level and symbol-level multipliers both apply, the Hub uses the highest applicable multiplier.
+
+Optional symbol-level multiplier used to widen or tighten spreads before publishing prices. The default value is 1.0, which leaves the spread unchanged. Values below 1.0 tighten the spread. Values above 1.0 widen the spread.
+
+Note: When stream-level and symbol-level multipliers both apply, the Hub uses the highest applicable multiplier.
+
+Max Amount Optional taker stream maximum notional amount. If multiple levels define a max, the smallest applicable value is used.
+
+Enabled Enables or disables the SRM pricing definition for the symbol settings.

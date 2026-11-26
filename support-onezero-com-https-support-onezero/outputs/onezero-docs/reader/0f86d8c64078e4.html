@@ -1,0 +1,862 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Positions File</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Positions File</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Reg_Reporting/Content/Output%20Files/Positions%20File.htm">https://documentation-external.onezero.com:4434/Reg_Reporting/Content/Output%20Files/Positions%20File.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Positions File</h1>
+                                        <p>The positions file consolidates your trades into one position per symbol/instrument. It's important to remember the following points when configuring and reviewing positions files:</p>
+                                        <ul>
+                                            <li>
+                                                <p>If an MT4 or MT5 connection is included in the <a href="4104ed9b49e303.html">report group</a>, those positions are included.</p>
+                                            </li>
+                                            <li>
+                                                <p>If margin accounts are included in the report group, their positions are calculated from the MarginAccountSymbolState table.</p>
+                                            </li>
+                                            <li>
+                                                <p>For Taker-side positions to be included, the report group must have either a MetaTrader connection or included margin accounts. Otherwise, no Taker-side positions are calculated for the report group.</p>
+                                            </li>
+                                            <li>
+                                                <p>If <a href="4104ed9b49e303.html#MakerSideReporting">Maker-side reporting</a> is included, the Hub:</p>
+                                                <ol>
+                                                    <li value="1">
+                                                        <p>Finds all trades by included Taker margin accounts.</p>
+                                                    </li>
+                                                    <li value="2">
+                                                        <p>Includes a list of taker names from a MetaTrader connection with "Hub Taker Names" set at the broker connection level in addition to included Taker margin accounts from step 1.</p>
+                                                    </li>
+                                                    <li value="3">
+                                                        <p>Runs a Hub position report by Maker for those included Takers and Taker margin accounts. These positions include a prefix "Mx" in the positions file.</p>
+                                                    </li>
+                                                </ol>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                        <p>The following table outlines the CSV fields and mappings in your Positions files:</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Column</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Column Name</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Description</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Data Source</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Example</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Report_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Required for repositories</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Hard-coded</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">A</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Sequence_Number</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">3</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Counterparty_ID_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input (normally "L" for LEI)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Regulatory Report Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">L</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">4</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Counterparty_ID</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input (LEI)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Regulatory Report Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">213800MJA1IYP2ASAN1234</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">5</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Other_Counterparty_ID_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input (normally "C" for Code)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">C</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">6</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Other_Counterparty_ID</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 Login, Margin Account ID, or LEI of trader</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4, Hub, or LEI Override in ARMS</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">213800TUQ7N6STKG5555</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">7</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Name_Of_Counterparty</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">8</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Domicile_Of_Counterparty</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">9</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Country_Of_Counterparty</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Regulatory Report Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">GB</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">10</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Corporate_Sector_Of_Counterparty</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">11</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Nature_Of_Counterparty</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input - (F)inancial</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Regulatory Report Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">F</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">12</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Broker_ID_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">13</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Broker_ID</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">14</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Reporting_Entity_ID_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">15</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Reporting_Entity_ID</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">16</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Clearing_Member_ID_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">17</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Clearing_Member_ID</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">18</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Beneficiary_ID_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input (normally "L" for LEI)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Regulatory Report Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">L</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">19</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Beneficiary_ID</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input (LEI)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Regulatory Report Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">213800MJA1IYP2123456</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">20</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Trading_Capacity</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input - (P)rincipal</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Regulatory Report Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">P</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">21</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Counterparty_Side</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Margin Account (Buy or Sell)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">S</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">22</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Contract_With_Non_EEA_Counterparty</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input -not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Regulatory Report Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">N</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">23</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Directly_Linked_To_Commercial_Activity</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">24</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Clearing_Threshold</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">25</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Mark_To_Market_Value_Of_Contract</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Margin Account-Positions only</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">768.79</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">26</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Currency_Of_Mark_To_Market_Value_Of_Contract</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Margin Account-Positions only</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">USD</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">27</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Valuation_Date</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">28</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Valuation_Time</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">29</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Valuation_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input -"O" Mark to model</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Regulatory Report Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">O</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">30</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Collateralisation</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input -"(U)"ncollateralised</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Regulatory Report Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">U</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">31</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Collateral_Portfolio</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input -"N"o</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Regulatory Report Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">N</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">32</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Collateral_Portfolio_Code</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use-using Collateral file</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">33</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Value_Of_Collateral</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use-using Collateral file</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">34</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Currency_Of_Collateral_Value</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use-using Collateral file</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">35</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Taxonomy_Used</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input -Interim Taxonomy</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Regulatory Report Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">E</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">36</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Product_ID_1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input -Asset Class</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">CO</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">37</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Product_ID_2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input -Contract Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">CD</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">38</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Underlying_ID_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input -"ISIN" for CFDs</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">ISIN</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">39</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Underlying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input -ISIN number</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">ES0113699999</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">40</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Country_Of_Underlying</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input -Country Code</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">ES</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">41</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Notional_Currency_1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Far leg of trade</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">JPY</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">42</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Notional_Currency_2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Near leg of trade</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">AUD</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">43</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Deliverable_Currency</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Far leg of trade</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">JPY</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">44</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Deliverable_Currency2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Near leg of trade</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">AUD</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">45</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Trade_ID</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Unique ID generated at report compilation</p>
+                                                        <p>Note: The hash is generated using the PHP function called UNIQID, which gets a prefixed unique identifier based on a number of factors including the current time in microseconds.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Trades File:</p>
+                                                        <p>YYYYMMDD + ExecutionID + 13-digit random hash</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">20190508130358445cd3533da302a</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">46</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Message_ID</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Unique ID generated at report compilation</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Positions File:</p>
+                                                        <p>OtherCounterPartyID (aka Taker Login) + x + Symbol</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">33xEURUSD</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">47</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Record_ID</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">48</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Venue_Of_Execution</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input (coded XXXX)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Regulatory Report Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">XXXX</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">49</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Compression</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Used for positions. Y if a position consists of more than one trade.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">C</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">50</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Price_Rate</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>Taker Reported Price</p>
+                                                        <p><b>Notes:</b>
+                                                        </p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>For MetaTrader-based positions, this is a price taken at EOD from the MT server for the given instrument. This is a midpoint of the bid/ask for that instrument.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>For margin-based positions, this is the VWAP of the Hub's Taker_Reported_Price taken at EOD for all of the trades contained in that position for the given instrument. </p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1275.6</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">51</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Price_Notation</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Far leg of trade</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">USD</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">52</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Notional_Amount</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Price_Rate * Quantity</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">6377.9</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">53</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Price_Multiplier</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">54</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Quantity</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Filled Volume</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">5</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">55</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Upfront_Payment</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">56</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Delivery_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">(C)ash</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Hardcoded</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">C</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">57</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Execution_Date</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Date of trade execution, for Positions equals date of oldest open trade</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">12/22/2017</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">58</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Execution_Time</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Time of trade execution, for Positions equals time of oldest open trade</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">21:57:28Z</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">59</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Effective_Date</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Date of trade execution, for Positions equals date of oldest open trade</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">12/22/2017</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">60</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Maturity_Date</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Value Date Roll Time</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">12/28/2017</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">61</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Termination_Date</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">62</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Date_Of_Settlement</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">63</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Master_Agreement_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">64</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Master_Agreement_Version</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">65</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Confirmation_Date</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Date of trade execution, for Positions equals date of oldest open trade</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">12/22/2017</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">66</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Confirmation_Time</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Time of trade execution, for Positions equals time of oldest open trade</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">21:57:28Z</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">67</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Confirmation_Means</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">(E)lectronic</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Hardcoded</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">E</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">68</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Clearing_Obligation</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">(N)o</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Hardcoded</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">N</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">69</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Cleared</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">N</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">70</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Clearing_Date</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">71</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Clearing_Time</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">72</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">CCP_ID_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">73</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">CCP</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">74</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Intragroup</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">(N)o</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Hardcoded</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">N</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">75</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Fixed_Rate_of_leg1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">76</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Fixed_Rate_of_leg2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">77</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Fixed_Rate_Day_Count</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">78</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Fixed_Rate_Day_Count2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">79</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Fixed_Leg_payment_Frequency</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">80</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Fixed_Leg_Payment_Frequency2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">81</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Floating_Rate_Payment_Frequency</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">82</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Floating_Rate_Payment_Frequency2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">83</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Floating_Rate_Reset_Frequency</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">84</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Floating_Rate_Reset_Frequency2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">85</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Floating_Rate_Day_Count</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">86</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Floating_Rate_Day_Count2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">87</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Floating_Rate_Of_Leg1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">88</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Floating_Rate_Of_Leg2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">89</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Currency_2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Far leg of trade</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">CAD</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">90</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Exchange_Rate1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Taker Reported Price</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0.9859</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">91</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Forward_Exchange_Rate</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">92</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Exchange_Rate_Basis</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Inverse CCY of symbol being traded</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 or Hub</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">CAD/AUD</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">93</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Commodity_Base</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input -Commodity Code</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">ME</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">94</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Commodity_Details</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input -Commodity Code</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">PR</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">95</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Delivery_Point_Or_Zone</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">96</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Interconnection_Point</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">97</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Load_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">98</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Delivery_Start_Date_Time</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">99</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Delivery_End_Date_Time</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">100</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Contract_Capacity</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">101</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Quantity_Unit</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">102</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Price_Time_Interval_Quantities</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">103</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Option_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">104</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Option_Style_Exercise</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">105</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Strike_Price_CapFloorRate</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">106</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Action_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">(N)ew for Trade, (P)osition for Position</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Generated at compilation</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">N</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">107</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Details_Of_Action_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Not currently in use</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">108</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Reporting_Timestamp</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Report time</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Generated at compilation</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2017-12-22T23:34:04+00:00</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">109</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Country_Of_Other_Counterparty</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">SC</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">110</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Product_Classification_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">C</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">111</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Product_Classification</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS Input</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">See Symbol Overrides</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">JTIXCC</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">112</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Price_Notation_Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">U for Units</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Hardcoded</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">U</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">113</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Level</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">(T)rade or (P)osition</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Generated at compilation</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">T</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

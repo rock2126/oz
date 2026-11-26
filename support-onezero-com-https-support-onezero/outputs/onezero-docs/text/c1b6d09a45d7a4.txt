@@ -1,0 +1,62 @@
+# Guidelines for Maker Connections
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/MakerControls/Guidelines_for_Maker_Connections.htm
+
+Guidelines for Maker Connections
+
+When disconnecting a Maker, there are three options with differing results. Additionally, there is a Reconnect checkbox for automatically reconnecting a Maker after disconnecting. This can be used with any of the disconnect style options.
+
+Wait for Trades
+
+Sends unsubscribe messages to the Maker.
+
+Honors existing order timeouts.
+
+Cancels outstanding quotes in book from this Maker.
+
+Sends a logout message to the Maker.
+
+Disconnects the TCP connection.
+
+Cancel Trades
+
+Sends unsubscribe messages to the Maker.
+
+Sends cancel requests for orders that are out at the Maker.
+
+Honors response cancel timeouts.
+
+Cancels outstanding quotes in book from this Maker.
+
+Sends a logout message to the Maker.
+
+Disconnects the TCP connection.
+
+Abrupt
+
+Disconnects the TCP connection.
+
+Note: This results in an immediate disconnection, and may also result in out-trades if any orders are outstanding at the Maker.
+
+Reconnect (checkbox)*
+
+Attempts TCP connection.
+
+Sends login message—if TCP connection is successful.
+
+Sends subscription.
+
+Proceeds with normal operations.
+
+* Connect function uses the same logic, i.e. when clicking the toggle control to connect a Maker.
+
+Maker Control Log
+
+An informational log on Maker activity can be added to complement Maker Controls.
+
+Do the following:
+
+Click  Add Tile to open the services menu.
+
+Add the Status >> Log tile.
+
+Click Filter and select Info.

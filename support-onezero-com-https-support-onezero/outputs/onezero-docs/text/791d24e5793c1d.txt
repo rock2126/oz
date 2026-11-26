@@ -1,0 +1,32 @@
+# How does Advanced Target Spread work?
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/Target_Spread_8_7/AdvancedTargetSpread_how.htm
+
+How does Advanced Target Spread work?
+
+Let’s calculate quotes with Advanced Target Spread applied using the following settings:
+
+Core Symbol Symbol Group Bid Spread Ask Spread Target Spread Points Initial Target Spread Threshold Points Max Target Spread Threshold Points Target Spread Scaling Factor Type Maker Pool
+
+* G10 -3 3 2 10 14 12 Failover MPool-1
+
+With both the Initial Target Spread Threshold and Max Target Spread Threshold configured, there are three spread possibilities:
+
+If the market spread is less than or equal to 10, the Hub adjusts the outgoing price to maintain a consistent spread of 2.
+
+If the market spread is greater than 10, and less than or equal to 14, then Advanced Target Spread calculations are used to apply a spread.
+
+If the market spread is greater than 14, normal core spread is applied.
+
+Explanation:
+
+Let’s work through the layers in the tables on the last page.
+
+Layer 1 — We can see that the first layer of market quotes has a spread less than 10, so the outgoing price is adjusted to have a spread of 2.
+
+Layers 2 and 3 — These layers have spreads greater than 10 and less than or equal to 14, so Advanced Target Spread logic is applied. To calculate the spread for these layers, the Hub subtracts the Initial Target Spread Theshold from the Market Spread, multiplies the result by the Scaling Factor, and then adds the Target Spread. For Layer 2, the calculation is ((11-10)*12)+2, and the result is 14. Since this is less than or equal to the Max Target Spread Threshold, it is applied as the spread. -7 and 7 are added to the midpoint rate of Layer 2. For Layer 3, the calculation is ((14-10)*12) +2, which equals 50. This value is greater than the Max Target Spread Threshold, so the core spread (-3, 3) is applied to the quotes.
+
+For Layer 2, the calculation is ((11-10)*12)+2, and the result is 14. Since this is less than or equal to the Max Target Spread Threshold, it is applied as the spread. -7 and 7 are added to the midpoint rate of Layer 2.
+
+For Layer 3, the calculation is ((14-10)*12) +2, which equals 50. This value is greater than the Max Target Spread Threshold, so the core spread (-3, 3) is applied to the quotes.
+
+Layer 4 — This layer has a spread greater than 14, so the core spread is applied to the quotes.

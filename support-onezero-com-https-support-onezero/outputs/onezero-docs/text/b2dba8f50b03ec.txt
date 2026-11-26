@@ -1,0 +1,396 @@
+# Connecting the RTCA to the Risk Management Feed
+Source: https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/ReplicationTradeCaptureAdapter/RTCA_ConnectionRiskManagement.htm
+
+Connecting the RTCA to the Risk Management Feed
+
+The recommended Replication Trade Capture Adapter (RTCA) connection method uses the Risk Management Feed. This setup can be done entirely from the RTCA Settings page.
+
+Note: For information on setting up a connection between the RTCA and the FIX Post Trade Reporter, click here.
+
+The Risk Management Feed is used to pass raw trading information to the RTCA. The Risk Management Feed stores data in an outside server using Rabbit MQ, which is the middleware used to capture outgoing messages from the Hub. To configure the RTCA and the Risk Management Feed properly, a connection must be made to the RabbitMQ server.
+
+Guideline: Connection details for the Risk Management Feed can be found in Hub App Settings >> Risk Management Feed Settings >>Message Queue Producer Settings.
+
+To connect the Risk Management Feed:
+
+Open the Hub web-based application.
+
+Open the Hub web-based application.
+
+Click Settings >> OZFIX Replication Trade Capture Adapter.
+
+Click Settings >> OZFIX Replication Trade Capture Adapter.
+
+Scroll to the Risk Management Feed Connections section and configure the following fields: Setting Description Enabled Select to enable the connection to the Risk Management Feed. Hostname Type the hostname used for the RabbitMQ connection. Port Type the port number used for the RabbitMQ connection. Channel Select the channel through which the Rabbit MQ connection receives trade messages. Defaults to 1. Username Enter the username for the RabbitMQ connection. Password Enter the password for the RabbitMQ connection. Heartbeat Seconds Interval between sending heartbeats to test connection status. Recommendation: Accept the default value. AMQP Exchange Name Enter the name of the AMQP exchange the RabbitMQ connection uses, if applicable. Routing Key Enter the routing key for the exchange. Note: The Routing Key is ignored for fanout-type AMQP exchanges. Trade Capture ID Name the trade capture. This name shows up in logging and on the RTCA connection on the Status page. Guideline: Spaces not allowed.
+
+Scroll to the Risk Management Feed Connections section and configure the following fields:
+
+Setting Description
+
+Setting
+
+Description
+
+Enabled Select to enable the connection to the Risk Management Feed.
+
+Enabled
+
+Select to enable the connection to the Risk Management Feed.
+
+Hostname Type the hostname used for the RabbitMQ connection.
+
+Hostname
+
+Type the hostname used for the RabbitMQ connection.
+
+Port Type the port number used for the RabbitMQ connection.
+
+Port
+
+Type the port number used for the RabbitMQ connection.
+
+Channel Select the channel through which the Rabbit MQ connection receives trade messages. Defaults to 1.
+
+Channel
+
+Select the channel through which the Rabbit MQ connection receives trade messages. Defaults to 1.
+
+Username Enter the username for the RabbitMQ connection.
+
+Username
+
+Enter the username for the RabbitMQ connection.
+
+Password Enter the password for the RabbitMQ connection.
+
+Password
+
+Enter the password for the RabbitMQ connection.
+
+Heartbeat Seconds Interval between sending heartbeats to test connection status. Recommendation: Accept the default value.
+
+Heartbeat Seconds
+
+Interval between sending heartbeats to test connection status.
+
+Recommendation: Accept the default value.
+
+AMQP Exchange Name Enter the name of the AMQP exchange the RabbitMQ connection uses, if applicable.
+
+AMQP Exchange Name
+
+Enter the name of the AMQP exchange the RabbitMQ connection uses, if applicable.
+
+Routing Key Enter the routing key for the exchange. Note: The Routing Key is ignored for fanout-type AMQP exchanges.
+
+Routing Key
+
+Enter the routing key for the exchange.
+
+Note: The Routing Key is ignored for fanout-type AMQP exchanges.
+
+Trade Capture ID Name the trade capture. This name shows up in logging and on the RTCA connection on the Status page. Guideline: Spaces not allowed.
+
+Trade Capture ID
+
+Name the trade capture. This name shows up in logging and on the RTCA connection on the Status page.
+
+Guideline: Spaces not allowed.
+
+Click Save.
+
+Click Save.
+
+To narrow down the amount of trade data entering the RTCA from the Risk Management Feed, you can set up Risk Management Feed Filters on the OZFIX RTCA Settings page.
+
+To filter the Risk Management Feed:
+
+In the Hub web-based application, navigate to Settings >> OZFIX Replication Trade Capture Adapter >> Risk Management Feed Filters.
+
+In the Hub web-based application, navigate to Settings >> OZFIX Replication Trade Capture Adapter >> Risk Management Feed Filters.
+
+Click Add Row to configure Allowed Request types. Options: None Taker Adapter Adjustment Broker Auto Liquidation Swap Taker API Trade Capture Adjustment
+
+Click Add Row to configure Allowed Request types.
+
+Options:
+
+None
+
+Taker Adapter
+
+Adjustment
+
+Broker
+
+Auto Liquidation
+
+Swap
+
+Taker API
+
+Trade Capture Adjustment
+
+Create Acceptor Classifiers, which can be used in the Order Matching Rules to generate replicated trades. Acceptor classifiers filter trade data based on the following details: Setting Description Taker Name Add Takers to include in the Classifier ID. Examples: regex[<expr>] * <value> Taker Login Add Taker Logins to include in the Classifier ID. Examples: regex[<expr>] * <value> Taker MetaTrader Group Add Taker MetaTrader Groups to include in the Classifier ID. Examples: regex[<expr>] * <value> Core Symbol or Taker Symbol Specify the symbols traded on to include in the Classifier ID. Examples: regex[<expr>] * <value> Note: Filters by either core symbol or taker symbol depending upon whether Use Taker Symbol For Taker Side Instead of Core Symbol is enabled. Core Symbol Order Side Determine if orders are included in the Classifier ID based on whether the trade is buy or sell side. Examples: regex[<expr>] * <value> Classifier ID Type an alphanumeric identifier for the rule.
+
+Create Acceptor Classifiers, which can be used in the Order Matching Rules to generate replicated trades. Acceptor classifiers filter trade data based on the following details:
+
+Setting Description
+
+Setting
+
+Description
+
+Taker Name Add Takers to include in the Classifier ID. Examples: regex[<expr>] * <value>
+
+Taker Name
+
+Add Takers to include in the Classifier ID.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker Login Add Taker Logins to include in the Classifier ID. Examples: regex[<expr>] * <value>
+
+Taker Login
+
+Add Taker Logins to include in the Classifier ID.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Taker MetaTrader Group Add Taker MetaTrader Groups to include in the Classifier ID. Examples: regex[<expr>] * <value>
+
+Taker MetaTrader Group
+
+Add Taker MetaTrader Groups to include in the Classifier ID.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Core Symbol or Taker Symbol Specify the symbols traded on to include in the Classifier ID. Examples: regex[<expr>] * <value> Note: Filters by either core symbol or taker symbol depending upon whether Use Taker Symbol For Taker Side Instead of Core Symbol is enabled.
+
+Core Symbol or Taker Symbol
+
+Specify the symbols traded on to include in the Classifier ID.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Note: Filters by either core symbol or taker symbol depending upon whether Use Taker Symbol For Taker Side Instead of Core Symbol is enabled.
+
+Core Symbol Order Side Determine if orders are included in the Classifier ID based on whether the trade is buy or sell side. Examples: regex[<expr>] * <value>
+
+Core Symbol Order Side
+
+Determine if orders are included in the Classifier ID based on whether the trade is buy or sell side.
+
+Examples:
+
+regex[<expr>]
+
+*
+
+<value>
+
+Classifier ID Type an alphanumeric identifier for the rule.
+
+Classifier ID
+
+Type an alphanumeric identifier for the rule.
+
+Click Save and Apply Dynamic Settings.
+
+Click Save and Apply Dynamic Settings.
+
+Note: Acceptor Classifiers function similarly to Order Classification Settings.
+
+There are some additional settings relating to FIX logging for replicated trades and other details that can be configured. The following settings are on the OZFIX Replication Trade Capture Adapter settings page, but not contained in any particular expandable section, unless noted.
+
+Field / Option Description
+
+Field / Option
+
+Description
+
+Message Storage Type Select an option for storing messages from the dropdown menu: FileStore = Stores unconfirmed FIX messages. NullStore = Does not store unconfirmed FIX messages. Note: See the tooltip for additional information.
+
+Message Storage Type
+
+Select an option for storing messages from the dropdown menu:
+
+FileStore = Stores unconfirmed FIX messages.
+
+NullStore = Does not store unconfirmed FIX messages.
+
+Note: See the tooltip for additional information.
+
+Full FIX Logging Select this option to log full FIX messages.
+
+Full FIX Logging
+
+Select this option to log full FIX messages.
+
+Log FIX Events Select this option to log FIX event messages generated in the Hub log.
+
+Log FIX Events
+
+Select this option to log FIX event messages generated in the Hub log.
+
+FIX Dictionary XML Filename Type the XML filename for the FIX data dictionary.
+
+FIX Dictionary XML Filename
+
+Type the XML filename for the FIX data dictionary.
+
+Use Taker Symbols for Taker Side Instead of Core Symbol Use Maker Symbol for Maker Side Instead of Core Symbol When selected, the Symbol (FIX tag 55) received by the Trade Capture Report is interpreted as the Taker / Maker symbol instead of the Core Symbol. Required: These settings are required to have the same selections in the corresponding PTR to ensure the correct mapping of symbols on replicated trade requests. Note: Located in the Miscellaneous section.
+
+Use Taker Symbols for Taker Side Instead of Core Symbol
+
+Use Maker Symbol for Maker Side Instead of Core Symbol
+
+When selected, the Symbol (FIX tag 55) received by the Trade Capture Report is interpreted as the Taker / Maker symbol instead of the Core Symbol.
+
+Required: These settings are required to have the same selections in the corresponding PTR to ensure the correct mapping of symbols on replicated trade requests.
+
+Note: Located in the Miscellaneous section.
+
+Reverse Side for Taker Reports When selected this option reverses the side of the trade for a Taker report. Strong recommendation: This option is selected by default. Accept the default. Note: Located in the Miscellaneous section.
+
+Reverse Side for Taker Reports
+
+When selected this option reverses the side of the trade for a Taker report.
+
+Strong recommendation: This option is selected by default. Accept the default.
+
+Note: Located in the Miscellaneous section.
+
+The Order Matching Rules on the Replication Trade Capture Adapter page are used to target a Classifier ID while further specifying the rules for generating the new trade.
+
+To add Order Matching Rules:
+
+Scroll to the Order Matching Rules section on the adapter settings page.
+
+Scroll to the Order Matching Rules section on the adapter settings page.
+
+Click Add Row. [image]
+
+Click Add Row. [image]
+
+Add rules as follows: Field / Option Description Enabled Select this option to enable the rules for new trades to be generated. Match Party ID Type the matching Party ID in the field. When the Party ID (Maker Stream / Taker Connection ID) in the trade capture report matches this value, the rule is then applied to the generated order. Guideline: regex (expression), value, or * supported. Order as Taker Connection ID Type the valid Taker Connection ID to be used for the generated order. Order Type Select an order type from the dropdown for the generated order: Market Limit Stop Time In Force Select the Time in Force (TIF) for the generated order: GTC: Good till cancel IOC: Immediate or cancel FOK: Fill or kill Trade Price Percent Multiplier Type in the percentage of the executed price of the original order to be used for the generated order. Example: 100% = Same price 50% = Half price Trade Volume Percent Multiplier Type in the percentage of the volume of the original order to be used for the generated order. A positive value takes the same side of the order, while a negative value takes the opposite side of the order. Example positive value: Original order = BUY 50,000 Percentage = 50 Generated order = BUY 25,000 Example negative value: Original order = BUY 70,000 Percentage = -50 Generated order = SELL 35,000 Order ID Prefix Type the prefix to apply to the original Client Order ID (FIX tag 11) for orders placed by the adapter.
+
+Add rules as follows:
+
+Field / Option Description
+
+Field / Option
+
+Description
+
+Enabled Select this option to enable the rules for new trades to be generated.
+
+Enabled
+
+Select this option to enable the rules for new trades to be generated.
+
+Match Party ID Type the matching Party ID in the field. When the Party ID (Maker Stream / Taker Connection ID) in the trade capture report matches this value, the rule is then applied to the generated order. Guideline: regex (expression), value, or * supported.
+
+Match Party ID
+
+Type the matching Party ID in the field.
+
+When the Party ID (Maker Stream / Taker Connection ID) in the trade capture report matches this value, the rule is then applied to the generated order.
+
+Guideline: regex (expression), value, or * supported.
+
+Order as Taker Connection ID Type the valid Taker Connection ID to be used for the generated order.
+
+Order as Taker Connection ID
+
+Type the valid Taker Connection ID to be used for the generated order.
+
+Order Type Select an order type from the dropdown for the generated order: Market Limit Stop
+
+Order Type
+
+Select an order type from the dropdown for the generated order:
+
+Market
+
+Limit
+
+Stop
+
+Time In Force Select the Time in Force (TIF) for the generated order: GTC: Good till cancel IOC: Immediate or cancel FOK: Fill or kill
+
+Time In Force
+
+Select the Time in Force (TIF) for the generated order:
+
+GTC: Good till cancel
+
+IOC: Immediate or cancel
+
+FOK: Fill or kill
+
+Trade Price Percent Multiplier Type in the percentage of the executed price of the original order to be used for the generated order. Example: 100% = Same price 50% = Half price
+
+Trade Price Percent Multiplier
+
+Type in the percentage of the executed price of the original order to be used for the generated order.
+
+Example:
+
+100% = Same price
+
+50% = Half price
+
+Trade Volume Percent Multiplier Type in the percentage of the volume of the original order to be used for the generated order. A positive value takes the same side of the order, while a negative value takes the opposite side of the order. Example positive value: Original order = BUY 50,000 Percentage = 50 Generated order = BUY 25,000 Example negative value: Original order = BUY 70,000 Percentage = -50 Generated order = SELL 35,000
+
+Trade Volume Percent Multiplier
+
+Type in the percentage of the volume of the original order to be used for the generated order.
+
+A positive value takes the same side of the order, while a negative value takes the opposite side of the order.
+
+Example positive value:
+
+Original order = BUY 50,000
+
+Percentage = 50
+
+Generated order = BUY 25,000
+
+Example negative value:
+
+Original order = BUY 70,000
+
+Percentage = -50
+
+Generated order = SELL 35,000
+
+Order ID Prefix Type the prefix to apply to the original Client Order ID (FIX tag 11) for orders placed by the adapter.
+
+Order ID Prefix
+
+Type the prefix to apply to the original Client Order ID (FIX tag 11) for orders placed by the adapter.

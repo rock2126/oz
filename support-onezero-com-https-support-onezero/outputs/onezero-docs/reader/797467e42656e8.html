@@ -1,0 +1,228 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Synthetic Symbols</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Synthetic Symbols</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/SymbolsSettings/Synthetic_Symbols.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/SymbolsSettings/Synthetic_Symbols.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Synthetic Symbols</h1>
+                                        <div id="microcontent1">
+                                            <p>A synthetic symbol is a unique symbol that you create from two <a href="bec933d8fdbdba.html">core symbols</a><a name="kanchor1489"></a><a name="kanchor1490"></a><a name="kanchor1491"></a><a name="kanchor1492"></a><a name="kanchor1493"></a><a name="kanchor1494"></a>. A synthetic symbol has most of the characteristics of a core symbol, but it is quotable and tradable to the Taker via the warehouse only. Synthetic quotes should be traded under the corresponding Synthetic Maker Stream ID, which is created and identified in these settings. If you do not use synthetic symbols for quoting or trading, they can help calculate exposure, margin, and risk. </p>
+                                        </div>
+                                        <p>Synthetic symbols can be used for reference pricing when calculating:</p>
+                                        <ul>
+                                            <li><a name="kanchor1495"></a>Exposure to USD</li>
+                                            <li><a name="kanchor1496"></a>Margin equity to the associated account currency</li>
+                                        </ul>
+                                        <p>Synthetic symbols are created using either a triangulation or a formula method.</p>
+                                        <ul>
+                                            <li>
+                                                <p><b>Triangulation:</b> Creates a synthetic symbol from two core symbols in the Symbol Settings in Liquidity Hub. The core symbols must be valid core symbols which can be defined in any order. Pricing is derived by applying a fixed calculation to the symbols.</p>
+                                                <p><b>Example:</b><a name="kanchor1497"></a> A EUR/JPY synthetic symbol is created by triangulating the existing EUR/USD and USD/JPY core symbols.</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Formula:</b> Creates a synthetic symbol using a formula that identifies subsets of a currency, like cents to dollars or pence to pounds, among many other possibilities, and then use supported operations to derive pricing.</p>
+                                                <p><b>Example:</b> GBX/USD (Pence Sterling to US dollar) can be derived from the formula GBP/USD * .01.</p>
+                                            </li>
+                                        </ul>
+                                        <h5>Important:</h5>
+                                        <ul>
+                                            <li>Synthetic symbols cannot be hedged.</li>
+                                            <li>Synthetic symbols should be used for reference prices when a price does not exist on-book and must be referenced through Maker currency.</li>
+                                            <li>A Synthetic symbol cannot be traded if there is a core symbol in the <a href="bec933d8fdbdba.html">core Symbol settings</a> table with the same name.</li>
+                                            <li>Make sure that the Order Routing Profiles in the Warehouse Settings for your synthetic symbols are 100% Warehoused.<br></li>
+                                        </ul>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Synthetic Core Symbol</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Name of the synthetic core symbol resulting from the two source core symbols. How a synthetic symbol is used (i.e. tradable via the warehouse, or simply as a reference) depends on whether the <a href="#Allow" class="MCXref xref">Allow Trading</a> setting is enabled. </p>
+                                                        <p><b>Example:</b><a name="kanchor1498"></a> XXX/YYY where XXX and YYY are valid currencies.</p>
+                                                        <p><b>Note:</b> Synthetic symbols can also be CFDs.<br></p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="General.Instruments">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><a name="kanchor1499"></a>Instrument Definition</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Instrument to which the Synthetic Symbol is mapped. Instruments are the explicit definitions of core symbols and their underlying assets.</p>
+                                                        <p><b>Note</b>: The Instrument you select will populate some of the fields in this table. You can override some of these fields, like the Price and Volume precision.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="General.8-5">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Synthetic Core Symbol Method</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The method by which the synthetic core symbol is calculated.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li><b>Triangulation:</b> Use this method to specify source core symbols and apply a fixed calculation.</li>
+                                                            <li><b>Formula:</b> Use this method to create a formula to derive a synthetic core symbol.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Source Core Symbols</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The symbols that construct the Synthetic Core Symbol when using the Triangulation method.</p>
+                                                        <p>The source core symbols must meet the following requirements:</p>
+                                                        <ul>
+                                                            <li>Exist in the core <a href="bec933d8fdbdba.html">Symbols</a> list.</li>
+                                                            <li>Contain, in either base currency or quote currency, an overlapping currency which is noted in the Reference Currency column.</li>
+                                                        </ul>
+                                                        <p><b>Example:</b> The synthetic symbol <b>EUR/JPY</b> is composed of source core symbols <b>EUR/USD</b> and <b>USD/JPY</b>, which use the reference currency <b>USD</b> as defined in the core <a href="bec933d8fdbdba.html">Symbols</a> table.</p>
+                                                        <h5>Note:</h5>
+                                                        <ul>
+                                                            <li>The inverse rate of any symbol is automatically used if required.</li>
+                                                            <li data-mc-conditions="General.8-5">The field should only be filled when using the Triangulation Method.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="General.8-5">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Formula</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The formula that constructs the Synthetic Core Symbol when using the Formula Method. When writing a formula, you can only use one core symbol in this field.</p>
+                                                        <p>Supported operations are:</p>
+                                                        <ul>
+                                                            <li><b>()</b> — parenthesis for grouping</li>
+                                                            <li><b>+</b> — add</li>
+                                                            <li><b>-</b> — subtract</li>
+                                                            <li><b>*</b> — multiply</li>
+                                                            <li><b>/</b> — divide</li>
+                                                        </ul>
+                                                        <p><b>Guideline:</b> Negative numbers are not supported in formulas; as such, -3 + 5 is incorrect. Use 5-3 instead.</p>
+                                                        <h5>Example: </h5>
+                                                        <p>Your brokerage has a stock that quotes in pence, and you need create synthetic currency GBX/USD to correctly price it. So you write a formula to do this that multiplies the pound by 0.01</p>
+                                                        <p>Therefore, the formula for GBX/USD is GBP/USD * 0.01</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p><a name="Taker"></a>Taker Symbol</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The identifier used by the Taker to subscribe to symbols. If their subscription requires a different name than the Core Symbol value, enter the alternative symbol here. <br><!--[CDATA[
+]]--><b>Note:</b><a name="kanchor1500"></a> When the Core Symbol is an FX currency pair,  Hub automatically removes the forward slash separator (/) from the Taker Symbol when feeding the symbol to Takers (e.g. EURUSD, GBPUSD). There is no need to input Taker Symbol entries for this change. <br></p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Symbol Group Path</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Symbol Group Path  that the rule applies to.  <br>For synthetic symbols, you may enter a Symbol Group Path already existing for the Core Symbols or create an entirely new Symbol Group Path.<br></p>
+                                                        <h5>Guidelines:</h5>
+                                                        <ul>
+                                                            <li>Paths are defined similar to a file directory structure.</li>
+                                                            <li>Forward slashes (/) create subgroups.</li>
+                                                            <li>Alphanumeric strings are supported.</li>
+                                                            <li>Spaces are not supported.</li>
+                                                        </ul>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>FOREX/BAML/MAJOR = Major FX symbols for Maker Bank of America (BAML)</li>
+                                                            <li><a name="kanchor1501"></a>CFD = Contract for difference</li>
+                                                            <li><a name="kanchor1502"></a>Exchange = Equities symbols on an exchange</li>
+                                                            <li>FOREX/CITI/MINOR = Minor FX symbol for Maker Citibank (CITI)</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Price Precision Decimal Places</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The maximum number of digits after the decimal point in prices for this symbol.
+<br>Incoming quotes, incoming trade prices, and outgoing trade prices round to this number of indicated decimal places.</p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>5=.00000</li>
+                                                            <li>3=.000</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Volume Precision Decimal Places</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p><a name="kanchor1503"></a>The maximum number of significant digits allowed after the decimal point in trade volumes for this symbol.Notes:Valid Input Range: 0 to 8Trades whose volumes require more precision than are rejected.If trades are executed using Percentage Controlled Warehousing, the hedge portion of the trade is rounded to this many decimal places.</p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>5=.00000</li>
+                                                            <li>3=.000</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Reference Currency<a name="Referenc"></a></p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The reference currency used when calculating conversion ratios for the synthetic symbol.<br><a name="kanchor1504"></a>Not used in standard currency pairs.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Allow Trading<a name="Allow"></a></p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, allows Takers to trade on the synthetic symbol. Takers view the identifier entered in the <a href="#Taker" class="MCXref xref">Taker Symbol</a> column. <br></p>
+                                                        <p>When Allow Trading is set to:</p>
+                                                        <ul>
+                                                            <li><b>Off</b>: XXX/YYY is used for reference pricing that determines conversion rates for exposure and margin. This functionality is useful when up-to-date pricing on the core symbol is not available.<br></li>
+                                                            <li><b>On</b>: Quote is available to Takers for warehoused trades only.</li>
+                                                        </ul>
+                                                        <p><b>Note:</b> Synthetic symbols <i>can</i> be represented in the core <a href="bec933d8fdbdba.html">Symbols</a> table when used as a cross-rate where Allow Trading is set to off.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Market Depth</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Artificially creates depth of market for a synthetic symbol. This setting is only enabled if Allow Trading is set to on. <br><a name="kanchor1505"></a>All layers use the Risk Management TOB pricing, which can be configured using <a href="1d94a7e0f6d8b3.html">Volume Bands</a>.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Synthetic Quote Maker Stream ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets a Quote Maker Stream ID used to allow synthetic quoting on a Taker Stream for all synthetic symbols with Allow Trading is set to on.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Use Last Available Price When Session Closed</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Determines how synthetic symbols handle pricing when one source core symbol is receiving quotes and one is not.</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>If enabled, the synthetic symbol uses the last available price for the symbol with a closed quote session.  </p>
+                                                            </li>
+                                                        </ul>
+                                                        <ul>
+                                                            <li>
+                                                                <p>If disabled, the synthetic symbol does not price.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <p><b>Note:</b> When both core symbols are not pricing, the synthetic symbol does not price and cannot be traded.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

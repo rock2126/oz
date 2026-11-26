@@ -1,0 +1,66 @@
+# Use Case | High Liquidity Symbol for a Single Maker Stream
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/QuoteFilters/SingleMaker/UseCase_HighLiquidity.htm
+
+Use Case | High Liquidity Symbol for a Single Maker Stream
+
+When looking at historical pricing in your quote books, you see a troubling trend with a Maker occasionally sending off-market quotes on some high-liquidity symbols. You want to be able to filter the bad quotes out of the Taker pricing feed. This is the perfect opportunity to use quote filtering on the Hub.
+
+Example: You want to filter out off-market quotes from BAML on the symbol CFD.1. Using the Quote Filtering settings in the Hub, you can specify the tolerance for quotes coming into the quote window before deactivating them. You configure the following settings:
+
+Settings Values Settings Values
+
+Settings
+
+Values
+
+Settings
+
+Values
+
+Maker Stream ID BAML Filter Name BAML-CFD.1
+
+Maker Stream ID
+
+BAML
+
+Filter Name
+
+BAML-CFD.1
+
+Core Symbol CFD.1 Filter Style / Value Points / 10
+
+Core Symbol
+
+CFD.1
+
+Filter Style / Value
+
+Points / 10
+
+Symbol Group Path * Quote Window 50
+
+Symbol Group Path
+
+*
+
+Quote Window
+
+50
+
+Explanation:
+
+Maker quotes from BAML on symbol CFD.1 are priced into the Hub.
+
+The moving average is calculated based on the quotes currently residing in the quote window, which is set to 50. The moving average for this batch of quotes going through the quote window is 11.52 with an assigned Filter Value of 10 points. For this example, the Price Precision Decimal Place is set to 0.
+
+The quote for 40 in the window exceeds the delta (max 21.52 / min 1.52), and is deactivated.
+
+Quotes that have passed through the filter are accepted and go into Taker feeds. The following moving average will then incorporate the quote for 40 and remove the oldest quote of 9.
+
+Notes:
+
+For the purposes of the example, the quotes are rounded up to whole numbers.
+
+As this is a high-liquidity symbol, the moving average changes frequently, usually within milliseconds. Because the quotes enter the quote window so frequently, it isn’t necessary to assign a Max Age of Quote timeout older quotes.
+
+Important: The deactivated quote remains in the moving average calculation. The quote may be an outlier, or quotes may start streaming into the Hub at or near that price. By allowing the quote to remain in the average, the quote filtering system will adapt as prices change with either abrupt or gradual market movement.

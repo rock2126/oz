@@ -1,0 +1,100 @@
+Hub 10.0.0 Release Notes
+February 2024
+Release Summary
+
+The oneZero 10.0.0 release provides you with support for Request for Quotes (RFQ) and Time in Force Fill-or-Kill orders on the trade montages. Updates to Order Volume and Rate Throttling Controls along with a number of other enhancements have also been made.
+Release Details
+
+
+NEW | Request for Quote (RFQ)
+Support for Request for Quote (RFQ) is a way for the Hub to subscribe to quotes from a liquidity provider. RFQ quote requests are made by a taker to the Hub. When the Hub receives the request, a liquidity provider is selected and they respond with a price for the requested quantity. The Hub then routes the responses to the taker, who then determines which quote to place an order against. The order request is then routed to the selected liquidity provider and the order is executed. 
+
+New Montages
+
+Two new montages have been added for submitting Request for Quote:
+
+Credit Taker RFQ Montage allows you to submit RFQs on behalf of a taker trading on credit.
+Risk RFQ Montage allows you to submit RFQs as a broker, trading on quotes from specific liquidity providers. 
+
+New RFQ Monitor Tile
+
+Additionally, a new RFQ Monitor tile has been added so that you can view the status of your requests in real time. You can also view active and inactive quotes from your RFQ sessions and orders placed against them.
+
+
+
+Adapters Updated to Support RFQ
+360T Taker Adapter
+JP Morgan 
+Notes:
+This is a licensed feature. Contract oneZero Support for more information.
+Download your copy of the RFQ User Guide from the Client Portal. 
+
+NEW | Email Alert Settings
+Added four new email alert settings to send an email alert to configured email addresses when Order Rate Throttling, Order Volume Controls, RFQ Rate Throttling, RFQ Session Limit Controls are triggered. These new settings allow you to monitor trade behavior. 
+
+
+
+NEW | Support for FIll-or-Kill (FOK) Orders
+Added a new user Permission setting to Time-In-Force that allows you to trade Fill-or-Kill (FOK) orders through the trade montages. 
+
+NEW | Maker Adapter
+Added a new IS Prime FX Maker Adapter. Updated to the current specification.
+
+Updates & Improvements
+
+UPDATED | Trade Montages now support Full Volume Order Routing maker streams.
+UPDATED | Risk systems support valuation of RFQ trades and positions on broken dates.
+UPDATED | The log message related to fallback pricing has been amended to include explanatory information and suggestions for remediation.
+IMPROVED | Reduced database size by limiting per-trade quote book snapshots to only capture the depth of the quote that was executed against.
+
+Note: Legacy Dashboards and Legacy Trade tiles are no longer supported.
+
+
+Fixes
+
+FIXED | Fixed an isolated issue with zero volume orders filled by the Maker that caused the Hub to shut down. 
+FIXED | Fixed an issue with currency pair exposure that in some circumstances caused discrepancies in P&L calculations. 
+FIXED | Fixed an issue with User Permissions causing the Taker Connection ID column in Groups to incorrectly filter the selected Taker Entity.
+FIXED | Fixed an isolated issue with the Currency Positions tile that prevented net broker positions from properly calculating STP trades.
+FIXED | Fixed an issue with Systematic Hedge settings that caused the Maker dropdown in the Hedge Trade Maker Profiles setting from not showing makers enabled for Peg Limits.
+FIXED | Fixed an isolated issue with the Margin Montage that prevented the market rate from properly applying spread.
+FIXED | Fixed an issue with the Fast Match Taker Adapter that caused tag 151 to be incorrectly calculated for partially filled orders.
+FIXED | An isolated issue with save-and-apply has been fixed with Market Data Sentinel Classification settings.
+FIXED | Fixed an issue with Web UI Settings that caused Order Ticket Default Volumes from being applied on the Risk Montage.
+FIXED | Fixed a rare issue that caused MT5 Gateway to treat orders as out-trades when order count exceeded 2,147,483,647.
+
+What's new in this release?
+
+
+NEW | Support for Request for Quote (RFQ) has been added to the Hub.
+NEW | New email alert settings have been added to support Order Volume and Rate Throttling Controls.
+NEW | Fill-or-Kill orders are now available within the Trade Montages.
+NEW | A new IS Prime FX Maker Adapter has been added.
+
+Related Hotfixes
+
+Hub 10.0.81 Release Notes - October 2024
+Hub 10.0.80 Release Notes - October 2024
+Hub 10.0.72 Release Notes - September 2024
+Hub 10.0.71 Release Notes - September 2024
+Hub 10.0.70 Release Notes - September 2024
+Hub 10.0.62 Release Notes - August 2024
+Hub 10.0.61 Release Notes - August 2024
+Hub 10.0.60 Release Notes - August 2024
+Hub 10.0.51 Release Notes - August 2024
+Hub 10.0.50 Release Notes - July 2024
+Hub 10.0.43 Release Notes - June 2024
+Hub 10.0.42 Release Notes - June 2024
+Hub 10.0.41 Release Notes - June 2024
+Hub 10.0.40 Release Notes - June 2024
+Hub 10.0.32 Release Notes - May 2024
+Hub 10.0.31 Release Notes - May 2024
+Hub 10.0.30 Release Notes - May 2024
+Hub 10.0.22 Release Notes - May 2024
+Hub 10.0.21 Release Notes - April 2024
+Hub 10.0.20 Release Notes - April 2024
+Hub 10.0.10 Release Notes - March 2024
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

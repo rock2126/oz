@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Collateral File</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Collateral File</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Reg_Reporting/Content/Output%20Files/Collateral%20File.htm">https://documentation-external.onezero.com:4434/Reg_Reporting/Content/Output%20Files/Collateral%20File.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Collateral File</h1>
+                                        <p>The collateral file tracks deposits, withdrawals, and other currency amounts separate from trades and positions.</p>
+                                        <p>It's important to remember the following points when configuring and reviewing collateral files:</p>
+                                        <ul>
+                                            <li>
+                                                <p> To generate collateral files, either use MetaTrader in your <a href="4104ed9b49e303.html">report group</a> or include margin accounts. </p>
+                                            </li>
+                                        </ul>
+                                        <ul>
+                                            <li>
+                                                <p>If a MetaTrader connection is included in your <a href="4104ed9b49e303.html">report group</a>, ARMS pulls data from the MetaTrader Daily Table, which must be populated.</p>
+                                            </li>
+                                            <li>
+                                                <p>If margin accounts are included, ARMS pulls data from the Hub MarginAccountState and MarginLedger tables. Ensure that your Hub is set up for Taker margin accounts, and that your ARMS account has Margin Accounts active.</p>
+                                            </li>
+                                            <li>
+                                                <p>  If you want to use Maker Margin Accounts, ensure that your Hub is set up for Maker margin accounts, that your ARMS account has Margin Accounts active, and select <a href="4104ed9b49e303.html#MakerSideReporting">maker-side reporting</a> in your report group.</p>
+                                            </li>
+                                        </ul>
+                                        <p>The following table outlines the CSV fields and mappings in your Collateral files:</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Column</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Column Name</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Description</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Data Source</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Example</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Record_Date</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Date of collateral records</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Generated at report compilation</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">12/26/2017</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Generation_Timestamp</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Date and time when report was generated</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Generated at report compilation</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">2017-12-26T23:20:24+00:00</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">3</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Other_Counterparty_id</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Account Identifier</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4, Margin Account State, or LEI Override</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">MARGINID95</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">4</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Account_Balance</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">End of day balance</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 (MT4_DAILY) or Margin Account State</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">4528134.91</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">5</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Account_Unrealized_PNL</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">End of day unrealized profit/loss</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 (MT4_DAILY) or Margin Account State</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">-27124.52</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">6</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Account_Equity</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">End of day equity</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 (MT4_DAILY) or Margin Account State</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">4501010.39</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">7</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Account_Margin_Requirement</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">End of day margin requirement</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 (MT4_DAILY) or Margin Account State</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">161295.57</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">8</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Account_Free_Margin</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">End of day free margin</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 (MT4_DAILY) or Margin Account State</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">4339714.82</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">9</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Account_Credit</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">End of day account credit balance</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MT4 (MT4_DAILY) or Margin Account State</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">0</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">10</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Account_Deposit_Currency</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Account deposit currency</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">ARMS MT4 Group Deposit Currency Setting or Margin Account</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">EUR</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">11</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Account_Deposit_Withdrawal</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Sum of deposits / withdrawals for day</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">MT4 (MT4_DAILY) or Margin Account Ledger</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">0</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    </article></html>

@@ -1,0 +1,182 @@
+# Instrument Type Properties
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/InstrumentSettings/InstrumentProperties.htm
+
+Instrument Type Properties
+
+Every instrument in the Hub is assigned an instrument type — such as Outright, NDF, or Futures — and each type carries a fixed set of properties that govern how the Hub treats it. These properties control what fields can be configured on the instrument definition, how pricing is validated, and what trade lifecycle rules apply. Understanding these properties helps when setting up new instruments, troubleshooting validation errors, or evaluating whether a particular instrument type fits a given use case.
+
+The tables below provide a complete reference of all properties across all instrument types.
+
+Classification
+
+These properties identify the fundamental nature of each instrument type:
+
+Instrument Type Is Perpetual Is Non Deliverable Is Swap Is Multi Leg Is CFD Is Pricing Only
+
+NA false false false false false false
+
+Outright false false false false false false
+
+NDF false true false false false false
+
+Futures false false false false false false
+
+CFD false false false false true false
+
+Perpetual Futures true false false false false false
+
+Perpetual CFD true false false false true false
+
+Swap false false true true false false
+
+ND Swap false true true true false false
+
+Spread Bet true false false false true false
+
+Forward Points false false false false false true
+
+Strips false false false false false false
+
+Interest Rate false false false false false true
+
+NDStrip
+
+Strip
+
+Note: Is Pricing Only is true if an instrument supports only pricing and no order flow.
+
+Supported Features
+
+These properties describe what definition fields can be configured on each instrument type, and any constraints on their values.
+
+Instrument Type Tenor Value Settlement Date Fixing Source Contract Size Contract Id Tick Size Pay Currency Settlement Type Issuing Venue
+
+NA Only if no value Only if no value Only if empty Only if no value true Only if no value Only if empty Only NA Only if empty
+
+Outright true Only if no value Only if empty Only if no value true Only if no value Only if empty NA or Physical Only if empty
+
+NDF true Only if no value true Only if no value true Only if no value true NA or Cash Only if empty
+
+Futures Only if no value Requires non special date Only if empty Requires greater than zero true true true Requires non NA true
+
+CFD true Any non special date true true true true true NA or Cash true
+
+Perpetual Futures Only if no value Only if no value Only if empty Requires greater than zero true true true Only NA true
+
+Perpetual CFD Only if no value Only if no value true true true true true Only NA true
+
+Swap true Only if no value Only if empty Only if no value Only if empty Only if no value Only if empty NA or Physical Only if empty
+
+ND Swap true Only if no value true Only if no value Only if empty Only if no value true NA or Cash Only if empty
+
+Spread Bet Only if no value Only if no value true Requires greater than zero true true Requires non empty Only NA true
+
+Forward Points true Any non special date true Only if no value Only if empty true Only if empty Only NA Only if empty
+
+Interest Rate true Any non special date Only if empty true true true Only if empty Only NA Only if empty
+
+The Supported Features table uses the following values to describe whether and how a field can be configured for each instrument type:
+
+Value Meaning
+
+true The field is fully supported. Any valid value is accepted.
+
+false The field is not supported for this instrument type.
+
+Only if empty The field is accepted only if it is left blank or unset. Providing a value will be rejected. This effectively means the feature is not used by this instrument type, but the field still exists on the definition.
+
+Only if no value The field is accepted only if no value is provided (i.e., null/absent). Similar to "Only if empty" but applies to optional numeric or date fields rather than text fields.
+
+Only NA The field must be set to NA. No other value (e.g., Cash or Physical) is permitted. This means the concept does not apply to this instrument type.
+
+NA or Cash The field accepts either NA (not specified) or Cash settlement. Physical settlement is not permitted.
+
+NA or Physical The field accepts either NA (not specified) or Physical settlement. Cash settlement is not permitted.
+
+Requires non NA A settlement type must be explicitly specified. NA is not allowed — the instrument must declare whether it settles as Cash or Physical.
+
+Requires non empty The field is mandatory. A value must be provided; it cannot be left blank.
+
+Requires greater than zero The field is mandatory and must contain a numeric value greater than zero.
+
+Requires non special date A settlement date is required, and it must be a concrete calendar date — not a special or reserved date value.
+
+Any non special date A settlement date is optional, but if provided it must be a concrete calendar date — not a special or reserved date value.
+
+True if not spot The field is required only for non-spot streams. Spot streams do not need this field.
+
+Pricing Behavior
+
+These properties describes what the hub accepts or requires when processing prices for each instrument type:
+
+Supports Negative Tradable Prices: True if the taker-facing tradable price (bid/ask) published by the Hub is allowed to be negative.
+
+Supports Negative Tradable Prices: True if the taker-facing tradable price (bid/ask) published by the Hub is allowed to be negative.
+
+Allows Negative Concrete Prices: True if the Hub may receive a negative raw per-leg price from the liquidity provider.
+
+Allows Negative Concrete Prices: True if the Hub may receive a negative raw per-leg price from the liquidity provider.
+
+Allows Spot or Fwd Pts: True if it is not an error for the Hub to receive spot or forward points for this instrument type.
+
+Allows Spot or Fwd Pts: True if it is not an error for the Hub to receive spot or forward points for this instrument type.
+
+Requires Spot or Fwd Points: True if this instrument type requires a spot rate or forward points to be present.
+
+Requires Spot or Fwd Points: True if this instrument type requires a spot rate or forward points to be present.
+
+Instrument Type Supports Negative Tradable Prices Allows Negative Concrete Prices Allows Spot or Fwd Pts Requires Spot or Fwd Points
+
+NA false false true false
+
+Outright false false true True if not spot
+
+NDF false false true false
+
+Futures false false true false
+
+CFD false false true false
+
+Perpetual Futures false false true false
+
+Perpetual CFD false false true false
+
+Swap true false true True if not spot
+
+ND Swap true false true false
+
+Spread Bet false false true false
+
+Forward Points true true false false
+
+Interest Rate true true false false
+
+Other Behavioral Properties
+
+Covers index eligibility, base currency support, and whether the instrument is subject to trade cutoff checks.
+
+Instrument Type Supports Index Instruments Supports Base Currency Supports Trade Cutoff Checks
+
+NA false Only if empty true
+
+Outright false true true
+
+NDF false true true
+
+Futures true Only if empty false
+
+CFD true Only if empty false
+
+Perpetual Futures true Only if empty false
+
+Perpetual CFD true Only if empty false
+
+Swap false true true
+
+ND Swap false true true
+
+Spread Bet false Only if empty false
+
+Forward Points false true false
+
+Interest Rate false Only if empty false

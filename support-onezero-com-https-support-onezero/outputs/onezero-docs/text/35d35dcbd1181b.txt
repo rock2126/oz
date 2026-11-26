@@ -1,0 +1,272 @@
+# Use Case | Last Layer Behavior with Offset
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/UseCase6_LastLayerWithOffset.htm
+
+Use Case | Last Layer Behavior with Offset
+
+To understand how depletion works, let's take a look at a business case.
+
+This example shows: how the Order Routing Setting, Fill Remainder Using Price From Last Layer, is used when offset is configured for the pool instance.
+
+Note: When the setting, When Requested Quantity Exceeds Book Quantity is set to Fill Remainder Using Price From Last Layer the Hub ensures that taker orders are filled even when all quotes have been depleted. Orders filled using the price from the last layer will contribute to the depletion value of the pool instance, even when all quotes have been exhausted.
+
+When an offset is configured, fills at the final-layer price are limited by Available for Trade. Orders exceeding that amount are not attempted.
+
+Depletion Decay Amount 50,000
+
+Depletion Decay Period (seconds) 0.1
+
+Depletion Step Size 50,000
+
+Mode Independent
+
+Offset 500,000
+
+Note: The Hub has quotes but no orders have been placed.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000 500,000 1,000,000 1,000,000 1,850,000
+
+500,000
+
+500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 850,000 100,000 1.08528 108,528.00
+
+75,000 1.08530 81,397.50
+
+300,000 1.08535 325,605.00
+
+375,000 1.08537 407,013.75
+
+850,000 1.08535 922,544.25
+
+922,544.25
+
+Bid Depletion Value 0.00
+
+Ask Depletion Value 850,000
+
+Result:
+
+Current depletion was 0.00. The market Buy adds 850,000 to the Ask depletion. The first four layers are depleted.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000 500,000 1,000,000 1,000,000 1,850,000
+
+500,000
+
+500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 850,000 500,000 1.08542 542,710
+
+350,000 1.08542 379,897
+
+850,000 1.08542 922,607
+
+Bid Depletion Value 0
+
+Ask Depletion Value1,700,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000 500,000 1,000,000 150,000 1,850,000
+
+500,000
+
+500,000
+
+Incoming Order: Market Buy 850,000
+
+Result:
+
+The current Ask Depletion is 1,700,000. The incoming order would result in Depletion being 2,550,000. The available liquidity at the final layer is 150,000.
+
+The Hub does not attempt execution because the requested quantity exceeds the 150,000 available for trade.
+
+Because the order is not executed, Ask Depletion remains 1,700,000.
+
+The underlying maker quotes and the available-for-trade amount remain unchanged at 150,000.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000 500,000 1,000,000 150,000 1,850,000
+
+500,000
+
+500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 100,000 100,000 1.08542 108,542
+
+Bid Depletion Value 0
+
+Ask Depletion Value 1,800,000
+
+Result:
+
+The current Ask Depletion is 1,700,000. The 100,000 order is within the 150,000 Available for Trade, so the Hub fills it at the final-layer price of 1.08542. Ask Depletion increases to 1,800,000. The underlying maker quotes remain unchanged, while Available for Trade decreases from 150,000 to 50,000.
+
+The underlying order book remains unchanged, and all Ask quotes up to the final layer remain depleted. The current depletion is less than the total book liquidity.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000 500,000 1,000,000 50,000 1,850,000
+
+500,000
+
+500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 50,000 50,000 1.08542 54,271
+
+Bid Depletion Value 0
+
+Ask Depletion Value 1,850,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000 500,000 1,000,000 0 1,850,000
+
+500,000
+
+500,000
+
+Result:
+
+The current Ask depletion is 1,800,000. The incoming order would result in the depletion being 1,850,000. The available liquidity at the final layer is 50,000. The Hub attempts and fills the 50,000 order at the final-layer price. Available-for-trade decreases from 50,000 to 0.
+
+Depletion Decay Period Ticks (1)
+
+Aggregate Depletion after Decay 1,800,000
+
+Observed Depletion 1,800,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000 500,000 1,000,000 50,000 1,850,000
+
+500,000
+
+500,000
+
+Result:
+
+The depletion decay period ticks. Depletion is decayed by 50,000 to 1,800,000.
+
+This is an exact step-size boundary, so depletion is reassessed and 50,000 becomes available for trade at the final layer.
+
+Depletion Decay Period Ticks (2)
+
+Aggregate Depletion after Decay 1,750,000
+
+Observed Depletion 1,750,000
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume Offset Final Layer Available for Trade Total Book Liquidity
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000 500,000 1,000,000 100,000 1,850,000
+
+500,000
+
+500,000
+
+Result:
+
+The depletion decay period ticks. Depletion is decayed by 50,000 to 1,750,000. The observed depletion is 1,750,000. This is also an exact step-size boundary, so depletion is reassessed and 100,000 becomes available for trade at the final layer.
+
+Use Cases
+
+Use Case | Simple
+
+Use Case | Simple
+
+Use Case | Switching Signs
+
+Use Case | Switching Signs
+
+Use Case | Decay
+
+Use Case | Decay
+
+Use Case | Independent
+
+Use Case | Independent
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Last Layer Behavior without Offset
+
+Use Case | Add or Remove Last Layers with Offset
+
+Use Case | Add or Remove Last Layers with Offset

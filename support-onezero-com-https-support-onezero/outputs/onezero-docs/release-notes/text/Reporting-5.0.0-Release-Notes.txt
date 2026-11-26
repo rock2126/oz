@@ -1,0 +1,168 @@
+Reporting 5.0.0 Release Notes
+February 2023
+Release Summary
+
+The oneZero Reporting 5.0 release updates the Hub Positions report to improve visibility of CCY2 positions before and after trades. It also improves the flexibility of reviewing your data on the Classification Dashboards, and fixes miscellaneous bugs to improve your experience and ensure tiles are consistent across dashboards.
+Release Details
+
+UPDATED | Hub Positions Report
+
+The Hub Positions Report has a new column, Total Position, showing your position in CCY2 before it’s converted to a notional exposure in USD.
+
+Tip: If you use a different rate than oneZero for your conversion, the Total Position column shows you the raw CCY2 amount, so you can cross reference with your data.
+
+ 
+
+ 
+
+5.0.0 Release | February 2023
+
+A number of miscellaneous bug fixes have been implemented in our reporting applications to address specific operational scenarios to include the following:
+
+ARMS
+
+UPDATED | A new column has been added to the Hub Positions report, showing the actual CCY2 amount
+before it’s converted to a notional amount in USD.
+UPDATED | The Market Share by Maker tile has been renamed to Market Share Top 50 Makers on the Analytics Home dashboard in the LP Hub Standard package.
+
+Data Source
+
+UPDATED | The Tick Level chart has been limited to 1 million data points to ensure consistent performance.
+UPDATED | The Daily Spreads chart on the Maker Focused Analytics dashboard has been updated to Average Spread by Symbol, by trading session date. This update applies to the Standard and Advanced packages.
+IMPROVED | Maker and Taker Classification dashboards now filter on rolling 30-day windows.
+
+ 
+
+5.1.0 Release | March 2023
+
+A number of miscellaneous bug fixes have been implemented in our reporting applications to address specific operational scenarios to include the following:
+
+ARMS
+
+FIXED | A bug has been fixed that showed incorrect data and date range on the Previous Day filter on the
+MT4 Client Equity Change Report.
+
+Data Source Insights
+
+UPDATED | The Top of Book Maker Comparison (Advanced Query) dashboard in the Advanced package
+now includes a “Ran By” row, which shows the login that ran the specified report.
+FIXED | Maker Spread Statistics now load incrementally through the day in the Advanced package.
+
+Data Source DNA
+
+UPDATED | The Trades specification has been updated to v12, adding two new skew-based columns that support the new Hub portfolio system. See the v12 Trades spec on the oneZero Client Portal.
+UPDATED | The Entity Mapping File has been updated to only show Hub instances that are configured in the Machine Path in OZAWSApp.
+NEW | A new Daily Maker Spreads by Trade Session tile has been added to the top of the Maker Focused Analytics dashboard. Previous functionality has been moved to link-out dashboards in the Core Symbol column.
+
+ 
+
+5.2.0 Release | March 2023
+
+A number of miscellaneous bug fixes have been implemented in our reporting applications to address specific operational scenarios to include the following:
+
+Data Source Insights
+
+UPDATED | The Maker filter in Maker Focused Analytics now pulls Maker Names from both Quote and Trade data in a single dropdown. Maker Focused Analytics is available in the Standard, Advanced, and LP Hub Standard packages.
+FIXED | A missing linkout to Executing Maker Pool has been added to Maker Pool Analytics in the
+Advanced package.
+FIXED | Fixed an issue where certain filters didn’t carry over to linkout dashboards.
+UPDATED | All drilldowns now link to a table to provide clearer immediate access to the data.
+
+ 
+
+5.3.0 Release | April 2023
+
+A number of miscellaneous bug fixes have been implemented in our reporting applications to address specific operational scenarios to include the following:
+
+Data Source Insights & DNA
+
+IMPROVED | Filters have been optimized to populate values faster on Insights dashboards.
+IMPROVED | All Market Impact reports have been optimized to populate faster throughout Insights.
+IMPROVED | A Taker Stream filter has been added to the Hourly Taker Stream Spreads linkout dashboard from the Maker Focused Analytics dashboard in the Advanced package.
+IMPROVED | Data now syncs faster from the Hub to DNA client buckets in S3.
+FIXED | The Maker Pool Details linkout dashboard in the Advanced package now defaults to the correct
+time frame.
+FIXED | Filters configured on the Taker Stream Classification dashboard now carry over to the Taker Login Classification linkout dashboard.
+
+ARMS
+
+NEW | A new Individual Taker Stream Quote Peaks graph has been added to the Stat Metrics and Performance dashboard. This chart shows the maximum actions per second for each Taker Stream over the last 30 days.
+FIXED | MT4 IDs can now be alphanumeric on the MT4 Users page, as they are in MetaTrader.
+NEW | A new versioning system for Symbol Overrides allows you to quickly view different iterations of your Symbol Overrides. When you make a change, ARMS creates a new version.
+NEW | A new toggle in Broker >> Manage Report Settings replaces Entity Names with Entity aliases, if you have configured Entity Aliases in your Hub Entity settings.
+
+ 
+
+5.4.0 Release | May 2023
+
+A number of miscellaneous bug fixes have been implemented in our reporting applications to address specific operational scenarios to include the following:
+
+ARMS
+
+UPDATED | The Reject Reason Detail column in the Orders Grid now shows more detailed explanations
+of rejected orders.
+
+Data Source Insights
+
+UPDATED | Various column names were changed for consistency throughout Insights.
+IMPROVED | Market Impact queries have been optimized throughout Insights.
+
+ 
+
+5.5.0 Release | June 2023
+
+A number of miscellaneous bug fixes have been implemented in our reporting applications to address specific operational scenarios to include the following:
+
+ARMS
+
+NEW | A new Taxes column has been added to the MT4 Closed Trades Report.
+IMPROVED | Various cosmetic changes have been implemented throughout ARMS and Data Source to
+improve usability.
+
+Data Source Insights
+
+UPDATED | The Machine filter on the Taker Classifications dashboard now properly filters by Latest
+Report.
+IMPROVED | The Trades Grid linkout now contains a more comprehensive set of columns.
+
+ 
+
+5.6.0 Release | June 2023
+
+A number of miscellaneous bug fixes have been implemented in our reporting applications to address specific operational scenarios to include the following:
+
+ARMS
+
+FIXED | Fixed an issue where Top of Book Maker Comparison results did not add up to 100% in rare cases.
+
+Data Source Insights
+
+IMPROVED | New columns have been added to the Trades Grid linkout.
+IMPROVED | Filters throughout Data Source have been optimized.
+FIXED | Various linkouts in the Insights packages have been fixed to properly carry over filter values.
+FIXED | Various display fixes have been implemented in Insights dashboards.
+
+ 
+
+5.7.0 Release | July 2023
+
+A number of miscellaneous bug fixes have been implemented in our reporting applications to address specific operational scenarios to include the following:
+
+ARMS
+
+UPDATED | The Trades File specification has been updated to v13. Download the spec from the client
+portal.
+
+Data Source Insights
+
+IMPROVED | Accuracy in Maker Pool analytics, replay, and spread calculations has been improved.
+UPDATED | The Maker Name filter has been renamed to Maker.
+UPDATED | Filters on the Analytics Home dashboard have been updated.
+What's new in this release?
+
+The Hub Positions report now shows you the CCY2 position of your trade before it is converted into the CCY1.
+The Maker and Taker Classification dashboards now show a rolling 30-day window instead of a calendar monthly window, allowing for greater flexibility in viewing your data.
+
+©
+
+2023 oneZero Financial Systems. All rights reserved. This document is confidential and proprietary to oneZero Financial Systems and is intended for use only by the recipient.

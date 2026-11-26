@@ -1,0 +1,160 @@
+# Hub Skew Calculations in Action
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/RiskBasedSkewPricing/RiskBaskedSkewCalculationsInAction.htm
+
+Hub Skew Calculations in Action
+
+The Default-Majors Risk Management Portfolio indicates that the AUD/USD position (highlighted below) has reached -500,000, the absolute value of which is greater than the Minimum Risk Position Range set for the profile.
+
+Symbol Market Rate Position Team Currency Amount
+
+AUD/USD 0.75127 -500,000 375,635
+
+EUR/AUD 1.50404 550,000 -827,239
+
+EUR/GBP 0.78449 -250,000 196,120
+
+To honor the skew profile you created and apply spread to the quotes pushed to Takers, the Hub completes the process outlined on the below:
+
+Step 1: Selecting Quotes
+
+The following table shows a quote monitor for AUD/USD, quoting at Full Amount prices. Any bid equal to or less than the portfolio risk position (-500,000) is selected to be skewed.
+
+Symbol Market Rate Position Team Currency Amount
+
+AUD/USD 0.75127 -500,000 375,635
+
+EUR/AUD 1.50404 550,000 -827,239
+
+EUR/GBP 0.78449 -250,000 196,120
+
+Several factors in the skew profile configuration are involved in the Hub selecting these particular quotes. These particular settings are listed below:
+
+Side: Bid quotes are increased because the the risk position of -500,000 is negative, indicating that the portfolio is short. To offset the position, Takers must be encouraged to sell AUD/USD.
+
+Side: Bid quotes are increased because the the risk position of -500,000 is negative, indicating that the portfolio is short. To offset the position, Takers must be encouraged to sell AUD/USD.
+
+Note: In this example, the bid quotes are selected, because the skew type is one-sided. For a two-sided skew type, both bid and ask quotes would be selected for skewing.
+
+Max Quantity to Apply Spread: The Max Quantity to Apply Spread setting is set to 600,000. Because this value is greater than the risk position, the Hub ignores this setting and selects quotes that are less than the 500,000 risk position. The quote in the fourth layer, 1,000,000 from UBS, is greater than the risk position and is not selected.
+
+Max Quantity to Apply Spread: The Max Quantity to Apply Spread setting is set to 600,000. Because this value is greater than the risk position, the Hub ignores this setting and selects quotes that are less than the 500,000 risk position. The quote in the fourth layer, 1,000,000 from UBS, is greater than the risk position and is not selected.
+
+Step 2: Calculating Spread
+
+The following values are taken into account when the Hub calculates the potential spread:
+
+Maximum Applied Spread = 15
+
+Maximum Applied Spread = 15
+
+Portfolio Risk Position = 500,000
+
+Portfolio Risk Position = 500,000
+
+Minimum Risk Position Range = 250,000
+
+Minimum Risk Position Range = 250,000
+
+Maximum Risk Position Range = 750,000
+
+Maximum Risk Position Range = 750,000
+
+The Hub performs the following spread calculations:
+
+The Portfolio Risk Position must be greater than the Minimum Risk Position Range, in this case 500,000 > 250,000.
+
+The Portfolio Risk Position must be greater than the Minimum Risk Position Range, in this case 500,000 > 250,000.
+
+Potential Spread is calculated using the following function: Note: If the potential spread calculation results in a non-whole number, it is rounded down to the nearest whole number.
+
+Potential Spread is calculated using the following function:
+
+Note: If the potential spread calculation results in a non-whole number, it is rounded down to the nearest whole number.
+
+The potential spread is compared to the Spread Percentage Check value (50%), and the lesser of the two value is selected to be skewed. Layer 0 Layer 1 Layer 2 4.0 spread * 50% = 2.0 7.0 spread * 50% = 3.0 18 * 50% = 9.0 8.0 potential spread > 2.0 8.0 potential spread > 3.0 8.0 potential spread < 9.0 Spread = 2.0 Spread = 3.0 Spread = 8.0
+
+The potential spread is compared to the Spread Percentage Check value (50%), and the lesser of the two value is selected to be skewed.
+
+Layer 0 Layer 1 Layer 2
+
+4.0 spread * 50% = 2.0 7.0 spread * 50% = 3.0 18 * 50% = 9.0
+
+8.0 potential spread > 2.0 8.0 potential spread > 3.0 8.0 potential spread < 9.0
+
+Spread = 2.0 Spread = 3.0 Spread = 8.0
+
+Step 3: Applying Skew to the Quote Book
+
+Depending on whether skew type is set to be one-sided or two-sided, the quote book adjusts either the bid quotes (one-sided) or both the bid and ask quotes (two-sided).
+
+Original Quote Book
+
+Bid Maker ID Bid Volume Bid Symbol Spread Layer Ask Ask Volume Ask Maker ID
+
+UBS 150,000 0.75118 AUD/USD 4.0 0 0.75122 200,000 SocGen
+
+BNP 250,000 0.75117 AUD/USD 6.0 1 0.75123 300,000 UBS
+
+SocGen 500,000 0.75111 AUD/USD 18.0 2 0.75129 750,000 BNP
+
+UBS 1,000,000 0.75110 AUD/USD 30.0 3 0.75140 1,500,000 SocGen
+
+One-Sided Skew
+
+The spreads calculated above are applied to the corresponding bid layers. This means that two is added to the Layer 0 bid, three is added to the Layer 1 bid, and eight is added to the Layer 2 bid. The resulting quotes are sent to Takers.
+
+Bid Maker ID Bid Volume Bid Symbol Spread Layer Ask Ask Volume Ask Maker ID
+
+UBS 150,000 0.75120 AUD/USD 2.0 0 0.75122 200,000 SocGen
+
+BNP 250,000 0.75120 AUD/USD 3.0 1 0.75123 300,000 UBS
+
+SocGen 500,000 0.75119 AUD/USD 10.0 2 0.75129 750,000 BNP
+
+UBS 1,000,000 0.75110 AUD/USD 30.0 3 0.75140 1,500,000 SocGen
+
+Two-Sided Skew
+
+The spreads calculated above are applied to both the bid and ask side of the quote in the same direction. This means that for the first layer, the bid is increased by two and the ask is increased by two. As a result, the bid-ask spread remains the same as in the original quote book. The resulting quotes are sent to Takers.
+
+Note: Even though the Ask quote on layer 2 has a value greater than 500,000, the Hub applies skew to this quote. The quantity of the relevant side of the quote determines whether two-sided skew is applied to the whole layer. In this case, the Bid is relevant with a quantity of 500,000.
+
+Bid Maker ID Bid Volume Bid Symbol Spread Layer Ask Ask Volume Ask Maker ID
+
+UBS 150,000 0.75120 AUD/USD 4.0 0 0.75124 200,000 SocGen
+
+BNP 250,000 0.75120 AUD/USD 6.0 1 0.75126 300,000 UBS
+
+SocGen 500,000 0.75119 AUD/USD 18.0 2 0.75137 750,000 BNP
+
+UBS 1,000,000 0.75110 AUD/USD 30.0 3 0.75140 1,500,000 SocGen
+
+Result and Order Processing
+
+The first three top-of-book quotes for AUD/USD are skewed in the Taker's favor.
+
+Note: This example uses one-sided skew.
+
+Bid Maker ID Bid Volume Bid Symbol Spread Layer Ask Ask Volume Ask Maker ID
+
+UBS 150,000 0.75120 AUD/USD 2.0 0 0.75122 200,000 SocGen
+
+BNP 250,000 0.75120 AUD/USD 3.0 1 0.75123 300,000 UBS
+
+SocGen 500,000 0.75119 AUD/USD 10.0 2 0.75129 750,000 BNP
+
+UBS 1,000,000 0.75110 AUD/USD 30.0 3 0.75140 1,500,000 SocGen
+
+A Taker places a trade to sell 150,000 AUD/USD at 0.75120. Because the order is placed on a skewed quote, it is filled by the warehouse on its default risk portfolio. Then the Hub books an adjustment trade that moves the position to the Default-Majors portfolio.
+
+The Default-Majors portfolio now has the following positions:
+
+Symbol Market Rate Position Team Currency Amount
+
+AUD/USD 0.75125 -350,000 375,635
+
+EUR/AUD 1.50404 550,000 -827,239
+
+EUR/GBP 0.78449 -250,000 196,120
+
+Now that the AUD/USD value is -350,000, the Hub recalculates skew and applies a new spread to quotes less than or equal to 350,000.

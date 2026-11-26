@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Use Case 4 - Marking Up Warehouse Flow</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Use Case 4 - Marking Up Warehouse Flow</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/TradeCapturePlugin/TradeCapture_UseCase4.htm">https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/TradeCapturePlugin/TradeCapture_UseCase4.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Use Case 4 - Marking Up Warehouse Flow</h1>
+                                        <p>You decide that you want to pass all Warehouse flow booked in the <span class="mc-variable Variables.ProductName variable">Hub</span> to a coverage account managed by a separate entity. You only want to track half of this flow in the coverage account, and you want to mark it up by 5 points. You configure the following settings on the <b><a name="kanchor10"></a>FIX Post Trade Reporter Adapter Page</b> in the <span class="mc-variable Variables.ProductName variable">Hub</span> web application.</p>
+                                        <p><a name="kanchor11"></a>1. Identify FIX Taker Positions</p>
+                                        <p>Go to the <b>Order Classification Settings</b> and configure the following:</p>
+                                        <table class="TableStyle-NoShadeSimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Taker ID</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Taker Login</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Taker Group</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1"><a name="kanchor12"></a>Taker Symbol</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Symbol Group Path</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadD-Column2-Header1">Classification ID</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">FIX_1</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyA-Column2-Body1">FIX_1 Warehouse</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>2. Route Orders to MetaTrader Account</p>
+                                        <ul class="OZlist2">
+                                            <li>Go to the Trade Capture Settings, and route the Classification IDs to the target Taker Login.
+            </li>
+                                            <li>Enter 50% in Quantity Adjustment in order to only track half of the trades in the coverage account.
+            </li>
+                                            <li>Markup the price by five points per trade.
+</li>
+                                        </ul>
+                                        <table class="TableStyle-NoShadeSimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column4">
+                                            <thead>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Classification ID</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1"><a name="kanchor13"></a>Maker ID</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Target Taker Login</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Price Reporting Type</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Trade Direction</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadE-Column2-Header1">Quantity Adjustment</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadD-Column4-Header1">Price Markup Points</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">FIX_1-General</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">Warehouse</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">777</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">Executed w/ All Spreads</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">Same Side</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyB-Column2-Body1">50%</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyA-Column4-Body1">+5</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h5> Explanation</h5>
+                                        <p><a name="kanchor14"></a>The FIX_1 Taker connection places a sell for 10,000 AUD/USD at 0.76421.</p>
+                                        <ol>
+                                            <li value="1">The <span class="mc-variable Variables.ProductName variable">Hub</span> fills the order via the Warehouse and records it in the database.
+            </li>
+                                            <li value="2">The <b>FIX PTR</b> identifies that the order matches the <b>FIX_1-Warehouse</b> Classification ID, and routes it through the appropriate Trade Capture Settings.
+            </li>
+                                            <li value="3">This generates a new Trade Capture Report to sell 5,000 AUD/USD at 0.76416 for Taker Account 777, which is sent to the Trade Capture Plugin.
+</li>
+                                        </ol>
+                                        <p><b>How this works:</b>
+                                        </p>
+                                        <ul class="OZlist2">
+                                            <li>The quantity adjustment means that the quantity (10,000 AUD/USD) is reduced by 50% to 5,000 AUD/USD.
+            </li>
+                                            <li>The five point markup for this sell means that the price is adjusted by five points as follows: 0.76421 - 0.00005 = 0.76416.
+</li>
+                                        </ul>
+                                        <ol start="4">
+                                            <li value="4">The <b>Trade Capture Plugin</b> books the order to MetaTrader Account 777.</li>
+                                        </ol>
+                                        <h5><b>Result:</b>
+                                        </h5>
+                                        <p> Account 777 has a sell position of 0.05 at 0.76416 AUD/USD.</p>
+                                    </div>
+                                </article></html>

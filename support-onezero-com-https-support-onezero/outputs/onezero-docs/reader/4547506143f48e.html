@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Use Case | Hedging by Asset - Multiple CFDs and Multiple Futures Contracts</title><style>body{font:16px/1.65 system-ui,-apple-system,sans-serif;color:#223c4d;max-width:1150px;margin:30px auto;padding:0 24px}header{border-bottom:1px solid #ccdbe4;margin-bottom:30px;padding-bottom:16px}a{color:#075d9b;overflow-wrap:anywhere}img{max-width:100%;height:auto}table{border-collapse:collapse;max-width:100%;display:block;overflow:auto;font-size:14px}td,th{border:1px solid #ccdbe4;padding:8px;vertical-align:top}th{background:#eaf2f7}pre,code{font-family:ui-monospace,monospace}pre{white-space:pre-wrap;background:#edf3f7;padding:18px;overflow:auto}.dropDownBody,.MCDropDownBody{display:block!important}h1,h2,h3,h4{line-height:1.3;color:#0d3653}h2{margin-top:2em}.source{font-size:13px;color:#647785}.missing-image{padding:12px;background:#fff0d5}li{margin:.35em 0}</style><header><a href="../index.html">← 文档索引</a><h1>Use Case | Hedging by Asset - Multiple CFDs and Multiple Futures Contracts</h1><p class="source">官方来源：<a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SystematicHedge10.2/Use%20Cases/Asset_Hedging_UseCase_2.htm">https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SystematicHedge10.2/Use%20Cases/Asset_Hedging_UseCase_2.htm</a> · 保存日期：2026-11-04</p></header><article><div role="main" id="mc-main-content">
+                                        <h1>Use Case | Hedging by Asset - Multiple CFDs and Multiple Futures Contracts</h1>
+                                        <p>You want to use systematic hedging by asset to automatically hedge multiple CFDs with multiple Futures contracts, all sharing the same asset. You configure your limits in the Asset section of the Systematic Hedge Settings page as follows:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Asset</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor1280"></a>Hedge Symbol</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Asset Position Limit</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Alert Pct</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">AUS200</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">AUS200_Dec Future</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1,000,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">85%</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>On your <b><a name="kanchor1281"></a>Risk Management dashboard &gt; Portfolios &gt; Asset</b>, click the <b>AUS200</b> asset and see the following instruments listed under the asset:</p>
+                                        <ul>
+                                            <li>
+                                                <p>AUS200_Nov CFD</p>
+                                            </li>
+                                            <li>
+                                                <p>AUS200_Nov Future</p>
+                                            </li>
+                                            <li>
+                                                <p>AUS200_Dec CFD</p>
+                                            </li>
+                                            <li>
+                                                <p>AUS200_Dec Future</p>
+                                            </li>
+                                        </ul>
+                                        <p>It's important to note that only one of these instruments may be used as the Hedge Symbol for this asset's systematic hedge rules, which encompass all four of the listed instruments.</p>
+                                        <p>When your position in all four instruments using the AUS200 asset reaches 1,000,000, the <span class="mc-variable Variables.ProductName variable">Hub</span> initiates a hedge trade using AUS200_Dec Future as the hedge symbol.</p>
+                                        <p><b>Result:</b> Your position in AUS200 is offset.</p>
+                                        <p><b>Tip:</b> In most cases, you select the most liquid Futures contract to act as the Hedge Symbol.</p>
+                                    </div>
+                                    </article></html>

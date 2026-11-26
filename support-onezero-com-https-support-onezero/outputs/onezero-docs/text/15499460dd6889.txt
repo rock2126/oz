@@ -1,0 +1,346 @@
+# Orders View Example
+Source: https://documentation-external.onezero.com:4434/Database/Content/HubDatabase/OrdersView/OrdersView_Example.htm
+
+Orders View Example
+
+The following example shows the lifecycle of an incoming order as it's managed through the Hub. The FIX messages involved in the order transaction are described below, followed by links to the values in each of the Trades View and Orders View tables.
+
+An AUD/CAD order from Taker FIX_001 is received by the Hub. The Hub then sends the order to Maker FD1, who is able to fill the order completely. The Hub receives the response from the Maker; and in turn, sends a response back to the FIX_001 Taker.
+
+Taker Sends Order Request to Hub
+
+8=FIX.4.4 9=160 35=D 34=3 49=FIX_001_T 52=20160926-19:09:33.767 56=oneZero_T 1=TestUser 11=OZ-0 21=1 38=100000 40=1 44=1.12357 54=1 55=AUDCAD-fix 59=1 60=20160926-19:09:33.766 10=117
+
+Corresponding Summary from Hub Log: OZOrderID: 0 TakerOrderID: OZ-0; New order from originating taker: FIX_001 using executing taker [ID: FIX_001, Login: TestUser, Group: ""], BUY Market (Taker OrderType: Market, Taker TimeInForce: GTC) 100000 AUDCAD-fix @ 1.12357 (core symbol: AUD/CAD). Requested maker stream routing: <any>; order received on 2016-09-26 19:09:33.769361UTC
+
+Hub Sends Acknowledgment to Taker
+
+8=FIX.4.4 9=149 35=8 34=3 49=oneZero_T 52=20160926-19:09:33.770 56=FIX_001_T 6=0 11=OZ-0 14=0 17=1 37=0 38=100000 39=A 40=1 54=1 55=AUDCAD-fix 59=1 150=A 151=100000 10=022
+
+Corresponding Summary from Hub Log: OZOrderID: 0 OZExecutionID: 0 sent FD1 a BUY [Market Execution Method] 100000 AUD/CAD @ 1.12351 for quote ID 6185590 (core symbol: AUD/CAD). Order sent to maker at 2016-09-26 19:09:33.774345UTC
+
+Hub Sends Request to Maker
+
+8=FIX.4.4 9=195 35=D 34=2 49=TestDeals 50=OZSender 52=20160926-19:09:33.776 56=OZDealsFeed 11=OZ-0 15=AUD 38=100000 40=1 54=1 55=AUD/CAD 60=20160926-19:09:33.775 99=1.12351 117=6185590 7493=0.00006 7494=0.00006 10=149
+
+Maker Sends Response to Hub
+
+8=FIX.4.4 9=189 35=8 34=2 49=OZDealsFeed 52=20160926-19:09:33.782 56=TestDeals 6=1.12351 11=OZ-0 14=100000 17=1 31=1.12351 32=100000 37=0 38=100000 39=2 54=1 55=AUD/CAD 64=20160928 75=20160926 150=F 151=0 10=001
+
+Corresponding Summary from Hub Log: OZOrderID: 0 OZExecutionID: OZ-0 completely filled 100,000.0 AUD/CAD out of requested 100,000.0;
+
+Hub Sends Response to Taker
+
+8=FIX.4.4 9=243 35=8 34=4 49=oneZero_T 52=20160926-19:09:33.793 56=FIX_001_T 1=TestUser 6=1.12357 11=OZ-0 14=100000 17=2 31=1.12357 32=100000 37=0 38=100000 39=2 40=1 44=1.12357 54=1 55=AUDCAD-fix 59=1 60=20160926-19:09:33 64=20160928 75=20160926 150=F 151=0 10=091
+
+Corresponding Summary from Hub Log: OZOrderID: 0 OZExecutionID: 0 MakerTradeID: 1 was approved by Maker FD1 with reported price: 1.12357 and executed price: 1.12351 and filled volume of 100,000.0; maker approval received at 2016-09-26 19:09:33.787398UTC
+
+Row Value
+
+Row
+
+Value
+
+trade_id 0
+
+is_trade_finalized TRUE
+
+is_order_finalized TRUE
+
+order_id 0
+
+maker_trade_id 1
+
+trade_time 2016-09-26 19:09:33.787398
+
+value_roll_time_utc 2016-09-28 21:00:00
+
+maker_side 1
+
+taker_requested_volume 100000.00000000
+
+maker_filled_volume 100000.00000000
+
+core_symbol AUD/CAD
+
+taker_requested_price 1.12357000
+
+maker_executed_price 1.12351000
+
+taker_executed_price 1.12357000
+
+maker_symbol AUD/CAD
+
+taker_order_id OZ-0
+
+taker_mt_order_type 0
+
+taker_symbol AUDCAD-FIX
+
+taker_avg_executed_price 1.12357000
+
+core_order_side 1
+
+core_order_type 1
+
+core_created_time 2016-09-26 19:09:33.769361
+
+order_result 1
+
+taker_connection_name FIX_001
+
+maker_name FD1
+
+trade_status 2
+
+taker_login TestUser
+
+trade_date 2016-09-26
+
+taker_mt_group ""
+
+request_type 1
+
+core_volume 100000.00000000
+
+matched_volume 100000.00000000
+
+maker_provider ""
+
+request_new_id 0
+
+taker_order_type 1
+
+taker_spread 0.00000000
+
+core_spread 0.00001000
+
+core_total_spread 0.00006000
+
+reject_reason 0
+
+maker_comment Filled
+
+maker_execution_duration 00:00:00.013053
+
+maker_value_date 2016-09-26
+
+usd_amount 93161.00000000
+
+annotation_flags 1
+
+core_maker_spread 0.00005000
+
+core_applied_min_spread 0.00000000
+
+core_applied_max_spread 0.00000000
+
+maker_ccy2_amount 112351.00000000
+
+taker_ccy2_amount 112357.00000000
+
+last_modfied 2016-09-26 19:09:33.821673
+
+quote_maker_name FD1
+
+core_comment Your comments here
+
+execution_reject_reason 0
+
+order_reject_reason 0
+
+base_ref_conversion_ratio 1.2345000
+
+ref_currency USD
+
+term_ref_conversion_ratio 1.2345000
+
+term_currency CAD
+
+matched_price 1.12351000
+
+auto_hedge_bucket_id NULL
+
+auto_hedge_ccy2_bucket_id NULL
+
+auto_hedge_ref_currency_amount NULL
+
+core_volume_band_spread 0.00002000
+
+order_annotation_flags 0
+
+core_order_time_in_force 1
+
+linked_order_id -1
+
+core_taker_type 2
+
+order_reject_reason_details ""
+
+core_requested_price 1.12351000
+
+requested_applied_min_spread 0.00000000
+
+requested_applied_max_spread 0.00000000
+
+taker_reported_min_spread 0.00000000
+
+taker_reported_max_spread 0.00000000
+
+trade_request_id 0
+
+time_sent_to_maker "2016-09-26 19:09:33.600000"
+
+taker_reported_target_spread 0
+
+provider_trade_details {}
+
+applied_volume_band_target_spread NULL
+
+maker_entity_id 01234567-8901-2345-6789-012345678901
+
+taker_entity_id 12345678-9012-3456-7890-123456789012
+
+maker_portfolio_id 5
+
+taker_portfolio_id 12
+
+broker_portfolio_id 1
+
+maker_credit_entity_id 23456789-0123-4567-8901-234567890123
+
+decouple_quote_and_trade_vwam_spread 0.00001000
+
+instrument_type 1
+
+fixing_roll_time_utc "2016-09-26 21:00:00"
+
+forward_price_delta 0.00000000
+
+instrument_asset_base_currency "AUD"
+
+instrument_asset_term_currency "CAD"
+
+asset_class tenor_value 0
+
+asset_class tenor_value 0
+
+core_applied_external_maker_spread 0.00001000
+
+core_requested_external_maker_spread 0.00001000
+
+Row Value
+
+Row
+
+Value
+
+order_id 0
+
+is_order_finalized TRUE
+
+taker_requested_volume 100000.00000000
+
+core_symbol AUD/CAD
+
+taker_requested_price 1.12357000
+
+taker_order_id OZ-0
+
+taker_mt_order_type 0
+
+taker_symbol AUDCAD-fix
+
+maker_filled_volume 100000.00000000
+
+taker_avg_executed_price 1.12357000
+
+core_order_side 1
+
+core_order_type 1
+
+core_created_time 2016-09-26 19:09:33.769361
+
+order_result 1
+
+taker_name FIX_001
+
+taker_login TestUser
+
+taker_mt_group ""
+
+request_type 1
+
+core_volume 100000.00000000
+
+request_new_id 0
+
+taker_order_type 1
+
+taker_spread 0.00000000
+
+core_spread 0.00001000
+
+last_modfied 2016-09-26 19:09:33.821673
+
+core_comment Comments here
+
+order_reject_reason 0
+
+core_taker_type 2
+
+matched_systematic_hedge_group_id -1
+
+taker_margin_account_id -1
+
+taker_comment Comments here
+
+core_volume_band_spread 0.00000000
+
+order_annotation_flags 0
+
+core_order_time_in_force 1
+
+linked_order_id -1
+
+order_reject_reason_details ""
+
+maker_portfolio_id 5
+
+taker_portfolio_id 12
+
+taker_requested_secondary_price NULL
+
+order_secondary_status 0
+
+taker_entity_id 12345678-9012-3456-7890-123456789012
+
+maker_entity_id 23456789-0123-4567-8901-234567890121
+
+trade_date 2016-09-26
+
+value_roll_time_utc 2016-09-28 21:00:00
+
+fixing_roll_time_utc 2016-09-28 21:00:00
+
+resulting_mt_taker_order_id “”
+
+maker_name “MakerStream1”
+
+order_status 5
+
+instrument_asset_base_currency AUD
+
+instrument_asset_term_currency CAD
+
+term_currency CAD
+
+peg_distance 0.00000000
+
+peg_type 0
+
+specific_trade_makers_to_use []
+
+Related Topics:
+
+Orders View Schema

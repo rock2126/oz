@@ -1,0 +1,132 @@
+# Use Case | Last Layer Behavior without Offset
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/UseCase5_LastLayerWithoutOffset.htm
+
+Use Case | Last Layer Behavior without Offset
+
+To understand how depletion works, let's take a look at a business case.
+
+This example shows: how the Order Routing Setting, Fill Remainder Using Price From Last Layer, is used when offset is not configured for the pool instance.
+
+Note: When the setting, When Requested Quantity Exceeds Book Quantity is set to Fill Remainder Using Price From Last Layer the Hub ensures that taker orders are filled even when all quotes have been depleted. Orders filled using the price from the last layer will contribute to the depletion value of the pool instance, even when all quotes have been exhausted.
+
+Depletion Decay Amount 100,000
+
+Depletion Decay Period (seconds) 0.1
+
+Depletion Step Size 50,000
+
+Mode Independent
+
+Offset -
+
+Note: The Hub has quotes but no orders have been placed.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 850,000 100,000 1.08528 108,528.00
+
+75,000 1.08530 81,397.50
+
+300,000 1.08535 325,605.00
+
+375,000 1.08537 407,013.75
+
+850,000 1.08535 922,544.25
+
+Bid Depletion Value 0.00
+
+Ask Depletion Value 850,000
+
+Result:
+
+The current depletion was 0.00. The market Buy adds 850,000 to the Ask depletion. The first four layers are depleted.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 850,000 500,000 1.08542 542,710
+
+350,000 1.08542 379,897
+
+850,000 1.08542 922,607
+
+Bid Depletion Value 0
+
+Ask Depletion Value 1,700,000
+
+Result:
+
+The current depletion was 850,000. The market Buy adds 850,000 to the Ask depletion, bringing it to 1,700,000. All layers are now depleted.
+
+Bid Volume Bid Rate Spread Ask Rate Ask Volume
+
+100,000 1.08525 3 1.08528 100,000
+
+250,000 1.08522 8 1.08530 75,000
+
+300,000 1.08518 17 1.08535 300,000
+
+425,000 1.08517 20 1.08537 375,000
+
+500,000 1.08510 32 1.08542 500,000
+
+Incoming Order from Taker Executions
+
+Market Buy 850,000 850,000 1.08542 922,607
+
+Bid Depletion Value 0
+
+Ask Depletion Value 2,550,000
+
+Result:
+
+The current Ask depletion was 1,700,000. The Buy adds 850,000, increasing Ask depletion to 2,550,000.
+
+Use Cases
+
+Use Case | Simple
+
+Use Case | Simple
+
+Use Case | Switching Signs
+
+Use Case | Switching Signs
+
+Use Case | Decay
+
+Use Case | Decay
+
+Use Case | Independent
+
+Use Case | Independent
+
+Use Case | Last Layer Behavior with Offset
+
+Use Case | Last Layer Behavior with Offset
+
+Use Case | Add or Remove Last Layers with Offset
+
+Use Case | Add or Remove Last Layers with Offset

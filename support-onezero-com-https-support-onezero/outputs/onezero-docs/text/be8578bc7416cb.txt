@@ -1,0 +1,154 @@
+# Miscellaneous
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/HubAppSettings/Hub_App_Miscellaneous.htm
+
+Miscellaneous
+
+Miscellaneous Hub App Settings are found outside of other groupings on the page. They include but are not limit to settings for adjusting time periods around restarts, logging, and various update intervals.
+
+Miscellaneous Description
+
+Miscellaneous
+
+Description
+
+Number of Bus Worker Threads Specifies the number of worker threads spawned for parallel quote processing. If empty, Hub processes quotes directly on its main processing thread. Note: Value must be 2 at minimum.
+
+Number of Bus Worker Threads
+
+Specifies the number of worker threads spawned for parallel quote processing.
+
+If empty, Hub processes quotes directly on its main processing thread.
+
+Note: Value must be 2 at minimum.
+
+Period Around Critical Position-related Operations During Which Restarts Are Not Allowed Indicates a period of time in HHHH:MM:SS.UUUUUU during which the Hub cannot restart. This setting applies to both immediate and scheduled restarts. Notes: This reduces the chance of missing or interrupting processes critical to End of Day and position maintenance operations, such as trade settlement, auto-roll, cash sweeps, swaps, and commissions. If you must override this setting and restart the Hub, you may do this from Windows services. Example: If set to 5 minutes, the Hub cannot restart for 5 minutes prior to and 5 minutes after the processes' scheduled times.
+
+Period Around Critical Position-related Operations During Which Restarts Are Not Allowed
+
+Indicates a period of time in HHHH:MM:SS.UUUUUU during which the Hub cannot restart. This setting applies to both immediate and scheduled restarts.
+
+Notes:
+
+This reduces the chance of missing or interrupting processes critical to End of Day and position maintenance operations, such as trade settlement, auto-roll, cash sweeps, swaps, and commissions.
+
+If you must override this setting and restart the Hub, you may do this from Windows services.
+
+Example: If set to 5 minutes, the Hub cannot restart for 5 minutes prior to and 5 minutes after the processes' scheduled times.
+
+Delay After Shutdown Starts Before Canceling All Outstanding Orders All open orders are canceled once this much time has elapsed after a shutdown or restart begins. Guidelines: To minimize out-trades if a service shutdown or restart was caused by slow-responding Makers, enter a value of less than 12 seconds. (Service shutdown or restarts occur when the sum of MakerResponseCancelTimeOut and Timeout is greater than 25 seconds.) Enter a high value if you wish to wait until the last possible second for trades to timeout or complete normally and you don't mind out-trades if the operating system terminates the process abruptly.
+
+Delay After Shutdown Starts Before Canceling All Outstanding Orders
+
+All open orders are canceled once this much time has elapsed after a shutdown or restart begins.
+
+Guidelines:
+
+To minimize out-trades if a service shutdown or restart was caused by slow-responding Makers, enter a value of less than 12 seconds. (Service shutdown or restarts occur when the sum of MakerResponseCancelTimeOut and Timeout is greater than 25 seconds.)
+
+Enter a high value if you wish to wait until the last possible second for trades to timeout or complete normally and you don't mind out-trades if the operating system terminates the process abruptly.
+
+Send Notification On Cancel Failure Sends notification when an order cancel request fails with a Maker.
+
+Send Notification On Cancel Failure
+
+Sends notification when an order cancel request fails with a Maker.
+
+Time Between Logs About Execution Generation Issues Determines the rate at which log messages may be generated due to failed attempts to generate executions for an active order. Ordinarily, the Hub attempts to create an order-specific log message for each time an attempt to generate an execution failed, but this setting limits the amount of times it can do that. Guideline: To suppress all log messages of this type, set this duration to 0000:00:00.000000. Example: The Hub attempts and fails to generate new executions 100,000 times for an order each second. However, Time Between Logs About Execution Generation Issues is set to 0000:00:10.000000, so a log message for these execution issues is generated at most once every 10 seconds.
+
+Time Between Logs About Execution Generation Issues
+
+Determines the rate at which log messages may be generated due to failed attempts to generate executions for an active order. Ordinarily, the Hub attempts to create an order-specific log message for each time an attempt to generate an execution failed, but this setting limits the amount of times it can do that.
+
+Guideline: To suppress all log messages of this type, set this duration to 0000:00:00.000000.
+
+Example: The Hub attempts and fails to generate new executions 100,000 times for an order each second. However, Time Between Logs About Execution Generation Issues is set to 0000:00:10.000000, so a log message for these execution issues is generated at most once every 10 seconds.
+
+Warn If Quote Failover Detected If selected, a warning is logged whenever the top-of-book Maker's bid or ask changes for symbols set to use quote failover. Note: This setting excludes the very first quote for that symbol.
+
+Warn If Quote Failover Detected
+
+If selected, a warning is logged whenever the top-of-book Maker's bid or ask changes for symbols set to use quote failover. Note: This setting excludes the very first quote for that symbol.
+
+Update Quote Subscriptions On Save And Apply If selected, changes made to a Maker's symbol subscription are applied after saving and applying settings. Note: Only some Maker types support changing the symbols subscribed after the initial subscription.
+
+Update Quote Subscriptions On Save And Apply
+
+If selected, changes made to a Maker's symbol subscription are applied after saving and applying settings.
+
+Note: Only some Maker types support changing the symbols subscribed after the initial subscription.
+
+DB Exposure Update Interval Interval at which exposure is written to the database.
+
+DB Exposure Update Interval
+
+Interval at which exposure is written to the database.
+
+DB Symbol Price Update Interval Interval at which symbol prices are written to database. Note: These "last known prices" are used only as fall backs for exposure, margin, and USD conversion calculations when actual pricing sources are not available. Due to the inherent inaccuracy of these prices when their use is necessary, you do not need to update their values in the database.
+
+DB Symbol Price Update Interval
+
+Interval at which symbol prices are written to database.
+
+Note: These "last known prices" are used only as fall backs for exposure, margin, and USD conversion calculations when actual pricing sources are not available. Due to the inherent inaccuracy of these prices when their use is necessary, you do not need to update their values in the database.
+
+Enable Position Tracking By Instrument If enabled, positions in the Portfolio and Currency Pair Exposure tiles are aggregated by underlying instrument. If disabled, positions in these tiles are tracked per core symbol. Note: When enabled, core symbols do not all need to be backed by an instrument. Only core symbols backed by an instrument are aggregated by instrument; core symbols not backed by an instrument are tracked per core symbol.
+
+If enabled, positions in the Portfolio and Currency Pair Exposure tiles are aggregated by underlying instrument.
+
+If disabled, positions in these tiles are tracked per core symbol.
+
+Note: When enabled, core symbols do not all need to be backed by an instrument. Only core symbols backed by an instrument are aggregated by instrument; core symbols not backed by an instrument are tracked per core symbol.
+
+Enable EUR Position Tracking If enabled, the Taker Currency Positions tile displays a column tracking the EUR position. If disabled, the Taker Currency Positions tile does not display a column tracking the EUR position.
+
+If enabled, the Taker Currency Positions tile displays a column tracking the EUR position.
+
+If disabled, the Taker Currency Positions tile does not display a column tracking the EUR position.
+
+Use Username as Taker Login for Risk Management Trades executed via the Hub UI If enabled, the user name is displayed in the Taker Login field of the Risk Management Order Log and the Hub database. If disabled, "Warehouse" is displayed in the Taker Login field of the Risk Management Order Log and Hub database.
+
+If enabled, the user name is displayed in the Taker Login field of the Risk Management Order Log and the Hub database.
+
+If disabled, "Warehouse" is displayed in the Taker Login field of the Risk Management Order Log and Hub database.
+
+Use User ID as Taker Login for Hub UI Taker Trades If enabled, the User ID is displayed in the Taker Login field for Hub UI Taker Trades. If disabled, the email address is displayed in the Taker Login field for Hub UI Taker Trades.
+
+If enabled, the User ID is displayed in the Taker Login field for Hub UI Taker Trades.
+
+If disabled, the email address is displayed in the Taker Login field for Hub UI Taker Trades.
+
+DB Symbol Price Max Duration in Hours Indicates how long a symbol price is used for exposure, margin, and USD conversion calculations before it is removed from the system. Once the duration set here is reached, the symbol price is considered stale and is no longer used in calculations. Note: As a result of this setting, the Hub does not calculate exposure, margin, or conversions into USD for a symbol until a new quote is received.
+
+DB Symbol Price Max Duration in Hours
+
+Indicates how long a symbol price is used for exposure, margin, and USD conversion calculations before it is removed from the system. Once the duration set here is reached, the symbol price is considered stale and is no longer used in calculations. Note: As a result of this setting, the Hub does not calculate exposure, margin, or conversions into USD for a symbol until a new quote is received.
+
+DB Symbol Price Failover Threshold Indicates how long a core symbol is used for exposure, margin, and USD conversion calculations before failing over to the synthetic symbol. Note: Once the threshold is reached for a symbol, the Hub fails over to the Synthetic Symbol if it is composed of quotes more recent than the core symbol.
+
+DB Symbol Price Failover Threshold
+
+Indicates how long a core symbol is used for exposure, margin, and USD conversion calculations before failing over to the synthetic symbol. Note: Once the threshold is reached for a symbol, the Hub fails over to the Synthetic Symbol if it is composed of quotes more recent than the core symbol.
+
+Async Hedge trades should use the same Broker Trader Name as their associated warehouse trades If enabled, the Broker Trade Name that was select from warehouse trades is also used for asynchronous hedge trades. If disabled, The Broker Trade Name of the asynchronous hedge trades is the same as the Taker Login. Note: This setting is only applicable to Order Routing Profiles where Order Routing Mode is set to Asynchronous Hedge.
+
+If enabled, the Broker Trade Name that was select from warehouse trades is also used for asynchronous hedge trades.
+
+If disabled, The Broker Trade Name of the asynchronous hedge trades is the same as the Taker Login.
+
+Note: This setting is only applicable to Order Routing Profiles where Order Routing Mode is set to Asynchronous Hedge.
+
+Capture Base Rates On Execution If enabled, base rates are captured and stored on the order on the trade after completion of an ESP and RFQ order for a currency pair. The captured rates include: Spot rates for each normalized USD leg All-in (forward-aware) rates for each normalized USD leg These rates are stored on the order on the trade record. If a rate cannot be found at execution time, the corresponding field is left blank.
+
+If enabled, base rates are captured and stored on the order on the trade after completion of an ESP and RFQ order for a currency pair.
+
+The captured rates include:
+
+Spot rates for each normalized USD leg
+
+Spot rates for each normalized USD leg
+
+All-in (forward-aware) rates for each normalized USD leg
+
+All-in (forward-aware) rates for each normalized USD leg
+
+These rates are stored on the order on the trade record. If a rate cannot be found at execution time, the corresponding field is left blank.

@@ -1,0 +1,292 @@
+# Primary and Miscellaneous Settings
+Source: https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/MakerAdapterSettings/MakerAdapters_Primary.htm
+
+Primary and Miscellaneous Settings
+
+The settings in this section can be linked to a specific Hub location, pulled from the Hub license file. They can also apply to all Hub locations if set to Default. To learn more, contact oneZero Support support@onezero.com.
+
+Setting Description
+
+Enable If enabled, the Hub connects to the Maker using the provided connection information.
+
+Enable
+
+If enabled, the Hub connects to the Maker using the provided connection information.
+
+Maker Entity The Maker Entity associated with the adapter. This field must be configured before you input the Maker Stream ID.
+
+Maker Stream ID A unique identifier for the Maker.
+
+Maker Stream ID
+
+A unique identifier for the Maker.
+
+Use the primary settings for high-level configuration of your Maker adapter.
+
+Setting Description
+
+Setting
+
+Description
+
+Enable If enabled, the Hub connects to the Maker using the provided connection information.
+
+Enable
+
+If enabled, the Hub connects to the Maker using the provided connection information.
+
+Maker Entity The Maker Entity associated with the adapter. This field must be configured before you input the Maker Stream ID.
+
+Maker Stream ID A unique identifier for the Maker.
+
+Maker Stream ID
+
+A unique identifier for the Maker.
+
+Log FIX Events If enabled, this setting logs all FIX events to the Status log.
+
+Log FIX Events
+
+If enabled, this setting logs all FIX events to the Status log.
+
+FIX Logging Type Select a logging type for FIX logs from the dropdown. Options: Binary ⁠— FIX logs are saved as .fbl files, which are readable only using the FIX Log Viewer tool. Binary FIX files are more compact than text logged files and use less disk IOPS Input-Output Operations per Second. Text ⁠— FIX logs are saved as standard text files. This option uses substantially more disk space and IOPS, but produces text files that can be opened in any text editor. Both ⁠— Creates both binary and text logs. None ⁠— Disables full FIX logging. With Annotations ⁠— FIX logs include additional information with each logged FIX message. Notes: FIX logging creates logged files outside of the Hub web application, not to be confused with the Status log. When using FIX Logging, hard drive usage should be actively monitored, as FIX quote logging can consume hard drive space quickly.
+
+FIX Logging Type
+
+Select a logging type for FIX logs from the dropdown.
+
+Options:
+
+Binary ⁠— FIX logs are saved as .fbl files, which are readable only using the FIX Log Viewer tool. Binary FIX files are more compact than text logged files and use less disk IOPS Input-Output Operations per Second.
+
+Text ⁠— FIX logs are saved as standard text files. This option uses substantially more disk space and IOPS, but produces text files that can be opened in any text editor.
+
+Both ⁠— Creates both binary and text logs.
+
+None ⁠— Disables full FIX logging.
+
+With Annotations ⁠— FIX logs include additional information with each logged FIX message.
+
+Notes:
+
+FIX logging creates logged files outside of the Hub web application, not to be confused with the Status log.
+
+When using FIX Logging, hard drive usage should be actively monitored, as FIX quote logging can consume hard drive space quickly.
+
+Record Execution Related Messages If enabled, execution-related FIX messages are recorded in the database.
+
+Record Execution Related Messages
+
+If enabled, execution-related FIX messages are recorded in the database.
+
+These settings pertain to the FIX data dictionary.
+
+Setting Description
+
+Setting
+
+Description
+
+FIX Dictionary XML Filename The XML file name for the data dictionary. Guideline: The file path "base/Resources/Name.XML" is used automatically. Example: Entering "FD1" here creates a file with the path "base/Resources/FD1.xml".
+
+FIX Dictionary XML Filename
+
+The XML file name for the data dictionary.
+
+Guideline: The file path "base/Resources/Name.XML" is used automatically.
+
+Example: Entering "FD1" here creates a file with the path "base/Resources/FD1.xml".
+
+Dictionary Should Validate User Defined Fields If enabled, user-defined fields are rejected for the following reasons: The fields are not present in the data dictionary The fields are present in messages they don't belong to If disabled, user-defined fields are not rejected in these instances.
+
+Dictionary Should Validate User Defined Fields
+
+If enabled, user-defined fields are rejected for the following reasons:
+
+The fields are not present in the data dictionary
+
+The fields are present in messages they don't belong to
+
+If disabled, user-defined fields are not rejected in these instances.
+
+Dictionary Should Validate Fields Have Values If enabled, fields that are left empty are rejected.
+
+Dictionary Should Validate Fields Have Values
+
+If enabled, fields that are left empty are rejected.
+
+These settings pertain to field identification after a market data refresh or incremental refresh.
+
+Setting Description
+
+Setting
+
+Description
+
+Maker Quote ID Source Behavior After a market data refresh, controls which field is used as the quote ID when both QuoteEntryID and MDEntryID are present. Options: PreferQuoteEntryID PreferMDEntryID PreferEntryPositionNo PreferMDEntryRefID PreferQuoteIDplusMDEntryPositionNo PreferQuoteID QuoteEntryID MDEntryID EntryPositionNo MDEntryRefID Ignore Guidelines: Options prefixed with Prefer attempt to use alternative ID fields (if available) when the preferred one isn't present. Options without the Prefer prefix do not use any other ID fields if the specified one is missing; and instead, leave the internal QuoteID field empty.
+
+Maker Quote ID Source Behavior
+
+After a market data refresh, controls which field is used as the quote ID when both QuoteEntryID and MDEntryID are present.
+
+Options:
+
+PreferQuoteEntryID
+
+PreferMDEntryID
+
+PreferEntryPositionNo
+
+PreferMDEntryRefID
+
+PreferQuoteIDplusMDEntryPositionNo
+
+PreferQuoteID
+
+QuoteEntryID
+
+MDEntryID
+
+EntryPositionNo
+
+MDEntryRefID
+
+Ignore
+
+Guidelines:
+
+Options prefixed with Prefer attempt to use alternative ID fields (if available) when the preferred one isn't present.
+
+Options without the Prefer prefix do not use any other ID fields if the specified one is missing; and instead, leave the internal QuoteID field empty.
+
+Maker Quote Secondary ID Source Behavior When a quote is not valid after a market data refresh, this setting controls which field is used as the quote ID when a Market Data Refresh has both a QuoteEntryID and a MDEntryID. Options: PreferQuoteEntryID PreferMDEntryID PreferEntryPositionNo PreferMDEntryRefID PreferQuoteIDplusMDEntryPositionNo PreferQuoteID QuoteEntryID MDEntryID EntryPositionNo MDEntryRefID Ignore Guideline: Options prefixed with Prefer attempt to use alternative ID fields (if available) when the preferred one isn't present. Options without the Prefer prefix do not use any other ID fields if the specified one is missing, and instead leave the internal QuoteID field empty.
+
+Maker Quote Secondary ID Source Behavior
+
+When a quote is not valid after a market data refresh, this setting controls which field is used as the quote ID when a Market Data Refresh has both a QuoteEntryID and a MDEntryID.
+
+Options:
+
+PreferQuoteEntryID
+
+PreferMDEntryID
+
+PreferEntryPositionNo
+
+PreferMDEntryRefID
+
+PreferQuoteIDplusMDEntryPositionNo
+
+PreferQuoteID
+
+QuoteEntryID
+
+MDEntryID
+
+EntryPositionNo
+
+MDEntryRefID
+
+Ignore
+
+Guideline:
+
+Options prefixed with Prefer attempt to use alternative ID fields (if available) when the preferred one isn't present.
+
+Options without the Prefer prefix do not use any other ID fields if the specified one is missing, and instead leave the internal QuoteID field empty.
+
+Maker Quote Secondary ID Behavior After a market data refresh, controls how the Secondary Quote ID is used. Options: ReplacePreviousQuoteID — The previous QuoteID is replaced with the Secondary QuoteID. This can be used when a Maker replaces an MDEntryID with an MDEntryRefID for example. Save —The Secondary QuoteID is saved alongside the QuoteID, and available for use in FIX Order messages like NewOrderSingle. This can be used to support Previously Quoted Orders at certain Makers. Discard — The Secondary QuoteID has no effect.
+
+Maker Quote Secondary ID Behavior
+
+After a market data refresh, controls how the Secondary Quote ID is used.
+
+Options:
+
+ReplacePreviousQuoteID — The previous QuoteID is replaced with the Secondary QuoteID. This can be used when a Maker replaces an MDEntryID with an MDEntryRefID for example.
+
+Save —The Secondary QuoteID is saved alongside the QuoteID, and available for use in FIX Order messages like NewOrderSingle. This can be used to support Previously Quoted Orders at certain Makers.
+
+Discard — The Secondary QuoteID has no effect.
+
+Maker Incremental Refresh Value Date Field After an incremental refresh, controls which field to check for the value date. None — No field is used. The Hub interprets this as the Maker not supplying a value date, and uses the internally calculated value date instead. MDEntryDate — (default) The MDEntryDate field is used as the value date. If no such field exists on a trade, then the Hub treats the value date the same way it would with the None configuration.
+
+Maker Incremental Refresh Value Date Field
+
+After an incremental refresh, controls which field to check for the value date.
+
+None — No field is used. The Hub interprets this as the Maker not supplying a value date, and uses the internally calculated value date instead.
+
+MDEntryDate — (default) The MDEntryDate field is used as the value date. If no such field exists on a trade, then the Hub treats the value date the same way it would with the None configuration.
+
+Setting Description
+
+Setting
+
+Description
+
+Ignore Quote Min Qty If enabled, the Hub ignores MinQty-related fields in messages. Example MinQty-related fields: MinQty (110), MinBidSize (647), MinOfferSize (648)
+
+Ignore Quote Min Qty
+
+If enabled, the Hub ignores MinQty-related fields in messages.
+
+Example MinQty-related fields: MinQty (110), MinBidSize (647), MinOfferSize (648)
+
+Specification Version Determines which version of the OZ FIX 4.4 Specification protocol the Hub should use when connecting with this Maker. Note: This setting is only present on the OZFIX Maker adapter.
+
+Specification Version
+
+Determines which version of the OZ FIX 4.4 Specification protocol the Hub should use when connecting with this Maker.
+
+Note: This setting is only present on the OZFIX Maker adapter.
+
+Order ID Prefix Prefix text to be added to order identifiers.
+
+Order ID Prefix
+
+Prefix text to be added to order identifiers.
+
+Market Depth Market depth requested from this Maker. Values 0 = Full Book 1 = Top of Book 2 = 2 layers 3 = 3 layers
+
+Market Depth
+
+Market depth requested from this Maker.
+
+Values
+
+0 = Full Book
+
+1 = Top of Book
+
+2 = 2 layers
+
+3 = 3 layers
+
+Sender Sub ID Mode Determines whether the configured Sender Sub ID is sent, or if Taker Group is used instead. Options: Use SenderSubID Setting Use Taker Group Note: If SenderSubID is not configured, this setting does not impact functionality.
+
+Sender Sub ID Mode
+
+Determines whether the configured Sender Sub ID is sent, or if Taker Group is used instead.
+
+Options:
+
+Use SenderSubID Setting
+
+Use Taker Group
+
+Note: If SenderSubID is not configured, this setting does not impact functionality.
+
+Allow Corporate Actions If enabled, allows corporate actions.
+
+Allow Corporate Actions
+
+If enabled, allows corporate actions.
+
+Reject Unmatched Orders If enabled, any order that doesn’t match a rule in the Execution Method Settings is rejected. If disabled, any order that doesn’t match a rule in the Execution Method Settings uses the default setting. Note: This setting is disabled by default.
+
+If enabled, any order that doesn’t match a rule in the Execution Method Settings is rejected.
+
+If disabled, any order that doesn’t match a rule in the Execution Method Settings uses the default setting.
+
+Note: This setting is disabled by default.
