@@ -9,7 +9,6 @@ export default {
     assets: { htmlHandling: "none", runWorkerFirst: true },
     env: {
       ASSETS: { type: "assets" },
-      DOCS_PASSWORD: { type: "secret" },
     },
     observability: { enabled: true },
   },
