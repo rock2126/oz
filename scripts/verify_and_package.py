@@ -43,15 +43,18 @@ if issues:raise SystemExit(1)
 DIST.mkdir(exist_ok=True)
 # Only the rendered pages, search indexes, downloads and linked assets belong on the web.
 site = DIST/'site'
+notices = [R.parent/'LICENSE', R.parent/'NOTICE']
 with tempfile.TemporaryDirectory(dir=DIST) as tmp:
  staged = Path(tmp)/'site'
  for f in sorted(site_files):
   dest = staged/f.relative_to(R)
   dest.parent.mkdir(parents=True,exist_ok=True)
   shutil.copyfile(f,dest)
+ for notice in notices:
+  shutil.copyfile(notice, staged/notice.name)
  if site.exists():site.rename(Path(tmp)/'previous')
  staged.rename(site)
-print('Website',site,'files',len(site_files))
+print('Website',site,'files',len(site_files)+len(notices))
 manifest=[]
 for p in sorted(R.rglob('*')):
  if p.is_file() and p.name!='manifest.json':
@@ -59,6 +62,8 @@ for p in sorted(R.rglob('*')):
 (R/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
 archive = DIST / 'onezero-docs.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+ for notice in notices:
+  z.write(notice, 'onezero-docs/' + notice.name)
  for p in sorted(R.rglob('*')):
   if p.is_file():z.write(p,'onezero-docs/' + p.relative_to(R).as_posix())
 with zipfile.ZipFile(archive) as z:

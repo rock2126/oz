@@ -53,3 +53,9 @@ cf deploy --prebuilt
 ```
 
 Worker 将 HTTP 请求重定向到 HTTPS，并将根路径映射到首页。站点无需登录，响应中的 `X-Robots-Tag` 用于提示搜索引擎不要索引页面。
+
+## 许可证
+
+本项目的原创代码和原创文档采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)，SPDX 标识为 `LicenseRef-MITNC-1.0`。
+
+oneZero 和其他第三方的文档、API 规范、图片及示例等资料沿用各自的授权条款，具体范围见 [NOTICE](NOTICE)。
