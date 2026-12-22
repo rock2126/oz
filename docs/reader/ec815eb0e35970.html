@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taker Streams · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Taker%20Related%20Settings/Taker_Streams.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><h1>Taker Streams</h1><div role="main" id="mc-main-content">
+                                        <h2><a name="kanchor1149"></a>Taker Streams</h2>
+                                        <p><a name="kanchor1150"></a>Taker Streams are outgoing sets of symbols or symbol groups that are associated with specific Taker Entities. Use Taker Streams to customize the quotes that these specific Takers receive.</p>
+                                        <p><a name="kanchor1151"></a><a name="kanchor1152"></a>For example, you may configure this setting so that certain Takers, configured in the Taker Entity column, only receive quotes from certain Makers, set in the Symbol Suffix column. You can further assign spreads and aggregation types to Taker Streams using Settings Rules.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0" data-mc-conditions="General.8-0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">
+                                                        <p>Value / Examples</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Taker Stream ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Identifier for the Taker Stream, used when making customizations in the Settings Rules. The Taker Stream ID must be unique and cannot contain any spaces.</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Alphanumeric</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Taker Stream Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">A free-text description of the Taker Stream. This field is optional.</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Symbol Suffix</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>The Suffix (visible to Takers) applied to all symbols passing through the Taker Stream. Suffixes often denote the Maker.<br>This field can be left blank.</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Alphanumeric</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Internal Trades Only<a name="InternalTradesOnly"></a></p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p><a name="kanchor1153"></a>If enabled, the Taker Stream is not fed to Takers and only includes non-indicative quotes. It can be used when placing Risk Management trades via features such as Asynchronous Hedge.</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Boolean</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="General.Institutional,General.9-1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Institutional Trade</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p><a name="kanchor1154"></a>If enabled, the Taker Entities in the Taker Stream can provide liquidity to the Institutional Trade UI. This does not exclude them from trading outside of the Institutional UI as well. </p>
+                                                        <p><b>Note:</b> Institutional Trade is a licensed feature only available in versions 9.1+. For more information or to obtain a license, contact support at <span class="mc-variable Variables.oneZeroSupport variable">support@onezero.com</span>.</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="General.9-6">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Max Subscription Depth</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">The maximum  number of layers of depth that the <span class="mc-variable Variables.ProductName variable">Hub</span> delivers to the Taker. </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1"> </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

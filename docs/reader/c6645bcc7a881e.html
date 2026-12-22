@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taker Order-Side Depletion Examples · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/TakerOrderSideDepletion/TakerOrderSideDepletion_Examples.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><h1>Taker Order-Side Depletion Examples</h1><div role="main" id="mc-main-content">
+                                        <h2><a name="kanchor1467"></a>Taker Order-Side Depletion Examples</h2>
+                                        <p>Three Depletion Pool Instance Rules are set up for the <span class="mc-variable Variables.ProductName variable">Hub</span>. A Taker Entity trader places multiple orders into the <span class="mc-variable Variables.ProductName variable">Hub</span> for different symbols. </p>
+                                        <p>In the example below, the first two rules are skipped because the trader is not part of the group or login configured. The orders match the final rule because of the Taker Entity. The trader places orders on different symbols and a separate pool instance is created for each that tracks depletion. </p>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/TakerDepletion-10-6_960x189.png">
+                                        </p>
+                                        <p>Result</p>
+                                        <p>The depletion is not combined across symbols.</p>
+                                        <h3>Rule Matching</h3>
+                                        <p>Orders are placed via the Taker Entity using the same set of Depletion Pool Instance Rules.</p>
+                                        <p>The first order does not contain a configured group or login, so it matches the final rule. The second order skips the first rule, as it uses the Standard Taker Group, but matches the second rule because of Taker Login matching. Between the second and third order, the broker switches the Taker Group that Login “123” belongs to from Standard to EA-Takers.</p>
+                                        <p>Result</p>
+                                        <p>When the Taker Login (123) has a defined rule and its Taker Group (EA-Takers), the Hub uses the Standard rule matching process to find the first best match (Taker Group) and selects the first matching Depletion Pool Instance Rule. This creates a distinct Pool Instance for the order as each rule represents an instance.</p>
+                                        <p>The pool instance created from Order #2 remains active until the instance is fully decayed.</p>
+                                        <h3>No Matches</h3>
+                                        <p>A broker may decide certain trades should not contribute to or use depletion. When an order comes in from MetaTakerEntity, and there are no matching rules for the parameters, it does not generate an instance. 
+</p>
+                                        <h3>Re-use of Groups / Logins</h3>
+                                        <p>The broker may re-use TakerEntity and MetaTakerEntity so that orders from different entities are combined for order routing. The EA-Taker’s order contributes to the same pool instance even though they originate from different entities.</p>
+                                        <h4 data-mc-conditions="Default.ScreenOnly">Use Cases</h4>
+                                        <ul data-mc-conditions="Default.ScreenOnly">
+                                            <li>
+                                                <p><a href="5dc53f51d77608.html" class="MCXref xref">Use Case | Simple </a>
+                                                </p>
+                                            </li>
+                                            <li>
+                                                <p><a href="d05edfc8fc584d.html" class="MCXref xref">Use Case | Switching Signs</a>
+                                                </p>
+                                            </li>
+                                            <li>
+                                                <p><a href="2d78882d181ddc.html" class="MCXref xref">Use Case | Decay</a>
+                                                </p>
+                                            </li>
+                                            <li>
+                                                <p><a href="600c8dd10982eb.html" class="MCXref xref">Use Case | Independent</a>
+                                                </p>
+                                            </li>
+                                            <li>
+                                                <p><a href="d57231fe9d404f.html" class="MCXref xref">Use Case | Last Layer Behavior without Offset</a>
+                                                </p>
+                                            </li>
+                                            <li>
+                                                <p><a href="35d35dcbd1181b.html" class="MCXref xref">Use Case | Last Layer Behavior with Offset</a>
+                                                </p>
+                                            </li>
+                                            <li>
+                                                <p><a href="d37f0b8c12df84.html" class="MCXref xref">Use Case | Add or Remove Last Layers with Offset</a>
+                                                </p>
+                                            </li>
+                                        </ul>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case 1: Moving from Peg Orders to TWAP as Exposure Increases · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Layered%20Systematic%20Hedge/LayeredSysHedge_UseCase1.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>
+                                            <madcap:conditionaltext data-mc-conditions="Default.ScreenOnly"> Use Case 1</madcap:conditionaltext><a name="kanchor1512"></a>: Moving from Peg Orders to TWAP as Exposure Increases</h1>
+                                        <p><a name="kanchor1513"></a><a name="kanchor1514"></a>You want to hedge EUR/USD position risk by using different hedge strategies as the position moves through larger notional bands.</p>
+                                        <h2>Configuring Settings</h2>
+                                        <p>You configure a layered hedge strategy profile for EUR/USD with three rule bands:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Position Range</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Strategy</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Step Size</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Target</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3M - 6M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><a name="kanchor1515"></a><a name="kanchor1516"></a>Peg to the bid/ask</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">3M</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">6M - 10M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">	
+Peg to mid</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">6M</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Greater than 10M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">TWAP algo</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">10M</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Note:</b> The highest band is configured so that, when the TWAP strategy starts, the Hub cancels the lower-band child algorithms.</p>
+                                        <h2>Monitoring Hedge Trades</h2>
+                                        <p><a name="kanchor1517"></a>When a taker buys 5m EUR/USD, the Hub evaluates the layered hedge rules and submits two 1m peg orders at the bid rate.</p>
+                                        <p><b>Monitoring:</b> In the Portfolio tile’s Layered Position tab, the user sees the EUR/USD position and is able to drill into the position row to view the configured hedge rules. The lower-band rule shows the outstanding hedge orders created from that rule.</p>
+                                        <p>When the taker buys 4m more, the net position increases to 9m. The Hub submits one additional 1m peg order at the bid rate and three 1m peg orders pegged to the mid rate.</p>
+                                        <p><b>Monitoring:</b> In the Portfolio tile’s Layered Position tab, the user sees the position move through the configured rule bands. The user can drill into the active rules and see which outstanding orders came from each rule.</p>
+                                        <p>When the taker buys another 5m, the net position increases to 14m. The highest band becomes active. The Hub cancels the peg orders and submits a 4m TWAP order.</p>
+                                        <p><b>Monitoring:</b> In the Portfolio tile’s Layered Position tab, the user sees the highest rule active, the lower-band hedge orders cancelled, and the TWAP order shown as the hedge order associated with the highest band.</p>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/LayeredSysHedge/layeredsyshedge_portfoliotile1_960x282.png">
+                                        </p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

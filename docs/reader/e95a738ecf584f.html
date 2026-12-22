@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapshot | How does the Inverted Quote Filter work? · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/QuoteFilters/InvertedFilters/Snapshot_How_does_InvertedFilter_work.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Snapshot | How does the Inverted Quote Filter work?</h1>
+                                        <p>There are two distinct settings types for Inverted Quote Filters. In the first, an Inverted profile containing one or more Makers is set up. In the second, rules for Makers and symbols are configured to be used in conjunction with the profile.</p>
+                                        <p>Using the settings rules for a Maker, symbol or group of symbols, the inverted quote filter creates a combined book of all selected mak<a name="kanchor220"></a><a name="kanchor221"></a>ers and looks at the top-of-book spread of that book and determines whether or not to remove quotes based on the filter parameters.</p>
+                                        <p>If the <span class="mc-variable Variables.ProductName variable">Hub</span> detects the top-of-book quote of the combined book is inverted by more than the minimum spread check value, then the book is determined to be inverted. When this occurs, there are three ways the <span class="mc-variable Variables.ProductName variable">Hub</span> can discard inverted quotes and attempt to bring the combined book back into a clean state.</p>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Strip Quote</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>Strip Quote behavior requires at least two maker streams providing quotes for the symbol being analyzed. If there are not two active maker streams, the filter does not run. If the <span class="mc-variable Variables.ProductName variable">Hub</span><a name="kanchor222"></a><a name="kanchor223"></a> detects that the top-of-book quotes of the combined book are inverted, both the Bid and Ask are deactivated and removed from the combined book. If the new top-of-book is also inverted, it is deactivated and removed from the combined book. This process continues until the top-of-book is no longer inverted or all levels have been deactivated and removed.</p>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Use Last Quote</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The Use Last Quote requires at least two maker streams are providing quotes for the combined book. If there are not two active maker streams, the filter does not run.</p>
+                                                <p>When the <span class="mc-variable Variables.ProductName variable">Hub</span> detects an inversion at the top-of-book, it looks at the time received timestamp of both the Bid and Ask and removes the quote on the side with the oldest time stamp. The filter is re-run to see if the new top-of-book is still inverted and the process continues until no inversions remain.</p>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Use Closest Quote</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>Use Closest Quote requires at least three Maker streams are connected and providing quotes for the deactivated book. If only two are available, the filter reverts back to the Strip Quote.</p>
+                                                <p>Closest Quote compares the top-of-book quotes to the next layer in the combined book and finds the price delta between the two layers. The quote on the side with the greatest delta from the next layer is removed. If only two Maker streams are available, the filter then uses the Strip Quote method. If the <span class="mc-variable Variables.ProductName variable">Hub</span> detects that the top-of-book is inverted, it compares the top-of-book quotes to the next layer in the combined book and finds the price delta between those two layers. The quote with the greatest delta from the next layer is removed.</p>
+                                                <h5>A disabled quote removed by an inversion filter  is: </h5>
+                                                <ul>
+                                                    <li>
+                                                        <p><a name="kanchor224"></a>not used in Risk Management calculations</p>
+                                                    </li>
+                                                    <li>
+                                                        <p><a name="kanchor225"></a>not sent to Taker Streams / Takers</p>
+                                                    </li>
+                                                    <li>
+                                                        <p>not able to be warehoused</p>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

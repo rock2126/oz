@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does Warehouse Liquidity Depletion work? · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/Warehouse%20Liquidity%20Depletion/How_does_WarehouseLiquidityDepletion_work.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>How does Warehouse Liquidity Depletion work?</h1>
+                                        <p><a name="kanchor184"></a><a name="kanchor185"></a>Similarly to the way liquidity is depleted when hedged trades are executed against the quote book, warehoused liquidity can also be depleted. The following example shows both warehoused and hedge liquidity depleted by trades executed against the quote books by Taker 400 on Taker Stream 10 (as enabled in the Settings Rules for Warehouse Liquidity Depletion).</p>
+                                        <table>
+                                            <colgroup>
+                                                <col>
+                                                <col>
+                                            </colgroup>
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <colgroup>
+                                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            </colgroup>
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th colspan="4" class="TableStyle-SimpleSquare-HeadD-Column1-Header1">
+                                                                        <p>Taker Stream Quote Book</p>
+                                                                    </th>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header2">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">
+                                                                        <p>Layer</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">
+                                                                        <p>Price</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">
+                                                                        <p>Hedge Liquidity</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header2">
+                                                                        <p>WH Liquidity</p>
+                                                                    </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>1</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1.1</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1M</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>1M</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>2</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1.2</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>2M</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>2M</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>3</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1.3</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>3M</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>3M</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>4</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1.4</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>4M</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>4M</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                        <p>5</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">
+                                                                        <p>1.5</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">
+                                                                        <p>5M</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                        <p>5M</p>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                        <p> </p>
+                                                    </td>
+                                                    <td>
+                                                        <p>Taker Stream Quote Books:</p>
+                                                        <p>synchronous hedging and warehouse</p>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <p><span></span>
+                                                        </p>
+                                                    </td>
+                                                    <td>
+                                                        <p> </p>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <colgroup>
+                                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            </colgroup>
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th colspan="4" class="TableStyle-SimpleSquare-HeadD-Column1-Header1">
+                                                                        <p>Taker Stream Quote Book</p>
+                                                                    </th>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header2">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">
+                                                                        <p>Layer</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">
+                                                                        <p>Price</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">
+                                                                        <p>Hedge Liquidity</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header2">
+                                                                        <p>WH Liquidity</p>
+                                                                    </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>1</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1.1</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1M</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p><span>DEPLETED</span>
+                                                                        </p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>2</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1.2</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>2M</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p><span>DEPLETED</span>
+                                                                        </p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>3</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1.3</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>3M</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>3M</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>4</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1.4</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>4M</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>4M</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                        <p>5</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">
+                                                                        <p>1.5</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">
+                                                                        <p>5M</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                        <p>5M</p>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                    <td>
+                                                        <p>Warehouse Execution Depletes</p>
+                                                        <p>Warehouse Liquidity</p>
+                                                        <p>(based on settings for Taker Stream 10)</p>
+                                                        <p>Warehouse Tradable Liquidity</p>
+                                                        <p>Taker Stream 10—Taker 400:</p>
+                                                        <p>Trades 3M</p>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <p><span></span>
+                                                        </p>
+                                                    </td>
+                                                    <td>
+                                                        <p> </p>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <colgroup>
+                                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            </colgroup>
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th colspan="4" class="TableStyle-SimpleSquare-HeadD-Column1-Header1">
+                                                                        <p>Taker Stream Quote Book</p>
+                                                                    </th>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header2">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">
+                                                                        <p>Layer</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">
+                                                                        <p>Price</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">
+                                                                        <p>Hedge Liquidity</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header2">
+                                                                        <p>WH Liquidity</p>
+                                                                    </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>1</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1.1</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p><span>DEPLETED</span>
+                                                                        </p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p><span>DEPLETED</span>
+                                                                        </p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>2</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1.2</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p><span>DEPLETED</span>
+                                                                        </p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p><span>DEPLETED</span>
+                                                                        </p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>3</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1.3</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1M</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>1M</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>4</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>1.4</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                        <p>4M</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>4M</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                        <p>5</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">
+                                                                        <p>1.5</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">
+                                                                        <p>5M</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                        <p>5M</p>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </td>
+                                                    <td>
+                                                        <p>Hedge Trade Depletes from</p>
+                                                        <p><a name="kanchor186"></a>Maker/Hedge Liquidity</p>
+                                                        <p>Trade sweeps through Maker Quote layers</p>
+                                                        <p>(same Taker Stream 10 and Taker)</p>
+                                                        <p>Hedge Tradable Liquidity</p>
+                                                        <p>Taker Stream 10—Taker 400:</p>
+                                                        <p>Trades 5M</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

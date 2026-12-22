@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarginPlus Adjustments · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusMonitor/MarginPlusAdjustments.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><h1>MarginPlus Adjustments</h1><div role="main" id="mc-main-content">
+                                        <h2>
+                                            <madcap:conditionaltext data-mc-conditions="Default.ScreenOnly">MarginPlus </madcap:conditionaltext>Adjustments</h2>
+                                        <p><a name="kanchor707"></a>As a MarginPlus Administrator, you can create adjustment entries in
+the Ticket Log that open new tickets or close Open tickets. Adjustments
+ensure that you can align a client’s Margin account with the MarginPlus
+system.</p>
+                                        <p>For example, if a client reports an issue with opening or closing a ticket,
+you can use an adjustment to correct the error.
+</p>
+                                        <p>MarginPlus supports two types of adjustments:</p>
+                                        <ul>
+                                            <li>
+                                                <p>An Open Adjustment creates a new Open ticket.</p>
+                                            </li>
+                                            <li>
+                                                <p>A Close Adjustment closes an existing Open ticket.
+</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Important:</b> Adjustments are database entries within the MarginPlus
+system. They do not initiate any executions to a Broker Hub.</p>
+                                        <p> </p>
+                                        <p><b>Permissions:</b> In order to allow an administrator account to use
+adjustments, enable the <b>MarginPlus Ticket Operation</b> permission in the
+User Permission Settings.</p>
+                                        <p> </p>
+                                        <p>To open the Adjustments window:</p>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Navigate to the MarginPlus Ticket Log.</p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Click Add Adjustments on the top right.</p>
+                                            </li>
+                                        </ol>
+                                        <p><b>Note: REST Specification</b>
+                                        </p>
+                                        <p>To learn more about performing adjustments via REST, see the REST API section of the oneZero client portal.</p>
+                                        <p> </p>
+                                        <h4>Performing an Open Adjustment</h4>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Navigate to the MarginPlus Ticket Log.</p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Click Add Adjustment to open the MarginPlus Adjustment window.</p>
+                                            </li>
+                                            <li value="3">
+                                                <p>Set Adjustment Type to Open.</p>
+                                            </li>
+                                            <li value="4">
+                                                <p>Enter the following information and click Submit:</p>
+                                            </li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Field</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Account ID</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The Account ID of the MarginPlus account that the new ticket is applied to.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><a name="kanchor708"></a>Symbol</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The symbol to be used for the new ticket.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Side</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The side of the new ticket, either Buy or Sell.</p>
+                                                        <p><b>Note:</b> This side refers to the open ticket. If the Open is a buy and the Close is a sell, this field remains Buy through the life of the ticket. </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Open Price</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The price at which the new ticket opens.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Volume</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The volume of the new ticket.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Take Profit Rate</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The Take Profit Rate on the new ticket. This field is optional.</p>
+                                                        <p><b>Note:</b> The validation rules<madcap:conditionaltext data-mc-conditions="Default.ScreenOnly"> <a href="7d0effe530bcf0.html">outlined here</a></madcap:conditionaltext> still apply to a Take Profit Rate added to an open adjustment.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Stop Loss Rate</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The Stop Loss Rate on the new ticket. This field is optional.</p>
+                                                        <p><b>Note:</b> The validation rules<madcap:conditionaltext data-mc-conditions="Default.ScreenOnly"> <a href="7d0effe530bcf0.html">outlined here</a></madcap:conditionaltext> still apply to a Stop Loss Rate added to an open adjustment. </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><a name="kanchor709"></a>Commission Charge</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The commission charge applied to the new ticket. This field is optional.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Swap Charge</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The swap charge applied to the new ticket. This field is optional.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Comment</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Any additional information about the ticket. This field is optional. </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Notes:</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>MarginPlus performs a margin check before a new ticket is opened by an open adjustment.</p>
+                                            </li>
+                                            <li>
+                                                <p>All tickets created by open adjustments have an order type of Market. </p>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                        <h4>Performing a Close Adjustment</h4>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Navigate to the <b>MarginPlus Ticket Log</b>.</p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Click <b>Add Adjustment</b> to open the MarginPlus Adjustment window.</p>
+                                            </li>
+                                            <li value="3">
+                                                <p>Set <b>Adjustment Type</b> to <b>Close</b>.</p>
+                                            </li>
+                                            <li value="4">
+                                                <p>Enter the following information and click <b>Submit</b>:</p>
+                                            </li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Field</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Account ID</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The ID of the account that the adjustment is applied to.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Ticket ID</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The ID of the ticket that you are closing.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Close Price</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The price at which the ticket is closed.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Comment</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Any additional information about the ticket. This field is optional.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Result:</b> The ticket is closed at the Close Price. The Audit Log includes a note that the ticket was closed by the broker using a close adjustment. </p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case: Buying Relative to the Bid with a Positive Peg Distance · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/PegLimitOrders/PegLimitUseCase1.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor781"></a>Use Case: Buying Relative to the Bid with a Positive Peg Distance</h1>
+                                        <p>This use case shows how a Peg Limit buy order’s Peg Rate changes with the market and when the order may be eligible to fill.</p>
+                                        <p><b>Note:</b> If the order is partially filled, a new rested Peg Limit order is generated for the remainder of the order amount at the external venue. The new order rests at the external venue and may be filled at a different price than the first partial fill.</p>
+                                        <p>For buy orders, the peg rate is determined by the formula:</p>
+                                        <p><a name="kanchor782"></a>Peg Rate = Current Bid/Ask/Mid Rate + Peg Distance</p>
+                                        <p> </p>
+                                        <p><a name="kanchor783"></a><a name="kanchor784"></a>You place a Peg Limit order to buy 100,000 EUR/USD at an external venue. The <span class="mc-variable Variables.ProductName variable">Hub</span> passes the Peg Limit order to the external venue, where it is placed relative to the Bid with a positive peg distance of 0.03 as follows:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Type</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Distance</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Limit Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Mid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Peg Rate</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Bid</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.03</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.21</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.22</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">115.20</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>The Order is Placed</h4>
+                                        <ol>
+                                            <li value="1">
+                                                <p>The order is placed with the external venue.</p>
+                                            </li>
+                                            <li value="2">
+                                                <p>The Peg Distance 0.03 is added to the Bid of 115.17, resulting in a Peg Rate of 115.20.</p>
+                                                <ul>
+                                                    <li>
+                                                        <p>At 115.20, the Peg Rate is less than the Ask of 115.22, so the buy for 100,000 EUR/USD rests at the external venue.</p>
+                                                    </li>
+                                                    <li>
+                                                        <p>115.20 is a better price for the external venue than the current Bid rate of 115.17, so the order rests at top-of-book.</p>
+                                                    </li>
+                                                    <li>
+                                                        <p>As long as the Peg Rate stays less than or equal to the Limit Rate of 115.21, the order is eligible to be filled.</p>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ol>
+                                        <p> </p>
+                                        <h4>Market Condition Change 1</h4>
+                                        <p>While the order is resting at the venue, the Bid price for EUR/USD goes up to 115.19, and the Ask price goes up to 115.23.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Type</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Distance</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Limit Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Mid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Peg Rate</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Bid</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.03</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.21</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.21</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.23</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">115.22</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <ol start="3">
+                                            <li value="3">
+                                                <p>The Peg Distance 0.03 is added to the new Bid of 115.19, resulting in a Peg Rate of 115.22.</p>
+                                            </li>
+                                            <li value="4">
+                                                <p>115.22 is greater than the 1115.21 Limit Rate, so the order cannot be filled until the market changes and the Peg Rate lowers.</p>
+                                            </li>
+                                        </ol>
+                                        <p> </p>
+                                        <h4>Market Condition Change 2</h4>
+                                        <p>The Bid price then goes down to 115.18 and the Ask price goes down to 115.22.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Type</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Distance</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Limit Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Mid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Peg Rate</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Bid</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.03</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.21</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.22</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">115.21</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <ol start="5">
+                                            <li value="5">
+                                                <p>The Peg Distance 0.03 is added to the new Bid of 115.18, resulting in a Peg Rate of 115.21.</p>
+                                            </li>
+                                            <li value="6">
+                                                <p>115.21 is equal to the Limit Rate, and the 100,000 EUR/USD buy order is now eligible to be filled at this rate.</p>
+                                            </li>
+                                        </ol>
+                                        <p> </p>
+                                        <h4>Market Condition Change 3</h4>
+                                        <p>The Bid price then goes down to 115.17, and the Ask price goes down to 115.21.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Type</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Distance</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Limit Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Mid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Peg Rate</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Bid</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.03</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.21</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.21</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">115.21</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <ol start="7">
+                                            <li value="7">
+                                                <p>The Peg Rate for the order (115.21) is now equal to the Ask. The order can now be partially or fully filled at 115.21.</p>
+                                                <ul>
+                                                    <li>
+                                                        <p>Note: For Peg Limit orders, as soon as the Peg Rate is better or equal to the market Ask, the order can be filled.</p>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ol>
+                                        <p> </p>
+                                        <p><b>Result:</b> The rested order is filled for 100,000 EUR/USD at 115.21. </p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

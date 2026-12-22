@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Filters · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/QuoteFilters/QuoteFilters_Overview.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Quote Filters</h1>
+                                        <p data-mc-conditions="Default.ScreenOnly">
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/oneZero/pdf_small.png"><a href="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/PDFs/FeatureBookletPDFs/oneZero%20Quote%20Filters%20Feature%20Booklet.pdf">Click here for a PDF of this Feature Booklet</a>
+                                        </p>
+                                        <p>Quote Filtering gives you several powerful methods for protecting your <span class="mc-variable Variables.ProductName variable">Hub</span><a name="kanchor2232"></a><a name="kanchor2233"></a><a name="kanchor2234"></a><a name="kanchor2235"></a> quote feed from off-market Maker quote pricing. The Quote Filtering settings allows you to fine-tune your feeds to prevent bad quotes from entering Risk Management and the Taker quote books.</p>
+                                        <p><a name="kanchor2236"></a>Your quote filter settings are configured based on your assessment of an instrument’s price behavior and a good understanding of the active markets pricing into the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                        <p>There are two <madcap:conditionaltext data-mc-conditions="General.9-9">four </madcap:conditionaltext>quote filter settings:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">
+                                                        <p>Option</p>
+                                                    </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Single Maker Stream Filter</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <ul class="OZlist">
+                                                            <li>Quotes from a single Maker can be checked against a defined moving average of previously received quotes from the same Maker.</li>
+                                                            <li><a name="kanchor2237"></a><a name="kanchor2238"></a>No other Makers or quotes in the system are used to check against the Bid and Ask prices.</li>
+                                                            <li>Filter settings determine the rules for calculating the moving average.</li>
+                                                            <li>Additional filtering options can be applied to quotes that pass the primary filter settings.</li>
+                                                            <li>Bid and Ask quotes that are deactivated (or filtered out), based on the settings, are calculated into the moving average, but are rejected from Risk Management pricing and Taker price feeds.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Benchmark Filter</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <ul class="OZlist">
+                                                            <li>Uses a benchmark of one or more Makers for comparing the active top-of-book (TOB) quote to either an average or per quote within a defined sample size.</li>
+                                                            <li>A quote is deactivated when it falls outside of the benchmark parameters.</li>
+                                                            <li>Best practice uses the benchmark filters in combination with the Single Maker Stream filters, as this ensures that any off-market quotes have already been deactivated prior to being included in the benchmark calculations.</li>
+                                                            <li>Filter settings determine the sample size and method for checking quotes, among others.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="General.9-9">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Inverted Filter</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <ul class="OZlist">
+                                                            <li>Filter settings runs the inverted quotes filter first or after single maker filters and latent filter.</li>
+                                                            <li><a name="kanchor2239"></a>Quotes removed from the inverted quote filter, push the the next best quote  to the top-of-book until the spread is no longer inverted.</li>
+                                                            <li>Filter settings determine the quote behavior, strip quote, use last quote, use closest quote, or none, when an inversion is detected.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="General.9-9">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Latent Filter</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">
+                                                        <ul class="OZlist">
+                                                            <li>Compares the sent time from the Maker to the received time of the <span class="mc-variable Variables.ProductName variable">Hub</span>.</li>
+                                                            <li>The maker book is disabled if the difference between the two values is greater than the maximum latency value of the filter.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Definition:</b> The moving price average, in this case, is calculated using the quotes in the Quote Window; that is, the average of a specified number of historical quotes.</p>
+                                        <p><b>Important:</b> Quote Filtering on the <span class="mc-variable Variables.ProductName variable">Hub</span> only checks TOB quotes. When a quote is deactivated (filtered), the full book is filtered out for those Makers providing depth.</p>
+                                        <h4>What do you want to do?</h4>
+                                        <div class="MCMiniTocBox_0 miniToc nocontent" data-mc-depth="1" data-mc-toc="True">
+                                        </div>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

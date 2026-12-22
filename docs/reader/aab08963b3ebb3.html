@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case | Multiple Time In Force Mappings · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/OrderClassifierMappings/UseCase_MultipleTimeInForce.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Use Case | Multiple Time In Force Mappings</h1>
+                                        <p>You’ll likely need more than one mapping for your Execution Output Method settings based on the diversity of your clients and their incoming trade requests. </p>
+                                        <p>See the sample settings below for a broader explanation on the way <b>Classification ID Settings</b> are mapped.</p>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/Booklets/Order%20Classifier%20Mappings/OCM_UseCase3_960x569.png">
+                                        </p>
+                                        <h5>Result:</h5>
+                                        <ol>
+                                            <li value="1"><a name="kanchor1979"></a>Market orders classified Taker1Gold, where the client is trading on a quote from Citi, are executed with the Matched Price and Limit FOK for the order type and TIF.</li>
+                                            <li value="2">All other Market orders are executed with the Matched Price and Previously Quoted as the order type and TIF.</li>
+                                            <li value="3">Limit orders classified Taker1Gold, where the client is trading on a quote from Citi, are executed with the Matched Price and Limit FOK for the order type and TIF.</li>
+                                            <li value="4">Limit orders trading on a quote from JPM are executed with the Requested Price and Limit IOC as the order type and TIF.</li>
+                                            <li value="5">Any Limit orders that do not match either 3 or 4 (above) are executed using Previously Quoted as the order type and TIF.</li>
+                                            <li value="6">Any other trade requests that do not map to any of 1 through 5 (above) are executed using the Default execution method of Matched Price and Market FOK as the order type and TIF.</li>
+                                        </ol>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

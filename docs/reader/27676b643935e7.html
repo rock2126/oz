@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarginPlus Partial Fills · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusTickets/MarginPlusPartialFills.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><h1>MarginPlus Partial Fills</h1><div role="main" id="mc-main-content">
+                                        <h2>
+                                            <madcap:conditionaltext data-mc-conditions="Default.ScreenOnly">MarginPlus </madcap:conditionaltext>Partial Fills</h2>
+                                        <p>If a ticket is sent to the Hub for execution, and the returned fill is not
+for the full amount of the ticket request, then the MarginPlus system
+handles the partial fill as follows for Open and Close requests.
+</p>
+                                        <h4>Partial Fills on Open Requests
+</h4>
+                                        <p>A client submits a request to open a ticket, and the ticket is sent for
+execution to the Hub. If the returned fill is not for the full requested
+volume, MarginPlus does the following:</p>
+                                        <ul>
+                                            <li>
+                                                <p>Opens a ticket for the volume filled by the Hub.</p>
+                                            </li>
+                                            <li>
+                                                <p><a name="kanchor2245"></a>Calculates the commission charge based on the filled volume on the
+ticket.
+</p>
+                                            </li>
+                                        </ul>
+                                        <p>If the client wants to attempt to fill the unfilled volume, they must
+submit a new ticket in MarginPlus.</p>
+                                        <p> </p>
+                                        <h4>Partial Fills on Close Requests</h4>
+                                        <p>A client submits a request to close an existing open ticket, and the ticket is sent for execution to the Hub. If the returned fill is not for the full requested volume to close, MarginPlus does the following:</p>
+                                        <ul>
+                                            <li>
+                                                <p>Updates the volume of the existing ticket to the filled volume returned from the Hub, and closes the ticket.</p>
+                                            </li>
+                                            <li>
+                                                <p>Opens a new ticket with the remaining unfilled volume and an Open status. The new ticket’s open executed rate is the same as the partially closed ticket.</p>
+                                            </li>
+                                            <li>
+                                                <p>Adds a comment to the new ticket with the partial close details and a LinkedTicketID to the closed ticket.</p>
+                                            </li>
+                                            <li>
+                                                <p>Replicates any Take Profit/Stop Loss Rates from the closed ticket on the new ticket.</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Note:</b> The client must request to close the new ticket. MarginPlus does not automatically request a close on the new ticket.</p>
+                                        <h4>Example: Partial Fill on a Close Order</h4>
+                                        <p><b>Before Partial Fill on Close:</b><a name="kanchor2246"></a><a name="kanchor2247"></a> A client has Ticket 123 for EUR/USD in an Open state, with the following parameters:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ticket ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Side</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Open Executed Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor2248"></a>Symbol Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Swap Charge</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Commission</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1"><a name="kanchor2249"></a>Ticket Trade P&amp;L</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">123</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Buy</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1,000,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.02</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.05</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">10</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">4.5</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">+30,000</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Close Request:</b> The client attempts to close Ticket 123, and MarginPlus sends a request to the Hub to sell 1,000,000 EUR/USD.</p>
+                                        <p><b>Partial Fill:</b> MarginPlus receives a fill from the Hub for 250,000 EUR/USD on the order request to close Ticket 123. It closes Ticket 123 with the volume updated to reflect the partially closed filled volume of 250,000 EUR/USD.</p>
+                                        <p>MarginPlus then opens a new ticket, Ticket 456, for the remainder of the volume that was not filled in the request to close Ticket 123. Ticket 456 opens with the same Open Executed Rate as Ticket 123.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ticket ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Status</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Side</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Open Executed Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Close Executed Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Symbol Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Swap Charge</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Commission</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Realized Ticket Trade P&amp;L</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Unrealized Ticket Trade P&amp;L</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">123</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Closed</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Buy</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">250,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.02</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.05</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.05</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2.5</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.13</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">+7,500</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">456</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Open</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Buy</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">750,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.02</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.05</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">7.5</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">3.37</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">+22,500</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Result:</b> Ticket 123 is closed with the filled volume of the original close request. Ticket 456 is opened with the remaining unfilled volume from the original close request.</p>
+                                        <p>MarginPlus does not automatically try to close any remainder of partially filled closed tickets. If the client wants to attempt to close the remainder, they must submit a new close attempt on Ticket 456.</p>
+                                        <p><b>Calculating Swap Charge on Partial Fills:</b> The Swap Charge is distributed between the two tickets based on the volume of each ticket. In this case, Ticket 123’s swap charge is 2.5 on 250,000 EUR/USD, and Ticket 456’s is 7.5 on 750,000 EUR/USD. The Open ticket’s swap charge starts accruing daily from the day the ticket is opened.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

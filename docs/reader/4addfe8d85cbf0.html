@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peg Distance Examples · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/PegLimitOrders/PegDistanceExamples.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Peg Distance Examples</h1>
+                                        <h3><a name="kanchor1521"></a>Buying Relative to the Bid</h3>
+                                        <p><a name="kanchor1522"></a><a name="kanchor1523"></a>You want to place a Peg Limit buy relative to the bid rate. You place an order for 100,000 EUR/USD.</p>
+                                        <p><a name="kanchor1524"></a>The Peg Distance is added to the Bid, resulting in the Peg Rate. If the Peg Rate is less than or equal to the Ask, then the order may rest at the external venue where the order was placed.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Distance</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Limit Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Explanation</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">+ 0.03</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.21</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.21</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">115.20 is less than 115.21 (Ask and Limit Rate). The order may rest top-of-book at the external venue.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">115.17 is less than 115.19 (Ask) and less than 115.18 (Limit Rate). The order may rest at the external venue.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">- 0.03</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.16</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.22</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.14</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">115.14 is less than 115.22 (Ask) and less than 115.16 (Limit Rate). The order may rest at the external venue.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p> </p>
+                                        <h3>Selling Relative to the Bid</h3>
+                                        <p>You want to place a Peg Limit sell relative to the bid rate. You place an order for 100,000 EUR/USD.</p>
+                                        <p>The Peg Distance is subtracted from the Bid, resulting in the Peg Rate. If the Peg Rate is greater than or equal to the Bid, then the order may rest at the external venue where the order was placed.</p>
+                                        <p><b>Note:</b> Positive peg distances are not allowed for sells relative to the bid.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Distance</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Limit Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Mid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Explanation</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">115.17 is equal to 115.17 (Bid) and less than 115.18 (Limit Rate). The order may rest at top-of-book at the external venue.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">- 0.03</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.16</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">115.20 is greater than 115.17 (Bid) and greater than 115.16 (Limit Rate). The order may rest at top-of-book at the external venue. </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p> </p>
+                                        <h3>Buying Relative to the Mid</h3>
+                                        <p>You want to place a Peg Limit buy relative to the mid rate. You place an order for 100,000 EUR/USD.</p>
+                                        <p>The Peg Distance is added to the Mid, resulting in the Peg Rate. If the Peg Rate is less than or equal to the Ask, then the order may rest at the external venue where the order was placed.</p>
+                                        <p><b>Note:</b> Positive and negative peg distances are not allowed for buys relative to the mid.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Distance</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Limit Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Mid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Explanation</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.22</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">115.18 is less than 115.22 (Ask) and less than 115.20 (Limit Rate). The order may rest at top-of-book at the external venue. </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p> </p>
+                                        <h3>Selling Relative to the Mid</h3>
+                                        <p>You want to place a Peg Limit sell relative to the mid rate. You place an order for 100,000 EUR/USD.</p>
+                                        <p>The Peg Distance is subtracted from the Mid, resulting in the Peg Rate. If the Peg Rate is greater than or equal to the Bid, then the order may rest at the external venue where the order was placed.</p>
+                                        <p><b>Note:</b> Positive and negative peg distances are not allowed for sells relative to the mid.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Distance</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Limit Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Mid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Explanation</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.16</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">115.18 is greater than 115.19 (Bid) and greater than 115.16 (Limit Rate). The order may rest at top-of-book at the external venue. </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p> </p>
+                                        <h3>Buying Relative to the Ask</h3>
+                                        <p>You want to place a Peg Limit buy relative to the ask rate. You place an order for 100,000 EUR/USD.</p>
+                                        <p>The Peg Distance is added to the Ask, resulting in the Peg Rate. If the Peg Rate is less than or equal to the Ask, then the order may rest at the external venue where the order was placed.</p>
+                                        <p><b>Note:</b> Positive peg distances are not allowed for buys relative to the ask.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Distance</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Limit Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Mid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Explanation</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">- 0.03</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.22</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.16</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">115.16 is less than the 115.19 (Ask) and less than 115.22 (Limit Rate). The order may rest at the external venue. </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.22</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">115.19 is equal to 115.19 (Ask) and less than 115.22 (Limit Rate). The order may rest at the external venue.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p> </p>
+                                        <h3>Selling Relative to the Ask</h3>
+                                        <p>You want to place a Peg Limit sell relative to the ask rate. You place an order for 100,000 EUR/USD.</p>
+                                        <p>The Peg Distance is subtracted from the Ask, resulting in the Peg Rate. If the Peg Rate is greater than or equal to the Bid, then the order may rest at the external venue where the order was placed.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Distance</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Limit Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Mid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Peg Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Explanation</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">- 0.03</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.21</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.22</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">115.22 is greater than 115.17 (Bid) and greater than 115.21 (Limit Rate). The order may rest at top-of-book at the external venue.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.22</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">115.19 is greater than 115.17 (Bid) and less than 115.22 (Limit Rate). The order may rest at the external venue.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">+ 0.03</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.19</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.21</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">115.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">115.18 is greater than 115.17 (Bid) and equal to 115.18 (Limit Rate). The order may rest at top-of-book at the external venue because the peg rate is better than the ask. </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

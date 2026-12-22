@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarginPlus Account Groups · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusSetUp/MarginPlusAccountGroups.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><h1>MarginPlus Account Groups</h1><div role="main" id="mc-main-content">
+                                        <h2>
+                                            <madcap:conditionaltext data-mc-conditions="Default.ScreenOnly">MarginPlus </madcap:conditionaltext>Account Groups</h2>
+                                        <p>Once you’ve defined your MarginPlus Settings Profiles, you can link one
+of each profile to an Account Group, which acts as a collection of your
+configured settings profiles. These groups define the behavior of your
+MarginPlus User Accounts.</p>
+                                        <p> </p>
+                                        <p>MarginPlus Settings &gt; Account Groups</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Column</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Account Group Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The name of the Account Group used to add User Accounts to the Account Group.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Deposit Currency</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The base currency of the Account Group, in which: </p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>all deposits and withdrawals occur</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>realized PnL is posted</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>unrealized PnL is calculated</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>swap charges are accrued</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>commissions are charged</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Margin Call Percentage</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"><a name="kanchor1365"></a>If a User Account’s margin level falls below this percentage,
+MarginPlus sends a margin call risk event email to the broker via the
+Risk Alert emails configured in the Common Settings. Only trades
+that increase margin level are processed until the margin level rises
+above this percentage.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Stop Out Level Percentage</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>If a User Account’s margin level matches or falls below this percentage, MarginPlus triggers a stop-out event. The stop-out event closes open tickets on the account, starting with the largest loss-making tickets; and, if needed, continuing into the smallest profit-making tickets, until the margin level rises above this level.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Skip Stop Out Event</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">If enabled, the <span class="mc-variable Variables.ProductName variable">Hub</span> does not initiate a stop-out event, even if margin level matches or falls below the Stop Out Level Percentage.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enable Close By</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>If enabled, User Accounts in the Account Group can perform a Close By. </p>
+                                                        <p>Close By allows a client to choose to close a ticket by netting it against one or more tickets on the opposite side.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="10-6.0">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Restrict Hedged Tickets</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p><a name="kanchor1366"></a>If enabled, User Accounts in the Account Group cannot open a ticket on a symbol in one direction when they have an open or pending ticket on that same symbol in the opposite direction.</p>
+                                                        <p> </p>
+                                                        <p>When an account with hedged tickets is moved from a Group with the Restrict Hedge Tickets setting disabled to a Group with Restrict Hedge</p>
+                                                        <p>Tickets enabled, the following occurs:</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>Existing hedged tickets remain in the account.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>New open tickets cannot be created in any symbol that still has open hedged tickets. The restriction remains in place until all hedged tickets for that symbol are closed.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>When the account only has tickets that are either long or short for that symbol, it can create new non-hedged tickets.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="10-16.0">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><a name="kanchor1367"></a>Auto Close-by tickets on fully hedged Accounts with negative equity</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>If enabled, MarginPlus automatically closes all open tickets via CloseBy when an account is fully hedged, has open tickets, has zero margin requirement, and its equity falls below zero. Tickets are closed per symbol at the VWAP rate, and closed tickets are annotated with Close Fully Hedged With Negative Equity.</p>
+                                                        <p>If disabled, fully hedged accounts continue to operate normally. Because there is zero margin requirement, the account does not enter stop out and may continue to accrue swap charges on long and short positions, including while in negative equity.</p>
+                                                        <p><b>Notes:</b> </p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>This setting is enabled by default.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>This setting is not triggered for accounts using the Margin Gross Positions mode while the account carries a non-zero margin requirement. Because long and short positions are margined independently in this mode, a fully hedged account normally still has a margin requirement, so the zero-margin condition this setting depends on is not met. Standard Stop Out remains applicable.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Margin Profile Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Controls the margin requirements for the Account Group and all User Accounts within it.</p>
+                                                        <p> </p>
+                                                        <p><b>Notes:</b> </p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>Margin Profile Name is mandatory. </p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Changing the Margin Profile associated with an account or a group recalculates all margin calculations on open positions.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Swap Profile Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Controls the swap settings for the Account Group and all User Accounts within it.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Commission Profile Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Controls the commission settings for the Account Group and all User Accounts within it.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><a name="kanchor1368"></a>Spread Profile Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Controls spreads for the Account Group and all User Accounts within it.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Symbol Permission Profile Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Controls symbol permissions for the Account Group and all User Accounts within it. </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="10-6.0">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Maximum Active Tickets</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The maximum amount of tickets allowed in each MarginPlus
+account.
+Active tickets include those with a status of Pending, Open, Activating Open, and Activating Close.</p>
+                                                        <p> </p>
+                                                        <p><b>Note:</b> This field prevents an account from opening new tickets if the opening of the ticket would increase the number of active tickets above the maximum set here. If
+this value is lowered below the current number of active tickets in
+an account, then the account is unable to open new tickets and the
+existing tickets in the account are unaffected.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="10-6.0,10-12.0">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><a name="kanchor1369"></a>Daily Cumulative Trading Limit</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The maximum absolute value of volume from new Open tickets that an account can accumulate in a single day.</p>
+                                                        <p> </p>
+                                                        <p><b>Note:</b> This value resets to 0 at the Daily Cumulative Trading Limit Reset Time.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="10-6.0,10-12.0">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Daily Cumulative Trading Limit Percentage</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">
+                                                        <p>Sends an email alert to the administrator if the account reaches this percentage of the Daily Cumulative Trading Limit.</p>
+                                                        <p> </p>
+                                                        <p><b>Example:</b> With a Daily Cumulative Trading Limit of 20,000,000 and a percentage of 75%, an alert email is sent when the account hits 15,000,000, which is 75% of the set limit.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

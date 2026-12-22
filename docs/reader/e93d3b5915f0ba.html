@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RFQ Pricing Settings · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SwapCurveManagerSettings/RFQPricingSettings.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><h1>RFQ Pricing Settings</h1><div role="main" id="mc-main-content">
+                                        <h2>RFQ Pricing Settings</h2>
+                                        <p><a name="kanchor1934"></a>The RFQ Pricing Settings allow you to restrict RFQs per Taker Stream ID and per asset by setting maximum tenor and maximum notional amount limits. These settings are part of the Swap Curve Manager settings and apply to both outright and swap RFQs priced via ESP.</p>
+                                        <p>To set up RFQ Pricing Settings: </p>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Select the <b>Taker Stream ID</b> you want to create RFQ pricing rules for. The Taker Stream ID must already be defined in <b><a name="kanchor1935"></a>Symbol Settings</b>.</p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Add a <b>Symbol Profile</b> row. Select the <b>Asset Name</b>, then optionally set the <b>Max Tenor</b> and/or <b>Max Amount</b> for that asset. Each asset name must be unique within a Taker Stream ID.</p>
+                                            </li>
+                                            <li value="3">
+                                                <p>Optionally, expand the Symbol Profile row to add <b>Tenor Settings</b> rows, which let you override the symbol-level <b>Max Amount</b> for specific tenors.</p>
+                                            </li>
+                                        </ol>
+                                        <h5>Notes:</h5>
+                                        <ul>
+                                            <li>
+                                                <p>If no RFQ Pricing Settings entry exists for a given Taker Stream ID and asset combination, RFQs for that combination are allowed without restriction. Once a rule is added, only RFQs that satisfy the configured limits are accepted.</p>
+                                            </li>
+                                            <li>
+                                                <p>All RFQ Pricing Settings are dynamic and take effect immediately without requiring a restart.</p>
+                                            </li>
+                                        </ul>
+                                        <h4>Symbol Profiles</h4>
+                                        <p>The following settings are available for each Symbol Profile:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Asset Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"><a name="kanchor1936"></a>Select the FX asset you want to set limits for. Each asset name must be unique within a given Taker Stream ID.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Max Tenor</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The maximum tenor (or effective settlement date) allowed for RFQs on this asset. Any RFQ with a requested settlement date that falls after the date corresponding to the Max Tenor is rejected.</p>
+                                                        <h5>Supported tenor values:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Today (T+0)</b>: Settlement date is derived from the trade date with a zero-day offset.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Tomorrow (T+1)</b>: Settlement date is derived from the trade date with a one-day offset.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Spot</b><a name="kanchor1937"></a>: Settlement date is the spot date, typically T+2 but may differ depending on the currencies involved.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>SpotNext</b>: Settlement date is derived from the spot date with a one-day offset.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>#W</b>: Settlement date is derived from the spot date with a # week offset (e.g., 1W, 2W).</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>#M</b>: Settlement date is derived from the spot date with a # month offset (e.g., 1M, 3M, 6M).</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>#Y</b>: Settlement date is derived from the spot date with a # year offset (e.g., 1Y, 2Y).</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>1IMM</b>: Settlement date is the next valid March IMM date.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>2IMM</b>: Settlement date is the next valid June IMM date.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>3IMM</b>: Settlement date is the next valid September IMM date.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>4IMM</b>: Settlement date is the next valid December IMM date.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <p><b>Note:</b> The system resolves both the Max Tenor and the requested tenor/settlement date to a number of days from spot, and compares those values. This means that even RFQs specifying an explicit settlement date (rather than a named tenor) are evaluated correctly.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="10-15.0">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><a name="Spread"></a><a name="kanchor1938"></a>Spread Multiplier</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p><a name="kanchor1939"></a><a name="kanchor1940"></a>Widens or narrows the spread by the multiple entered. The spread multiplier is applied to the forward points spread (bid–ask difference) after the bid and ask forward point prices are calculated for the settlement date. The mid price is preserved; the widened/narrowed spread is applied symmetrically around it (new ask rounded up, new bid rounded down to the configured precision).</p>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>If a multiplier is entered for both an asset and a tenor, the multiplier used is the maximum of the two. </p>
+                                                            </li>
+                                                            <li>
+                                                                <p>This setting is dynamic and can impact in-flight RFQs.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Max Amount</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The maximum notional amount (in base currency) allowed for an RFQ on this asset. Any RFQ whose notional amount exceeds this value is rejected.</p>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>If the RFQ is denominated in the term currency, the system converts the requested notional to base currency using the top-of-book midpoint spot rate before comparing it against this limit.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If Tenor Settings rows are also configured, the most specific matching tenor-level Max Amount takes precedence over this symbol-level value. See <b>Tenor Settings</b> below.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Toggle to enable or disable this Symbol Profile. When disabled, all RFQs for this asset on the selected Taker Stream ID are rejected.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h2>Tenor Settings</h2>
+                                        <p>Expand the row for a Symbol Profile to set tenor-specific maximum notional amounts. When a Tenor Settings row matches the requested RFQ settlement date, its Max Amount overrides the symbol-level Max Amount. </p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Tenor</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Select the tenor at which this Max Amount override applies. Each tenor must be unique within the Symbol Profile.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="10-15.0">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Spread Multiplier</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Widens or narrows the spread by the multiple entered. The spread multiplier is applied to the forward points spread (bid–ask difference) after the bid and ask forward point prices are calculated for the settlement date.</p>
+                                                        <h5>Example:</h5>
+                                                        <p><a name="kanchor1941"></a><a name="kanchor1942"></a>You set spread multipliers on EUR/USD for the following tenors:</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>1M: 1.4</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>3M: 1.6</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>6M: 1.8</p>
+                                                            </li>
+                                                        </ul>
+                                                        <p>This means that:</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>For an RFQ with a settlement date before 1M (e.g., 3W), no spread multiplier is applied.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>For an RFQ at or after 1M but before 3M (e.g., 2M), the 1.4 spread multiplier is applied.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>For an RFQ at or after 3M but before 6M, the 1.6 spread multiplier is applied.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>For an RFQ at or after 6M, the 1.8 spread multiplier is applied.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <h5>Notes: </h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>If a multiplier is entered for both an asset and a tenor, the multiplier used is the maximum of the two. In the example above, if you also set a 1.7 spread multiplier on the asset itself, the 1.7 asset-level multiplier would be used for any settlement date before 6M (since 1.7 exceeds all tenor multipliers below 6M). For settlement dates at or after 6M, the 1.8 tenor multiplier would be used.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>This setting is dynamic and can impact in-flight RFQs.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Max Amount</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The maximum notional amount (in base currency) for RFQs settling at or after this tenor. This value overrides the symbol-level Max Amount when applicable.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Toggle to enable or disable this Tenor Settings row. Disabled rows are ignored during validation.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h3>Validation Behavior</h3>
+                                        <p>For each leg of an incoming RFQ, the system validates:</p>
+                                        <ol>
+                                            <li value="1">
+                                                <p><b>Max Tenor</b>: The requested settlement date  must not exceed the configured Max Tenor for the asset.</p>
+                                            </li>
+                                            <li value="2">
+                                                <p><b>Max Amount</b>: The requested notional amount must not exceed the applicable Max Amount. If a matching Tenor Settings row exists, its Max Amount is used; otherwise, the symbol-level Max Amount applies.</p>
+                                            </li>
+                                        </ol>
+                                        <p>For swap RFQs, both the near leg and far leg are validated independently against these limits.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

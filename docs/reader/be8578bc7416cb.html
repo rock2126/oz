@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miscellaneous · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/HubAppSettings/Hub_App_Miscellaneous.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Miscellaneous</h1>
+                                        <p>Miscellaneous Hub App Settings are found outside of other groupings on the page. They include but are not limit to settings for adjusting time periods around restarts, logging, and various update intervals.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Miscellaneous</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Number of Bus Worker Threads</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Specifies the number of worker threads spawned for parallel quote processing.</p>
+                                                        <p><a name="kanchor354"></a>If empty, Hub processes quotes directly on its main processing thread.</p>
+                                                        <p><b>Note:</b> Value must be 2 at minimum.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Period Around Critical Position-related Operations During Which Restarts Are Not Allowed</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Indicates a period of time in HHHH:MM:SS.UUUUUU during which the <span class="mc-variable Variables.ProductName variable">Hub</span> cannot restart. This setting applies to both immediate and scheduled restarts.</p>
+                                                        <h5>Notes:</h5>
+                                                        <ul class="OZlist">
+                                                            <li>This reduces the chance of missing or interrupting processes critical to End of Day and position maintenance operations, such as trade settlement, auto-roll, cash sweeps, swaps, and commissions.<br></li>
+                                                            <li>If you must override this setting and restart the <span class="mc-variable Variables.ProductName variable">Hub</span>, you may do this from Windows services.<br></li>
+                                                        </ul>
+                                                        <p><b>Example:</b> If set to 5 minutes, the <span class="mc-variable Variables.ProductName variable">Hub</span> cannot restart for 5 minutes prior to and 5 minutes after the processes' scheduled times.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Delay After Shutdown Starts Before Canceling All Outstanding Orders</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>All open orders are canceled once this much time has elapsed after a shutdown or restart begins.</p>
+                                                        <h5>Guidelines:</h5>
+                                                        <ul class="OZlist">
+                                                            <li>To minimize out-trades if a service shutdown or restart was caused by slow-responding Makers, enter a value of less than 12 seconds. (Service shutdown or restarts occur when the sum of <b>MakerResponseCancelTimeOut</b> and <b>Timeout</b> is greater than 25 seconds.)</li>
+                                                            <li>Enter a high value if you wish to wait until the last possible second for trades to timeout or complete normally and you don't mind out-trades if the operating system terminates the process abruptly.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Send Notification On Cancel Failure</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sends notification when an order cancel request fails with a Maker.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Time Between Logs About Execution Generation Issues</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines the rate at which log messages may be generated due to failed attempts to generate executions for an active order. Ordinarily, the <span class="mc-variable Variables.ProductName variable">Hub</span> attempts to create an order-specific log message for each time an attempt to generate an execution failed, but this setting limits the amount of times it can do that.</p>
+                                                        <p><b>Guideline:</b> To suppress all log messages of this type, set this duration to 0000:00:00.000000.</p>
+                                                        <p><b>Example:</b> The <span class="mc-variable Variables.ProductName variable">Hub</span> attempts and fails to generate new executions 100,000 times for an order each second. However, Time Between Logs About Execution Generation Issues is set to 0000:00:10.000000, so a log message for these execution issues is generated at most once every 10 seconds.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p><a name="kanchor355"></a>Warn If Quote Failover Detected</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p><a name="kanchor356"></a><a name="kanchor357"></a>If selected, a warning is logged whenever the top-of-book Maker's bid or ask changes for symbols set to use quote failover. <br><b>Note:</b> This setting excludes the very first quote for that symbol. </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Update Quote Subscriptions On Save And Apply</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If selected, changes made to a Maker's symbol subscription are applied after saving and applying settings.<br></p>
+                                                        <p class="table_indent"><b>Note:</b> Only some Maker types support changing the symbols subscribed after the initial subscription.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p><a name="kanchor358"></a>DB Exposure Update Interval</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Interval at which exposure is written to the database.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>DB Symbol Price Update Interval</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Interval at which symbol prices are written to database.<br></p>
+                                                        <p class="table_indent"><b>Note:</b><a name="kanchor359"></a><a name="kanchor360"></a> These "last known prices" are used only as fall backs for exposure, margin, and USD conversion calculations when actual pricing sources are not available. Due to the inherent inaccuracy of these prices when their use is necessary, you do not need to update their values in the database.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.10">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1"><a name="Enable"></a><a name="kanchor361"></a>Enable Position Tracking By Instrument</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, positions in the Portfolio and Currency Pair Exposure tiles are aggregated by underlying instrument.</p>
+                                                        <p>If disabled, positions in these tiles are tracked per core symbol.</p>
+                                                        <p><b>Note:</b> When enabled, core symbols do not all need to be backed by an instrument. Only core symbols backed by an instrument are aggregated by instrument; core symbols not backed by an instrument are tracked per core symbol.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-13.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1"><a name="kanchor362"></a>Enable EUR Position Tracking</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p><a name="kanchor363"></a>If enabled, the Taker Currency Positions tile displays a column tracking the EUR position.</p>
+                                                        <p>If disabled, the Taker Currency Positions tile does not display a column tracking the EUR position.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.30">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1"><a name="kanchor364"></a>Use Username as Taker Login for Risk Management Trades executed via the Hub UI</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the user name is displayed in the Taker Login field of the Risk Management Order Log and the Hub database.</p>
+                                                        <p>If disabled, "Warehouse" is displayed in the Taker Login field of the Risk Management Order Log and Hub database. </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.30,10-10.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Use User ID as Taker Login for <span class="mc-variable Variables.ProductName variable">Hub</span> UI Taker Trades</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the User ID is displayed in the Taker Login field for <span class="mc-variable Variables.ProductName variable">Hub</span> UI Taker Trades.</p>
+                                                        <p>If disabled, the email address is displayed in the Taker Login field for <span class="mc-variable Variables.ProductName variable">Hub</span> UI Taker Trades.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.30">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>DB Symbol Price Max Duration in Hours</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Indicates how long a symbol price is used for exposure, margin, and USD conversion calculations before it is removed from the system. Once the duration set here is reached, the symbol price is considered stale and is no longer used in calculations.<br><b>Note:</b> As a result of this setting, the <span class="mc-variable Variables.ProductName variable">Hub</span> does not calculate exposure, margin, or conversions into USD for a symbol until a new quote is received.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.30">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>DB Symbol Price Failover Threshold</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Indicates how long a core symbol is used for exposure, margin, and USD conversion calculations before failing over to the synthetic symbol.<br><b>Note:</b> Once the threshold is reached for a symbol, the <span class="mc-variable Variables.ProductName variable">Hub</span> fails over to the Synthetic Symbol if it is composed of quotes more recent than the core symbol.<br></p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-7.3">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Async Hedge trades should use the same Broker Trader Name as their associated warehouse trades</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the Broker Trade Name that was select from warehouse trades is also used for asynchronous hedge trades.</p>
+                                                        <p>If disabled, The Broker Trade Name of the asynchronous hedge trades is the same as the Taker Login.</p>
+                                                        <p><b>Note:</b> This setting is only applicable to Order Routing Profiles where Order Routing Mode is set to Asynchronous Hedge.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-7.3,10-16.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">Capture Base Rates On Execution</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>If enabled, base rates are captured and stored on the order on the trade after completion of an ESP and RFQ order for a currency pair. </p>
+                                                        <p> </p>
+                                                        <p>The captured rates include:</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>
+
+Spot rates for each normalized USD leg
+</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>All-in (forward-aware) rates for each normalized USD leg
+</p>
+                                                            </li>
+                                                        </ul>
+                                                        <p>These rates are stored on the order on the trade record. If a rate cannot be found at execution time, the corresponding field is left blank.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

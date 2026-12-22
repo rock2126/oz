@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Schedule · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/Event%20Schedules.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Event Schedule</h1>
+                                        <p>The Event Schedule settings allow you to create a list of possible events that you want to schedule. Defining events here creates a fixed list of event names that can be selected when configuring scheduled events and used when publishing events through the REST API. This helps ensure that scheduled events and API requests use the same event names.</p>
+                                        <p data-mc-conditions="10-16.0">There are two types of events in the Hub: </p>
+                                        <ul data-mc-conditions="10-16.0">
+                                            <li>
+                                                <p>Scheduled events are published automatically based on the schedules configured on this page. </p>
+                                            </li>
+                                            <li>
+                                                <p>Manual events are published or removed through the REST API and can be used to respond to unscheduled conditions, such as market volatility or another external event, and do not persist after Hub restart. </p>
+                                            </li>
+                                        </ul>
+                                        <p data-mc-conditions="10-16.0"><b>Note:</b> The Event Schedule settings are a licensed feature. Contact <span class="mc-variable Variables.oneZeroSupport variable">support@onezero.com</span> for more information.</p>
+                                        <h2>Event Names</h2>
+                                        <p>The Event Names section is a list of the events used by the Event Schedule settings.</p>
+                                        <p><b>Note:</b> Event Names must be unique.</p>
+                                        <h2>Exclusive Event Groups</h2>
+                                        <p>When events are in the same exclusive group, only one event in that group may be active for a given asset. Adding or publishing an event through the REST API automatically deactivates any other active events in the same exclusive group for the affected assets, for the duration that the newer event remains active. Scheduled events can also replace active events within the same exclusive group. Events deactivated due to exclusive group overlap can reactivate when they are no longer at lower priority, if they are still applicable. While an event is active with the override lock set, then that event will take precedence over any scheduled events in its own exclusive group.</p>
+                                        <p>This is useful for modeling states that are inherently mutually exclusive — for example, a market can only be in one volatility regime at a time (low, medium, or high), or a market session can only be open or closed.</p>
+                                        <p><b>Note:</b> An override lock does not suppress events outside its exclusive group. Therefore, if a scheduled event does not belong to any exclusive group, it can be active alongside the lock event.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Setting Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Group Name
+                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">A unique name identifying this exclusive event group (e.g., <code>Volatility</code>, <code>MarketSession</code>). Must not be empty, contain leading or trailing whitespace, and must be unique among all configured exclusive groups.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Events
+                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">The list of event names that belong to this group. Each entry is selected from the <strong>Event Names</strong> list defined elsewhere in the Event Schedule Settings. A group should contain at least two events to be meaningful (a single-event group produces a validation warning). Each event name must appear at most once within the group, and an event can only belong to one exclusive group across the entire configuration.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Example scenario:</b> Events LOWVOL, MEDVOL, and HIGHVOL are placed in an exclusive group called Volatility. A weekly schedule publishes MEDVOL during business hours and LOWVOL at end of day. If a user manually publishes HIGHVOL via the REST API, MEDVOL (which was published by the schedule but has an earlier start time) is automatically suppressed. If the user then manually publishes MEDVOL, HIGHVOL is in turn suppressed because MEDVOL's manual activation has a more recent start time.</p>
+                                        <h2><a name="Daily/We"></a>Daily/Weekly Scheduled Events</h2>
+                                        <p>This section allows you to define a schedule for events that recur daily or weekly. Locations are used to define time zones to account for daylight savings.</p>
+                                        <p><b>Note:</b> If the start time of day is after the end time of day, the event runs over midnight into the next day. For example, if you create an event with a start time on Tuesday at 5 PM and the end time set to 8 AM, the event will run from 5PM Tuesday to 8AM Wednesday, even though Wednesday is not selected.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Event Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The name of the event from the Event Names section.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Start Time of Day</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The time of day at which the event is scheduled to begin.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Start Location</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The location that defines the time zone for the Start Time of Day.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">End Time of Day</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The time of day at which the event is scheduled to end.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">End Location</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The location that defines the time zone for the End Time of Day.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Days of the Week</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The days of the week that this event runs.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Asset Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The set of assets that the event rule applies to.</p>
+                                                        <p><b>Notes:</b>
+                                                        </p>
+                                                        <ul>
+                                                            <li>
+                                                                <p><a name="kanchor2263"></a>An asset is a currency pair or the name of a stock or index, as defined in the Instrument Settings.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>A rule can be assigned to multiple assets.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Asset Names Groups created in the Order Classification settings can be used in this field.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>This field can include one or more Assets or Asset Names Groups, which are defined in the Hub App Settings.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Description</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">An optional description of the event.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>Example configuration</h4>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Event Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Start Time of Day</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Start Location</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">End Time of Day</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">End Location</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Days of the Week</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Asset Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><a name="kanchor2264"></a>Asia Trading</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">8:00 AM</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Tokyo</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">5:00 PM</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Tokyo</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">M,T,W,Th,F</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">*</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Asia desk is present</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">London Trading</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">8:00 AM </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">London</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">6:00 PM</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">London</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">M,T,W,Th,F</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">*</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">UK desk is present</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">USA Trading</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">9:00 AM</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">New York</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">5:00 PM</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">New York</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">M,T,W,Th,F</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">*</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">US desk is present</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Local Currency Market Open</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">9:00 AM</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Brasilia</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">6:00 PM</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Brasilia</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">M,T,W,Th,F</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">BRL_Pairs</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Local Currency Market Close</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">6:00 PM</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Brasilia</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">9:00 AM</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Brasilia</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">M,T,W,Th,F</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">BRL_Pairs</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1"> </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h2><a name="Ad-Hoc"></a>Ad-Hoc Scheduled Events</h2>
+                                        <p>This section allows you to define a schedule for events that happen during a particular date range.</p>
+                                        <p><b>Note:</b> Locations are used to define time zones to account for daylight savings.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Column</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Event Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The name of the event from the Event Names section.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Start Date</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The date on which the event is scheduled to begin.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Start Time of Day</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The time of day at which the event is scheduled to begin.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Start Location</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The location that defines the time zone for the Start Time of Day.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">End Date</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The date on which the event is scheduled to end.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">End Time of Day</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The time of day at which the event is scheduled to end.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">End Location</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The location that defines the time zone for the End Time of Day.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Asset Name</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>The set of assets that the event rule applies to.</p>
+                                                        <p><b>Notes:</b>
+                                                        </p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>An asset is a currency pair or the name of a stock or index, as defined in the Instrument Settings.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>A rule can be assigned to multiple assets.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Asset Names Groups created in the Order Classification settings can be used in this field.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>This field can include one or more Assets or Asset Names Groups, which are defined in the Hub App Settings.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Description</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">An optional description of the event.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>Example Configuration</h4>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Event Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Start Date/Time/Location</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">End Date/Time/Location</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Asset Names</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Minor_Mkt_Impact_Event</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Apr 28 2:45 PM New York Time</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Apr 28 3:15 PM New York Time</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">*</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">FOMC Meeting</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Major_Mkt_Impact_Event</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Mar 4 8:00 AM New York Time</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Mar 4 9:00 AM New York Time</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">*</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Non-Farm Payroll</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pegged Hedging · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SystematicHedgeSettings/Profiles/SysHedge_PeggedHedging.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Pegged Hedging</h1>
+                                        <p>Pegged hedging is a passive way to manage position exposures by placing hedge trades as pegged orders before <a href="d5818bcfa9f9de.html">Position Hedging</a> limits are reached. </p>
+                                        <h5>Notes:</h5>
+                                        <ul>
+                                            <li>These rules should be configured in conjunction with the Position Hedging settings.</li>
+                                            <li>Pegged hedging can be used even if <a href="be8578bc7416cb.html#Enable" name="kanchor428">Position Tracking by Instrument</a> is enabled in the Hub. </li>
+                                        </ul>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Enable</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"><a name="kanchor429"></a>Select this option to enable this pegged hedging rule for the configured core symbol.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Core Symbol</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Select a core symbol from the dropdown.</p>
+                                                        <p data-mc-conditions="10-5.0"><b>Note:</b> Pegged hedging can be used even if <a href="be8578bc7416cb.html">Position Tracking by Instrument</a> is enabled in the Hub. Each Pegged Hedging rule is only applied to positions on the instrument instance for the single settlement date or tenor that the market data symbol maps to. The instrument instance aggregates the following:</p>
+                                                        <ul data-mc-conditions="10-5.0">
+                                                            <li>Orders placed for market data symbols</li>
+                                                            <li>Orders placed via RFQ</li>
+                                                            <li>Positions from one leg of a swap which fall on the settlement date or tenor</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><a name="kanchor430"></a>Hedge Trade Maker Profile</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Associate pegged hedge orders with a Hedge Trade Maker Profile, which determines pegged order routing.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Max</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">The position maximum that cancels all unfilled pegged hedge orders for this core symbol.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h3>Position Range Rules</h3>
+                                        <p>For each enabled core symbol, you can set a series of range rules that trigger pegged hedge trades. By setting different ranges, you can configure hedged trades pegged to different pricing types with different offsets and limits.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Enable</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Select this option to enable this position range rule.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Start</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Select the position volume at which the Hub begins to place pegged trade hedge orders.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Stop</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Select the position range at which the Hub stops placing pegged trade hedge orders.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Step Size</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Enter a number that determines the sizing of the pegged hedge trades.</p>
+                                                        <p><b>Example:</b> You set the Step Size to 500,000 for AUD/CAD. Your default portfolio reaches a long position of 1,500,000 AUD/CAD. The Hub sends out three hedge trades to sell 500,000 AUD/CAD.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Buy Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>	
+Select the rate relative to which buy hedge trades are pegged.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p><a name="kanchor431"></a>
+
+Bid</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Mid</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><a name="kanchor432"></a>Ask</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Sell Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>	
+Select the price.
+
+</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>Bid
+</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Mid
+</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Ask</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Buy Distance</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Enter the distance from the selected Buy Type in pips.</p>
+                                                        <p><b>Note:</b> This value uses the price precision of the selected currency pair.</p>
+                                                        <p><b>Example:</b><a name="kanchor433"></a><a name="kanchor434"></a> For EUR/USD, Buy Type is set to Mid and Buy Distance is set to -5. The Mid rate for EUR/USD is 1.11080 when the pegged hedging range is reached. The Hub places a peg limit hedge order for 1.11075.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Sell Distance</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Enter the distance from the selected Sell Type in pips.</p>
+                                                        <p><b>Note:</b> This value uses the price precision of the selected currency pair.</p>
+                                                        <p><b>Example:</b> For EUR/USD, Buy Type is set to Ask and Buy Distance is set to 5. The Ask rate for EUR/USD is 1.11086 when the pegged hedging range is reached. The Hub places a peg limit hedge order for 1.11081.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Buy Limit</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Enter the maximum price acceptable for a buy hedge trade. This value is expressed as a percentage of the market price.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Sell Limit</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">Enter the maximum price acceptable for a sell hedge trade. This value is expressed as a percentage of the market price.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

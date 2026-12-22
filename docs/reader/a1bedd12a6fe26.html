@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case: Non-FX Spread Bets · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/SpreadBets/SpreadBet_NonFXUseCase.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor336"></a><a name="kanchor337"></a>Use Case: Non-FX Spread Bets</h1>
+                                        <p><a name="kanchor338"></a>You want to configure spread bets based on a non-FX instrument, in this case the US30 index. You configure the following instruments:</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Name</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                        <p>Asset </p>
+                                                        <p>Name</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Type</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                        <p>Settlement </p>
+                                                        <p>Date</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                        <p>Price </p>
+                                                        <p>Precision</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                        <p>Volume </p>
+                                                        <p>Precision</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header1">
+                                                        <p>Contract </p>
+                                                        <p>Size</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column1-Header1">
+                                                        <p>Pay </p>
+                                                        <p>Currency</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><a name="kanchor339"></a>GBP/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">GBP/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Outright</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"> </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">5</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column2-Body1"> </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">US30</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">US30</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Futures</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column2-Body1">5</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">US30_SB</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">US30</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Spread Bet</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">N/A</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1">100</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column1-Body1">GBP</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p> </p>
+                                        <h3>Quoting</h3>
+                                        <p><b>Pricing:</b> Spread Bets use the same prices as the underlying asset. In this case, the US30_SB instrument's prices are the same as the US30 instrument. </p>
+                                        <p><b>Notional:</b> Non-FX Spread Bet quantities are usually the same as the underlying asset. </p>
+                                        <p>In this case, <b>Spread Bet Notional (US30_SB) = Underlying Notional (US30)</b>.</p>
+                                        <p> </p>
+                                        <h3><a name="kanchor340"></a>Trading</h3>
+                                        <p><a name="kanchor341"></a>A taker places an order to sell 25 US30_SB at 35,500.51. The trade goes through as follows:</p>
+                                        <ul>
+                                            <li>
+                Instrument: US30_SB
+            </li>
+                                            <li>
+                Trade Price: 35,500.51
+            </li>
+                                            <li>
+                Contract Size: 100
+            </li>
+                                            <li>
+                Quantity: -25
+            </li>
+                                            <li>
+                Current Price: 35,559.53
+            </li>
+                                            <li>
+                Pay CCY: GBP
+            </li>
+                                            <li>
+                Pay CCY Conversion: GBP/USD
+            </li>
+                                            <li>
+                Price at the time of the trade: 1.12380
+            </li>
+                                            <li>
+                Current Price: 1.12380
+            </li>
+                                        </ul>
+                                        <h3>Market Value</h3>
+                                        <p>The market value of a spread bet is Quantity x Contract Size x Price.</p>
+                                        <p>The market value at the time of this trade is -25 x 100 x 35,500.51 = <b>(88,751,275.00) GBP and USD</b>. </p>
+                                        <p>Because this is a spread bet, this amount is valid in both USD and GBP without conversion.</p>
+                                        <p> </p>
+                                        <h3>Profit and Loss</h3>
+                                        <p>The spread bet profit and loss calculation is Quantity x Contract Size x (Current Price - Trade Price).</p>
+                                        <p>The amount is paid in the Pay Currency, GBP, without conversion.</p>
+                                        <p>For the above trade, -25 x 100 x (35,500.51 - 35,559.53) = <b>-147,550.00 GBP</b> taker loss.</p>
+                                        <p> </p>
+                                        <p><b>Result:</b> The taker's spread bet loses 147,550 GBP.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error Handling · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/MarketDataSentinel/MDS_ErrorHandling.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Error Handling<a name="top"></a></h1>
+                                        <p>Market Data Sentinel (MDS) takes captures of the database's state in order to provide reports. If an error occurs during a capture, it is indicated by an integer found in the MDS Capture Table. The integer for each error corresponds to one of several thrown error instances.</p>
+                                        <p>
+                                            </p><h4>Related Topics</h4>
+                                            <ul class="OZlist">
+                                                <li><a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/oneZeroHub/Settings/Settings.htm">Settings</a>
+                                                </li>
+                                            </ul>
+
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">MDS Capture Table</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The Market Data Sentinel Capture Table requires access to the postgresAdmin account.</p>
+                                                <h4>Locating the Market Data Sentinel Capture Table</h4>
+                                                <ol>
+                                                    <li value="1">Open and log into your <b>postgresAdmin</b> account.</li>
+                                                    <li value="2">Select <b>Database &gt;&gt;</b> <b>Market Data Sentinel database</b>.</li>
+                                                </ol>
+                                                <p class="imgspace">  <img src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Content/Resources/Images/oneZero/report_image3.png" class="thumbnail"></p>
+                                                <ol start="3">
+                                                    <li value="3">Select <b>Schemas &gt;&gt;</b><b>Tables</b>.</li>
+                                                    <li value="4">Right-click on the <b>MarketDataSentinelCapture</b> table.</li>
+                                                    <li value="5">Select <b>View/Edit Data &gt;&gt;</b><b>All Rows</b>.</li>
+                                                </ol>
+                                                <p class="imgspace">  <a class="MCPopupThumbnailLink MCPopupThumbnailPopup" href="../source/documentation-external.onezero.com_4434/Hub_feature_books/Content/Resources/Images/MDS/all_rows_error_handling.png"><img class="MCPopupThumbnail img imgthumbnail" data-mc-width="600" data-mc-height="447" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Content/Resources/Images/MDS/all_rows_error_handling_thumb_0_0.png" tabindex=""></a></p>
+                                                <ol data-mc-continue="true">
+                                                    <li value="6">View the <b>MarketDataSentinelCapture</b> table at the bottom of the screen.</li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">MDS Error Codes</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The Market Data Sentinel's error codes correspond to the integer in the errors column.</p>
+                                                <h4>Error Codes</h4>
+                                                <p>Error codes can also be found in the <b>Market Data Sentinel Capture Error Flags</b> table.</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Integer</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Error Description</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">0</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">No error</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">1</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">MT5 Connection</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">2</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">MT5 Permissions</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">4</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">MT5 API Failure</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">8</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">Database failure</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <h4>Error Codes Example</h4>
+                                                <p>
+                                                    <img src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Content/Resources/Images/MDS/mds_error_table_400x312.png">
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

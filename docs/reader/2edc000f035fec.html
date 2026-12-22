@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarginPlus Tickets · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusTickets/MarginPlusTicketOverview.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>MarginPlus Tickets</h1>
+                                        <p><a name="kanchor1812"></a>With MarginPlus tickets, clients can track and interact with their positions at the per-request ticket level. The
+information related to these transactions, including profit and loss,
+swap charges, commission, and more is stored in these tickets.</p>
+                                        <p data-mc-conditions="10-16.0"><b>Note:</b> MarginPlus includes internal safeguards to help selected in-progress ticket and ledger operations recover after an unexpected application restart. This recovery behavior is handled by MarginPlus and does not require any client or administrator action.</p>
+                                        <h4>Opening a ticket:</h4>
+                                        <ul>
+                                            <li>
+                                                <p>MarginPlus receives a request to create a ticket as either a market or pending order.</p>
+                                            </li>
+                                            <li>
+                                                <p>MarginPlus creates a ticket to track the request.</p>
+                                            </li>
+                                            <li>
+                                                <p>If the request passes the configured criteria check, MarginPlus sends an order to the Hub, which attempts to fill the request.</p>
+                                            </li>
+                                            <li>
+                                                <p>If the order is filled and returned to MarginPlus, that ticket now has an Open status.</p>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                        <h4>Closing a ticket: </h4>
+                                        <p>The client can close an open ticket at any time, by sending a close request to attempt to close the ticket. This request prompts MarginPlus to send an order to the Hub in the opposite direction of the ticket. If the order is filled by the Hub, the ticket is moved to the Closed state. If the order is not filled, the ticket is moved back to an Open state.</p>
+                                        <p> </p>
+                                        <p><b>Notes:</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>Tickets may comprise multiple orders as needed to fill the trade request.</p>
+                                            </li>
+                                            <li>
+                                                <p><a name="kanchor1813"></a>If a symbol is removed from the Hub’s Symbol Settings list but still has tickets in an open or pending state in MarginPlus, the account cannot load until the symbol is added back to the Symbol Settings list.</p>
+                                            </li>
+                                            <li>
+                                                <p>All calculations on tickets, including profit and loss, commission, margin level, swap charges, and pricing are applied in the account’s deposit currency, as configured in the Account Groups settings.</p>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                        <p><b>Warning:</b> Do not change any Symbol Volume or Price Precision values while the MarginPlus Hub has pending or open tickets on the symbol. Contact oneZero Support for more information.</p>
+                                        <p> </p>
+                                        <p>Ticket Statuses</p>
+                                        <p>MarginPlus Tickets have one of the following statuses:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ticket Status</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Pending Open</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">A ticket for a new trade is created but has not activated an order attempt in the <span class="mc-variable Variables.ProductName variable">Hub</span>.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Activating Open</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">A ticket for a new trade has activated an order in the <span class="mc-variable Variables.ProductName variable">Hub</span>, pending execution.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Rejected Open</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">An attempt to open a new ticket wasn't completed and is rejected. The ticket is no longer live.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Canceled Open</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">A ticket to open a new buy or sell trade is canceled by the client or broker.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Open</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">A ticket for a new trade is now open after an order has been executed in the <span class="mc-variable Variables.ProductName variable">Hub</span>.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Activating Open</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">A close request is received for an open ticket and is being processed.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Closed</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1"><a name="kanchor1814"></a>A close request on an open ticket is completed. The ticket is now fully closed, and the client's cash balance reflects the ticket's realized P&amp;L, commissions, and swap charges. </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p> </p>
+                                        <p>Pending vs Activating Tickets</p>
+                                        <ul>
+                                            <li>
+                                                <p>A Pending status indicates that an order has not yet been attempted in the Hub. This status usually applies to limit orders.</p>
+                                            </li>
+                                            <li>
+                                                <p>An Activating status indicates that an order has been attempted in the Hub, but is pending execution.</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Pending Order Activation:</b> Pending orders (Limit, Stop Limit, Take Profit, and Stop Loss) are event‑driven. They are only evaluated for activation when a new price tick arrives after the Hub receives the order. They do not trigger based on the last known price.</p>
+                                        <p><b>Example:</b><a name="kanchor1815"></a> If you place a Buy Limit at 1.10000 and the existing Ask on MarginPlus is 1.09999, it does not activate immediately based on that price. The order only activates when a new tick arrives at 1.10000 or lower.</p>
+                                        <p> </p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

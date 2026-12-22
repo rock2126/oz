@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entities · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Admin/Entities.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Entities</h1>
+                                        <p>Entities provide a legal model for representing Takers, Makers, and the Broker within the Hub, improving workflow and reporting. </p>
+                                        <p>The Entities page allows you to view all of the Entity information that the <span class="mc-variable Variables.ProductName variable">Hub</span> pulls from the entity records. </p>
+                                        <p><b>Notes:</b> </p>
+                                        <ul>
+                                            <li>Entities are only available in version 9.0+ and higher.</li>
+                                            <li><b>Entity Alias</b> and <b>Organization Alias</b> are the only fields you can edit in the <span class="mc-variable Variables.ProductName variable">Hub</span>.</li>
+                                        </ul>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Entity Information </a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <colgroup>
+                                                        <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                        <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                                    </colgroup>
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Field</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Entity ID </p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>A globally unique identifier (GUID) assigned to each Entity which allows entity information to transfer between systems. </p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Participation Type </p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>A tag for each order from an Entity.</p>
+                                                                <h5>Options:</h5>
+                                                                <ul>
+                                                                    <li><b>Counterparty</b><a name="kanchor1609"></a>: An Entity that represents one entity trading on behalf of multiple individual traders.</li>
+                                                                    <li><b>Channel</b>: An Entity that represents individual traders as their own unique Entities using one connection to the<span class="mc-variable Variables.ProductName variable">Hub</span>. Any number of individual entities can be represented by one Channel Entity.</li>
+                                                                    <li data-mc-conditions="General.9-2"><b>Credit</b>: An Entity that participates in managing credit between two trading entities.</li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Entity Type</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The type of Entity that interacts with the <span class="mc-variable Variables.ProductName variable">Hub</span>.</p>
+                                                                <h5>Options:</h5>
+                                                                <ul>
+                                                                    <li><b>Taker</b>: Places orders into the system</li>
+                                                                    <li><b>Maker</b><a name="kanchor1610"></a>: Streams quotes into the system.</li>
+                                                                    <li><b>Broker</b>: Represents the entity that facilitates trading and liquidity in the <span class="mc-variable Variables.ProductName variable">Hub</span>. A Broker Entity can also act as a Maker or Taker Entity.</li>
+                                                                    <li data-mc-conditions="General.9-2"><b>Credit</b>: Provides credit services for entities that do not have a direct credit relationship. Can be attached to a credit limit setting to track NOP and DSL.</li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Entity Name</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The Entity Name listed on the entity record.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Entity Alias</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>A term used to refer to an Entity within the <span class="mc-variable Variables.ProductName variable">Hub</span>, simplifying the configuration of your settings. </p>
+                                                                <h5>Notes: </h5>
+                                                                <ul>
+                                                                    <li>If you don't configure an Entity Alias, the <span class="mc-variable Variables.ProductName variable">Hub</span> uses the Entity Name instead.</li>
+                                                                    <li> Entity Aliases do not transfer between instances of the <span class="mc-variable Variables.ProductName variable">Hub</span>.</li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>LEI </p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The legal entity identifier. </p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Jurisdiction</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The country or state where an Entity is based.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Adapter Relationship</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">The licensed adapter that the Entity uses to connect to the <span class="mc-variable Variables.ProductName variable">Hub</span>. </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Adapter ID</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The Taker Connection or Maker Stream ID that the Entity uses to quote or trade. The <span class="mc-variable Variables.ProductName variable">Hub</span> uses this information to link orders and quotes to Entities.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="10-11.0">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Client Alias</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">The Client Alias set in the Entity Information section, if configured.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="10-11.0">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Client Provider Aliases</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">The Client Provider Alias assigned to the Entity ID, if configured.</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Organization Information</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>You can map one or more Entities to an Organization to create one central object for position tracking and credit sharing.</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <colgroup>
+                                                        <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                        <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                                    </colgroup>
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Field</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Organization ID</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>A globally unique identifier (GUID) assigned to each Organization which allows entity information to transfer between different systems. </p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Organization Name</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The name of the Organization listed on the entity record. </p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Organization Alias</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>A term to refer to an Organization within the <span class="mc-variable Variables.ProductName variable">Hub</span>, simplifying your settings configuration.</p>
+                                                                <h5>Notes: </h5>
+                                                                <ul>
+                                                                    <li>If you don't set an Organization Alias, the <span class="mc-variable Variables.ProductName variable">Hub</span> uses the Organization Name instead.</li>
+                                                                    <li> Organization Aliases do not transfer between instances of the <span class="mc-variable Variables.ProductName variable">Hub</span>.</li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>LEI </p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The legal entity identifier.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                <p>Jurisdiction </p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                <p>The country or state where an Entity is based.</p>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Organization Relationship Mapping</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The Organization Mapping section allows you to see the relationships between your Entities and your Organizations.</p>
+                                                <p><b>Note:</b> While an Organization can contain multiple Entities, an Entity can only be part of one Organization.</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <colgroup>
+                                                        <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                        <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                                    </colgroup>
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Field</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Entity Name</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The Entity Name listed on the entity record. </p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                <p>Organization Name</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                <p>The name of the Organization listed on the entity record. </p>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a name="EntityRelationshipMappings"></a><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Entity Relationship Mappings</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The Entity Relationship Mappings sections allows you to see the relationships between your Credit Entities or multiple Broker Entities and Maker Entities. In order to create and edit credit limits for a Maker Entity, a Credit Entity must be linked to that Maker Entity in this section.</p>
+                                                <p>Click <span></span> on a row to edit the Taker Entities and Maker Entities associated with the Credit or Broker Entity.</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <colgroup>
+                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    </colgroup>
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Field</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Entity ID</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The ID assigned to the entity in the Entity Information section above.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Entity Name</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The name of the Entity as listed on the entity record.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Entity Alias</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">The Entity Alias set in the Entity Information section, if configured.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Entity Type</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The type of entity being configured.</p>
+                                                                <h5>Options:</h5>
+                                                                <ul>
+                                                                    <li><b>Broker Entity</b>:  Represents the entity that facilitates trading and liquidity in the <span class="mc-variable Variables.ProductName variable">Hub</span>. A Broker Entity can also act as a Maker or Taker Entity.
+                                    </li>
+                                                                    <li><b>Credit Entity</b>: Provides credit services for entities that do not have a direct credit relationship. Credit Entities be attached to a credit limit setting to track NOP and DSL.
+</li>
+                                                                    <li data-mc-conditions="10-4.0"><b>Taker Entity:</b> Places trades within the Hub as a counterparty to a maker entity or broker entity. Taker Entities be attached to a credit limit setting to track NOP and DSL.
+                                </li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Taker Entities</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The Taker Entities for which the configured Entity can provide quotes and prices, and send orders.</p>
+                                                                <p data-mc-conditions="10-4.0"><b>Note:</b> The Taker Entities available in the dropdown include local Taker Entities.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                <p>Maker Entities</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                <p>The Maker Entities for which the configured Credit Entity can create and edit credit limits, or the configured Broker Entity can receive quotes and send orders.</p>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Client Defined User Aliases</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The Client Defined User Aliases section allows you to create a relationship between the user that places an order and an alias.</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <colgroup>
+                                                        <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                        <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                                    </colgroup>
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Field</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>User</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>The name of the user that placed the order. </p>
+                                                                <p>Notes: </p>
+                                                                <ul>
+                                                                    <li>
+                                                                        <p>The name entered must be unique. </p>
+                                                                    </li>
+                                                                </ul>
+                                                                <ul>
+                                                                    <li>
+                                                                        <p>Duplicate user names are not allowed.</p>
+                                                                    </li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                <p>Client Defined Alias</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                <p>The name of the client defined alias that links to each unique user.</p>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

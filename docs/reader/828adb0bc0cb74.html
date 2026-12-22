@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case | Using Systematic Hedge with an External Algo Trading Strategy · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SystematicHedge10.2/AlgoTrading/SysHedge_ExternalAlgoUseCase.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor889"></a>Use Case | Using Systematic Hedge with an External Algo Trading Strategy</h1>
+                                        <p>You want to use Systematic Hedge in tandem with an external algo trading strategy so that when your position in GBP/JPY reaches 1,000,000, the <span class="mc-variable Variables.ProductName variable">Hub</span><a name="kanchor890"></a> automatically places a hedge trade that uses an external trading strategy. One of your liquidity providers, ABC Liquidity, offers an external algo trading strategy called Execution Matrix which you would like to use for your hedge trades on this symbol. </p>
+                                        <h3>Configuring the External Algo Trading  Strategy</h3>
+                                        <p>In the Algo Trading settings, configure the external trade strategy instance to associate with a specific Hedge Trade Profile. </p>
+                                        <p>Do the following:</p>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Go to <a href="3267dc114239b0.html">External Trade Strategy Instances</a> in the <a href="e92163a5746154.html">Algo Trading</a> settings and add a row. </p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Configure the row as follows:</p>
+                                            </li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Instance Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Behavior If Not Completed</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Timeout</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor891"></a>Specific Trade Maker to Use</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Maker Trade Strategy Instance Name</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Execution Matrix</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Fill Remainder</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0000:12.00.000000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">ABC Liquidity</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Execution Matrix</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>This creates an instance of the Execution Matrix trading strategy offered by ABC Liquidity that times out after 12 minutes. If an order created using the strategy is not completed by the 12 minute mark, then an order is submitted for remainder which sweeps the book. </p>
+                                        <h3>Configuring the Systematic Hedge Settings</h3>
+                                        <p>In the Systematic Hedge settings, create a Hedge Trade Profile that uses the GBP/JPY Execution Matrix strategy and associate it with a profile that specifies limits for GBP/JPY. </p>
+                                        <h4>Creating the Hedge Trade Profile</h4>
+                                        <p>To create a Hedge Trade Profile that uses the Execution Matrix external algo strategy, do the following: </p>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Go to the <a href="f8863400c8e67c.html">Hedge Trade Profiles</a> section of the Systematic Hedge settings and add a row.</p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Configure the row as follows:</p>
+                                            </li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Hedge Trade Method</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Maker Routing</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Trade Strategy Instance Name</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">ABC Liq - Execution Matrix</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Hedge Bucket Size</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">ABC Liquidity</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Execution Matrix</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Note:</b> You can expand the row and use the Hedge Trade Strategy Instance Parameters to set specific instructions regarding how the Execution Matrix algo should be executed. The Parameter Name and Parameter Value entered in these settings must exactly match the value strings accepted by the liquidity provider.</p>
+                                        <h4>Adding the Hedge Trade Profile to the Profile Rule for GBP/JPY</h4>
+                                        <p>To associate the Hedge Trade Profile with a Systematic Hedge rule for your position in GBP/JPY, do the following:</p>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Go to the <a href="d659b292f905ba.html">Profiles</a> section of the Systematic Hedge settings and add a row. </p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Name the profile <b>Default Forex</b> and expand the row to open the <b>Position</b> settings. </p>
+                                            </li>
+                                            <li value="3">
+                                                <p>Add the following rule:</p>
+                                            </li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Core Symbol</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Auto Tip Mode</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bucket Size</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Hedge Trade Profile Name</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">GBP/JPY</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Hedge Trade</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1,000,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">ABC Liq - Execution Matrix</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Notes:</b> </p>
+                                        <ul>
+                                            <li>
+                                                <p><a name="kanchor892"></a>In this Default Forex profile, you can add additional rows to handle hedging for various other currencies. For instance, you might set other minor currencies to hedge using the same <b>ABC Liq - Execution Matrix Hedge Trade Profile</b>, and set your major currencies to hedge using a different Hedge Trade Profile which immediately places a hedge trade for the entire position. </p>
+                                            </li>
+                                            <li>
+                                                <p>Other settings not relevant to this use case have been excluded from the table above. </p>
+                                            </li>
+                                        </ul>
+                                        <h3>Associating the Systematic Hedge Profile with an Order Routing Portfolio</h3>
+                                        <p>Next, associate the <b>Default Forex</b> Systematic Hedge Profile with a portfolio in <b>Order Routing</b> settings by doing the following:</p>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Go to the <a href="958676d1ddb6f4.html">Portfolio Settings</a> section of the <b>Order Routing</b> settings page and add a row. </p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Create the following rule: </p>
+                                            </li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Portfolio Name</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Systematic Hedge Profile</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Skew Profile</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Default</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Reference Currency</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Default</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Default Forex</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1"><a name="kanchor893"></a>USD</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h3>Monitoring Hedge Trades Sent Using an External Trading Algo</h3>
+                                        <p>When your position in GBP/JPY reaches 1,000,000, a hedge trade is initiated using the Execution Matrix algorithm. Because trading algos may take some time to reduce the position, the <span class="mc-variable Variables.ProductName variable">Hub</span> pauses submission of any new hedge orders for the symbol until the order has completed.</p>
+                                        <p>You can monitor the progress of the hedge trade in the following tiles:</p>
+                                        <ul>
+                                            <li>
+                                                <p>In the <a href="b22bc782fad65a.html">Buckets</a> tile, which is available as part of the Systematic Hedge tiles, the <b>Position</b> column shows your GBP/JPY position reaching 1,000,000. As the Execution Matrix trading strategy hedges against the position, the amount shown in the Position column decreases as hedge trades submitted by the trading strategy are filled.</p>
+                                            </li>
+                                            <li>
+                                                <p>You can also view the hedge trade in the <a href="fe8275fb96c350.html">Institutional Order Log</a>, which displays an order for the hedge trade. The Requested Quantity column displays 1,000,000, Counterparty displays ABC Liquidity, and Trade Strategy displays <b>Execution Matrix</b>.</p>
+                                            </li>
+                                        </ul>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

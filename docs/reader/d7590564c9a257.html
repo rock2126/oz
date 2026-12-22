@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case 2: Hedging by Currency Instead of by Currency Pair · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Layered%20Systematic%20Hedge/LayeredSysHedge_UseCase2.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>
+                                            <madcap:conditionaltext data-mc-conditions="Default.ScreenOnly"> Use Case 2</madcap:conditionaltext>: Hedging by Currency Instead of by Currency Pair</h1>
+                                        <p><a name="kanchor1861"></a><a name="kanchor1862"></a>You want to hedge portfolio exposure by currency, so a EUR/JPY trade is decomposed into EUR and JPY exposure and each currency is evaluated against its own layered hedge strategy.</p>
+                                        <h2>Configuring Settings</h2>
+                                        <p>You configure Layered Currency Hedging entries for EUR and JPY:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Position Currency</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor1863"></a>Hedge Symbol</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Limit Currency</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Strategy</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">EUR</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><a name="kanchor1864"></a>EUR/USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Configured EUR currency-level layered strategy (such as a Layered Hedge Trade Profile executing using an external algo strategy)</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">JPY</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">USD/JPY</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Configured JPY currency-level layered strategy (such as a Layered Hedge Trade Profile executing using an external algo strategy)</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>Each currency entry includes layered hedge rules. The rules define the notional bands where the Hub creates hedge orders, and each rule references a Layered Hedge Trade Method Profile that determines how those hedge orders are placed.</p>
+                                        <h2>Monitoring Hedge Trades</h2>
+                                        <p><a name="kanchor1865"></a>When a taker buys 5m EUR/JPY, the Hub decomposes the trade into EUR and JPY exposure. The EUR currency hedge configuration evaluates the EUR exposure and uses EUR/USD as the hedge symbol. The JPY currency hedge configuration evaluates the JPY exposure and uses USD/JPY as the hedge symbol.</p>
+                                        <p><b>Monitoring:</b> In the Portfolio tile’s Layered Currency tab, the user sees the relevant currency exposure for EUR and JPY. The user can drill into each currency row to view the configured hedge rules, the active strategy layers, and the hedge orders created from those rules.</p>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/LayeredSysHedge/layeredsyshedge_portfoliotile2_960x383.png">
+                                        </p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

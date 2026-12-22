@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maker Pools · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Maker%20Related%20Settings/Maker_Pools.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor603"></a>Maker Pools</h1>
+                                        <p>Maker Pools are a new way to group one or more Makers together to give you better control in handling your liquidity—specifically in Settings Rules. The ability to group Makers together intelligently has numerous possibilities, for example you can group Makers with similar characteristics like sweepable versus non-sweepable. Maker Pools are also quite flexible in that you can add each Maker to multiple pools, saving you time when you go to configure your Settings Rules.</p>
+                                        <p>In addition, Maker Pools are particularly useful when you need to add or remove a Maker from multiple Settings Rules. Rather than having to scan each rule, you can simply add and remove Makers directly in the Maker Pools settings, which then carries over to the Settings Rules.</p>
+                                        <h3>Maker Pool Settings</h3>
+                                        <p data-mc-conditions="General.9-1"><b>Note:</b> As of version 9.1+, Maker Pool settings includes <b>Type</b> and <b><a name="kanchor604"></a>Aggregation Priority</b>. Prior to version 9.1, these settings can be configured in Settings Rules.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Maker Pool Name</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Type a name in the field to identify this group of Makers.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="General.9-1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Aggregation Priority<a name="Aggregat"></a></p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p><a name="kanchor605"></a>Determines how to prioritize quotes in an Aggregation setup when multiple Makers have the same quoted price.</p>
+                                                        <p><b>Note:</b> This field must be set to <b>Maker Priority</b><a name="kanchor606"></a> when the Settings Rule Type is Exchange, Failover, or Ticket.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li><b>Maker Priority:</b>Quote priority is based on the order of Maker Stream IDs in the Maker Entities section of this Maker Pool.</li>
+                                                            <li><b>Quote Age:</b> Quote priority is given to the most recent quote.</li>
+                                                            <li><b>Quote Volume (High to Low):</b> Quote priority is given to the quote with the most volume.</li>
+                                                            <li><b>Quote Volume (Low to High):</b> Quote priority is given to the quote with the least volume.</li>
+                                                        </ul>
+                                                        <p>
+                                                            <br>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="General.9-1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Additional Hedge Symbols</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>If configured, the <span class="mc-variable Variables.ProductName variable">Hub</span><a name="kanchor607"></a> subscribes to the symbols listed but does not require a corresponding Settings Rule, to allow for risk management tracking. Takers don't see the symbols listed in Additional Hedge Symbols.</p>
+                                                        <p><b>Note:</b> Additional Hedge Symbols is a licensed feature. To obtain a license, contact Contact <a href="#" class="MCTextPopup popup popupHead">oneZero Support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>support@onezero.com</span></a>.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="General.9-1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Type</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">
+                                                        <p>Determines how quotes from multiple Makers are fed to Takers.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li class="OZlist">Exchange</li>
+                                                            <li class="OZlist">Failover</li>
+                                                            <li class="OZlist"><a name="kanchor608"></a>Simple Aggregation</li>
+                                                            <li class="OZlist"><a name="kanchor609"></a>Advanced Aggregation</li>
+                                                            <li class="OZlist"><a name="kanchor610"></a>Matching Aggregation</li>
+                                                            <li class="OZlist">Ticket</li>
+                                                        </ul>
+                                                        <p>See <a href="cc8ebd860e917f.html" class="MCTopic MCTopicPopupHotSpot a aPopup" data-mc-width="auto" data-mc-height="auto">Feed Types</a> for an in-depth explanation of each option.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>Quote Compatibility Filter</h4>
+                                        <p>Specifies the compatibility criteria Maker quotes must meet to enter the pool. Quotes that do not match are excluded from aggregation and execution.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="General.9-1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Include Indicative Quotes</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>If enabled, both indicative and non-indicative Maker quotes can enter this Maker Pool. </p>
+                                                        <p>If disabled, indicative quotes are excluded. Indicative quotes provide informational pricing and are not executable. </p>
+                                                        <p><b>Note:</b> The Taker Stream must also be configured to send indicative quotes.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="General.9-5">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Liquidity Type Filter<a name="LiqTypeFil"></a></td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Specifies which Maker Stream liquidity types can enter this Maker Pool, such as <b>Sweepable</b> or <b>Full Amount</b>. Select <b>Any</b> to accept all supported liquidity types.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="General.9-5">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Allow Takers to Receive Axe Streams</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>If enabled, Axe liquidity included in this Maker Pool can be forwarded to Taker Streams. </p>
+                                                        <p>If disabled, Taker Streams cannot receive Axe liquidity from the pool.</p>
+                                                        <p><b>Note</b>: Allow Takers to Receive Axe Streams is a licensed feature. To obtain a license, contact <a href="#" class="MCTextPopup popup popupHead">oneZero Support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>support@onezero.com</span></a>.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="General.9-5">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Include Axe Streams</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">
+                                                        <p>If enabled, Maker Axe liquidity can enter this Maker Pool. </p>
+                                                        <p>If disabled, Axe liquidity is excluded. </p>
+                                                        <p><b>Note:</b> To forward included Axe liquidity to Taker Streams, also enable Allow Takers to Receive Axe Streams.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>Additional Hedge Symbols Filter</h4>
+                                        <p>Specifies the additional Core Symbols for which the Maker Pool builds books for hedging or risk management. Applies only when Additional Hedge Symbols Enabled is selected.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="General.9-1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Additional Hedge Symbol Filter</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Specifies the additional Core Symbols for which this Maker Pool builds books for hedging or risk management. Applies only when Additional Hedge Symbols Enabled is selected.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="General.9-5">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Additional Hedge Symbols Filter Group Path</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">
+                                                        <p>Further restricts the additional Core Symbols to those within the specified Symbol Group Path. Applies together with Additional Hedge Symbols Filter.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>Maker Entities</h4>
+                                        <p> In the Maker Entity window, select <b>Maker Entities</b>, then select a Maker Stream ID for each Maker Entity. You can add as many as needed to the group.</p>
+                                        <h5>Notes:</h5>
+                                        <ul>
+                                            <li>You must configure a Maker Stream ID from the display box for each Entity. You may include more than one Maker Stream ID from one Entity. </li>
+                                            <li>This field cannot be left blank.</li>
+                                            <li>If a Maker Entity is entered that doesn't match a configured Maker Entity from entity records, the <span class="mc-variable Variables.ProductName variable">Hub</span> generates a warning.</li>
+                                        </ul>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">How do Maker Pools upgrade from Maker Entities?</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>Makers, that you have already added in your Settings Rules, are automatically upgraded and put into default Maker Pools, based on the Maker Entities in the rule and their order. As shown in the image below, when Makers are identical between rules, a new Maker Pool is created and shared between the rules. However, when the order of the Makers is different, even if it’s the same Maker Entity, separate Maker Pools are created to ensure the smooth functioning of your Hub operations. After you upgrade, you must manually configure and define your Maker Pools. You must also specify a Maker Stream ID within your chosen Maker Entity to source liquidity. </p>
+                                                <p><b>Note:</b> To learn more about the upgrade process in version 9.1+, see the <a href="f6fe824e41e361.html" class="MCXref xref">Maker Pools 9.1+</a>.</p>
+                                                <p>
+                                                    <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/Settings/Maker%20Pools_960x454.png">
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <h5>Viewing and Editing Row-Level Settings</h5>
+                                        <ul>
+                                            <li>To view row-level settings, click the arrow on the left.</li>
+                                            <li>To move a row, click <span></span> and drag and drop the row.</li>
+                                            <li>To delete a row, double click <span></span>.</li>
+                                            <li>To duplicate a row, click <span></span>.</li>
+                                        </ul>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

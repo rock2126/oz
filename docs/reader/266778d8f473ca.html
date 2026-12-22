@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Volume Controls · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/BehaviorControls/Behavior_Controls_Order_Vol.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Order Volume Controls</h1>
+                                        <p><a name="Order"></a>Order Volume Controls allow you to set a volume limit on the size of any trade executed in the
+    <span class="mc-variable Variables.ProductName variable">Hub</span><a name="kanchor1419"></a>. You may set a max volume for any symbol or group of symbols. A trade request matching a rule is rejected if its raw requested volume exceeds the maximum volume limit.</p>
+                                        <p>Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.10">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Classification ID</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">Identifier for this classification rule used for grouping volume controls on symbols.</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Core Symbol</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The symbol that this max volume rule applies to.</p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>regex[&lt;expr&gt;]</li>
+                                                            <li>*</li>
+                                                            <li>&lt;value&gt;</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Symbol Group Path</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The <a href="cd5bcf08d1ea0b.html">Symbol Group Path</a> that this max volume rule applies to.</p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li><b>*</b> = matches all groups and sub-groups</li>
+                                                            <li><b>FOREX</b> = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups</li>
+                                                            <li><b>FOREX/*</b> = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.10">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Minimum Tenor Range</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets the minimum tenor of the tenor range that this rule applies to.</p>
+                                                        <p><b>Note:</b> Select NA to allow any tenor range.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.10">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Minimum Range Inclusive</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the classification rule applies to orders with tenors selected in Minimum Tenor Range or longer.</p>
+                                                        <p>If disabled, the classification rule only applies to orders with tenors longer than the Minimum Tenor Range.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.10">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Maximum Tenor Range</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets the maximum tenor of the tenor range that this rule applies to.</p>
+                                                        <p><b>Note:</b> Select NA to allow any tenor range.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.10">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Maximum Range Inclusive</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, the classification rule applies to orders with tenors selected in the Maximum Tenor Range or shorter.</p>
+                                                        <p>If disabled, the classification rule only applies to orders with tenors shorter than the Maximum Tenor Range.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.10">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Reference Currency</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets the currency used as the basis for the order volume limits in this rule. The Hub converts the base currency to the reference currency before checking the volume range.</p>
+                                                        <p>If not set, limits are evaluated against the base currency.</p>
+                                                        <p><b>Note:</b> If a currency cannot be found to convert into the reference currency, the order is rejected.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-9.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Step Size</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets the accepted size of incoming orders to a multiple of the value configured.</p>
+                                                        <p><b>Note:</b> Step Size is checked against the original order volume, not the notional volume of the Reference Currency (if set).</p>
+                                                        <p><b>Example:</b> You set the Step Size value to 1,000. An incoming order with a volume of 500,000 is accepted. An incoming order with a value of 500,423 is rejected.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.10">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Min Volume</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The minimum volume allowed for any order matching this rule.</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>If an order has a volume less or equal to Min Volume, it is rejected.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If an order has a volume greater than Min Volume and less or equal to Max volume, it is processed as normal.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.10">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Max Volume</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The maximum volume allowed for any order matching this rule.</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>If an order has a volume greater than Max Volume, it is rejected.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If an order has a volume greater than Min Volume and less than or equal to Max Volume, it is processed as normal.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.10">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Max Volume Alert
+          Percentage</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The volume threshold at which an incoming order or an RFQ triggers an alert. The alert occurs when the requested volume meets or exceeds the percentage of Max Volume. If the threshold is not in effect when Max Volume is not set, an alert is not triggered.</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Alert Enabled</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, an alert is sent when an order's volume meets or exceeds Max Volume Alert Percentage.</p>
+                                                        <p>If disabled, no alert is sent.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-7.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Only Allow for Volume Alerts</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, alerts are sent only when it can be calculated that an order's volume meets or exceeds the Max Volume Alert Percentage. Alerts are not sent when the Hub cannot find a rate to convert an order's notional value to the currency the limit is defined in.</p>
+                                                        <p>If disabled, alerts are sent when an order's volume meets or exceeds the Max Volume Alert Percentage, and when the Hub cannot find a rate to convert an order's notional value to the currency the limit is defined in.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">If checked, the rule is enabled. If blank, the rule is disabled.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

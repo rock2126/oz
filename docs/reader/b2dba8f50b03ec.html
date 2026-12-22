@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting the RTCA to the Risk Management Feed · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/ReplicationTradeCaptureAdapter/RTCA_ConnectionRiskManagement.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor459"></a>Connecting the RTCA to the Risk Management Feed</h1>
+                                        <p>The recommended Replication Trade Capture Adapter (RTCA) connection method uses the Risk Management Feed. This setup can be done entirely from the RTCA Settings page.</p>
+                                        <p><b>Note:</b><a name="kanchor460"></a> For information on setting up a connection between the RTCA and the FIX Post Trade Reporter, click <a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/oneZeroHub/Settings/OZFIX_RTCA_Settings.htm" title="RTCA Settings" alt="RTCA Settings">here</a>.</p>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Adding Connection Settings</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p><a name="kanchor461"></a>The Risk Management Feed is used to pass raw trading information to the RTCA. The Risk Management Feed stores data in an outside server using Rabbit MQ, which is the middleware used to capture outgoing messages from the <span class="mc-variable Variables.ProductName variable">Hub</span>. To configure the RTCA and the Risk Management Feed properly, a connection must be made to the RabbitMQ server.</p>
+                                                <p><b>Guideline:</b> Connection details for the Risk Management Feed can be found in <b>Hub App Settings &gt;&gt; Risk Management Feed Settings &gt;&gt;</b><a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/oneZeroHub/Settings/HubApp_Settings.htm?Highlight=message%20queue" title="Message Queue Producer Settings" alt="Message Queue Producer Settings">Message Queue Producer Settings</a>.</p>
+                                                <h5>To connect the Risk Management Feed: </h5>
+                                                <ol>
+                                                    <li value="1">
+                                                        <p>Open the <span class="mc-variable Variables.ProductName variable">Hub</span> web-based application.</p>
+                                                    </li>
+                                                    <li value="2">
+                                                        <p>Click <b>Settings &gt;&gt; OZFIX Replication Trade Capture Adapter.</b></p>
+                                                    </li>
+                                                    <li value="3">
+                                                        <p>Scroll to the <b>Risk Management Feed Connections</b> section and configure the following fields:</p>
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <colgroup>
+                                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            </colgroup>
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                        <p>Setting</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                        <p>Description</p>
+                                                                    </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Enabled</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Select to enable the connection to the Risk Management Feed.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Hostname</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Type the hostname used for the RabbitMQ connection.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Port</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Type the port number used for the RabbitMQ connection.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Channel</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Select the channel through which the Rabbit MQ connection receives trade messages. Defaults to 1.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Username</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Enter the username for the RabbitMQ connection.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Password</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Enter the password for the RabbitMQ connection.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Heartbeat Seconds</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Interval between sending heartbeats to test connection status.</p>
+                                                                        <p><b>Recommendation:</b> Accept the default value.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>AMQP Exchange Name</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Enter the name of the AMQP exchange the RabbitMQ connection uses, if applicable.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Routing Key</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Enter the routing key for the exchange.</p>
+                                                                        <p><b>Note:</b> The Routing Key is ignored for fanout-type AMQP exchanges.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                        <p>Trade Capture ID</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                        <p>Name the trade capture. This name shows up in logging and on the RTCA connection on the <a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/oneZeroHub/Services/Status.htm" title="Status" alt="Status">Status</a> page.</p>
+                                                                        <p><b>Guideline:</b> Spaces not allowed.</p>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </li>
+                                                    <li value="4">
+                                                        <p>Click <b>Save</b>.</p>
+                                                    </li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Filtering the Risk Management Feed</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>To narrow down the amount of trade data entering the RTCA from the Risk Management Feed, you can set up Risk Management Feed Filters on the <a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/oneZeroHub/Settings/OZFIX_RTCA_Settings.htm" title="OZFIX RTCA Settings" alt="OZFIX RTCA Settings">OZFIX RTCA Settings</a> page.</p>
+                                                <p>To filter the Risk Management Feed: </p>
+                                                <ol>
+                                                    <li value="1">
+                                                        <p>In the <span class="mc-variable Variables.ProductName variable">Hub</span> web-based application, navigate to <b>Settings &gt;&gt; OZFIX Replication Trade Capture Adapter &gt;&gt; Risk Management Feed Filters</b>.</p>
+                                                    </li>
+                                                    <li value="2">
+                                                        <p>Click <span></span><b>Add Row</b> to configure <b>Allowed Request</b> types.</p>
+                                                        <h5>Options: </h5>
+                                                        <ul class="OZlist">
+                                                            <li>None</li>
+                                                            <li><a name="kanchor462"></a>Taker Adapter</li>
+                                                            <li>Adjustment</li>
+                                                            <li>Broker</li>
+                                                            <li>Auto Liquidation</li>
+                                                            <li>Swap</li>
+                                                            <li>Taker API</li>
+                                                            <li>Trade Capture Adjustment</li>
+                                                        </ul>
+                                                    </li>
+                                                    <li value="3">
+                                                        <p>Create Acceptor Classifiers, which can be used in the <a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/oneZeroHub/Settings/OZFIX_RTCA_Settings.htm#Order" title="Order Matching Rules" alt="Order Matching Rules">Order Matching Rules</a> to generate replicated trades. Acceptor classifiers filter trade data based on the following details:</p>
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <colgroup>
+                                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            </colgroup>
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                        <p>Setting</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                        <p>Description</p>
+                                                                    </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Taker Name</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Add Takers to include in the Classifier ID.</p>
+                                                                        <h5>Examples:</h5>
+                                                                        <ul class="OZlist">
+                                                                            <li>regex[&lt;expr&gt;]</li>
+                                                                            <li>*</li>
+                                                                            <li>&lt;value&gt;
+            </li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Taker Login</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Add Taker Logins to include in the Classifier ID.</p>
+                                                                        <h5>Examples:</h5>
+                                                                        <ul class="OZlist">
+                                                                            <li>regex[&lt;expr&gt;]</li>
+                                                                            <li>*</li>
+                                                                            <li>&lt;value&gt;
+            </li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Taker MetaTrader Group</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Add Taker MetaTrader Groups to include in the Classifier ID.</p>
+                                                                        <h5>Examples:</h5>
+                                                                        <ul class="OZlist">
+                                                                            <li>regex[&lt;expr&gt;]</li>
+                                                                            <li>*</li>
+                                                                            <li>&lt;value&gt;
+            </li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p><a name="kanchor463"></a>Core Symbol or Taker Symbol</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Specify the symbols traded on to include in the Classifier ID.</p>
+                                                                        <h5>Examples:</h5>
+                                                                        <ul class="OZlist">
+                                                                            <li>regex[&lt;expr&gt;]</li>
+                                                                            <li>*</li>
+                                                                            <li>&lt;value&gt;
+            </li>
+                                                                        </ul>
+                                                                        <p><b>Note:</b> Filters by either core symbol or taker symbol depending upon whether <a href="#useTakerSymbol">Use Taker Symbol For Taker Side Instead of Core Symbol</a> is enabled.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Core Symbol Order Side</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Determine if orders are included in the Classifier ID based on whether the trade is buy or sell side.</p>
+                                                                        <h5>Examples:</h5>
+                                                                        <ul class="OZlist">
+                                                                            <li>regex[&lt;expr&gt;]</li>
+                                                                            <li>*</li>
+                                                                            <li>&lt;value&gt;
+            </li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                        <p>Classifier ID<a name="Classifi"></a></p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                        <p>Type an alphanumeric identifier for the rule.</p>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </li>
+                                                    <li value="4">
+                                                        <p>Click <b>Save and Apply Dynamic Settings</b>.</p>
+                                                    </li>
+                                                </ol>
+                                                <p><b>Note:</b> Acceptor Classifiers function similarly to <b>Order Classification Settings</b>.</p>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Additional Settings to Configure</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>There are some additional settings relating to FIX logging for replicated trades and other details that can be configured. The following settings are on the OZFIX Replication Trade Capture Adapter settings page, but not contained in any particular expandable section, unless noted.</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <colgroup>
+                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    </colgroup>
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                <p>Field / Option</p>
+                                                            </th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                <p>Description</p>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Message Storage Type</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Select an option for storing messages from the dropdown menu:</p>
+                                                                <ul class="OZlist">
+                                                                    <li><b>FileStore</b> = Stores unconfirmed FIX messages.</li>
+                                                                    <li><b>NullStore</b> = Does not store unconfirmed FIX messages.</li>
+                                                                </ul>
+                                                                <p><b>Note:</b> See the tooltip for additional information.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Full FIX Logging</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Select this option to log full FIX messages.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Log FIX Events</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Select this option to log FIX event messages generated in the Hub log.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>FIX Dictionary XML Filename</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Type the XML filename for the FIX data dictionary.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <ul class="OZlist">
+                                                                    <li>Use Taker Symbols for Taker Side Instead of Core Symbol<a name="useTakerSymbol"></a></li>
+                                                                    <li><a name="kanchor464"></a>Use Maker Symbol for Maker Side Instead of Core Symbol</li>
+                                                                </ul>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>When selected, the Symbol (FIX tag 55) received by the Trade Capture Report is interpreted as the Taker / Maker symbol instead of the Core Symbol.</p>
+                                                                <p><b>Required:</b> These settings are required to have the same selections in the corresponding PTR to ensure the correct mapping of symbols on replicated trade requests.</p>
+                                                                <p><b>Note:</b> Located in the Miscellaneous section.</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                <p>Reverse Side for Taker Reports</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                <p>When selected this option reverses the side of the trade for a Taker report.</p>
+                                                                <p><b>Strong recommendation:</b> This option is selected by default. Accept the default.</p>
+                                                                <p><b>Note:</b> Located in the Miscellaneous section.</p>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Adding Order Matching Rules</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The Order Matching Rules on the Replication Trade Capture Adapter page are used to target a Classifier ID while further specifying the rules for generating the new trade.</p>
+                                                <h5>To add Order Matching Rules:</h5>
+                                                <ol>
+                                                    <li value="1">
+                                                        <p>Scroll to the <b>Order Matching Rules</b> section on the adapter settings page.</p>
+                                                    </li>
+                                                    <li value="2">
+                                                        <p>Click <span></span><b>Add Row</b>. [image]</p>
+                                                    </li>
+                                                    <li value="3">
+                                                        <p>Add rules as follows:</p>
+                                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                            <colgroup>
+                                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                            </colgroup>
+                                                            <thead>
+                                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                        <p>Field / Option</p>
+                                                                    </th>
+                                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                        <p>Description</p>
+                                                                    </th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Enabled</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Select this option to enable the rules for new trades to be generated.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Match Party ID</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <ul class="OZlist">
+                                                                            <li>Type the matching Party ID in the field.</li>
+                                                                            <li>When the Party ID (Maker Stream / Taker Connection ID) in the trade capture report matches this value, the rule is then applied to the generated order.</li>
+                                                                        </ul>
+                                                                        <p><b>Guideline:</b> regex (expression), value, or * supported.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Order as Taker Connection ID</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Type the valid Taker Connection ID to be used for the generated order.</p>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Order Type</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Select an order type from the dropdown for the generated order:</p>
+                                                                        <ul class="OZlist">
+                                                                            <li>Market</li>
+                                                                            <li>Limit</li>
+                                                                            <li>Stop</li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Time In Force</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Select the Time in Force (TIF) for the generated order:</p>
+                                                                        <ul class="OZlist">
+                                                                            <li>GTC: Good till cancel</li>
+                                                                            <li>IOC: Immediate or cancel</li>
+                                                                            <li>FOK: Fill or kill</li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Trade Price Percent Multiplier</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <p>Type in the percentage of the executed price of the original order to be used for the generated order.</p>
+                                                                        <h5>Example: </h5>
+                                                                        <ul class="OZlist">
+                                                                            <li>100% = Same price</li>
+                                                                            <li>50% = Half price</li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                        <p>Trade Volume Percent Multiplier</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                        <ul class="OZlist">
+                                                                            <li>Type in the percentage of the volume of the original order to be used for the generated order.</li>
+                                                                            <li>A positive value takes the same side of the order, while a negative value takes the opposite side of the order.</li>
+                                                                        </ul>
+                                                                        <h5>Example positive value:</h5>
+                                                                        <ul class="OZlist">
+                                                                            <li>Original order = BUY 50,000</li>
+                                                                            <li>Percentage = 50</li>
+                                                                            <li>Generated order = BUY 25,000</li>
+                                                                        </ul>
+                                                                        <h5>Example negative value: </h5>
+                                                                        <ul class="OZlist">
+                                                                            <li>Original order = BUY 70,000</li>
+                                                                            <li>Percentage = -50</li>
+                                                                            <li>Generated order = SELL 35,000</li>
+                                                                        </ul>
+                                                                    </td>
+                                                                </tr>
+                                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                        <p>Order ID Prefix</p>
+                                                                    </td>
+                                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                        <p>Type the prefix to apply to the original Client Order ID (FIX tag 11) for orders placed by the adapter.</p>
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

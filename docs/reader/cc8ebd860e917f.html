@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feed Types · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/Topic%20Popups/Feed_Types.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Feed Types</h1>
+                                        <h3>Exchange<a name="Exchange"></a> </h3>
+                                        <p class="OZlist">Single feed from a list of Makers, ranked in order of precedence. The first Maker that is connected always determines the price feed. </p>
+                                        <p><b>Note:</b> If this type is used, the <a href="b623873fa12295.html#Aggregat" name="kanchor2106">Aggregation Priority</a> field must be set to <b>Maker Priority</b>.</p>
+                                        <h3><a name="kanchor2107"></a>Failover</h3>
+                                        <p class="OZlist">Single feed with failover to a list of  Makers, ranked in order of precedence. Failover from the first Maker to the second Maker is initiated on disconnect, or when OmniPlugin/OmniGateway setting <b>QuoteFailoverThresholdTimes</b> is reached. Feed reverts to higher ranking Makers in the precedence list when they reconnect or a new quote is received. </p>
+                                        <p class="OZlist"><b>Note:</b> If this type is used, the <a href="b623873fa12295.html#Aggregat">Aggregation Priority</a> field must be set to <b>Maker Priority</b>.</p>
+                                        <h3><a name="kanchor2108"></a>Simple Aggregation</h3>
+                                        <p class="OZlist">Blended feed from a pool of Makers. Orders are routed only to the Maker offering top-of-book. Sweeping is allowed only on prices offered by the top-of-book Maker. </p>
+                                        <h3><a name="kanchor2109"></a>Advanced Aggregation</h3>
+                                        <p class="OZlist">Blended feed from a pool of Makers. Sweeping is allowed on the prices from multiple Makers. </p>
+                                        <h3><a name="kanchor2110"></a>Matching Aggregation<a name="Matching"></a></h3>
+                                        <p class="OZlist"><a name="kanchor2111"></a>A blended feed from pool of Makers, consisting of a Match Maker and a "seed" Maker or Makers, which provide floor and ceiling prices for the financial instrument being traded. Limit GTC orders rest at the <a href="ef77da0aad8969.html" class="MCXref xref" xrefformat="{paratext}">Limit Order Book Maker Configuration</a> until a counterparty enters the price channel with an opposing order that the resting orders can be executed against, or until the Limit order is canceled. </p>
+                                        <p class="OZlist"><b>Note</b>: The <b>LimitOrderBookMaker</b> must be manually included in the list of configured Maker IDs for this rule. </p>
+                                        <h4>Related Topics: </h4>
+                                        <p class="OZlist2"><a href="83324fbd1e5c04.html" class="MCXref xref" xrefformat="{paratext}">Match Maker Adapter</a>
+                                        </p>
+                                        <p class="OZlist2"><a href="ef77da0aad8969.html" class="MCXref xref" xrefformat="{paratext}">Limit Order Book Maker Configuration</a>
+                                        </p>
+                                        <h3>Ticket</h3>
+                                        <p class="OZlist">A single maker feed that keeps MT4 Order IDs synchronized with Maker Order IDs for Makers that support it. When an MT4 Close Order occurs, the Maker will be provided with the original Maker Order ID for the specified MT4 Order. Makers that support this must have setting <b>EnableTicketMatching</b> enabled for this feature to function. </p>
+                                        <p class="OZlist"><b>Note:</b> If this type is used, the <a href="b623873fa12295.html#Aggregat">Aggregation Priority</a> field must be set to <b>Maker Priority</b>.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internal Maker Settings · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Risk-RelatedSettings/Broker_Stream_Routing/Broker_Stream_Routing.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1 data-mc-conditions="10-18.0"><a name="kanchor2080"></a>Internal Maker Settings</h1>
+                                        <p data-mc-conditions="10-18.0"><a name="kanchor2081"></a>The Internal Maker is a Pricing Algorithm Module (PAM) that subscribes to an input stream, identified by the Input Taker Stream ID, receives and transforms prices, and republishes them to the Hub as maker prices on the Output Maker Stream ID. Takers subscribe to the output stream to consume those prices and send orders to the PAM on that stream.</p>
+                                        <p>Use Internal Maker Settings to configure an internal maker’s Input Taker Stream ID, Broker Entity, Output Maker Stream ID, and Pricing Algo Type.</p>
+                                        <p data-mc-conditions="10-18.0"><b>Note</b>: Each Pricing Algo Type is licensed separately. The Pricing Algo Type field displays only the options for which you are licensed. To obtain an additional license, contact support at support@onezero.com.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Input Taker Stream ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Taker Stream ID from which the PAM receives input prices.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Broker Entity</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The name of the Broker Entity for the internal maker being configured.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Output Maker Stream ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Maker Stream ID that the PAM publishes transformed maker prices to.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-1.spread-betting">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">Pricing Algo Type </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>The pricing algorithm the PAM uses to transform input prices and publish maker prices to the Output Maker Stream ID:</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p data-mc-conditions="10-18.0"><b><a name="kanchor2082"></a>Spread Betting</b><a name="kanchor2083"></a>: Converts an underlying broker stream into a spread-bet instrument, translating quote volumes into spread-bet stakes.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p data-mc-conditions="10-18.0"><b>Multi-Broker</b>: Re-publishes one broker's stream to another broker entity (broker-to-broker), acting as a proxy maker for cross-broker routing.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p data-mc-conditions="10-18.0"><b>CFD Index</b><a name="kanchor2084"></a>: Builds a synthetic CFD index instrument by aggregating one or more underlying streams into notional-band index quotes.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p data-mc-conditions="10-18.0"><b>ESP to RFQ Stream Construction</b>: Constructs on-demand RFQ quotes from a streaming (ESP) price source for takers that request quotes.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p data-mc-conditions="10-18.0"><b>RFQ Forward Point</b>: Prices RFQ quotes using swap-curve forward points applied to the underlying spot stream.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p data-mc-conditions="10-18.0"><b>Forward Point From Forward Outright</b>: Prices Forward Point quotes (ESP) from Forward Outright quotes (ESP).</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h3>Additional Routing Type Configuration Settings</h3>
+                                        <p>Depending on the Routing Type selected, there may be additional settings to configure:</p>
+                                        <div class="MCMiniTocBox_0 miniToc nocontent" data-mc-depth="3" data-mc-toc="True">
+                                        </div>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

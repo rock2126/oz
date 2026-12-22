@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position Hedging · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SystematicHedgeSettings/Profiles/Position_Hedging.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Position Hedging</h1>
+                                        <p>Hedging by position allows you to set systematic hedge limits on core symbols that you've set up in your <a href="bec933d8fdbdba.html">symbol settings</a>. When your position in that core symbol reaches your position limit, the <span class="mc-variable Variables.ProductName variable">Hub</span> initiates a hedge trade to offset your position. </p>
+                                        <h5>To set up a position hedging rule:</h5>
+                                        <ol>
+                                            <li value="1">Navigate to <b>Systematic Hedge Settings &gt; Profiles &gt; Position &gt; Buckets</b>. </li>
+                                            <li value="2">Click <span></span><b>Add Row.</b></li>
+                                            <li value="3">Configure the hedge rules for the position.</li>
+                                            <li value="4">Associate the rule with a <a href="f8863400c8e67c.html">Hedge Trade Profile</a> to determine hedge trade routing.</li>
+                                        </ol>
+                                        <p><b>Result:</b> You have a systematic hedge limit on the configured core symbol. When your position in that core symbol reaches your configured position limit, the <span class="mc-variable Variables.ProductName variable">Hub</span> initiates an offsetting hedge trade.</p>
+                                        <p><b>Tip:</b> View your position, asset, and currency statuses in the Portfolios tile.</p>
+                                        <p><b>Note:</b> Position hedging can be used even if <a href="be8578bc7416cb.html#Enable" name="kanchor1948">Position Tracking by Instrument</a> is enabled in the Hub. </p>
+                                        <h3>Position Hedging Rules</h3>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Core Symbol</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Select a core symbol from the dropdown.</p>
+                                                        <p data-mc-conditions="10-5.0"><b>Note:</b> Position hedging can be used even if <a href="be8578bc7416cb.html#Enable">Position Tracking by Instrument</a> is enabled in the Hub. Each Position Hedging rule is only applied to positions on the instrument instance for the single settlement date or tenor that the market data symbol maps to. The instrument instance aggregates the following:</p>
+                                                        <ul data-mc-conditions="10-5.0">
+                                                            <li>Orders placed for market data symbols</li>
+                                                            <li>Orders placed via RFQ</li>
+                                                            <li>Positions from one leg of a swap which fall on the settlement date or tenor</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Lock Routing</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Routes trades that would ordinarily go in a locked bucket.</p>
+                                                        <h5>
+Options:
+</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>Hedge Trade: Trades bypass the locked bucket and are hedged.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Send to Default Portfolio: Trades are sent to the default portfolio instead of the portfolio of the bucket (i.e. the trades are still warehoused but their quantity is not added to the portfolio of the bucket).</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Auto Tip Mode</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines the method by which buckets are auto-tipped.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Disabled</b>
+                                                                </p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Hedge Buckets:</b><a name="kanchor1949"></a> Qualified trades are always routed to buckets first. Then, bucket size and/or P&amp;L targets are used to initiate an auto tip.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Hedge Buckets and Trades:</b> If a trade routed to a bucket would cause the bucket to be greater than or equal to the bucket size limit, then the trade is hedged instead and is not placed in the bucket. P&amp;L targets are still used to initiate a bucket auto tip when appropriate.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Disabled Inc Manual/Daily:</b> All possible tips are disabled, this includes manual tips as well as daily total P&amp;L tips.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Bucket Size</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Enter the numeric target position for the bucket.
+</p>
+                                                        <p>
+Set to 0 for no target position; in which case, the volume in the bucket can continue to accumulate unless or until one of the other limits is met.
+
+When the trade volume reaches the limit for this bucket, a hedge trade is triggered automatically.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Take Profit Limit</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Enter the numeric limit for the cumulative profit for the bucket.
+
+</p>
+                                                        <p>Set to 0 for no set limit; in which case, daily profits can continue to accumulate unless or until one of the other limits is met.
+
+</p>
+                                                        <p><b>Explanation:</b><a name="kanchor1950"></a> When the Unrealized P&amp;L (only) reaches the limit for this bucket, a hedge trade is triggered automatically.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Stop Loss Limit</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Type a numeric limit for the stop loss for the bucket.
+
+Set to 0 for no set limit; in which case, daily losses can continue to accumulate unless or until one of the other limits is met.
+</p>
+                                                        <p><!--[CDATA[
+]]--><b>Explanation:</b> When the Unrealized P&amp;L drops to this limit for this bucket, a hedge trade is triggered automatically.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Daily Profit Limit</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>	
+When the net Realized + Unrealized P&amp;L for the bucket reaches this limit, a hedge trade is triggered automatically. The bucket is also locked and prevented from accepting additional trade volume.
+</p>
+                                                        <p>
+Net Realized + Unrealized P&amp;L is shown on the Buckets service tile, under Total P&amp;L.
+
+</p>
+                                                        <h5>Options:
+</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>Type a numeric limit for the daily profit for the bucket.
+</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Set to 0 for no set limit; in which case, daily profits can continue to accumulate unless or until one of the other limits is met.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Daily Loss Limit</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>	
+When the net Realized + Unrealized P&amp;L for the bucket drops below this limit, a hedge trade is triggered automatically. The bucket is also locked and prevented from accepting additional trade volume.
+
+</p>
+                                                        <p>Net Realized + Unrealized P&amp;L is shown on the Buckets service tile, under Total P&amp;L.
+</p>
+                                                        <h5>
+Options:
+</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>Type a numeric limit for the daily loss for the bucket.
+</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Set to 0 for no set limit; in which case, daily losses can continue to accumulate unless or until one of the other limits is met.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Hedge Trade Profile Name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Select a Hedge Trade profile from the dropdown.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Alert Pct</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Type in the percentage for the bucket size; which, when reached, triggers a risk alert message.
+
+</p>
+                                                        <p>Set to 0 to disable alerts messages for this bucket.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Lock Session Profile Name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Session Profile that controls bucket locking.
+</p>
+                                                        <p>Session Profiles are configured in the Symbol Settings. The Trades section of the Session Profile controls locking when applied to a Systematic Hedge Bucket.
+</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>
+If the session is active, locking and unlocking is controlled by the manual lock button in the Systematic Hedge Buckets service tile.
+</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If the session is inactive, the bucket is force locked, regardless of the state of the manual lock button in the Systematic Hedge Buckets service tile.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Auto Tip Session Profile Name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Session Profile that controls auto tipping.
+</p>
+                                                        <p>Session Profiles are configured in the Symbol Settings. The Trades section of the Session Profile controls auto tipping when the profile is applied to a Systematic Hedge Bucket.
+</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>
+If the session is active, auto tip is controlled by the bucket's Auto Tip Mode setting.
+</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If the session is inactive, auto tip is force disabled, regardless of the bucket's Auto Tip Mode setting.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Tip After Time</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If set to a non-zero duration, sets a timer at the end of which the bucket is tipped. The timer starts once the bucket contains one non-zero position.
+</p>
+                                                        <p>If set to zero duration, time-based tipping is disabled for the bucket. However, if Default Tip After Time at the profile level is set to a non-zero duration, the bucket tips after the group level duration elapses.</p>
+                                                        <p><b>Note:</b> If set to a non-zero duration, this field is not overwritten by the Default Tip After Time group level setting.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Loss Checks Use Opposite Side</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>If selected, the opposite side of the trade is used to calculate loss limits with the result displayed on the Systematic Hedge Buckets tile on your dashboard.
+
+</p>
+                                                        <p><b>Note:</b> When selected, an asterisk displays on the Systematic Hedge Buckets tile to indicate that this option is enabled.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h3>Profile-Level Position Settings</h3>
+                                        <p>You can set daily P&amp;L limits for the Profile as a whole in the Position section as well as a default tip after time. These settings to the sum of all positions in the profile. </p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Daily Profit Limit</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>When the net Realized + Unrealized P&amp;L of all trades in the profile reaches this limit, a hedge trade is triggered automatically. The profile is also locked and prevented from accepting additional trade volume.
+</p>
+                                                        <p><!--[CDATA[
+]]-->Net Realized + Unrealized P&amp;L is shown on the Position service tile, under Total P&amp;L.
+
+</p>
+                                                        <h5>Options:
+</h5>
+                                                        <ul>
+                                                            <li>Type a numeric limit for the daily profit for the bucket.
+</li>
+                                                            <li>Set to 0 for no set limit; in which case, daily profits can continue to accumulate unless or until one of the other limits is met.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"> Daily Loss Limit</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>When the net Realized + Unrealized P&amp;L for the bucket drops below this limit, a hedge trade is triggered automatically. The bucket is also locked and prevented from accepting additional trade volume.
+
+</p>
+                                                        <p>Net Realized + Unrealized P&amp;L is shown on the Buckets service tile, under Total P&amp;L.
+</p>
+                                                        <h5>
+Options:
+</h5>
+                                                        <ul>
+                                                            <li>Type a numeric limit for the daily loss for the bucket.
+</li>
+                                                            <li>Set to 0 for no set limit; in which case, daily losses can continue to accumulate unless or until one of the other limits is met.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Default Tip After Time</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>If set to a non-zero duration, sets a timer at the end of which trades in the profile are automatically hedged. The timer starts once the bucket contains one non-zero position.
+</p>
+                                                        <p>If set to zero duration, time-based hedging is disabled for the profile. </p>
+                                                        <p><b>Note:</b> If set to a non-zero duration, this field is not overwritten by the Default Tip After Time group level setting.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p> </p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

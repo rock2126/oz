@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case | Uneven Swaps (Fwd-Fwd) · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Swaps/UseCase3_UnevenSwapsFwdsFwds.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Use Case | Uneven Swaps (Fwd-Fwd)</h1>
+                                        <p> </p>
+                                        <p>Uneven swaps are swaps where the amounts on each leg are not the same.</p>
+                                        <p>To understand how uneven swaps work, a buy swap is where you buy the far leg and sell the near leg. A sell swap is the opposite. You sell the far leg buy the near leg. Depending on the amount of each leg, pricing can be impacted.</p>
+                                        <p><b>Notes:</b> </p>
+                                        <p>Uneven swap with near leg at Spot and far leg greater than Spot, use Spot and Forward Notional Range Profile.</p>
+                                        <p>Let's take a look at the two different business cases.</p>
+                                        <h3>Use Case 1: Uneven swap - near leg date is greater than spot and far leg notional is greater than near leg (long position)</h3>
+                                        <p>The example below explains how the <span class="mc-variable Variables.ProductName variable">Hub</span> looks up the correct Notional Range for the near leg and far leg and then shows how the markups are applied to determine the correct price.</p>
+                                        <p><b>Note</b>: Depending on the leg and tenor combination, the correct price may vary based on the markups applied, may vary.</p>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spot Notional Range Profile</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1" colspan="2"> </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Spot Markup</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1" colspan="2">0.00004</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor919"></a>Forward Notional Range from Maker</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1"> </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Points Markup 3M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.00002</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Points Markup 6M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.00006</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Points Markup TN</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">0.000005</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1" colspan="2">Spot Rate from Maker </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"> </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1"> </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"><a name="kanchor920"></a>Bid Spot Rate</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.2407</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"><a name="kanchor921"></a>Ask Spot Rate</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">1.24074</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1" colspan="2">Forward Points from Maker </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"> </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1"> </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Bid 3M Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.000121</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Ask 3M Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.000129</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Bid 6M Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.000328</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Ask 6M Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.000342</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Bid TN Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.00003</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Ask TN Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">0.000036</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><span>Leg</span>
+                                                    </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><span>Tenor</span>
+                                                    </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1"><span>Notional</span>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1,000,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">2</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">6M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">2,000,000</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>In this case, where far leg notional is greater than near leg, the bid/ask rates are flipped.</p>
+                                        <ul>
+                                            <li>
+                                                <p>On the near leg, Spot markup is added to the bid and subtracted from the ask. </p>
+                                            </li>
+                                        </ul>
+                                        <ul>
+                                            <li>
+                                                <p>On the far leg, both Spot and Forward markup are added to the ask and subtracted from bid.</p>
+                                            </li>
+                                        </ul>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Tenor</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Raw Bid Spot</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Raw Bid <br>Points</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Raw Bid <br>All-In</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Raw Ask <br>Spot</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Raw Ask <br>Points</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Raw Ask <br>All-In</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Raw Leg <br><a name="kanchor922"></a>Spread</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.24074</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.000129</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.240869</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.2407</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.000121</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.240821</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">-0.000048</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">6M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.2407</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.000328</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.241028</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.24074</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.000342</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.241082</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">0.000054</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Tenor</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">
+                                                        <p><a name="kanchor923"></a>Taker Bid Spot</p>
+                                                    </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Bid Points</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Bid<br>All-In</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Ask<br> Spot</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Ask Points</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Ask<br> All-In</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Taker Leg <br>Spread</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.24076</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.000129</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.240889</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.24068</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.000121</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.240801</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">-0.000088</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">6M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.24068</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.000268</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.240948</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.24076</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.000402</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.241162</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">0.000214</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"> </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Swap <br>Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Swap<br> Ask</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1"> </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Taker Buys</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.240801</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.240889</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Taker Sells</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Taker Sells</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.240948</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.241162</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Taker Buys</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Net Taker Bid Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.000147</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.000273</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Net Taker Ask Points</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h3>Use Case 2: Uneven swap - near leg date is greater than spot and near leg is greater than far leg notional (short position)</h3>
+                                        <p>The example below explains how the <span class="mc-variable Variables.ProductName variable">Hub</span> looks up the correct Notional Range for the near leg and far leg and then shows how the markups are applied to determine the correct price.</p>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spot Notional Range Profile</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1" colspan="2"> </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Spot Markup</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1" colspan="2">0.00007</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1" colspan="2">Forward Notional Range from Maker</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Points Markup 3M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.00002</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Points Markup 6M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.00006</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Points Markup TN</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">0.000005</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1" colspan="2">Spot Rate from Maker </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"> </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1"> </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Bid Spot Rate</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.24070</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Ask Spot Rate</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">1.24074</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1" colspan="2">Forward Points from Maker </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"> </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1"> </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Bid 3M Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.000121</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Ask 3M Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.000129</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Bid 6M Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.000328</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Ask 6M Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.000342</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Bid TN Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.00003</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Ask TN Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">0.000036</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><span>Leg</span>
+                                                    </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><span>Tenor</span>
+                                                    </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1"><span>Notional</span>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">2,000,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">2</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">6M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">1,000,000</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The following example is based on an uneven swap where the near leg notional is greater than the far leg notional.</p>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Tenor</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Raw Bid Spot</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Raw Bid <br>Points</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Raw Bid <br>All-In</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Raw Ask <br>Spot</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Raw Ask <br>Points</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Raw Ask <br>All-In</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Raw Leg <br>Spread</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.2407</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.000121</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.240821</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.24074</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.000129</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.240869</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.00004</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">6M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.24074</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.000328</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.241068</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.2407</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.000342</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.241042</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">-0.000026</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>In this case, where far leg notional is less  than near leg notional, the bid/ask spot rates are not flipped.</p>
+                                        <ul>
+                                            <li>
+                                                <p>On the near leg, markup is subtracted from the bid and added to the ask and forward markup is added to the ask and subtracted from the bid.</p>
+                                            </li>
+                                            <li>
+                                                <p>On the far leg, Spot markup is added to the bid and subtracted from  the ask.</p>
+                                            </li>
+                                        </ul>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Tenor</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">
+                                                        <p>Taker Bid Spot</p>
+                                                    </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Bid Points</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Bid<br>All-In</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Ask<br> Spot</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Ask Points</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Ask<br> All-In</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Taker Leg <br>Spread</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">3M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.24066</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.000101</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.240761</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.24078</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.000149</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.240929</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.00012</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">6M</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.24078</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.000328</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.241108</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.24066</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.000342</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">1.241002</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">0.0000140</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <table cellspacing="0" class="TableStyle-PDF_Table">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"> </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Swap <br>Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Swap<br> Ask</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1"> </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Taker Buys</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.240929</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.240761</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Taker Sells</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Taker Sells</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.241108</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.241002</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Taker Buys</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Net Taker Bid Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.000179</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.000241</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Net Taker Ask Points</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

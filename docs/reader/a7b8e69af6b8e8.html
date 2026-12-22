@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarginPlus Partial Close By · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/MarginPlus/MarginPlusTickets/MarginPlusPartialCloseBy.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><h1>MarginPlus Partial Close By</h1><div role="main" id="mc-main-content">
+                                        <h2>
+                                            <madcap:conditionaltext data-mc-conditions="Default.ScreenOnly">MarginPlus </madcap:conditionaltext>Partial Close By</h2>
+                                        <p>It is possible to perform a Close By using tickets that do not net to
+0 volume. The process is similar to a fully netted Close By, with the
+following differences:</p>
+                                        <ul>
+                                            <li>
+                                                <p>The Close By ticket must have a greater volume than the sum of all
+of the tickets it’s being closed against.</p>
+                                            </li>
+                                            <li>
+                                                <p>MarginPlus creates a new open ticket for the remaining volume,
+using the open executed rate of the original Close By ticket.</p>
+                                            </li>
+                                            <li>
+                                                <p>The new ticket has its own ticket ID, but the linked ticket ID is set to
+the Close By ticket’s ID.
+</p>
+                                            </li>
+                                        </ul>
+                                        <h4>Scenarios
+</h4>
+                                        <p>A Partially Netted Close By can be performed in the following scenarios:</p>
+                                        <ul>
+                                            <li>
+                                                <p>One Buy ticket against one Sell ticket</p>
+                                            </li>
+                                            <li>
+                                                <p>One Buy ticket against multiple Sell tickets</p>
+                                            </li>
+                                            <li>
+                                                <p>One Sell ticket against One Buy ticket</p>
+                                            </li>
+                                            <li>
+                                                <p>One Sell ticket against multiple Buy tickets
+</p>
+                                            </li>
+                                        </ul>
+                                        <h4>Profit and Loss</h4>
+                                        <p><a name="kanchor2368"></a><a name="kanchor2369"></a>Profit and Loss on Partially Netted Close By tickets follows the existing
+MarginPlus standards. However, the final realized P&amp;L on tickets
+involved in a Close By can be different than it would be if they were
+closed individually, as the tickets in a Close By do not cross the spread.
+Instead, they use the Close By Price rules <a href="a1d940ab56384b.html" data-mc-conditions="Default.ScreenOnly">listed here</a>.
+</p>
+                                        <h4><a name="kanchor2370"></a>Commission and Swap Charges</h4>
+                                        <p>Commission and Swap Charges on Partially Netted Close By tickets
+follow the existing MarginPlus procedures for Close By operations.</p>
+                                        <p> </p>
+                                        <h4>Partial Close By Example: One Buy Ticket Against One Sell Ticket</h4>
+                                        <p><b>Before Close By:</b><a name="kanchor2371"></a> A client has two open tickets on symbol AAPL, one buy and one sell:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ticket ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Status</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Side</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Symbol</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Open Executed Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Symbol Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ticket Trade P&amp;L</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">123</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Open</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Buy</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">AAPL</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">220</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">223</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">+300,000</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">456</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Open</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Sell</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">50,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">AAPL</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">215</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">225</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">-500,000</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The client’s total Ticket Trade P&amp;L for AAPL is -200,000.</p>
+                                        <p><b>Note:</b>
+                                        </p>
+                                        <ul>
+                                            <li>
+                                                <p>Buy Ticket Total Trade P&amp;L = (Symbol Price - Open Executed Rate) x Volume</p>
+                                            </li>
+                                            <li>
+                                                <p>Sell Ticket Total Trade P&amp;L = - (Symbol Price - Open Executed Rate) x Volume</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Close By:</b> The client attempts to Close By the Buy ticket against the Sell ticket. Because the Sell ticket has a smaller volume than the Buy ticket, this is a Close By on partially netted tickets. MarginPlus follows the standard partial close process, but uses the open executed rate of the Buy ticket to close both tickets:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ticket ID</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Status</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Side</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Symbol</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Open Executed Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Symbol Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Close Executed Rate</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Realized Ticket Trade P&amp;L</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Unrealized Ticket Trade P&amp;L</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">123</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Closed</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Buy</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">AAPL</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">220</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">220</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">456</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Closed</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Sell</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">50,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">AAPL</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">215</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">220</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">-250,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">789</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Open</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Buy</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">50,000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">AAPL</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">220</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">223</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">+150,000</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Result:</b> The Buy ticket is closed at the same rate it was opened, giving it a realized P&amp;L of 0. Because the Sell ticket is closed using the open executed rate of the Buy ticket, its realized P&amp;L is -250,000. MarginPlus opens a Buy ticket with the remaining volume at the open executed rate of the Close By Buy ticket.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

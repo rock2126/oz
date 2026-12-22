@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting Up Warehouse Liquidity Depletion · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/Warehouse%20Liquidity%20Depletion/WarehouseLiquidityDepletion_Settings.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Setting Up Warehouse Liquidity Depletion</h1>
+                                        <h3>Configuring Warehouse Liquidity Depletion</h3>
+                                        <p>To configure Warehouse Liquidity Depletion settings in the Settings Rules on the <span class="mc-variable Variables.ProductName variable">Hub</span>:</p>
+                                        <ol>
+                                            <li value="1">Click <b><a name="kanchor449"></a>Settings &gt;&gt; Symbol Settings</b> and scroll to <b>Settings Rules</b>.</li>
+                                            <li value="2">Locate the rule in the table scheduled for Warehouse Volume Depletion and configure as follows:<table class="TableStyle-SimpleSquare" cellspacing="0"><colgroup><col class="TableStyle-SimpleSquare-Column-Column1"><col class="TableStyle-SimpleSquare-Column-Column2"></colgroup><thead><tr class="TableStyle-SimpleSquare-Head-Header1"><th class="TableStyle-SimpleSquare-HeadE-Column1-Header1"><p>Setting</p></th><th class="TableStyle-SimpleSquare-HeadD-Column2-Header1"><p>Do this...</p></th></tr></thead><tbody><tr class="TableStyle-SimpleSquare-Body-Body1"><td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><p>Enable Warehouse Liquidity Depletion</p></td><td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"><p><a name="kanchor450"></a><a name="kanchor451"></a>Select to deplete the quote volume on this Taker Stream’s quote book as a result of Warehouse executions.</p></td></tr><tr class="TableStyle-SimpleSquare-Body-Body1"><td class="TableStyle-SimpleSquare-BodyB-Column1-Body1"><p>Warehouse Liquidity Replenishment Interval</p></td><td class="TableStyle-SimpleSquare-BodyA-Column2-Body1"><p>Indicate in milliseconds how often the available warehouse volume should be resynced to match the available hedge volume.</p><p><b>Guidelines:</b> The default is 1 second; the minimum allowed is 100 milliseconds.</p></td></tr></tbody></table></li>
+                                            <li value="3">Click <b>Save and Apply Dynamic Settings</b>.</li>
+                                        </ol>
+                                        <p><b>Result:</b> The Warehouse Liquidity Depletion Settings for the symbol or symbols and corresponding Taker Stream are configured and saved.</p>
+                                        <h4>How does the Warehouse Liquidity Replenishment Interval work?</h4>
+                                        <p>The liquidity depleted, due to Warehouse executions, refreshes when either:</p>
+                                        <ul>
+                                            <li><a name="kanchor452"></a>There is a quote update from the Maker that would normally update the synchronous hedge tradable volume.</li>
+                                            <li>The configured Warehouse Refresh Interval timer hits.</li>
+                                        </ul>
+                                        <p><b>Result:</b> This causes the warehouse tradable quote liquidity to resynchronize to the hedge tradable quote liquidity.</p>
+                                        <h3>Implementing Warehouse Liquidity Depletion</h3>
+                                        <p>To implement Warehouse Liquidity Depletion, the Order Routing Profile in the Warehouse settings must be configured to be <b>100% Warehoused</b>. Apply the Order Routing Profile (from the Order Routing Mappings) for the corresponding Taker.</p>
+                                        <p>To configure Warehouse settings: </p>
+                                        <ol>
+                                            <li value="1">Click <b>Settings &gt;&gt; Warehouse</b> and scroll to Order Routing Profiles.</li>
+                                            <li value="2">Add or modify a profile with the following configuration:<ul class="OZlist"><li><b>Order Routing Mode</b>--&gt; Warehouse</li><li><b>Percent for Hedge</b>--&gt; 0</li></ul></li>
+                                            <li value="3">Scroll to <b>Order Routing Mappings</b> and add or modify to have the following configuration:<ul class="OZlist"><li><b>Core Symbol</b> --&gt; * (wildcard), regular expression, or symbol value.</li><li><b>Symbol Group Path</b> --&gt; * (wildcard), regular expression, or symbol group.</li><li><b>Order Routing Profile Name</b> --&gt; Profile with 100% Warehoused.</li></ul></li>
+                                            <li value="4">Click <b>Save and Apply Dynamic Settings</b>.</li>
+                                        </ol>
+                                        <p><b>Result:</b> The Warehouse settings for implementing Warehouse Liquidity Depletion are configured and saved.</p>
+                                        <p><b>Tip:</b><a name="kanchor453"></a> A Maker Quotes tab for Taker Quotes on the Status page lets you compare the liquidity in the Warehouse (Quotes tab) with available Maker liquidity.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

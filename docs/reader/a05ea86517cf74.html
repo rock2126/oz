@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting Up Dealer Intervention · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/DealerIntervention/DealerInterventionSettings.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Setting Up Dealer Intervention</h1>
+                                        <p>To set up Dealer Intervention, you create rules that match RFQs based on attributes such as:</p>
+                                        <ul>
+                                            <li>
+                                                <p><a name="kanchor743"></a> Taker Entity</p>
+                                            </li>
+                                            <li>
+                                                <p>Asset Name</p>
+                                            </li>
+                                            <li>
+                                                <p>Trade Type</p>
+                                            </li>
+                                            <li>
+                                                <p>Venue</p>
+                                            </li>
+                                            <li>
+                                                <p>Spot or leg notional ranges</p>
+                                            </li>
+                                            <li>
+                                                <p>Settlement date ranges </p>
+                                            </li>
+                                        </ul>
+                                        <p>Each rule specifies what should happen when an RFQ matches its conditions—for example, sending the RFQ to a dealer for review or automatically rejecting it. When an RFQ is received, the Hub checks the Dealer Intervention Rules from top to bottom, in the order they appear in the settings table. It applies the first rule that matches the RFQ and stops checking any further rules. If none of the rules match, the RFQ is processed normally without any dealer intervention.</p>
+                                        <p>You can also configure Dealer Intervention for RFQs that fail Broker Credit Limit checks.</p>
+                                        <h3>Setting Up Dealer Intervention</h3>
+                                        <p>To set up Dealer Intervention:</p>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Go to <b><a href="d0d8fa6d8f206b.html">Order Routing Settings &gt; Dealer Intervention Rules</a></b>.</p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Click <b>Add Row</b> to create a new rule.</p>
+                                            </li>
+                                            <li value="3">
+                                                <p>Name the rule and determine what types of RFQs the rule should apply to:</p>
+                                                <table class="TableStyle-PDF_Table" cellspacing="0">
+                                                    <col class="TableStyle-PDF_Table-Column-Column1">
+                                                    <col class="TableStyle-PDF_Table-Column-Column1">
+                                                    <thead>
+                                                        <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                            <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Setting</th>
+                                                            <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Taker Entity</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Select one or more taker entities, use <code>*</code> so that the rule applies to all, or enter a named <b>Taker Entities Group</b>. Group names are configured in the <a href="b3d7e01bf77cfe.html#Taker">Taker Entities Groups</a> list in the Hub App Order Classification Settings.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Asset Name</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"><a name="kanchor744"></a><a name="kanchor745"></a>Select one or more asset names (e.g., EUR/USD), use <code>*</code> so that the rule applies to all, or enter a named <b>Asset Name Group</b>. Group names are configured in the <a href="b3d7e01bf77cfe.html#Asset">Asset Name Groups</a> list in the Hub App Order Classification Settings.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Trade Type</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                                <p>Select one or more trade types, use <code>*</code> so that the rule applies to all, or enter a named Trade Types Group. Group names are configured in the <a href="b3d7e01bf77cfe.html#Trade">Trade Types Groups</a> list in the Hub App Order Classification Settings.</p>
+                                                                <h5>Options:</h5>
+                                                                <ul>
+                                                                    <li>
+                                                                        <p>NA - Applies to symbols without a trade type assigned.</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>Outright</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>NDF</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>Futures</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>CFD</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>Perpetual Futures</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>Perpetual CFD</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>Swap</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>NDSwap</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>FwdPoints</p>
+                                                                    </li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Venue</td>
+                                                            <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">
+                                                                <p>Select one or more venues, or use <code>*</code> so that the rule applies to all venues.</p>
+                                                                <h5>Options:</h5>
+                                                                <ul>
+                                                                    <li>
+                                                                        <p><b>Off Venue:</b><a name="kanchor746"></a> The trade is executed directly between counterparties outside of a regulated trading facility.</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p><b>Swaps Execution Facility:</b> The trade is executed via a US-regulated trading platform for swaps (requiring a venue LEI and often a MIC code).</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p><b>Multilateral Trading Facility:</b> The trade is executed via a European-regulated trading platform (requires an MIC code).</p>
+                                                                    </li>
+                                                                </ul>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </li>
+                                            <li value="4">
+                                                <p>(Optional) Add minimum and maximum values for spot notional and leg notional values.<br><b>Note:</b> For these settings, check <b>(Value) is Inclusive</b> if the boundary value itself should trigger the rule. For example, if you set a Maximum Leg Notional of 5,000,000 and set it to inclusive, then the rule applies to RFQs with a leg notional of exactly 5,000,000. If you do not set the value to inclusive, the rule applies only to RFQs with a leg notional below 5,000,000.</p>
+                                            </li>
+                                            <li value="5">
+                                                <p>(Optional) Add minimum and maximum values for the settlement date.<br></p>
+                                                <p><b>Note:</b> For these settings, check <b>(Value) is Inclusive</b> if the boundary value itself should trigger the rule.</p>
+                                            </li>
+                                            <li value="6">Set the <b>Status</b> to one of the following:<br><ul><li><b>Dealer Intervention:</b> Pauses the RFQ for manual dealer review.</li><li><b>Automatic Processing:</b> Processes the RFQ automatically without dealer involvement.</li><li><b>Rejection:</b> Automatically rejects the RFQ.</li></ul></li>
+                                            <li value="7">Select <b>Enabled</b> to enable the rule.<br><b>Note:</b> Disabled rules are ignored when processing RFQs, but their configuration is retained in case they are re-enabled in the future.</li>
+                                            <li value="8">(Optional) Expand the row and enter a Description, which is a free-text reason recorded when this rule matches an RFQ. This field does not affect rule matching behavior.</li>
+                                        </ol>
+                                        <p>Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.</p>
+                                        <h4>Example: Off Venue RFQs Require Manual Review</h4>
+                                        <p>
+			In this example, two rules are configured so that Off Venue RFQs are paused for dealer review
+			while SEF and MTF RFQs are processed automatically.
+		</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Rule</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Entities</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Asset Names</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Trade Types</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Venue</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Off Venue</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Dealer Intervention</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">2</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Swaps Execution Facility, Multilateral Trading Facility</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Automatic Processing</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h5>Explanation:</h5>
+                                        <ul>
+                                            <li>An <b>Off Venue</b> RFQ matches <b>Rule 1</b> and is <b>paused for manual dealer review</b>.</li>
+                                            <li>A <b>SEF</b> or <b>MTF</b> RFQ does not match Rule 1, falls through to <b>Rule 2</b>, and is <b>processed automatically</b>.</li>
+                                            <li>If an RFQ's venue type does not match any rule, no Dealer Intervention action is applied.</li>
+                                        </ul>
+                                        <h4>Example: Tiered Spot Notional Handling</h4>
+                                        <p>
+			In this example, three rules create a tiered approach based on spot notional size.
+			Small RFQs are auto-approved, medium-sized RFQs require manual dealer review,
+			and very large RFQs are automatically rejected.
+		</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Rule</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Taker Entities</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Asset Names</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Trade Types</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Venue</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spot Notional</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0 to 100,000 (exclusive)</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Automatic Processing</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100,000 (inclusive) to 5,000,000 (exclusive)</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Dealer Intervention</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">3</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"><code>*</code>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">5,000,000 (inclusive) and above</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Rejection</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h5>Explanation:</h5>
+                                        <ul>
+                                            <li>An RFQ with a spot notional of <b>50,000</b> matches <b>Rule 1</b> and is <b>processed automatically</b>.</li>
+                                            <li>An RFQ with a spot notional of <b>1,000,000</b> matches <b>Rule 2</b> and is <b>paused for manual dealer review</b>.</li>
+                                            <li>An RFQ with a spot notional of <b>5,000,000 or more</b> matches <b>Rule 3</b> and is <b>automatically rejected</b>.</li>
+                                        </ul>
+                                        <p><b>Note:</b> Spot notional is the sum of net notional across all legs.
+				For a swap, this is the absolute value of the difference of the two leg notionals.
+			Leave both boundaries empty to match any spot notional.
+        </p>
+                                        <h3>Sending RFQs that Fail Credit Check to Dealer Intervention</h3>
+                                        <p>You can also trigger Dealer Intervention when an RFQ would exceed a broker credit limit.</p>
+                                        <p>To set this up:</p>
+                                        <ol>
+                                            <li value="1">
+                                                <p>Go to <b>Credit Limits &gt; Broker Credit Limits</b>.</p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Click <b>Add Row</b> to create a new credit limit.</p>
+                                            </li>
+                                            <li value="3">
+                                                <p>Name the credit limit and determine what symbols or symbol group path it should apply to.</p>
+                                            </li>
+                                            <li value="4">
+                                                <p>Set an NOP (net open position) Limit by clicking <b>Enable NOP Limit</b> and entering a value, or set a DSL (daily settlement limit) by clicking <b>Enable DSL Limit</b> and entering a value.<br><b>Note:</b><a name="kanchor747"></a><a name="kanchor748"></a> NOP limits set limits on your exposure to financial products or currencies across all settlement dates and DSL sets a limit on your exposure to a currency or financial product for a specific settlement date.</p>
+                                            </li>
+                                            <li value="5">
+                                                <p><a name="kanchor749"></a>Configure which Taker Entities, Maker Entities, Organizations, and/or Broker Entities the limit should apply to.</p>
+                                            </li>
+                                            <li value="6">
+                                                <p>Expand the row, and enable <b>Send RFQ Rejection to Dealer Intervention</b>.</p>
+                                            </li>
+                                        </ol>
+                                        <p>Any RFQ that would cause the limit to be reached is sent to Dealer Intervention for dealer review.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

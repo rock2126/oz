@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapshot | How does a Single Maker Stream Filter work? · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/QuoteFilters/SingleMaker/Snapshot_how_does_singleMakerfilter_work.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor210"></a>Snapshot | How does a Single Maker Stream Filter work?</h1>
+                                        <p><a name="kanchor211"></a><a name="kanchor212"></a>The primary Quote Filtering settings for a Single Maker Stream identify the symbol or symbols on which to filter incoming quotes to the Hub. The filter is based on the moving average of the quotes contained in the quote window. When a quote enters the Hub and is greater than the points or percentage delta, it is deactivated.</p>
+                                        <p><a name="kanchor213"></a><a name="kanchor214"></a><a name="kanchor215"></a>Quotes that pass through the primary filter settings can have additional filtering options applied including one-sided quote deactivation, which deactivates the TOB quote if only the bid or ask side of the quote is accepted. Further, the accepted quote can be tested against the specified minimum and maximum spread ranges. If the TOB spread for a quote is less than the minimum value or greater than the maximum value, the quote is deactivated.</p>
+                                        <p>A deactivated quote is still averaged in with the other quotes. This ensures that the filter will adapt to market movement—as an outlier quote can be indicative of either gradual or abrupt movement in pricing.</p>
+                                        <h4>What happens to a deactivated quote?</h4>
+                                        <p><a name="kanchor216"></a><a name="kanchor217"></a>The quote is prevented from entering the quote books. The quote is still used in filter calculations; however, it cannot be traded on and is not factored into exposure or margin calculations. A quote that is deactivated due to a Single Maker Filter is not factored into a related Benchmark Filter.</p>
+                                        <h5>A deactivated quote is: </h5>
+                                        <ul>
+                                            <li>
+                                                <p>used in filter calculations</p>
+                                            </li>
+                                            <li>
+                                                <p><a name="kanchor218"></a>not used in Risk Management calculations</p>
+                                            </li>
+                                            <li>
+                                                <p><a name="kanchor219"></a>not sent to Taker Streams / Takers</p>
+                                            </li>
+                                            <li>
+                                                <p>not able to be warehoused</p>
+                                            </li>
+                                        </ul>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

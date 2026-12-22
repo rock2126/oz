@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting Up Swap Curve Manager · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SwapCurveManager/SCM_SetUp.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Setting Up Swap Curve Manager
+
+</h1>
+                                        <p><a name="kanchor627"></a><a name="kanchor628"></a>You can define settings at the core stream, taker stream, symbol, and tenor/date levels. For taker streams, the effective value can also depend on the related core stream and is determined by the settings.</p>
+                                        <p>The Hub resolves each pricing control according to its applicable rule:</p>
+                                        <ul>
+                                            <li>
+                                                <p><b><a name="kanchor629"></a>Spread Multiplier</b>: Within a stream, a more specific symbol- or tenor-level value overrides the corresponding stream-level value. For taker pricing, the applicable taker adjustment is applied on top of the effective core-stream adjustment.</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Max Amount</b>: When Max Amount is configured at multiple applicable levels, the lowest configured value applies.</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Max Tenor</b>: The effective core limit is the earlier of the core-stream and core-symbol limits. The effective taker limit is the earliest of the effective core limit, taker-stream limit, and taker-symbol limit.</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Enabled</b>: Pricing remains active only when all applicable core and taker settings are enabled.</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Pricing Model</b>: Each core tenor or settlement date uses its Default Rule unless an Event Rule matches. When multiple Event Rules match, the first matching rule applies.</p>
+                                            </li>
+                                        </ul>
+                                        <p>To set up Swap Curve Manager:</p>
+                                        <ol>
+                                            <li value="1">Configure <a href="5d5c8d61b05d00.html">Instruments</a> and follow the steps in <a href="fe5838f6897d1e.html">Configuring Taker Streams</a> to create the required Market Data Price Channel Rules and associate symbols with Taker Stream IDs.</li>
+                                            <li value="2">Configure the following Swap Curve Manager Settings:<ul><li><a href="3f2155735e04a4.html">Pricing Models</a></li><li data-mc-conditions="10-17.0"><a href="83ae8b52ab405a.html">Events</a></li><b>Note</b>: The Event Schedule feature is a licensed feature.
+<li><a href="0ebe513c6d725b.html">Core Stream Settings</a></li><li><a href="5b86fdca71494f.html">Taker Stream Settings</a></li></ul></li>
+                                            <li value="3">Configure the <a href="10d7d47bd74f2f.html">Swap Curve UI Settings</a> for the tile. </li>
+                                            <li value="4" data-mc-conditions="Default.ScreenOnly">
+                                                <madcap:conditionaltext data-mc-conditions="Default.ScreenOnly">Enable Swap Curve Manager in User Permissions to access the tile.</madcap:conditionaltext>
+                                            </li>
+                                            <li value="5" data-mc-conditions="Default.ScreenOnly">View the <a href="b61747a723f10e.html">tile</a>.</li>
+                                        </ol>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

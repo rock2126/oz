@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volume and Price Consolidation Profiles · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Taker%20Related%20Settings/Volume_Consolidated_Price_Profiles.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Volume and Price Consolidation Profiles</h1>
+                                        <p><a name="kanchor2157"></a>Volume and Price Consolidation Profiles allow you to combine the volume of quotes with the same price into a single quote. Use Volume and Price Consolidation Profiles when your quote feeds in the <span class="mc-variable Variables.ProductName variable">Hub</span> have multiple layers at the same price for different volumes. Volume and Price Consolidation Profiles collapse the quote feed, making it more manageable for Takers and showing them the realistic depth of market.</p>
+                                        <p>These Profiles can be applied in the Settings Rules, and mapped to a <a href="ec815eb0e35970.html">Taker Stream</a>. Volume Consolidated at Price cannot be enabled at the same time as <a href="1d94a7e0f6d8b3.html">Volume Bands</a>.</p>
+                                        <h5>Notes:</h5>
+                                        <ul class="OZlist">
+                                            <li><a name="kanchor2158"></a><a name="kanchor2159"></a>Core, Maker, and Min / Max spread are applied to all quotes before they are consolidated.</li>
+                                            <li>Quotes with the same price can be consolidated regardless of whether or not they originate from different Makers.</li>
+                                        </ul>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Name</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>A unique name for the profile, used to identify it.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Maker to Set for Resulting Quotes</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>A unique Maker Stream ID offering the consolidated quote. This can be used by Taker Adapters and other connections to identify quotes coming from this consolidated price channel.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Provider to Set for Resulting Quotes</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Upstream provider name offering the consolidated quote. This can be used by Taker Adapters and other connections to identify quotes coming from this consolidated Taker Stream.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="General.9-6">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Volume Consolidation Type</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p><b>Volume Consolidated:</b> Combines the volume of quotes with the same price into a single quote.</p>
+                                                        <p><b>Price Per Layer :</b>Displays the largest volume single quote for each unique price layer. If two or more quotes have the same largest volume, priority is based on the order of Maker Stream IDs in the Settings Rules.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="General.9-8">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Price Scale Factor</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Price Scale Factor controls the upper and lower bounds of quotes that are selected to be consolidated. This is accomplished by rounding the quotes to nearest whole number based on the scale factor.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

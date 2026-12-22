@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spread Betting Routing Type: Row-Level Settings · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SymbolSettings/Risk-RelatedSettings/Broker_Stream_Routing/SpreadBet_HedgeTradeStepSize.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1 data-mc-conditions="10-5.0"><a name="kanchor933"></a>Spread Betting Routing Type: Row-Level Settings</h1>
+                                        <p data-mc-conditions="10-5.0">When you set the routing type for a broker stream to Spread Betting, you have the option to configure the various rounding method settings as well as the Hedge Trade Step Size settings.</p>
+                                        <h4 data-mc-conditions="10-14.3">Spread Betting Pricing Model Configuration</h4>
+                                        <p data-mc-conditions="10-14.3"><a name="kanchor934"></a><a name="kanchor935"></a>Use these settings to configure how the taker trade volume is rounded to the volume precision of the spread bet symbol. Rounding is applied when computing the filled volume on a partial fill.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0" data-mc-conditions="10-14.3">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column1" data-mc-conditions="10-5.0">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column2" data-mc-conditions="10-5.0">
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Rounding Method</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets how the taker trade volume is rounded to the volume precision of the spread bet symbol.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Round Away From Zero:</b> Round the value away from 0. For example, 0.2 is rounded to 1, and -1.8 is rounded to -2.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Round Towards Zero:</b> Round the value towards zero. For example, 0.2 is rounded to 0, and -1.8 is rounded to -1.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Round Half Away From Zero:</b> Round to the nearest value at the configured decimal precision, with 0.5 rounding away from zero. For example, -1.5 rounds to -2, 0.49 rounds to 0. </p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Round Half Towards Zero:</b> Round to the nearest value at the configured decimal precision, with 0.5 rounding towards zero. For example, -1.51 rounds to -2, 0.5 rounds to 0.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">Never Round to Zero</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>When enabled, if rounding would result in a taker amount of 0, the value is instead rounded away from zero.</p>
+                                                        <p>If disabled, rounding rules function as normal.</p>
+                                                        <p><b>Example:</b> If Never Round to Zero is enabled and the Rounding Method is set to Round Towards Zero, then:</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>12.2 rounds to 12</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>1.8 rounds to 1</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>0.9 rounds to 1</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>0.1 rounds to 1</p>
+                                                            </li>
+                                                        </ul>
+                                                        <p><b>Note:</b> This setting only has a practical effect when the Rounding Method is set to Round Towards Zero or Round Half Towards Zero, as the other modes cannot produce a zero result from a non-zero input.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4 data-mc-conditions="10-5.0">Hedge Trade Step Size</h4>
+                                        <p data-mc-conditions="10-5.0"><a name="kanchor936"></a> Use these settings to configure the size of broker-to-maker hedge trades which are initiated as a result of spread bet trades. These settings can be used to avoid sending large hedge trades to makers.</p>
+                                        <p data-mc-conditions="10-5.0"><b>Note:</b> These settings are only available for streams set to the <b>Spread Betting</b> type.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0" data-mc-conditions="10-5.0">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column1" data-mc-conditions="10-5.0">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column2" data-mc-conditions="10-5.0">
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1"><a name="kanchor937"></a>Instrument Definition</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The instrument that the step size applies to.</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">Step Size</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Sets size of outgoing hedge trades to a multiple of the value configured.</p>
+                                                        <p><b>Example:</b> You set the Hedge Trade Step Size Configuration settings to have a step size of 500,000 for AUD/CAD. You default portfolio reaches a long position of 2,600,000 AUD/CAD. The Hub rounds the volume down to the nearest multiple of the step size, and sends out a hedge trade for 2,500,000 AUD/CAD.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

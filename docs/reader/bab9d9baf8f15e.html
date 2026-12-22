@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warehouse Liquidity Depletion Use Case · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/Warehouse%20Liquidity%20Depletion/WarehouseLiquidityDepletion_UseCase.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Warehouse Liquidity Depletion Use Case</h1>
+                                        <p><a name="kanchor1"></a>Traders and/or robots reading execution report signals can implement rapid trading against the warehouse for TOB pricing. Because the warehouse doesn’t deplete liquidity the way hedged tradable liquidity does, traders can take advantage of choice pricing on warehoused trades. Warehouse Liquidity Depletion provides an elegant solution to the problem of incurring losses due to toxic traders.</p>
+                                        <p><b>Example:</b><a name="kanchor2"></a> You do a large part of your trading activity through your warehoused liquidity. Lately you have suffered some losses because of what’s called “machine-gunning,” that is, high liquidity, small lot trades that are submitted at a very rapid pace for TOB prices. In order to mitigate your risk on your warehoused trades, you perform an analysis of trading activity against your warehouse in order to identify the traders in question. Once identified, you add them to a Taker Stream in the <span class="mc-variable Variables.ProductName variable">Hub</span>. In the Settings Rules, you enable Warehouse Liquidity Depletion for the Taker Stream.</p>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Content/Resources/Images/Booklets/Warehouse%20Volume%20Depletion/WH_UseCase.png">
+                                        </p>
+                                        <h5>Explanation:</h5>
+                                        <ol>
+                                            <li value="1">
+                                                <p><a name="kanchor3"></a>Trade from Taker 400 for 1M depletes the first layer of the quote book at TOB price.</p>
+                                            </li>
+                                            <li value="2">
+                                                <p>Takers 450 and 500 both submit trades for 1M each to deplete layer 2 of the quote book.</p>
+                                            </li>
+                                            <li value="3">
+                                                <p>Takers 100 - 375 read execution price signals and submit several smaller trades between 1K and 5K a rapid pace (within milliseconds), hoping to obtain choice TOB pricing.</p>
+                                            </li>
+                                            <li value="4">
+                                                <p>The warehouse implements volume depletion which executes the rapid-fire trades at layer 3 pricing of the quote book.s</p>
+                                            </li>
+                                        </ol>
+                                        <h5><b>Result:</b> </h5>
+                                        <p>Liquidity in the warehouse was depleted as trades were received, mitigating your risk and protecting against losses.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

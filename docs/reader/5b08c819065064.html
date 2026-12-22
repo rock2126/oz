@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FX Example | Calculating NOP Exposure · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/HubExposureCalculations/FXExample_CalcNOP_Exposure.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor924"></a><a name="kanchor925"></a>FX Example | Calculating NOP Exposure</h1>
+                                        <p><a name="kanchor926"></a><a name="kanchor927"></a>A Taker Entity places two trades for FX currencies traded using the CCY1/CCY2 format. The Hub creates currency positions for both the CCY1 currency and the CCY2 currency.  </p>
+                                        <p>The following shows exposure for both positions created by the two trades: </p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Trade</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Taker Entity Currency Position</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>BUY </p>
+                                                        <p><a name="kanchor928"></a><a name="kanchor929"></a>100,000 EUR/USD at 1.14 </p>
+                                                        <p>T+2</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p> </p>
+                                                        <p>EUR = +100,000</p>
+                                                        <p> USD = -114,000 </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">
+                                                        <p>SELL </p>
+                                                        <p>50,000 USD/CAD at 1.04 </p>
+                                                        <p>T+1 </p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">
+                                                        <p> </p>
+                                                        <p>USD = -50,000 </p>
+                                                        <p>CAD = +52,000 </p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>Explanation: </p>
+                                        <ol>
+                                            <li value="1"> For a given entity, the positions in each currency for all trades are added up to create a total net per currency position, shown above in the second column. For the Taker Entity: <ul><li> A buy for 100,000 EUR/USD at 1.14 creates a currency position of +100,000 EUR and a currency position of -114,000 USD. </li><li>A sell for 50,000 USD/CAD at 1.04 creates a currency position of -50,000 USD and a currency position of +52,000 CAD. </li></ul></li>
+                                            <li value="2">Negative currency positions are ignored.<br><ul><li><span>EUR = +100,000</span></li><li>USD = -114,000 (ignored)</li><li>USD = -50,000 (ignored)</li><li><span>CAD =  +52,000</span><br><b>Note:</b> Remaining positive currency positions are highlighted above in yellow.</li></ul></li>
+                                            <li value="3"><a name="kanchor930"></a>The remaining positions are converted to USD using the current risk management rate for the currency against the US dollar.<br>Risk management exchange rates for these currencies are as follows: <br><a name="kanchor931"></a>EUR/USD bid............1.10<br><a name="kanchor932"></a>USD/CAD ask...........1.29<br></li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Currency Positions</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"> </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Conversion to USD</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"> </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Final Net NOP Exposure</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">
+                                                        <p> EUR = +100,000</p>
+                                                        <p> </p>
+                                                        <p>CAD = +52,000</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">
+                                                        <p><span>a</span>
+                                                        </p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">
+                                                        <p>USD = +110,000</p>
+                                                        <p> </p>
+                                                        <p> USD = +40,310.07</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">
+                                                        <p><span>a</span>
+                                                        </p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">USD = +150,310.07</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Result:</b> The total NOP exposure in the Hub is 150,310.07 USD.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

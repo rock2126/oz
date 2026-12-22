@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does Target Spread work? · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Target_Spread_8_7/TargetSpread_TargetSpread_how.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor938"></a>How does Target Spread work?</h1>
+                                        <p><a name="kanchor939"></a><a name="kanchor940"></a>Let’s calculate quotes with just Target Spread applied using the following settings. Here, if the market spread for the Taker Stream is less than or equal to 10, Liquidity Hub adjusts the outgoing price to maintain a consistent spread of 2. If the spread is 11 or over, the Hub takes the quote, adds in the configured core spread, and adjusts the outgoing price.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1"><a name="kanchor941"></a>Core Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Symbol Group</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header1"><a name="kanchor942"></a><a name="kanchor943"></a>Bid Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1"><a name="kanchor944"></a><a name="kanchor945"></a>Ask Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Target Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header1">Initial Target Spread Theshold</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Type</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1"><a name="kanchor946"></a>Maker Pool</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">*</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">PacRim</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1">-5</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">5</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1">10</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1"><a name="kanchor947"></a>Failover</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">MPool-1</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>As illustrated in the tables below, the first three layers of the market quotes have a spread less than or equal to 10; therefore, the outgoing prices are adjusted to have a consistent spread of 2. The last layer, however, exceeds the Initial Target Spread Threshold of 10 and has the configured core spread applied to the outgoing price.</p>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/Booklets/Target%20Spread%208.7/TargetSpread_tables_800x376.png">
+                                        </p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

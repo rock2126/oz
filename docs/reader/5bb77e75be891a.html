@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case 3 - Using MetaTrader as an Omnibus Account for Multiple FIX Takers · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/TradeCapturePlugin/TradeCapture_UseCase3.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor506"></a>Use Case 3 - Using MetaTrader as an Omnibus Account for Multiple FIX Takers</h1>
+                                        <p>Your <span class="mc-variable Variables.ProductName variable">Hub</span> setup has two FIX Taker connections to distribute omnibus liquidity. You want to use a MetaTrader account to track positions for both FIX connections together. This can be useful in circumstances like the following:</p>
+                                        <ul>
+                                            <li><a name="kanchor507"></a>You have two internal brokers who own different accounts. You pay the IBs on the overall P&amp;L of their business so you book the orders they are responsible for together in one tracking account.</li>
+                                            <li><a name="kanchor508"></a><a name="kanchor509"></a>The end user of both FIX connections is the same entity. They have a preference for using a single MetaTrader account to monitor the P&amp;L of positions from both connections rather than using a oneZero Margin Account.</li>
+                                        </ul>
+                                        <p>You configure the following settings on the <b>FIX Post Trade Reporter Adapter Page</b> in the <span class="mc-variable Variables.ProductName variable">Hub</span> web application.</p>
+                                        <p><u>1. Identify FIX Taker positions</u>
+                                        </p>
+                                        <p>Go to the <b>Order Classification Settings</b> and configure the following:</p>
+                                        <table class="TableStyle-NoShadeSimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Taker ID</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Taker Login</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Taker Group</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1"><a name="kanchor510"></a>Taker Symbol</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Symbol Group Path</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadD-Column2-Header1">Classification ID</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">FIX_2</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>FIX_2-General</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">FIX_3</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyA-Column2-Body1">FIX_3-General</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>2. Route Orders to MetaTrader Account</p>
+                                        <p>Go to the <b>Trade Capture Settings</b>, and route the Classification IDs to the target Taker Login.</p>
+                                        <table class="TableStyle-NoShadeSimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            <col class="TableStyle-NoShadeSimpleSquare-Column-Column4">
+                                            <thead>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Classification ID</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1"><a name="kanchor511"></a>Maker ID</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Target Taker Login</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Price Reporting Type</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Trade Direction</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadE-Column2-Header1">Quantity Adjustment</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadD-Column4-Header1">Price Markup Points</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">FIX_2-General</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">333</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">Executed w/ All Spreads</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">Same Side</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyE-Column2-Body1">100%</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyD-Column4-Body1">0</td>
+                                                </tr>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">FIX_3-General</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">*</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">333</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">Executed w/ All Spreads</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">Same Side</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyB-Column2-Body1">100%</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyA-Column4-Body1">0</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>3. Set the Trade Capture Plugin's mode to Netting</p>
+                                        <p>Go to the <b>Trade Capture Plugin</b> in MetaTrader. For the <b>UseSinglePositionPerSymbol</b> setting, select <b>Netting (Position)</b>.</p>
+                                        <p><b>Note:</b> This step is outlined for this specific use case. Your setting needs may vary.</p>
+                                        <h5> Explanation</h5>
+                                        <h4>Order 1</h4>
+                                        <p><a name="kanchor512"></a><a name="kanchor513"></a>The FIX_2 Taker connection places a buy for 100,000 EUR/USD at 1.16428.</p>
+                                        <ol>
+                                            <li value="1">The <span class="mc-variable Variables.ProductName variable">Hub</span> fills the order and records it in the database.
+            </li>
+                                            <li value="2">The <b>FIX PTR</b> identifies that the order matches the <b>FIX_2-General</b> Classification ID, and routes it through the appropriate Trade Capture Settings.
+            </li>
+                                            <li value="3">This generates a new Trade Capture Report to buy 100,000 EUR/USD at 1.16428, which is sent to the Trade Capture Plugin.
+            </li>
+                                            <li value="4">The <b>Trade Capture Plugin</b> books the order to MetaTrader Account 333.
+<br></li>
+                                        </ol>
+                                        <h4>Order 2</h4>
+                                        <p>The FIX_2 Taker connection places a sell for 75,000 EUR/USD at 1.16417.</p>
+                                        <ol start="5">
+                                            <li value="5">The <span class="mc-variable Variables.ProductName variable">Hub</span> fills the order and records it in the database.
+            </li>
+                                            <li value="6">The FIX PTR processes and sends the order to the Trade Capture Plugin, outlined in steps 2-4 above.</li>
+                                            <br>
+                                        </ol>
+                                        <h5><b>Result:</b> </h5>
+                                        <p>The order is booked to MetaTrader Account 333. Because the Trade Capture Plugin is set to net orders, the plugin nets the short and long positions as follows.</p>
+                                        <p>1.0 - 0.75 = 0.25 (long)</p>
+                                        <p>Now, Account 333 has a buy position of 0.25 at 1.16428.</p>
+                                        <h4>Order 3</h4>
+                                        <p>The FIX_3 Taker Connection places a sell for 250,000 EUR/USD at 1.16411.</p>
+                                        <ol start="7">
+                                            <li value="7">The <span class="mc-variable Variables.ProductName variable">Hub</span> fills the order and records it in the database.
+            </li>
+                                            <li value="8">The FIX PTR identifies that the order matches the <b>FIX_3-General</b> Classification ID, and processes and sends the order to the Trade Capture Plugin, outlined in steps 2-4 above.
+            </li>
+                                        </ol>
+                                        <p><b>Result:</b> The order is booked to MetaTrader Account 333. Because the Trade Capture Plugin is set to "netting" mode, the plugin nets the short and long positions:</p>
+                                        <p>0.75 - 2.5 = 1.75 (short)</p>
+                                        <p>Account 333 has a sell position of 1.75 at 1.16411.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How does Advanced Target Spread work? · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/Target_Spread_8_7/AdvancedTargetSpread_how.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor583"></a>How does Advanced Target Spread work?</h1>
+                                        <p><a name="kanchor584"></a>Let’s calculate quotes with Advanced Target Spread applied using the following settings:</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1"><a name="kanchor585"></a>Core Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Symbol Group</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header1"><a name="kanchor586"></a><a name="kanchor587"></a>Bid Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1"><a name="kanchor588"></a><a name="kanchor589"></a>Ask Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Target Spread Points</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header1">Initial Target Spread Threshold Points</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Max Target Spread Threshold Points</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Target Spread Scaling Factor</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header1">Type</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column1-Header1"><a name="kanchor590"></a>Maker Pool</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">*</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">G10</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1">-3</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">3</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1">10</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">14</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">12</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1"><a name="kanchor591"></a>Failover</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column1-Body1">MPool-1</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>With both the Initial Target Spread Threshold and Max Target Spread Threshold configured, there are three spread possibilities:</p>
+                                        <ul class="OZlist">
+                                            <li>If the market spread is less than or equal to 10, the Hub adjusts the outgoing price to maintain a consistent spread of 2.</li>
+                                            <li>If the market spread is greater than 10, and less than or equal to 14, then Advanced Target Spread calculations are used to apply a spread.</li>
+                                            <li>If the market spread is greater than 14, normal core spread is applied.</li>
+                                        </ul>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/Booklets/Target%20Spread%208.7/AdvancedTargetSpread_tables_800x507.png">
+                                        </p>
+                                        <h4>Explanation:</h4>
+                                        <p>Let’s work through the layers in the tables on the last page.</p>
+                                        <ul class="OZlist">
+                                            <li>Layer 1 — We can see that the first layer of market quotes has a spread less than 10, so the outgoing price is adjusted to have a spread of 2.</li>
+                                            <li>Layers 2 and 3 — These layers have spreads greater than 10 and less than or equal to 14, so Advanced Target Spread logic is applied. To calculate the spread for these layers, the Hub subtracts the Initial Target Spread Theshold from the Market Spread, multiplies the result by the Scaling Factor, and then adds the Target Spread. <ul class="OZlist2"><li>For Layer 2, the calculation is ((11-10)*12)+2, and the result is 14. Since this is less than or equal to the Max Target Spread Threshold, it is applied as the spread. -7 and 7 are added to the midpoint rate of Layer 2. </li><li>For Layer 3, the calculation is ((14-10)*12) +2, which equals 50. This value is greater than the Max Target Spread Threshold, so the core spread (-3, 3) is applied to the quotes.</li></ul></li>
+                                            <li>Layer 4 — This layer has a spread greater than 14, so the core spread is applied to the quotes.</li>
+                                        </ul>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

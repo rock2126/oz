@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting Up a Latent Filter · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/QuoteFilters/LatentFilters/LatentFilter_Settings.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Setting Up a Latent Filter</h1>
+                                        <p><a name="kanchor819"></a><a name="kanchor820"></a>For each Maker, you can configure multiple quote filter settings. Settings can be applied to one core symbol or to a symbol group path to cover multiple symbols. The remaining settings identify the filter configuration.</p>
+                                        <p><b>Note:</b> Settings are arranged in a hierarchy, which means that they are executed from the top (or first row) down.</p>
+                                        <h5>To configure Inverted Profiles:</h5>
+                                        <ol>
+                                            <li value="1">Open the <span class="mc-variable Variables.ProductName variable">Hub</span> web-based application.</li>
+                                            <li value="2">Click <b>Settings &gt; Symbol Settings</b> from the dropdown menu.</li>
+                                            <li value="3">Scroll to <b>Latent Quote Filter Configuration</b> and expand the section.</li>
+                                            <li value="4">Configure the settings as follows:</li>
+                                        </ol>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">
+                                                        <p>Settings</p>
+                                                    </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td colspan="2" class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p><span>Mappings</span>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Maker Stream ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Select the Maker, on which to apply Latent quote filtering, from the dropdown.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Core Symbol</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Select the core symbol on which to apply Latent quote filtering, from the dropdown.</p>
+                                                        <p><b>Guideline:</b> regex and wildcard (*) are supported.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Symbol Group Path</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Select the Symbol Group Path on which to filter.</p>
+                                                        <p><b>Guideline:</b> Wildcard (*) is supported by itself, or within the path, e.g. BAML/MAJORS/</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Filter Name</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Type a unique and descriptive name for the Latent filter.</p>
+                                                        <h5>Guidelines:</h5>
+                                                        <ul class="OZlist">
+                                                            <li>Alphanumeric characters are supported.</li>
+                                                            <li>Spaces are not supported.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Enabled</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Select to enable Latent quote filtering.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Maximum Latency</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Determines the maximum delta value between the Sent and Received time of a quote. If the delta is greater than this value, it is determined to be latent and the book is disabled.</p>
+                                                        <p><b>Note:</b> The book is only enabled once a new quote is received where the delta is within the threshold.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Deactivation Alert Threshold</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">
+                                                        <p><a name="kanchor821"></a>Indicate the number of filtered quotes, which, when exceeded, triggers an alert message.</p>
+                                                        <p><b>Guideline:</b> Disabled if set to 0.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

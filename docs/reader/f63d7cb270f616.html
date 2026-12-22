@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TWAP Trade Strategy Instances Settings · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/AlgoTrading/TWAP%20Trade%20Strategy%20Instances.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>TWAP Trade Strategy Instances Settings</h1>
+                                        <p>A time-weighted average price (TWAP) strategy divides large orders into a configured number of slices and submits the smaller "sliced" trades to market over a configured duration of time. This strategy can be used to execute large orders without significantly affecting the market price. </p>
+                                        <p>The strategies set up in this section are available as default order strategies in the <a href="db43ffc8c2cd00.html">New Order</a> window.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Instance Name</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>A unique name for this instance of the TWAP strategy.</p>
+                                                        <p><b>Note:</b> The name entered in this field can be selected as an Order Type in the New Order window.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-13.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Display Name</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Sets an optional display name for this TWAP strategy instance that appears in the Order Type dropdown of the <b>New Order</b> window. If blank, the <b>Instance Name</b> is shown instead.</p>
+                                                        <p><b>Note:</b> If multiple instances share the same Display Name, the UI shows the <b>Instance Name</b> to distinguish duplicates.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Behavior if Not Completed</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If an order submitted using this strategy instance is not filled before the Timeout value, the option selected here determines whether the order is canceled or the remainder is filled.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li><b>Cancel:</b> If the Timeout value is reached,  all unfilled pending orders are canceled.</li>
+                                                            <li><b>Fill Remainder: </b>If the Timeout value is reached, the Hub walks the book and submits a market order for the value of the unfilled pending orders.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Timeout</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">Determines the maximum amount of time that orders submitted via this strategy instance can remain pending without a fill. </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Num Slice</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines how many smaller orders the original order is broken into.</p>
+                                                        <h5>Notes: </h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>For each strategy instance, you can set either <b>Number of Slices</b> or <b>Size of a Slice</b>. Entering a number here removes any value entered in <b>Size of a Slice</b>.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Any TWAP order with <b>Number of Slices</b> set to 1 is rejected by the Hub.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Slice Size</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines the order volume for each slice that the original order is broken into.</p>
+                                                        <h5>Notes: </h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>For each strategy instance, you can set either <b>Size of a Slice</b> or <b>Number of Slices</b>. Entering a number here removes any value entered in <b>Number of Slices</b>.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Any TWAP Order with <b>Size of a Slice</b> set to a value greater than the notional amount of the order is rejected by the Hub.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">Duration</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">Sets the interval of time over which sliced orders are sent to market.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

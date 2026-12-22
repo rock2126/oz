@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case | Limit VWAM · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/RiskBasedSkewPricing/RiskBasedSkew_LimitVWAM_UseCase_3.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Use Case | Limit VWAM</h1>
+                                        <p>To understand how limit VWAM works, let's take a look at the following business case.</p>
+                                        <p><b><a name="kanchor2199"></a><a name="kanchor2200"></a>Maker Quotes</b><a name="kanchor2201"></a> XAU/USD</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor2202"></a>Bid Maker</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor2203"></a>Spread</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor2204"></a>Ask Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ask Maker</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Maker A</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">200</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.27</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.16</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.43</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">250</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Maker A</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Maker A</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">250</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.22</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.23</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.45</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">500</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Maker A</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Maker A</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">500</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">2657.20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.32</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">2657.52</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">200</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Maker A</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Volume Band Configuration</b>
+                                        </p>
+                                        <p><b>Type:</b> VWAP </p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spread</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Skew Markup</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.06</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">-0.06</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">200</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">-0.01</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.01</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">500</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">-0.04</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.04</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">-0.07</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.07</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">5000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">-0.20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0.20</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">10000</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">-0.40</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">0.40</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b><a name="kanchor2205"></a>Taker Stream</b>
+                                        </p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spread</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ask Volume</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.33</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.04</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.37</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">100</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">200</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.26</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.18</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.44</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">200</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">500</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.28</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.48</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">500</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">950</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">2657.15</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.38</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">2657.53</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">950</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Skew Profile</b>
+                                        </p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><a name="kanchor2206"></a>Core Symbol</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">XAU/USD</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Type</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">one-sided</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Minimum Position</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Maximum Position</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">2500</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Maximum Applied Spread</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">2</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Spread Percentage Check</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">50%</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"><b>Skew Position</b>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">-208</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Taker Stream (Skewed)</b>
+                                        </p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"> </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Volume</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Bid Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Spread</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Ask Price</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Ask Volume</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Skewed</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">100</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.34</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.03</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.37</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">100</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Skewed</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">200</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.27</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.17</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.44</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">200</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">500</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.20</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.28</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">2657.48</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">500</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">950</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">2657.15</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">0.38</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">2657.53</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">950</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>Order Routing Mapping</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>Minimum Order Quantity</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">0</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Maximum Order Quantity</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">100</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Order Routing Mode</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Warehouse</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Portfolio</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1"><a name="kanchor2207"></a>FX-Metals</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>Example:</p>
+                                        <p>Limit Sell for 200 @ 2657.27</p>
+                                        <p>Explanation:</p>
+                                        <ul>
+                                            <li>
+                                                <p>The order matches the second layer offering 200.00 @ 2657.27.
+</p>
+                                            </li>
+                                            <li>
+                                                <p>The order is greater than the Maximum Order Quantity and should be synch hedged.	</p>
+                                            </li>
+                                            <li>
+                                                <p>				
+This quote is marked as skewed and the <span class="mc-variable Variables.ProductName variable">Hub</span> snapshots the skew markup: 0.01.	</p>
+                                            </li>
+                                            <li>
+                                                <p>Allow VB Matched Price is enabled and the <span class="mc-variable Variables.ProductName variable">Hub</span> snapshots the matched price: 2657.27.					
+</p>
+                                            </li>
+                                            <li>
+                                                <p>The <span class="mc-variable Variables.ProductName variable">Hub</span> snapshots VB markup: -0.01.</p>
+                                            </li>
+                                            <li>
+                                                <p>The skew position is -208	and 		
+is calculated for VWAM.</p>
+                                            </li>
+                                            <li>
+                                                <p>The a		
+pplied skew: 0.01	</p>
+                                                <ul>
+                                                    <li>Skewed Volume	200</li>
+                                                    <li>Total Order Quantity	200
+</li>
+                                                    <li>Percentage Skewed	100.00%
+</li>
+                                                    <li>Skew Markup	0.01
+</li>
+                                                    <li>Applied Skew	0.01</li>
+                                                </ul>
+                                            </li>
+                                            <li>
+                                                <p>The applied skew is greater than 0 and changes synch hedge to warehouse.	</p>
+                                            </li>
+                                            <li>
+                                                <p>The <span class="mc-variable Variables.ProductName variable">Hub</span> creates a core requested price: 2657.27 - (0.01) - (-0.01) = 2657.27.					
+</p>
+                                            </li>
+                                            <li>
+                                                <p>The <span class="mc-variable Variables.ProductName variable">Hub</span> attempts to execute in the maker quotes using the core requested price: 200 @ 2657.27.</p>
+                                            </li>
+                                            <li>
+                                                <p>The order is filled by the warehouse and the 			VB matched price is enabled and the taker receives fill of 200 @ 2657.27.	</p>
+                                            </li>
+                                            <li>
+                                                <p>The skew position is updated to -8.0 and the Risk module does not updated quotes. </p>
+                                            </li>
+                                            <li>
+                                                <p>The ToB and Layer 1 are still flagged as skewed.	</p>
+                                            </li>
+                                        </ul>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

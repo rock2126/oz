@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting Up Order Classifier Mappings · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/OrderClassifierMappings/OrderClassifierMappings_SetUp.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor25"></a>Setting Up Order Classifier Mappings</h1>
+                                        <p>Setting up your Order Classification Settings and corresponding mapped settings can all be performed in the Settings area on the <span class="mc-variable Variables.ProductName variable">Hub</span>. You have three options for entering your settings: manually, by importing a CSV file, or through the REST API. Whichever method you choose, once you have your settings in place, you’ll realize they are a significant time saver in the long run as your trade requests are automatically processed based on your business requirements.</p>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Adding Order Classification Settings</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p><a name="kanchor26"></a>Add the following settings for each Maker adapter as needed.</p>
+                                                <ol>
+                                                    <li value="1">Click <b>Settings</b> and select the Maker adapter from the dropdown.</li>
+                                                    <li value="2">Scroll down to the <b>Order Classification Settings</b>.</li>
+                                                    <li value="3">Expand <b>Mappings</b> and click <span></span><b>Add Row</b>.</li>
+                                                    <li value="4">Type the values for each of the fields:<ul class="OZlist2"><li><a name="kanchor27"></a>Taker Connection ID</li><li>Taker Login</li><li>Taker Group</li><li><a name="kanchor28"></a>Maker Symbol</li></ul></li>
+                                                    <li value="5">Type a descriptive string in the <b>Classification ID</b> field. <br><b>Note:</b> The <b>Classification ID</b> is used to map the incoming order to the input values.</li>
+                                                    <li value="6">Repeat steps 3-5 to add classification settings. <br><b>Tip:</b> Click <span></span> to duplicate the row.</li>
+                                                    <li value="7">Click <b>Save and Apply Dynamic Settings</b>.</li>
+                                                </ol>
+                                                <p><b>Result:</b> The Order Classification Settings are saved. The classifiers can now be mapped to the Execution Method, Account, Party ID, and On Behalf Of settings, as applicable. Default settings are used when an incoming trade request does not match any of the Order Classification Settings.</p>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Adding Execution Method Settings</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>Add the following settings to set the rules for mapping order classifiers and the execution output method.</p>
+                                                <h5>To add Execution Method Settings:</h5>
+                                                <ol>
+                                                    <li value="1">Scroll down to the <b>Execution Method Settings</b>.</li>
+                                                    <li value="2">Expand <b>Mappings</b> and click <span></span><b>Add Row</b>.</li>
+                                                    <li value="3">Type or select values to be mapped to the incoming order for each of the following:<ul class="OZlist2"><li>Classification ID</li><li>Requested Execution Method</li><li>Quote Provider</li></ul></li>
+                                                    <li value="4">Type the values to be executed to the Maker when there is a match:<ul class="OZlist2"><li>Price Type</li><li><a name="kanchor29"></a>Limit Slippage Points</li><li>Output Execution Method &amp; Time in Force</li></ul></li>
+                                                    <li value="5">Repeat steps 2-4 to continue adding values. <br><b>Tip:</b> Click <span></span> to duplicate the row.</li>
+                                                    <li value="6">Repeat step 4 to indicate the <b>Default</b> output execution for non-matched (all other ) orders.</li>
+                                                    <li value="7">Click <b>Save and Apply Dynamic Settings</b>.</li>
+                                                </ol>
+                                                <p><b>Result:</b> The Execution Method Settings are saved. Matching incoming trade request's output execution method is changed to the indicated values automatically. Non-matching requests use the default settings.</p>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Adding Account, PartyID, and OnBehalfOf Settings</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The settings for Account, PartyID, and OnBehalfOf have the same input fields. For each, you will create default settings and any mapped settings for the output values to the Maker.</p>
+                                                <h5>To add Account, PartyID, and OnBehalfOf Settings:</h5>
+                                                <ol>
+                                                    <li value="1">Scroll to the respective settings to be added.</li>
+                                                    <li value="2">Click on the <b>Selection Order</b> value and select an option from the list:<ul class="OZlist2"><li><b>Mappings, Default:</b> Match on mappings first, then use default when no match.</li><li><b>Default, Mappings:</b> Match on default first, then use mappings when no match.</li></ul></li>
+                                                    <li value="3">Click on the <b>Default</b> value and select an option from the list: <ul class="OZlist2"><li>Use Specific Value</li><li>Use Taker Login</li><li>User Taker Comment</li><li>User Taker Login (Obfuscated)</li></ul></li>
+                                                    <li value="4">Type the <b>Specific Value</b> when <b>Use Specific Value</b> is selected as the <b>Default</b>.</li>
+                                                    <li value="5">Type the <b>Obfuscation Seed</b> when <b>User Taker Login (Obfuscated)</b> is selected as the <b>Default</b>.<br><b>Explanation:</b> An obfuscated Taker Login is generated by running an algorithm to convert the login to a value that cannot be readily identified. If you want to use the same obfuscated value across multiple adapters, supply a seed value or phrase in each adapter to ensure a consistent repeated value</li>
+                                                    <li value="6">Click the arrow to the left to expand the settings.</li>
+                                                    <li value="7">Click <span></span><b>Add Row</b> in the <b>Mappings</b> section.</li>
+                                                    <li value="8">Type the <b>Classification ID</b>.</li>
+                                                    <li value="9">Type the <b>Value</b> to be used in the output to the Maker for the appropriate setting: <ul class="OZlist2"><li><b>Account:</b> Indicates a specific account with the Maker.</li><li><b>PartyID:</b> Indicates the PartyID with the Maker.</li><li><b>OnBehalfOf:</b> Indicates the OneBehalfOf account with the Maker.</li></ul></li>
+                                                    <li value="10">Repeat steps 6-8 to continue adding values. <br><b>Tip:</b> Click <span></span> to duplicate the row.</li>
+                                                    <li value="11">Click <b>Save and Apply Dynamic Settings</b>.</li>
+                                                </ol>
+                                                <p><b>Result:</b> The settings for any or all of Account, PartyID, and OnBehalfOf are saved. Matching incoming trade request’s output execution method use either the default or mapped settings based on the Selection Order.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

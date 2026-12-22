@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post Trade Reporters · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/PTRs/PTR_Overview.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Post Trade Reporters</h1>
+                                        <p><a name="kanchor1133"></a>Post Trade Reporters (PTRs) are used to retrieve post-trade data from the database and pass it along to a downstream platform. This can be useful if you need to pass trade data to a back office, a third-party risk management system, or a reporting tool.</p>
+                                        <p>oneZero provides PTRs that can deliver post-trade data in the following formats:</p>
+                                        <ul>
+                                            <li><a name="kanchor1134"></a>FIX</li>
+                                            <li>CSV</li>
+                                            <li>XML</li>
+                                        </ul>
+                                        <p>If you have one or more PTRs enabled on the <span class="mc-variable Variables.ProductName variable">Hub</span>, there are a few settings pages you'll want to pay attention to:</p>
+                                        <ul>
+                                            <li>Use the <a href="4b8bed68c739a9.html">Post Trade Reporter Settings</a> page to configure database connections, alerts, and other settings. This page is shared across the various PTRs you have enabled.</li>
+                                            <li>Each PTR also has an individual settings page. See the <a href="d9eaf2a885ddba.html">FIX Post Trade Reporter Adapter</a> page as an example. </li>
+                                            <li>Database connections configured on the Post Trade Reporter Settings page autofill on the individual PTR settings pages.</li>
+                                        </ul>
+                                        <h2>Connecting to the OZFIX Replication Trade Capture Adapter</h2>
+                                        <p>The OZFIX Replication Trade Capture Adapter (RTCA) is used to replicate trades pulled from the database using the <a href="d9eaf2a885ddba.html">FIX Post Trade Reporter</a> (FIX PTR). </p>
+                                        <h3>Manage the PTR Settings</h3>
+                                        <p>The FIX PTR communicates with the RTCA via a FIX Trade Capture Report. The connection settings are linked to the RTCA to form the connection between the two.</p>
+                                        <p>Enable the FIX PTR settings to do the following:</p>
+                                        <ul>
+                                            <li>Select <b>Include Replicated Trade Request Flag</b> to include the Trade Capture Request FIX tag in the replication trade capture report.</li>
+                                            <li>Select <b><a name="kanchor1135"></a>Skip Maker Side Reports</b><a name="kanchor1136"></a> so the Replication Trade Capture Adapter does not act on Maker side reports. (In most cases, the Replication Trade Capture Adapter acts on Taker Side reports.)</li>
+                                        </ul>
+                                        <h3>Configure the Replication Trade Capture Adapter Connection Settings</h3>
+                                        <ul>
+                                            <li>Select <b>Replication Trade Capture Adapter &gt; Connection</b>, to configure a row to connect to a Session Instance in <b>FIX Post Trade Reporter Adapter &gt; Session Settings</b>. </li>
+                                            <li>Each field should be configured to match a session instance.</li>
+                                        </ul>
+                                        <h4>Guidelines</h4>
+                                        <ul>
+                                            <li>Fill Sender Comp ID with the Session Instance's Target Comp ID.</li>
+                                            <li>Fill Target Comp ID with the Session Instance's Sender Comp ID.</li>
+                                        </ul>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

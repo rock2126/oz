@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrument Type Properties · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/InstrumentSettings/InstrumentProperties.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor2090"></a>Instrument Type Properties</h1>
+                                        <p>Every instrument in the Hub is assigned an instrument type — such as Outright, NDF, or Futures — and each type carries a fixed set of properties that govern how the Hub treats it. These properties control what fields can be configured on the instrument definition, how pricing is validated, and what trade lifecycle rules apply. Understanding these properties helps when setting up new instruments, troubleshooting validation errors, or evaluating whether a particular instrument type fits a given use case.</p>
+                                        <p>The tables below provide a complete reference of all properties across all instrument types.</p>
+                                        <h2>Classification</h2>
+                                        <p>These properties identify the fundamental nature of each instrument type:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Instrument Type</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Is Perpetual</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Is Non Deliverable</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Is Swap</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Is Multi Leg</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Is CFD</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Is Pricing Only</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NA</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Outright</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NDF</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Futures</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">CFD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Perpetual Futures</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Perpetual CFD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Swap</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">ND Swap</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"><a name="kanchor2091"></a>Spread Bet</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Forward Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">true</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Strips</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="10-18.0">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Interest Rate</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">true</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="10-18.0,10-19.Strips">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NDStrip</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="10-18.0,10-19.Strips">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Strip</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1"> </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Note:</b> Is Pricing Only is true if an instrument supports only pricing and no order flow.</p>
+                                        <h2>Supported Features</h2>
+                                        <p>These properties describe what definition fields can be configured on each instrument type, and any constraints on their values.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Instrument Type</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Tenor Value</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Settlement Date</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Fixing Source</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Contract Size</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Contract Id</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Tick Size</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Pay Currency</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Settlement Type</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Issuing Venue</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NA</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only NA</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Only if empty</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Outright</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NA or Physical</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Only if empty</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NDF</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NA or Cash</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Only if empty</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Futures</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Requires non special date</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Requires greater than zero</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Requires non NA</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">true</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">CFD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Any non special date</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NA or Cash</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">true</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Perpetual Futures</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Requires greater than zero</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only NA</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">true</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Perpetual CFD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only NA</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">true</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Swap</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NA or Physical</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Only if empty</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">ND Swap</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NA or Cash</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Only if empty</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Spread Bet</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Requires greater than zero</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Requires non empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only NA</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">true</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Forward Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Any non special date</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only NA</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">Only if empty</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="10-18.0">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Interest Rate</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Any non special date</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Only NA</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">Only if empty</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Supported Features Value Legend</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The Supported Features table uses the following values to describe whether and how a field can be configured for each instrument type:</p>
+                                                <table class="TableStyle-PDF_Table" cellspacing="0">
+                                                    <thead>
+                                                        <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                            <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Value</th>
+                                                            <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Meaning</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The field is fully supported. Any valid value is accepted.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The field is not supported for this instrument type.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The field is accepted only if it is left blank or unset. Providing a value will be rejected. This effectively means the feature is not used by this instrument type, but the field still exists on the definition.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if no value</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The field is accepted only if no value is provided (i.e., null/absent). Similar to "Only if empty" but applies to optional numeric or date fields rather than text fields.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only NA</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The field must be set to NA. No other value (e.g., Cash or Physical) is permitted. This means the concept does not apply to this instrument type.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NA or Cash</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The field accepts either NA (not specified) or Cash settlement. Physical settlement is not permitted.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NA or Physical</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The field accepts either NA (not specified) or Physical settlement. Cash settlement is not permitted.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Requires non NA</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">A settlement type must be explicitly specified. NA is not allowed — the instrument must declare whether it settles as Cash or Physical.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Requires non empty</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The field is mandatory. A value must be provided; it cannot be left blank.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Requires greater than zero</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The field is mandatory and must contain a numeric value greater than zero.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Requires non special date</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">A settlement date is required, and it must be a concrete calendar date — not a special or reserved date value.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Any non special date</td>
+                                                            <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">A settlement date is optional, but if provided it must be a concrete calendar date — not a special or reserved date value.</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                            <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">True if not spot</td>
+                                                            <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">The field is required only for non-spot streams. Spot streams do not need this field.</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <h2>Pricing Behavior</h2>
+                                        <p>These properties describes what the hub accepts or requires when processing prices for each instrument type:</p>
+                                        <ul>
+                                            <li>
+                                                <p><b>Supports Negative Tradable Prices:</b><a name="kanchor2092"></a><a name="kanchor2093"></a><a name="kanchor2094"></a>	True if the taker-facing tradable price (bid/ask) published by the Hub is allowed to be negative.</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Allows Negative Concrete Prices:</b>	True if the Hub may receive a negative raw per-leg price from the liquidity provider.</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Allows Spot or Fwd Pts:</b>	True if it is not an error for the Hub to receive spot or forward points for this instrument type.</p>
+                                            </li>
+                                            <li>
+                                                <p><b>Requires Spot or Fwd Points:</b>	True if this instrument type requires a spot rate or forward points to be present.</p>
+                                            </li>
+                                        </ul>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Instrument Type</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Supports Negative Tradable Prices</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Allows Negative Concrete Prices</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Allows Spot or Fwd Pts</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Requires Spot or Fwd Points</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NA</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Outright</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">True if not spot</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NDF</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Futures</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">CFD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Perpetual Futures</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Perpetual CFD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Swap</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">True if not spot</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">ND Swap</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Spread Bet</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Forward Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="10-18.0">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Interest Rate</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">false</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h2>Other Behavioral Properties</h2>
+                                        <p>Covers index eligibility, base currency support, and whether the instrument is subject to trade cutoff checks.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Instrument Type</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Supports Index Instruments</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Supports Base Currency</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Supports Trade Cutoff Checks</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NA</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">true</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Outright</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">true</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">NDF</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">true</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Futures</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">CFD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Perpetual Futures</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Perpetual CFD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Swap</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">true</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">ND Swap</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">true</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Spread Bet</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Forward Points</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">true</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">false</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1" data-mc-conditions="10-18.0">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Interest Rate</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">false</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Only if empty</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">false</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

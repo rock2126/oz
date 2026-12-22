@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Mode · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/TradeCapturePlugin/Ticket_Mode.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Ticket Mode</h1>
+                                        <p>When you configure the TCP to use Ticket Mode, instead of netting orders, it tracks incoming orders to the plugin as individual tickets. You can enable the Ticket Mode setting using the<b> </b><span class="mc-variable Variables.ProductName variable">Hub</span><b><a name="kanchor403"></a> web app &gt;&gt;  FIX PTR &gt;&gt; Individual Report Modes Configuration &gt;&gt; Reporting Mode</b> setting.</p>
+                                        <p>In addition to Ticket Mode, you can configure the TCP to use <b>Ticket Simple Mode</b>. In Ticket Simple Mode, the TCP always attempts to net incoming orders against the oldest order first. If the oldest order has been removed from the position tracking queue, the TCP nets incoming orders against the next oldest order. Because of this behavior, the TCP only generates new tickets if they are the same side as the existing tickets or if there are no additional tickets to net against. This means that in Ticket Simple Mode, the TCP only tracks one side at a time.</p>
+                                        <h2>Ticket Mode in Action</h2>
+                                        <p>In our example, the TCP is set up to record all orders placed by two FIX connections: FIX_2-General and FIX_3-General.</p>
+                                        <ul class="OZlist2">
+                                            <li><a name="kanchor404"></a>Orders in the FIX_2-General classifier come from Taker Entity FIX_2.</li>
+                                            <li>Orders in the FIX_3-General classifier come from Taker Entity FIX_3.</li>
+                                        </ul>
+                                        <p>The TCP records orders to Account 333.</p>
+                                        <p><b>Connections:</b> FIX_2-General, FIX_3-General</p>
+                                        <p><b>TCP Target Taker Login:</b> Account 333</p>
+                                        <p><b>Reporting Mode:</b> Ticket Simple</p>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Ticket Mode Example</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <h4>Order 1</h4>
+                                                <p><a name="kanchor405"></a><a name="kanchor406"></a>The FIX_2 Taker Connection places a buy for 100,000 EUR/USD at 1.16428.</p>
+                                                <ol>
+                                                    <li value="1">The <span class="mc-variable Variables.ProductName variable">Hub</span> fills the order and records it in the database.</li>
+                                                    <li value="2">The <b>FIX PTR</b> identifies that the order matches the <b>FIX_2-General</b> Classification ID, and routes it through the appropriate Trade Capture Settings.</li>
+                                                    <li value="3">This generates a new Trade Capture Report to buy 100,000 EUR/USD at 1.16428, which is sent to the Trade Capture Plugin.</li>
+                                                    <li value="4">The <b>Trade Capture Plugin</b> books the orders to MetaTrader Account 333.</li>
+                                                </ol>
+                                                <p><b>Result:</b> The order is booked to the MetaTrader Account 333 as follows:</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Order ID</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1"><a name="kanchor407"></a>Symbol</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Side</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Size</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Price</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">1</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Buy</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">1.0</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">1.16428</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <h4>Order 2</h4>
+                                                <p>The FIX_2 Taker Connection places a buy for 75,000 EUR/USD at 1.16427.</p>
+                                                <ol>
+                                                    <li value="1">The <span class="mc-variable Variables.ProductName variable">Hub</span> fills the order and records it in the database.</li>
+                                                    <li value="2">The FIX PTR processes and sends the order to the Trade Capture Plugin, outlined in steps 2-4 of Order 1. This process remains the same for every order placed by the FIX_2 or FIX_3 Taker connections.</li>
+                                                </ol>
+                                                <p><b>Result:</b> The order is booked to MetaTrader Account 333. Because the Trade Capture Plugin is set to Ticket Simple mode, the plugin records this as a new position as follows:</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Order ID</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Symbol</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Side</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Size</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Price</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">1</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Buy</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">1.0</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.16428</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">2</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Buy</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0.75</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">1.16427</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <h4>Order 3</h4>
+                                                <p>The FIX_3 Taker Connection places a sell for 50,000 EUR/USD at 1.16411.</p>
+                                                <ol>
+                                                    <li value="1">The <span class="mc-variable Variables.ProductName variable">Hub</span> fills the order and records it in the database.</li>
+                                                    <li value="2">The FIX PTR processes and sends the order to the Trade Capture Plugin.</li>
+                                                </ol>
+                                                <p><b>Result:</b> The order is booked to MetaTrader Account 333. Because the Trade Capture plugin is set to Ticket Simple mode, the plugin nets this order against the oldest position, Order 1, as follows:</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Order ID</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Symbol</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Side</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Size</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Price</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">1</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Buy</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.5</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.16422</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">2</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Buy</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0.75</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">1.16427</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <h4>Order 4</h4>
+                                                <p>The FIX_2 Taker Connection places a sell for 175,000 EUR/USD at 1.16420.</p>
+                                                <ol>
+                                                    <li value="1">The <span class="mc-variable Variables.ProductName variable">Hub</span> fills the order and records it in the database.</li>
+                                                    <li value="2">The FIX PTR identifies that the order matches the FIX_2-General Classification ID, and processes and sends the order to the Trade Capture Plugin, outlined in steps 2-4 above.</li>
+                                                </ol>
+                                                <p><b>Result:</b> The order is booked to MetaTrader Account 333. Because the Trade Capture plugin is set to Ticket Simple mode, the sell offsets existing buys, starting with the oldest. Order 1, the first position, is closed. Order 2, the second position changes sides when this order is netted with it. The result is as follows:</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Order ID</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Symbol</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Side</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Size</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Price</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">3</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Sell</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0.5</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">1.16423</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <h4>Order 5</h4>
+                                                <p>The FIX_2 Taker Connection places a sell for 100,000 EUR/USD at 1.16418.</p>
+                                                <ol>
+                                                    <li value="1">The <span class="mc-variable Variables.ProductName variable">Hub</span> fills the order and records it in the database.</li>
+                                                    <li value="2">The FIX PTR identifies that the order matches the FIX_2-General Classification ID, and processes and sends the order to the Trade Capture Plugin, outlined in steps 2-4 above.</li>
+                                                </ol>
+                                                <p><b>Result:</b> The order is booked to MetaTrader Account 333. Because the Trade Capture plugin is set to Ticket Simple mode, the plugin records this as a new order, as follows:</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Order ID</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Symbol</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Side</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Size</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Price</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">3</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Sell</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.5</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.16420</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">4</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Sell</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">1.0</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">1.16418</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <h4>Order 6</h4>
+                                                <p>A trader logs into Account 333, which is the TCP's target Taker login account, and attempts to close Order ID 3.</p>
+                                                <ol>
+                                                    <li value="1">The order is filled successfully and Order ID 3 is closed.</li>
+                                                </ol>
+                                                <p><b>Result:</b> The order is netted with Order ID 3, and Order ID 4 remains, as follows:</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Order ID</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Symbol</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Side</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Size</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Price</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">4</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Sell</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">1.0</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">1.16418</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <h4>Order 7</h4>
+                                                <p>The FIX_2 Taker Connection places a sell for 200,000 EUR/USD at 1.16428.</p>
+                                                <ol>
+                                                    <li value="1">The <span class="mc-variable Variables.ProductName variable">Hub</span> fills the order and records it in the database.</li>
+                                                    <li value="2">The FIX PTR processes and sends the order to the Trade Capture Plugin.</li>
+                                                </ol>
+                                                <p><b>Result:</b> The order is booked to MetaTrader Account 333 as a new position as follows:<br></p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Order ID</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Symbol</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Side</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Size</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Price</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">4</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Sell</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">1.0</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.16407</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">5</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Sell</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">2.0</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">1.16428</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <h4>Order 8</h4>
+                                                <p><a name="kanchor408"></a>A trader logs into Account 333 and attempts to close Order ID 4. The Maker rejects the order.</p>
+                                                <p><b>Result:</b> Regardless of this order's success, Order ID 4 is locked in the position tracking queue. Now that the target MetaTrader account has placed an order attempt that would net with Order ID 4, future orders cannot be netted with this position.</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Order ID</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Symbol</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Side</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Size</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Price</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">4</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Sell</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">1.0</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.16407</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">5</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Sell</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">2.0</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">1.16428</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <h4>Order 9</h4>
+                                                <p>The FIX_2 Taker Connection places a buy for 300,000 EUR/USD at 1.16411.</p>
+                                                <ol>
+                                                    <li value="1">
+                                                        <p>The <span class="mc-variable Variables.ProductName variable">Hub</span> fills the order and records it in the database.</p>
+                                                    </li>
+                                                    <li value="2">
+                                                        <p>The FIX PTR processes and sends the order to the Trade Capture Plugin.</p>
+                                                    </li>
+                                                </ol>
+                                                <p>Result: The order is booked to MetaTrader Account 333. Because the Trade Capture plugin is set to Position Mode and the first position is locked, the plugin nets the order into the second position, as follows:</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Order ID</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Symbol</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Side</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">Size</th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Price</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">4</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">Sell</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">1.0</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">1.16407</td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">6</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">EUR/USD</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">Buy</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">1.0</td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">1.16418</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

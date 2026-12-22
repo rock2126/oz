@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapshot | How does the Benchmark Filter work? · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/QuoteFilters/BenchmarkFilters/Snapshot_How_does_BenchmarkFilter_work.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Snapshot | How does the Benchmark Filter work?</h1>
+                                        <p><a name="kanchor501"></a>There are two distinct settings types for Benchmark Filters. In the first, a Benchmark profile containing one or more Makers is set up. In the second, rules for Makers and symbols are configured to be used in conjunction with the profiles. Using the settings rules for a Maker, symbol or group of symbols, the benchmark quote filter compares incoming quotes to the TOB quotes from the sample Makers in the profile. Based on the Quote Check Method, the incoming quote is compared with either the average TOB quote or on a quote-by-quote basis.</p>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Average Quote Check Method</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>The average of all the TOB quotes from the Makers identified in the profile is compared with the incoming quote for the configured Maker, symbol, or group of symbols. When the delta for the incoming quote is greater than the Filter Value, the quote is deactivated (or filtered).</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <colgroup>
+                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    </colgroup>
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                <p>Settings</p>
+                                                            </th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                                <p>Values</p>
+                                                            </th>
+                                                            <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                                <p>Settings</p>
+                                                            </th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                <p>Values</p>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Maker Stream IDs</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <ul class="OZlist">
+                                                                    <li>
+                                                                        <p>BAML</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>CITI</p>
+                                                                    </li>
+                                                                    <li>
+                                                                        <p>JPMORGAN</p>
+                                                                    </li>
+                                                                </ul>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>Quote Check Method</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Average</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Core Symbol</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>GBPUSD</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                                <p>Filter Style / Value</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>5 points</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                <p>Filter Name</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">
+                                                                <p>BRITS</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">
+                                                                <p>Precision Points</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                <p>3</p>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <p> </p>
+                                                <p>
+                                                    <img src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Content/Resources/Images/Booklets/Quote%20Filters/BenchmarkSnapshot.png">
+                                                </p>
+                                                <h5>Result:</h5>
+                                                <ul>
+                                                    <li>The moving average of the three Makers for TOB quotes on GBPUSD = 1.253166.</li>
+                                                    <li>Incoming quotes on GBPUSD from any Maker (*) are compared to the average.</li>
+                                                    <li><a name="kanchor502"></a><a name="kanchor503"></a>When the quote is within the delta, it is accepted and passed through to Risk Management and Taker quote books.</li>
+                                                    <li>When the quote is greater than the delta (5 points), it is deactivated (filtered).</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">Compare Quote Check Method</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p>Incoming quotes for the configured Maker, symbol, or group of symbols is compared to the TOB quotes from the Makers identified in the profile. If the incoming quote is greater than the delta on the number of quotes configured in the Benchmark Maker Comparison Check, it is deactivated.</p>
+                                                <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                                    <colgroup>
+                                                        <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                        <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                    </colgroup>
+                                                    <thead>
+                                                        <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                            <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                                <p>Settings</p>
+                                                            </th>
+                                                            <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                                <p>Values</p>
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Maker Stream IDs</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>BAML</p>
+                                                                <p>CITI</p>
+                                                                <p>JPMORGAN</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Core Symbol</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>USDCAD</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Filter Name</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>FXCAD</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Quote Check Method</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>Compare</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Filter Style / Value</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>5 points</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                                <p>Benchmark Maker Comparison Check</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                                <p>2</p>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                            <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                                <p>Precision Points</p>
+                                                            </td>
+                                                            <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                                <p>3</p>
+                                                            </td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                                <p> </p>
+                                                <p>
+                                                    <img src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Content/Resources/Images/Booklets/Quote%20Filters/CompareQuoteCheck%20Method.png">
+                                                </p>
+                                                <h5>Result: </h5>
+                                                <ul>
+                                                    <li>Each incoming quote for USDCAD for any Maker (*) is compared to the three Makers on a quote-by-quote basis.</li>
+                                                    <li>The active quote must be within the delta (5 points) for 2 out of the 3 Makers based on the Benchmark Maker Comparison Check value.</li>
+                                                    <li>In the first example, the quote is deactivated because it was outside of the delta on 2 of the 3 Makers.</li>
+                                                    <li>In the second example, the quote is accepted because it was within the delta for 3 out of 3 Makers.</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="MCDropDown MCDropDown_Closed dropDown"><span class="MCDropDownHead dropDownHead"><a class="MCDropDownHotSpot dropDownHotspot MCDropDownHotSpot_ MCHotSpotImage"><img class="MCDropDown_Image_Icon" src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Skins/Default/Stylesheets/Images/transparent.gif" height="10" width="16" alt="Closed" data-mc-alt2="Open">What happens to a deactivated quote?</a></span>
+                                            <div class="MCDropDownBody dropDownBody">
+                                                <p><a name="kanchor504"></a><a name="kanchor505"></a>The quote is prevented from entering the quote books. The quote is still used in filter calculations; however, it cannot be traded on and is not factored into exposure or margin calculations. A quote that is deactivated due to a Single Maker Stream Filter is not factored into a related Benchmark Filter.</p>
+                                                <h5>A deactivated quote is:</h5>
+                                                <ul>
+                                                    <li>used in filter calculations</li>
+                                                    <li>not used in Risk Management calculations</li>
+                                                    <li>not sent to Taker Streams / Takers</li>
+                                                    <li>not able to be warehoused</li>
+                                                </ul>
+                                                <p><b>Best Practice:</b> Include Makers in your Benchmark Profiles that have existing Single Maker Stream Filters already created. This ensures that quotes on a corresponding symbol or group of symbols has had off-market quotes deactivated and excluded from calculations before being passed through the benchmark quote filter.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

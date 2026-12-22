@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markouts · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Data Source">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Data Source</span><a class="source" href="https://documentation-external.onezero.com:4434/Reporting/Content/Insights/Markouts.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Markouts</h1>
+                                        <p>The Markout graphs throughout Data Source Insights display the markout per million for various scenarios.</p>
+                                        <p> </p>
+                                        <h3>Market Impact (MI)</h3>
+                                        <p>The MI for a single trade a representation of the short-term P&amp;L of that trade, using a market data mid-point at various points in time:</p>
+                                        <ul>
+                                            <li>
+                                                <p>The inception of the trade (t = 0)</p>
+                                            </li>
+                                            <li>
+                                                <p>Future points in time from the inception (t = 500ms, or t = 30s)</p>
+                                            </li>
+                                            <li>
+                                                <p>Points in time before the trade, usually right before it occurs (t = -250ms)</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Note:</b> The market impact is displayed from the trader’s perspective. This means that if the market impact is negative to the trader, it would be positive to the Broker/LP on the other side of the trade.</p>
+                                        <p> </p>
+                                        <h3>Calculations</h3>
+                                        <p>Market Impact in Price Space:</p>
+                                        <ul>
+                                            <li>
+                                                <p>Buy: Mid Point – Trade Price</p>
+                                            </li>
+                                            <li>
+                                                <p>Sell: Trade Price – Mid Point</p>
+                                                <ul>
+                                                    <li>
+                                                        <p>If no mid point is available, market impact is recorded as null.</p>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                        <p><b>Market Impact in USD</b> = (Market Impact in Price Space x 1,000,000) / Mid Price</p>
+                                        <p><b>Note:</b> While this is called USD, it is just the basis point move.</p>
+                                        <p> </p>
+                                        <p><b>Mid Point</b> = (Bid Price + Ask Price) / 2</p>
+                                        <ul>
+                                            <li>
+                                                <p>The Bid and Ask prices used in this calculation come from the risk maker pool for each symbol. The prices from that maker pool are aggregated using Advanced Aggregation.</p>
+                                            </li>
+                                        </ul>
+                                        <p><b>Trade Price</b> = Taker Executed Price. If Taker Executed Price = 0, Trade Price = Matched Price of the maker order.</p>
+                                        <ul>
+                                            <li>
+                                                <p>Trade time is the executed time of the maker order. All other times are based on this trade time (T = 0).</p>
+                                            </li>
+                                        </ul>
+                                        <p> </p>
+                                        <p>Watch this video to learn more about markouts:</p>
+                                        <div class="video">
+                                        <a href="https://documentation-external.onezero.com:4434/Reporting/Content/Insights/Markouts.htm" target="_blank" rel="noreferrer">前往官方文档观看视频 ↗</a></div>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

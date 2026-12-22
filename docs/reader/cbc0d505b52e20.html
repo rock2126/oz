@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do Price-Per-Size Volume Bands work? · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/Volume%20Bands/PPS/How_do_PPS_VolumeBands_work.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>How do Price-Per-Size Volume Bands work?</h1>
+                                        <table class="TableStyle-NoMargin" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-NoMargin-Column-Column1">
+                                                <col class="TableStyle-NoMargin-Column-Column2">
+                                            </colgroup>
+                                            <tbody>
+                                                <tr class="TableStyle-NoMargin-Body-Body1">
+                                                    <td class="TableStyle-NoMargin-BodyB-Column1-Body1">
+                                                        <ol>
+                                                            <li value="1"><a name="kanchor470"></a>Quotes are received in the <span class="mc-variable Variables.ProductName variable">Hub</span>, in this case using the sample settings in the table below.<table class="TableStyle-SimpleSquare" cellspacing="0"><colgroup><col class="TableStyle-SimpleSquare-Column-Column1"><col class="TableStyle-SimpleSquare-Column-Column2"></colgroup><thead><tr class="TableStyle-SimpleSquare-Head-Header1"><th class="TableStyle-SimpleSquare-HeadE-Column1-Header1"><p>Setting</p></th><th class="TableStyle-SimpleSquare-HeadD-Column2-Header1"><p>Sample Values</p></th></tr></thead><tbody><tr class="TableStyle-SimpleSquare-Body-Body1"><td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><p>Volume Band Profile</p></td><td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"><p>PPS-Bands</p></td></tr><tr class="TableStyle-SimpleSquare-Body-Body1"><td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><p>Layers</p></td><td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"><ol><li value="1">100,000</li><li value="2">250,000</li><li value="3">500,000</li><li value="4">800,000</li><li value="5">1,000,000</li></ol></td></tr><tr class="TableStyle-SimpleSquare-Body-Body1"><td class="TableStyle-SimpleSquare-BodyE-Column1-Body1"><p><a name="kanchor471"></a>Symbol</p></td><td class="TableStyle-SimpleSquare-BodyD-Column2-Body1"><p><a name="kanchor472"></a><a name="kanchor473"></a>EUR/USD</p></td></tr><tr class="TableStyle-SimpleSquare-Body-Body1"><td class="TableStyle-SimpleSquare-BodyB-Column1-Body1"><p><a name="kanchor474"></a>Taker Stream</p></td><td class="TableStyle-SimpleSquare-BodyA-Column2-Body1"><p>SixforSix</p></td></tr></tbody></table></li>
+                                                            <li value="2">The defined spreads are calculated using the underlying quotes with the Min / Max spread applied last.</li>
+                                                            <li value="3"><a name="kanchor475"></a>The layers in the quote book are examined to determine if the configured volume bands can be filled in their entirety. Starting at the top of the quote book, each band is configured based on the available quotes in the book. Retracing the book for each band, if one cannot be filled, it is dropped. There is no overflow layer.</li>
+                                                            <li value="4">Banded quotes are sent to the Takers associated with the selected Taker Stream in the Settings Rules.</li>
+                                                            <li value="5">Trades executed against the banded quotes use the pricing of the underlying quotes.</li>
+                                                        </ol>
+                                                        <h5>Notes: </h5>
+                                                        <ul class="OZlist">
+                                                            <li>Only bands with the full volume (based on the underlying volume in the quote book) are shown to Takers.</li>
+                                                            <li>Quotes can be used multiple times.</li>
+                                                            <li>Any order type is accepted.</li>
+                                                            <li><a name="kanchor476"></a>The example to the right shows the Volume Bands for Ask quotes only.</li>
+                                                        </ul>
+                                                    </td>
+                                                    <td class="TableStyle-NoMargin-BodyA-Column2-Body1">
+                                                        <p>
+                                                            <img src="../source/documentation-external.onezero.com_4434/Hub_feature_books/Content/Resources/Images/Booklets/Volume%20Bands/PPS%20quotes_200x780.png">
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

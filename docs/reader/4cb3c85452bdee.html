@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RFQ Pricing Diagnostic Info · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/DealerIntervention/RFQPricingDiagnosticInfo.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>RFQ Pricing Diagnostic Info</h1>
+                                        <p>This tile allows you to inspect how the Hub internally constructs prices for an individual RFQ. To open pricing information in the tile, click a price in the <a href="dcf4f7f3bb0316.html">RFQ Stream Watch</a> tile.</p>
+                                        <p><a name="kanchor2250"></a><a name="kanchor2251"></a>The tile organizes pricing data into cards (for example, Bid Spot, Ask Near Leg, Bid Far Leg). Each card displays:</p>
+                                        <ul>
+                                            <li>
+                                                <p>Settlement Date</p>
+                                            </li>
+                                            <li>
+                                                <p data-mc-conditions="10-15.0"><a name="kanchor2252"></a>Spread Multiplier (for instruments where a spread multiplier has been applied in the <a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/SwapCurverManagerSettings10.x/RFQPricingSettings.htm#Spread">RFQ Pricing Settings</a>)</p>
+                                            </li>
+                                            <li>
+                                                <p>Tenor</p>
+                                            </li>
+                                        </ul>
+                                        <p>The tile indicates whether the price has come from direct pricing, or has been constructed indirectly. For instance, the Hub can indirectly calculate prices from cross-instruments or by interpolating forward rates. See <a href="cc4bf7195f20d6.html">RFQ Pricing Using ESP to RFQ Stream Construction</a> for a list of possibilities, and <a href="03aff85c845190.html" name="kanchor2253">Calculating Cross Rates for FX Forwards</a> for an example of cross-rate calculations.</p>
+                                        <p><b>Note:</b> This tool is not available for external prices.</p>
+                                        <p>Within each card, one or more price-component grids show the underlying inputs used in the calculation:</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Column</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Currency Pair</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The currency pair (asset name) of the instrument used as an input to the price calculation.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Weight</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The weighting factor applied to this input's price when combining it into the final calculated price.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Inverted</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p>Indicates whether the currency pair's price is inverted (reciprocal) for the calculation. This column is only visible when at least one input requires inversion.</p>
+                                                        <p><b>Example:</b><a name="kanchor2254"></a><a name="kanchor2255"></a> If a taker requests JPY/USD but the Hub only has a direct USD/JPY stream, the Hub inverts the USD/JPY price (i.e., computes 1 / USD/JPY) to produce the JPY/USD rate. The Inverted column shows "Yes" for those USD/JPY inputs.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Tenor</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The tenor of the input instrument (for example, 1W, 1M, 3M). This column is only visible when at least one input has a non-Spot tenor.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">Side</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">The side of the market (Bid, Ask, or Mid) from which this input price is sourced.</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">Amount</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">The depth-of-book amount available at this price level, displayed in abbreviated notation.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case | Using Settings Scheduler during a News Event · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/Settings_Scheduler/SettingsScheduler_UseCase2.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Use Case | Using Settings Scheduler during a News Event</h1>
+                                        <p><a name="kanchor180"></a>During major news events markets can become less stable. For example, when the Federal Reserve of the United States announces a change in interest rates, currency prices may have increased volatility. In this case, the US Dollar will likely strengthen or weaken quickly against other currencies during a relatively short period of time. When there is market volatility, your risk is greater. You can use <b>Settings Scheduler</b> to schedule settings changes around upcoming events in order to manage your risk.</p>
+                                        <p><b>Example:</b> You want to be able to manage your risk during major news events by sending all new trade requests to your  Makers. You create a profile in your Order Routing Mappings called <b>All to Hedge</b><a name="kanchor181"></a>, which uses an Order Routing Profile that sends all incoming trade requests out to the market (via hedging). Around 2 minutes prior to when the Federal Reserve is scheduled to make an announcement, you schedule the All to Hedge profile in the Scheduled Settings. The profile is in effect from 1:58 PM to 4:00 PM when your trading day ends and the market closes in New York.</p>
+                                        <h5><b>Explanation:</b>
+                                        </h5>
+                                        <ol>
+                                            <li value="1">Rumors abound that the Federal Reserve of the United States is planning rate change on their key interest rate. An announcement is scheduled for 2:00 PM EST.</li>
+                                            <li value="2">At 1:58 PM the Trade Execution Mappings profile All to Hedge is enabled automatically by the Settings Scheduler.</li>
+                                            <li value="3"><a name="kanchor182"></a>At 1:59 PM, market prices are spiking. The US Dollar is strengthening quickly against all other currencies, especially less liquid currencies, e.g. NZD/USD.</li>
+                                            <li value="4">At 2:00 PM, there is an announcement from the Federal Reserve that their key interest rate is being raised 1/4 point. The market settles briefly before volatility resumes, with prices spiking and dropping quickly.</li>
+                                            <li value="5">Between 1:59 PM and 2:38 PM, the US Dollar rises 34 points against the GBP.</li>
+                                            <li value="6">At 4:00 PM, the All to Hedge profile is disabled automatically by the Settings Scheduler and your Default profile is reapplied. The market in New York closes.</li>
+                                        </ol>
+                                        <h5><b>Result: </b>
+                                        </h5>
+                                        <p>By scheduling your Hub settings to send all of your incoming trade requests out to the market during the period around the news event, you have avoided taking on the risk until the impact of the announcement was determined. In this particular case, you would have potentially escaped large losses, especially where you were short the US Dollar.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

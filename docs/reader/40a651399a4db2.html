@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connection Settings · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/PTRs/FIX_PTR_ConnectionStatus.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Connection Settings</h1>
+                                        <p>Use these settings to connect the database from which trade information is pulled and configure the SQL queries used to pull data.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                        <p>DB Connection Name<a name="DBConnection"></a></p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Name of the database that the adapter should obtain trades from.</p>
+                                                        <p><b>Guideline:</b> This field autofills with database connections configured in <b><a href="4b8bed68c739a9.html">Post Trade Reporter</a> </b>&gt;<b> </b>Database Connections.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>Row-Level Settings</h4>
+                                        <p><a name="kanchor1993"></a><a name="kanchor1994"></a>For each DB Connection Name row, you can enter a SQL query, comment, and Maker Stream ID and Taker Connection ID overrides.</p>
+                                        <p>Click the arrow on a row to open the row-level settings.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Enable Direct Database Query</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">If enabled, allows you to define a SQL Query in the "Query to Select New Trades" section.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Query to Select New Trades</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The SQL query used by the PTR to select trades to report. To edit this field, click <span><span></span></span><span><b>Edit</b></span>.</p>
+                                                        <p>The PostTradeReporterProcessorThread automatically replaces the following text: </p>
+                                                        <ul>
+                                                            <li><b>{{view_name}}</b> — default view name for the ViewTypeForReporting setting configured for the adapter</li>
+                                                            <li><b>{{adapter_module_name}}</b> — correct module name on startup (e.g. "FIXPostTradeReporterAdapter")</li>
+                                                            <li><b>{{view_type}}</b> — DB value for the ViewTypeForReporting setting configured for the adapter</li>
+                                                        </ul>
+                                                        <p><b>Note:</b> The PTR automatically restricts reported trades to those that meet all the following requirements:</p>
+                                                        <ul>
+                                                            <li>trade.is_trade_finalized = true</li>
+                                                            <li>order.is_order_finalized = true</li>
+                                                            <li>maker_filled_volume &gt; 0 (if <b>ReportZeroVolumeTrades</b> is disabled)</li>
+                                                        </ul>
+                                                        <p>There is no need to include the above conditions in the SQL query.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Query Comment</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>A field for adding comments. To edit this field, click <span><span></span></span><span><b>Edit</b></span>.</p>
+                                                        <p><b>Note:</b> The contents of this field have no impact on the <span class="mc-variable Variables.ProductName variable">Hub</span>'s behavior.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>Maker Stream Overrides</h4>
+                                        <p>For <b>Party ID</b> (tag 448) on Maker-side reports, use this setting to override certain Maker Stream IDs in outgoing FIX messages. Specify a Maker Stream ID that trades are received from, and replace it with a different Maker Stream ID.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>From Stream</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Maker identifier in the original trade data. <br></p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">
+                                                        <p>To Stream</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Maker identifier to replace the tag with.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4>Taker Connection Overrides</h4>
+                                        <p>For <b>Party ID</b> (tag 448) on Taker-side reports, use this setting to override the certain Taker Connection IDs in outgoing FIX messages. Specify a Taker Connection ID that trades are received from, and replace it with a different Taker Connection ID.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>From Connection</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Taker identifier in the original trade data.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">
+                                                        <p>To Connection</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Taker identifier to replace the tag with.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

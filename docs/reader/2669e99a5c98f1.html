@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case | Duration · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/QuoteFilters/InvertedFilters/UseCase_Duration_Timer.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Use Case | Duration</h1>
+                                        <p><a name="kanchor73"></a><a name="kanchor74"></a><a name="kanchor75"></a><a name="kanchor76"></a>When an inversion filter is triggered, it blindly analyzes the quotes and disables them based on the behavior settings. Duration identifies which maker is the one passing in the off-market quote. The Bid and Ask price are analyzed when the Inversion filter is triggered and identifies the maker supplying the quote. If the same maker is the offender multiple times over the duration, their quotes are disabled until the timer expires.</p>
+                                        <p>Configuring an Inverted Quote using Duration allows you to set a time period for how long the <span class="mc-variable Variables.ProductName variable">Hub</span><a name="kanchor77"></a> tracks a Makers quote after an inversion is detected. If the window expires and the Maker is still providing inverted quotes, quotes for that core symbol from that maker stream will be disabled for 10 seconds.</p>
+                                        <p><b>Note:</b> Requires at least 3 liquidity providers streaming quotes for the selected symbol.</p>
+                                        <p><b>Example:</b><a name="kanchor78"></a> To filter inverted quotes with a minimum spread check value of, 0 using Strip Quote behavior, and the Duration timer set to five seconds, configure the following settings:</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column3">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th colspan="11" class="TableStyle-SimpleSquare-HeadD-Column1-Header1">Combined Book</th>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header2">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">Bid Maker ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid Time</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid Volume</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header2">Layer</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">Ask</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask Volume</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask  Time</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header2">Ask Maker ID</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">BAML</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">14:45:55</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">750,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75133</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><a name="kanchor79"></a>AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><span>-4.0</span>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column2-Body1">0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">0.75129</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">250,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">14:45:56</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">CITI</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">MS</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">14:45:55</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">225,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75127</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">3.0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column2-Body1">1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">0.75130</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">450,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">12:45:55</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">DB</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">CITI</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">14:45:56</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">250,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0.75124</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">7.0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1">2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">0.75131</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">300,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">12:45:56</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">MS</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The filter checks all inverted quotes and determines which to remove.</p>
+                                        <p>The Duration Timer starts at 5 seconds.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column3">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th colspan="13" class="TableStyle-SimpleSquare-HeadD-Column1-Header1">Layer Check for Offending Maker</th>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header2">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">Bid Maker ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask <br>Maker <br>ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header2"> </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">Bid Maker ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header2">Ask Maker ID</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">BAML</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0.75133</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1"><span>-3.0</span>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0.75130</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">DB</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1"> </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">MS</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0.75127</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">2.0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0.75129</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">CITI</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p> </p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column3">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column1-Header1" colspan="13">Layer Check for Offending Maker</th>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header2">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">Bid Maker ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask<br>Maker <br>ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header2"> </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">Bid Maker ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header2">Ask Maker ID</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">BAML</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75133</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><span>-2.0</span>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75131</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">MS</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column2-Body1"> </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">CITI</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75124</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">5.0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75129</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">CITI</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td colspan="6" class="TableStyle-SimpleSquare-BodyB-Column1-Body1">BAML is inverted against multiple Makers.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1"> </td>
+                                                    <td colspan="6" class="TableStyle-SimpleSquare-BodyA-Column1-Body1">CITI pricing normally.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>Quote updates occur and the Duration Timer has 2 seconds remaining.</p>
+                                        <p>Filter is triggered due to inversion at top-of-book.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column3">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th colspan="11" class="TableStyle-SimpleSquare-HeadD-Column1-Header1">Combined Book</th>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header2">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">Bid Maker ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid Time</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid Volume</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header2">Layer</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">Ask</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask Volume</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask  Time</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header2">Ask Maker ID</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">BAML</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">14:45:58</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">750,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75137</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1"><span>-6.0</span>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column2-Body1">0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">0.75131</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">250,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">14:45:59</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">MS</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">MS</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">14:45:59</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">225,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75128</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">7.0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column2-Body1">1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">0.75135</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">450,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">14:45:58</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">CITI</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">CITI</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">14:45:58</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">250,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0.75125</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">21.0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1">2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">0.75146</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">300,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">14:45:59</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">DB</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p> </p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th colspan="13" class="TableStyle-SimpleSquare-HeadD-Column1-Header1">Layer Check for Offending Maker</th>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header2">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">Bid Maker ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask Maker ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header2"> </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">Bid Maker ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header2">Ask Maker ID</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">BAML</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0.75137</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1"><span>-2.0</span>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0.75135</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">CITI</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1"> </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">MS</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0.75128</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">3.0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">0.75131</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">MS</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p> </p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column1">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th colspan="13" class="TableStyle-SimpleSquare-HeadD-Column1-Header1">Layer Check for Offending Maker</th>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header2">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">Bid Maker ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask Maker ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header2"> </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">Bid Maker ID</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header2">Ask Maker ID</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">BAML</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75137</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">9.0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75146</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">DB</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column2-Body1"> </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">CITI</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75125</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">6.0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75131</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">MS</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1" colspan="6">BAML remains inverted against &gt; 1 Maker.</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1"> </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column1-Body1" colspan="6">MS Pricing normally.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The Duration Timer expires and BAML is disabled for at least 10 seconds (none, if the quotes continued to cause inversions).</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column3">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                                <col class="TableStyle-SimpleSquare-Column-Column4">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th colspan="11" class="TableStyle-SimpleSquare-HeadD-Column1-Header1">Combined Book</th>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header2">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2"><span>Bid Maker ID</span>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid Time</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid Volume</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Bid</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Symbol</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Spread</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column2-Header2">Layer</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header2">Ask</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask Volume</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header2">Ask  Time</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header2">Ask Maker ID</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">CITI</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">14:46:01</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">225,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75127</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">12.0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column2-Body1">0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">0.75140</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">300,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">14:46:01</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">CITI</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">MS</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">14:46:00</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">250,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">0.75124</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">19.0</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column2-Body1">1</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">0.75143</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">250,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">14:46:00</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">MS</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1"> </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1"> </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1"> </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1"> </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">AUD/USD</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">---</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column2-Body1">2</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">0.75144</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">450,000</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">14:46:00</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">DB</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h5>Explanation:</h5>
+                                        <p>The top-of-book is inverted with BAML or CITI being the offending Makers. Both the Bid and Ask quotes are removed and the timer is started. The <span class="mc-variable Variables.ProductName variable">Hub</span>compares the offending quotes to the other layers and determines BAML in violation. The <span class="mc-variable Variables.ProductName variable">Hub</span> remembers BAML as the offending Maker. A quote update occurs and the top-of-book is still in violation of the filter. Both the bid / ask quotes are removed. The <span class="mc-variable Variables.ProductName variable">Hub</span> again compares the offending quotes to the other layers and determines BAML is still the offending Maker. The Duration timer expires because there are no quotes from BAML that show the behavior has been corrected. As a result, the quotes for AUD/USD are disabled for 10 seconds.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

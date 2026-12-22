@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculating Cross Rates for FX Forwards · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/RFQ/Pricing/PricingCalculationExample.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor1373"></a>Calculating Cross Rates for FX Forwards</h1>
+                                        <p><a name="kanchor1374"></a><a name="kanchor1375"></a><a name="kanchor1376"></a><a name="kanchor1377"></a>The Hub can calculate forward rates for currency pairs that lack direct forward point subscriptions by using cross rate calculations. For example, if a taker requests EUR/GBP 1M but the Hub only subscribes to EUR/USD 1M and GBP/USD 1M, the Hub combines these two forward rates to derive the EUR/GBP cross forward rate.</p>
+                                        <h3>Calculating Cross Forward Rates Based on USD Base Crosses</h3>
+                                        <p>A taker places an RFQ for a EUR/GBP one month forward. The Hub can calculate  forward rates for EUR/GBP if it has the rates for EUR/USD and GBP/USD on that date.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor1378"></a>Symbol</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"><a name="kanchor1379"></a>Forward Rate Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1"><a name="kanchor1380"></a>Forward Rate Ask</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">EUR/USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">1.17815</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">1.17826</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">GBP/USD</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">
+1.34506</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">1.34531</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The EUR/GBP bid is found by dividing the EUR/USD bid by the GBP/USD ask:</p>
+                                        <p>1.17815 / 1.34531 = 0.87575</p>
+                                        <p>The EUR/GBP ask is found by dividing the EUR/USD ask by the GBP/USD bid:</p>
+                                        <p>1.17826 / 
+1.34506 = 0.87599</p>
+                                        <p><b>Note:</b> The bid uses the ask denominator (and vice versa) because dividing by a rate inverts the bid/ask relationship.</p>
+                                        <br>
+                                        <h3>Calculating Cross Forward Rates Based on USD Term Crosses</h3>
+                                        <p>A taker places an RFQ for a CHF/JPY two month forward. The Hub can calculate  forward rates for CHF/JPY if it has the rates for USD/CHF and USD/JPY on that date.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Symbol</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Forward Rate Bid</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Forward Rate Ask</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1"> USD/CHF</td>
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">0.77035</td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+0.77067</td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1"> USD/JPY</td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">154.176</td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">154.200</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p>The CHF/JPY bid is found by dividing the USD/JPY bid by the USD/CHF ask:</p>
+                                        <p>154.176 / 0.77067 = 200.054</p>
+                                        <p>The CHF/JPY ask is found by dividing the USD/JPY ask by the USD/CHF bid:</p>
+                                        <p>154.200 / 
+0.77035 = 200.167</p>
+                                        <p><b>Note:</b> The bid uses the ask denominator (and vice versa) because dividing by a rate inverts the bid/ask relationship.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

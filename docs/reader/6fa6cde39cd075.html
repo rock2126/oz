@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case | Hedging by Currency · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/InstoSystematicHedge/Use%20Cases/Currency_Hedging_UseCase.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Use Case | Hedging by Currency</h1>
+                                        <p>You want to use systematic hedging by currency to automatically manage your risk. You configure your limits in the Currency section of the Systematic Hedge Settings page as follows:</p>
+                                        <table class="TableStyle-NoShadeSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                                <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                                <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                                <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                                <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                                <col class="TableStyle-NoShadeSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">ID</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Position Currency</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Limit Currency</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1">Position Limit</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadF-Column2-Header1"><a name="kanchor382"></a>Hedge Symbol</th>
+                                                    <th class="TableStyle-NoShadeSimpleSquare-HeadD-Column2-Header1">Alert Pct</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">0</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1"><a name="kanchor383"></a>EUR</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">EUR</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">1,000,000</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1"><a name="kanchor384"></a>EUR/USD</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyD-Column2-Body1">85%</td>
+                                                </tr>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">1</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">CHF</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">CHF</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">1,000,000</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">EUR/CHF</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyD-Column2-Body1">85%</td>
+                                                </tr>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">2</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">INR</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">USD</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">1,000,000</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyF-Column2-Body1">USD/INR</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyD-Column2-Body1">85%</td>
+                                                </tr>
+                                                <tr class="TableStyle-NoShadeSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">3</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">GBP</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">USD</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">1,000,000</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyC-Column2-Body1">EUR/GBP</td>
+                                                    <td class="TableStyle-NoShadeSimpleSquare-BodyA-Column2-Body1">85%</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Notes:</b> </p>
+                                        <ul>
+                                            <li>The buy/sell direction of the hedge trade depends on whether the Position Currency is the base or term currency of the Hedge Symbol. If the Position Currency is the base currency (EUR/XXX), the hedge trade is a buy if the position is negative, and a sell if the position is positive. If the Position Currency is the term currency (XXX/EUR), the hedge trade is a buy if the position is positive, or a sell if the position is negative.
+            </li>
+                                            <li><a name="kanchor385"></a>The currencies used here must be configured in the <a href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/oneZeroHub/Settings/SymbolSettings/Currencies.htm">Currencies table</a> on the Symbol Settings page of the <span class="mc-variable Variables.ProductName variable">Hub</span>.
+            </li>
+                                        </ul>
+                                        <h3>CHF Example</h3>
+                                        <p>Your position in CHF reaches 1,000,000, which is your configured CHF position limit. No conversion is needed to track the position, since the Position Currency and Limit Currency are the same. However, because CHF is the term currency of the Hedge Symbol, the <span class="mc-variable Variables.ProductName variable">Hub</span> converts CHF to EUR in order to hedge using the configured Hedge Symbol. This conversion reverses the direction of the trade, in this case from a sell to a buy. Using the current spot rate, the <span class="mc-variable Variables.ProductName variable">Hub</span> buys 800,000 EUR/CHF, equivalent to 1,000,000 CHF, offsetting your position.</p>
+                                        <h3>INR Example</h3>
+                                        <p>Your position in INR reaches -75,000,000. As the Position Currency differs from the Limit Currency, the <span class="mc-variable Variables.ProductName variable">Hub</span> first converts your INR position to USD to track the position limit, using the currency spot rate of 75.00. Your -75,000,000 INR converts to 1,000,000 USD, which is the configured limit for INR, in terms of USD. Because INR is the term currency of the Hedge Symbol, the <span class="mc-variable Variables.ProductName variable">Hub</span> reverses the Hedge Trade from a buy to a sell. Using the current spot rate, the <span class="mc-variable Variables.ProductName variable">Hub</span> sells 1,000,000 USD/INR, equivalent to 75,000,000 INR, offsetting your position.</p>
+                                        <h3>GBP Example</h3>
+                                        <p>Your position in GBP reaches 571,428.58. As the Position Currency differs from the Limit Currency, the <span class="mc-variable Variables.ProductName variable">Hub</span> first converts your GBP position to USD to track the position limit, using the currency spot rate of 1.75. The conversion comes to $1,000,000.02, breaching your position limit and triggering a hedge trade. In order to use the configured Hedge Symbol (EUR/GBP), the <span class="mc-variable Variables.ProductName variable">Hub</span> converts the position from GBP to EUR and reverses the hedge trade from a sell to a buy. Using the current spot rate of 1.3, the <span class="mc-variable Variables.ProductName variable">Hub</span> buys 439,560.45 EUR/GBP, offsetting your position.</p>
+                                        <h3>EUR Example</h3>
+                                        <p><a name="kanchor386"></a>Your position in EUR reaches 500,000. No hedge trade occurs. However, because your CHF and GBP limit rules use hedge symbols with EUR as the base currency, they have affected your EUR position. Although your raw EUR position remains at 500,000, your actual exposure including other hedge trades is 1,739,560.45. The <span class="mc-variable Variables.ProductName variable">Hub</span> doesn't need to convert anything, since the Limit Currency is the base currency of the Hedge Symbol, so the <span class="mc-variable Variables.ProductName variable">Hub</span> sells 1,739,560.45 EUR/USD, offsetting your position.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

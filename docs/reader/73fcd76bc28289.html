@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapshot | Trade Dispensation with Locked Buckets · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Feature Booklets (legacy)">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Feature Booklets (legacy)</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_feature_books/Content/FeatureBooklets/SystematicHedge/Use%20Cases/Snapshot_TradeDispensationLocked%20Buckets.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Snapshot | Trade Dispensation with Locked Buckets</h1>
+                                        <p>Buckets in your Systematic Hedge system can either be locked manually or automatically when there is a group tip. The following table details the ways in which an incoming trade request is handled when the target bucket is “locked.”</p>
+                                        <p>Further, when you are using cross rates in your Systematic Hedge system, each of the two cross-rate sides are handled independently. The following describes what happens to a single cross-rate side of the trade when the targeted cross-rate bucket is “locked.”</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Condition</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadF-Column2-Header1">
+                                                        <p>Standard Bucket</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Cross-Rate Mapped Bucket</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Lock Routing = Hedge</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <p>The original trade bypasses the warehouse and executes as a non-bucketed hedge trade.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <ul class="OZlist">
+                                                            <li>The cross-rate component of the original trade does not go into a bucket.</li>
+                                                            <li><a name="kanchor168"></a>A non-bucketed Risk Management (hedge) trade is placed for the cross-rate amount.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Lock Routing = Hedge</p>
+                                                        <p>—AND—</p>
+                                                        <p>Some volume does not meet Minimum Order Quantity (Hedge) or Step Size requirements</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyF-Column2-Body1">
+                                                        <ul class="OZlist">
+                                                            <li>The portion of the original trade that meets the Minimum Order Quantity (Hedge) and Step Size requirements bypasses the warehouse and executes as a non-bucketed hedge trade.</li>
+                                                            <li>Any remaining volume executes as a bucketed warehouse trade and goes into the locked bucket.</li>
+                                                        </ul>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <ul class="OZlist">
+                                                            <li>For the portion of the cross-rate amount that meets Minimum Order Quantity (Hedge) and Step Size requirements, a non-bucketed Risk Management (hedge) trade is placed.</li>
+                                                            <li>Any remaining cross-rate volume goes into the locked cross-rate bucket.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Lock Routing = Warehouse</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyC-Column2-Body1">
+                                                        <p>The original trade executes as a non-bucketed warehouse trade.</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>The cross-rate component of the original trade does not go into a bucket.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

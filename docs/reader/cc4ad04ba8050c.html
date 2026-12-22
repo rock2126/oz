@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Lifetime Management Settings · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/HubAppSettings/Hub_App_OrderLifeMngmtSettings.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Order Lifetime Management Settings<a name="Order"></a></h1>
+                                        <p class="table_indent">Order Lifetime Management Settings allow you to determine how long an order should exist in the system before timing out. Use the <a href="b3d7e01bf77cfe.html" class="MCXref xref">Order Classification Settings</a> to determine which orders the timeout rules apply to, and specify the order type and time in force here.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Classification ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The classification identifier assigned in the <a href="b3d7e01bf77cfe.html" class="MCXref xref">Order Classification Settings</a> above.</p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>regex[&lt;expr&gt;]</li>
+                                                            <li>*</li>
+                                                            <li>&lt;value&gt;</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Order Type</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The order type to match against.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul class="OZlist">
+                                                            <li>Any</li>
+                                                            <li>Market</li>
+                                                            <li>Limit</li>
+                                                            <li>Previously Quoted</li>
+                                                            <li>Stop Limit</li>
+                                                            <li>Peg Limit</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Time in Force</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The time in force type to which this rule applies.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul class="OZlist">
+                                                            <li>Any</li>
+                                                            <li>IOC</li>
+                                                            <li>GTC</li>
+                                                            <li>FOK</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="General.9-9">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Passthrough</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">When enabled,  the quote matching process is skipped and externally rested. Passthrough orders are routed directly to a Liquidity Provider. </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Order Timeout</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The amount of time before the order is automatically timed out in HHHH:MM:SS.UUUUUU.<br></p>
+                                                        <p class="table_indent"><b>Note:</b> A value of 00:00:00.00000 will never timeout.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Order Replace (Modify) Timeout</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>When modifying an order to replace it with one using different parameters, this setting determines how long the <span class="mc-variable Variables.ProductName variable">Hub</span> should wait for the replacement to be approved or rejected before abandoning the replacement attempt. This setting is determined in HHHH:MM:SS.UUUUUU.</p>
+                                                        <p>This is necessary for the following reasons:</p>
+                                                        <ol>
+                                                            <li value="1">Validating an order replacement may require canceling orders that are in-progress at external Makers, which may not respond immediately.</li>
+                                                            <li value="2">The <span class="mc-variable Variables.ProductName variable">Hub</span> does not allow subsequent replacement requests on an order until the current request is approved or rejected.</li>
+                                                        </ol>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Maker Response To Cancel Request Timeout</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>When an order is being canceled, this setting determines how long the <span class="mc-variable Variables.ProductName variable">Hub</span><a name="kanchor1903"></a> should wait until a Maker responds before reporting the order as canceled back to the Taker and reporting it as an out-trade to the broker.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td colspan="2" class="TableStyle-DynamicSimpleSquare-BodyD-Column1-Body1">
+                                                        <p><span>Default</span>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Order Timeout</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The default timeout value for orders that do not match the mappings in HHHH:MM:SS.UUUU.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Order Replace (Modify) Timeout</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>When modifying an order to replace it with one using different parameters, this setting is the default that determines how long the <span class="mc-variable Variables.ProductName variable">Hub</span> should wait for the replacement to be approved or rejected before abandoning the replacement attempt. This setting is determined in HHHH:MM:SS.UUUUUU.</p>
+                                                        <p>This is necessary for the following reasons:</p>
+                                                        <ol>
+                                                            <li value="1">Validating an order replacement may require canceling orders that are in-progress at external Makers, which may not respond immediately.</li>
+                                                            <li value="2">The <span class="mc-variable Variables.ProductName variable">Hub</span> does not allow subsequent replacement requests on an order until the current request is approved or rejected.</li>
+                                                        </ol>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Maker Response to Cancel Request Timeout</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines duration before timeout when Maker reports an order as canceled to a Taker and out-trade to a broker.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Order Cancel After Maker Disconnect Timeout</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines duration before timeout after attempting to reconnect to a disconnected Maker. <br>Timeout cancels and terminate all process executions for that Maker.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-0.30">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1"> Ignore Cancel Request Timeout Trade Types</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Determines whether default Order Lifetime Management settings apply to systematic hedge, or algo-specific, orders.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Disabled:</b> The default Order Lifetime Management settings do not apply to systematic hedge orders.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Algo-specific Trades:</b> The default Order Lifetime Management settings do not apply to systematic hedge orders (algo-specific trades).</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

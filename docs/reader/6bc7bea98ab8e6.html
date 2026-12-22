@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maker Stream Routing Overrides · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/HubAppSettings/Hub_App_MakerStreamRoutingOver.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor2265"></a>Maker Stream Routing Overrides<a name="Maker"></a></h1>
+                                        <p><a name="kanchor2266"></a>These settings can be used to send trades that fall into an Order Classification Setting rule set to a particular Maker, regardless of which Maker is providing top-of-book prices for the trade. They can also be used to create overrides to apply to broker risk management trades.</p>
+                                        <p><span>Warning:</span> Contact <a href="#" class="MCTextPopup popup popupHead">oneZero support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>support@onezero.com</span></a> before initiating this setting. Inappropriate use of this setting may result in unexpected order rejections and other issues.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Classification ID</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Identifier for orders falling into a rule set defined in <a href="b3d7e01bf77cfe.html" class="MCXref xref">Order Classification Settings</a>.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Trade Maker Stream Override</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p class="OZlist"><a name="kanchor2267"></a>Causes executions to be re-routed to the set Maker, regardless of the Maker on book providing the quotes that the order was matched to.<br></p>
+                                                        <p class="OZlist">If no value is set, the order is sent to the original Maker from the normal matching process.</p>
+                                                        <p class="OZlist"><span class="strong">Warning:</span><a name="kanchor2268"></a> To prevent unexpected slippage to the client, price reporting type <b>Matched Price</b> is enforced for re-routed trades.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Enabled for Risk Management Trades</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>If enabled, this Trade Maker Stream Override rule also applies to the broker's risk management trades that match the Classification ID. <br>If disabled, the override does not apply to broker risk management trades.</p>
+                                                        <p><b>Note:</b><a name="kanchor2269"></a> This does not apply to auto-liquidation for Maker margin accounts.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td colspan="2" class="TableStyle-DynamicSimpleSquare-BodyD-Column1-Body1">
+                                                        <p><span>Default</span>
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Trade Maker Stream Override</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Causes orders that do not match an order classification setting by default to be re-routed to the Maker set here, regardless of the Maker on book providing the quotes that the order was matched to.<br></p>
+                                                        <p class="OZlist">If no value is set here, orders that do not match an order classification setting are by default sent to the original Maker from the normal matching process.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Enabled for Risk Management Trades</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>If enabled, the Maker Stream override applies to all broker risk management trades that do not match an order classification rule set <br>If disabled, the override does not apply to broker risk management trades.</p>
+                                                        <p><b>Note:</b> This does not apply to auto-liquidation for Maker margin accounts.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

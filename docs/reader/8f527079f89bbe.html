@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring Maker Pools · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SymbolSettings_StartUp/SymbolSettingsStartUp_MakerPools.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor315"></a>Configuring Maker Pools</h1>
+                                        <p>Maker Pools allow you to group maker entities (your liquidity providers) based on shared characteristics. </p>
+                                        <p><a name="kanchor316"></a>The example below uses the Liquidity Type Filter setting to set up a Maker Pool that groups maker entities offering sweepable quotes only, and a Maker Pool that groups maker entities offering full amount quotes only. </p>
+                                        <p><a name="kanchor317"></a><a name="kanchor318"></a>However, you could also set up your Maker Pools so that a certain Maker Pool only includes maker entities using a specific Aggregation Priority (e.g. failover, which defines the order in which makers are used).</p>
+                                        <h4>Configuring a Sweepable Maker Pool</h4>
+                                        <p>In <b><a name="kanchor319"></a>Symbol Settings &gt; Maker-Related Settings &gt; Maker Pools</b>, do the following:</p>
+                                        <ol>
+                                            <li value="1">Click <span></span><b>Add Row</b> to create a new row.</li>
+                                            <li value="2">Name the <b>Maker Pool</b>. In this example, the name is <b>"Sweepable Maker Pool"</b>.</li>
+                                            <li value="3">Set the <b>Aggregation Priority</b>. <br>This setting determines how quotes are prioritized in an aggregation setup when multiple makers have quoted the same price. In this example, Aggregation Priority is set to <b>Maker Priority</b>, which means quotes are prioritized based on the order of the Maker Entities entered in step 7.</li>
+                                            <li value="4">Set the <b>Type</b>. <br>This setting determines how quotes are fed to takers. <a href="cc8ebd860e917f.html">Click here</a> for a list of feed types. In this example, <b>Type</b> is set to <b>Advanced</b> <b>Aggregation</b>, which creates a blended feed of quotes that can be swept by a single order.</li>
+                                        </ol>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/Booklets/SymbolSettings_GettingStarted/MakerPool_Sweepable_960x146.png">
+                                        </p>
+                                        <ol data-mc-continue="true">
+                                            <li value="5">Expand the row by clicking <span></span>.</li>
+                                            <li value="6">Set the <b>Liquidity Type Filter</b> to <b>Sweepable</b>. This restricts the types of liquidity streams the maker pool accepts. </li>
+                                            <li value="7">Add <b>Maker Entities</b> offering sweepable liquidity to the pool. In this example, Maker Entities 1-3 offer sweepable streams with IDs appended with "<b>S</b>".</li>
+                                        </ol>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/Booklets/SymbolSettings_GettingStarted/MakerPool_Sweepable_MakerEntity_960x149.png">
+                                        </p>
+                                        <h4>Configuring a Full Amount Maker Pool </h4>
+                                        <p>In <b>Symbol Settings &gt; Maker-Related Settings &gt; Maker Pools</b>, do the following:</p>
+                                        <ol>
+                                            <li value="1">Click <span></span><b>Add Row</b> to create a new row.</li>
+                                            <li value="2">Name the <b>Maker Pool</b>. In this example, it is named <b>"Full Amount Maker Pool"</b>.</li>
+                                            <li value="3">Set the <b>Aggregation Priority</b>.<br></li>
+                                            <li value="4">Set the <b>Type</b>, which determines how quotes are fed to takers. <a href="cc8ebd860e917f.html">Click here</a> for a list of feed types.<br></li>
+                                        </ol>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/Booklets/SymbolSettings_GettingStarted/MakerPool_FullAmount_960x190.png">
+                                        </p>
+                                        <ol data-mc-continue="true">
+                                            <li value="5">Expand the row by clicking <span></span>.</li>
+                                            <li value="6">Set the <b>Liquidity Type Filter</b> to <b>Full Amount</b>. </li>
+                                            <li value="7">Add Maker Entities offering full amount liquidity to the pool. In this example, Maker Entities 1-3 offer full amount streams with IDs appended with "<b>FA</b>".</li>
+                                        </ol>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/Booklets/SymbolSettings_GettingStarted/MakerPool_FullAmount_MakerEntity_960x147.png">
+                                        </p>
+                                        <h3>Next Steps...</h3>
+                                        <p>After you've set up your Maker Pools,  you will use them to determine:</p>
+                                        <ul>
+                                            <li>how the Hub valuates risk on its positions in the Risk Stream Price Channel Rules and Global Valuation Price Channel Rules (e.g. using a sweepable or full amount Maker Pool), and</li>
+                                            <li>the Maker Pools that different Taker Streams receive quotes from. </li>
+                                        </ul>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

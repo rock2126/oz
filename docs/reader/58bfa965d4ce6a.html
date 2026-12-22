@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gap Level Mappings · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/OrderRoutingSettings/Order_Routing_GapLevelMappings.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor1282"></a>Gap Level Mappings<a name="gapLevel_Mappings"></a></h1>
+                                        <p>Gap Level Mappings group orders based on a number of criteria, so that you can determine pricing for them in the <a href="97115bc1e14c9b.html#gapLevel_Profiles">Gap Level Profiles</a> section.</p>
+                                        <p>Rules are evaluated in order from top to bottom until a match is found. This means that rule order is critical. Broadly applicable rule sets must come after narrow rule sets. If no match is found, the incoming trade request is processed normally or according to the default rule set, if applicable.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                            <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1"><a name="kanchor1283"></a>Taker Entity</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The Taker Entity to which the rule applies.</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Taker Login</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Taker Login to which the rule applies.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Taker Group</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The Taker Group to which the rule applies if Taker Login is set to all (*). </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-17.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Taker Color</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Routes MT4 and MT5 orders by the account Color value sent with the order request. Use this setting to apply a Gap Level Mapping only to orders from accounts with a matching MT4 or MT5 account Color.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Match All:</b> Leave the color empty to match any Taker Color, including orders with no color value and orders with a Taker Color of None. (This is the default.)</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Match None:</b> Matches only orders where the MT4 or MT5 account Color is explicitly set to None and that value is sent with the order request.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Named or custom color:</b> Select a named color, or specify a custom color using RGB values, to match only orders whose Taker Color exactly matches the selected color.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <h5>Routing behavior:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>If <b>IncludeUserColorInOrders</b> is disabled, the order has no color value and can only match <b>Match All</b>.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If <b>IncludeUserColorInOrders</b> is enabled and the MT4 or MT5 account Color is set to None, the order has a Taker Color of 'None' and can match <b>Match All</b> or <b>Match None</b>.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>If <b>IncludeUserColorInOrders</b> is enabled and the MT4 or MT5 account Color is set to a specific color, the order has that Taker Color and can match <b>Match All</b> or an exact match to that color.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <h5>Notes:</h5>
+                                                        <ul>
+                                                            <li>
+                                                                <p>For MT4 and MT5 orders, <b>IncludeUserColorInOrders</b> must be enabled on the relevant Omni Plugin or Gateway before the Hub can use the account Color for routing. When it is disabled, empty colors are sent, which is functionally different an order where the account color is explicitly set to None. Orders with empty color values can only match a <b>Match All</b> or * Taker Color rule.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Taker Color uses exact matching. It does not support regex, wildcard patterns, free-text color names, or partial matching.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1"><a name="kanchor1284"></a>Core Symbol</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Core Symbol to which this rule applies. </p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li>regex[&lt;expr&gt;]</li>
+                                                            <li>*</li>
+                                                            <li>&lt;value&gt;</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Symbol Group Path</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The Symbol Group Path  that the rule applies to. </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Input Order Type</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The type of order to which the rule applies.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul class="OZlist">
+                                                            <li>Any</li>
+                                                            <li>Instant</li>
+                                                            <li>Market</li>
+                                                            <li>Limit</li>
+                                                            <li>Stop</li>
+                                                            <li>Previously quoted</li>
+                                                            <li>Exchange<br></li>
+                                                        </ul>
+                                                        <p><b>Note</b>: Applies only to warehoused orders.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Input Time in Force</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The time in force setting for orders to which this rule applies.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul class="OZlist">
+                                                            <li>Any</li>
+                                                            <li>GTC</li>
+                                                            <li>IOC</li>
+                                                            <li>FOK</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">MT Order Type Restriction</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The order type restriction on MetaTrader orders to which this rule applies.</p>
+                                                        <h5>Options: </h5>
+                                                        <ul class="OZlist">
+                                                            <li>Any</li>
+                                                            <li>Open</li>
+                                                            <li>Close</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyE-Column1-Body1">Gap Level Profile Name</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyD-Column2-Body1">The name of the Gap Level Profile into which orders matching this rule are sorted.</td>
+                                                </tr>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1" data-mc-conditions="10-7.0">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">Taker Status</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p><a name="kanchor1285"></a>Taker Status is a value provided by the MetaTrader server at the user account level. This value can be leveraged within order routing mapping rules, allowing brokers to implement more granular and tailored risk management strategies for MetaTrader accounts. By incorporating Taker Status into mapping rules, you can enhance flexibility and control over decision making. </p>
+                                                        <p><b>Note:</b> The <span class="mc-variable Variables.ProductName variable">Hub</span> only receives the Taker Status if the IncludeUserStatusInOrder setting is enabled in the MT4 OmniPlugin or MT5 OmniGateway.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

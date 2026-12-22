@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gap Level Profiles · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/OrderRoutingSettings/Order_Routing_GapLevelProfiles.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor237"></a>Gap Level Profiles<a name="gapLevel_Profiles"></a></h1>
+                                        <p>Use Gap Level Profiles to determine pricing for orders in a profile (created in <a href="58bfa965d4ce6a.html#gapLevel_Mappings">Gap Level Mappings</a><a name="kanchor238"></a><a name="kanchor239"></a>) based on the gap level between the requested and market price of the order. Gap Level Profiles provide a great degree of control for your Warehoused limit orders. You can specify negative and positive gap levels separately for both bid and ask. This feature provides support for asymmetric gaps—for example, you can create a bid gap of -1 to +7, and an ask gap of -6 to +9.</p>
+                                        <p><b>Note:</b> </p>
+                                        <ul>
+                                            <li>
+                                                <p>The Gap Level Profile settings only apply to Warehoused orders.</p>
+                                            </li>
+                                            <li data-mc-conditions="10-14.0">
+                                                <p><a name="kanchor240"></a><a name="kanchor241"></a>The Hub manually removes spread from the quote associated with the previously-quoted order prior to checking the slippage. </p>
+                                            </li>
+                                        </ul>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">Description</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Profile Name</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">The Gap Level Profile to which this rule applies.</td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Positive Gap Level in Points (Bid)</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p><a name="kanchor242"></a>Used when an order is placed against a bid quote in the quote book, and the difference between the requested and market price of the order is positive.</p>
+                                                        <ul class="OZlist">
+                                                            <li>If the difference in points between the requested price and market price is less than or equal to this value, the order uses the price type set in <a href="#executedPriceWithin">Executed Price Type if Requested Price Within Gap</a>.</li>
+                                                            <li>If the difference in points is greater than this value, the order is executed using the price type set in <a href="#ExecutedPriceOutside">Executed Price Type If Requested Price Outside Gap</a>.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Negative Gap Level in Points (Bid)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Used when an order is placed against a bid quote in the book, and the difference between the requested and market price of the order is negative.</p>
+                                                        <ul class="OZlist">
+                                                            <li>If the difference in points between the requested price and market price is less than or equal to this value, the order uses the price type set in <a href="#executedPriceWithin">Executed Price Type if Requested Price Within Gap</a>.</li>
+                                                            <li>If the difference in points is greater than this value, the order is executed using the price type set in <a href="#ExecutedPriceOutside">Executed Price Type If Requested Price Outside Gap</a>.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Positive Gap Level in Points (Ask)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Used when an order is placed against an ask quote in the book, and the difference between the requested and market price of the order is positive.</p>
+                                                        <ul class="OZlist">
+                                                            <li>If the difference in points between the requested price and market price is less than or equal to this value, the order uses the price type set in <a href="#executedPriceWithin">Executed Price Type if Requested Price Within Gap</a>.</li>
+                                                            <li>If the difference in points is greater than this value, the order is executed using the price type set in <a href="#ExecutedPriceOutside">Executed Price Type If Requested Price Outside Gap</a>.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Negative Gap Level in Points (Ask)</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Used when an order is placed against an ask quote in the book, and the difference between the requested and market price of the order is negative.</p>
+                                                        <ul class="OZlist">
+                                                            <li>If the difference in points between the requested price and market price is less than or equal to this value, the order uses the price type set in <a href="#executedPriceWithin">Executed Price Type if Requested Price Within Gap</a>.</li>
+                                                            <li>If the difference in points is greater than this value, the order is executed using the price type set in <a href="#ExecutedPriceOutside">Executed Price Type If Requested Price Outside Gap</a>.</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="10-14.0">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">RFQ Gap Level Price Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines which RFQ price component is validated for gap level slippage checks on RFQ orders. If the RFQ fails the slippage check, it is rejected.</p>
+                                                        <p>Options:
+</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Spot:</b> Checks slippage of the spot component.
+</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Forward Points:</b> Checks slippage of forward points on each non-spot leg.
+</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Tradable Rate (default):</b> Checks slippage of the tradable rate derived from quote forward points.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <p><b>Notes:</b> </p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>This setting applies to both single-leg and multi-leg RFQs.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>This setting isn't applicable for ESP orders.
+</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="10-14.0">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Swap Gap Level Price Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines what price is used for a warehoused swap order if the difference between the price type is less than or equal to the Gap Level In Points.  If the Swap fails the slippage check, it is rejected.</p>
+                                                        <p>Options:
+</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p><b>Spot:</b> Checks slippage of the spot component.
+</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Forward Points:</b> Checks slippage of forward points on each non-spot leg.
+</p>
+                                                            </li>
+                                                            <li>
+                                                                <p><b>Tradable Rate (default):</b> Checks slippage of the tradable rate derived from quote forward points.</p>
+                                                            </li>
+                                                        </ul>
+                                                        <p><b>Notes:</b> </p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>This setting applies to both single-leg and multi-leg Swaps.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>This setting isn't applicable for ESP orders.
+</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">Executed Price Type if Requested Price Within Gap<a name="executedPriceWithin"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Determines what price is used for a warehouse order if the difference between the requested price and the market price is less than the Gap Level In Points.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul class="OZlist">
+                                                            <li class="OZlist">Market Price</li>
+                                                            <li class="OZlist">Requested Price</li>
+                                                            <li class="OZlist">Better of Market or Requested Price</li>
+                                                        </ul>
+                                                        <p><b>Notes</b>: </p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>Applies only to warehoused orders.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>This field is ignored for RFQs.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Executed Price Type if Requested Price Outside Gap<a name="ExecutedPriceOutside"></a></td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Determines what price should be used for a warehouse order if the difference between the requested price and the market price is greater than the Gap Level in Points.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul class="OZlist">
+                                                            <li class="OZlist">Market Price</li>
+                                                            <li class="OZlist">Reject</li>
+                                                        </ul>
+                                                        <p><b>Note:</b> </p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>Inactive unless booking 100% of orders to Warehouse.</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>This field is ignored for RFQs.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

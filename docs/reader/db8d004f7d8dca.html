@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Case | Control Behavior of Various FX Symbols · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/SymbolGroups/UseCase_ControlBehavior.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor1776"></a>Use Case | Control Behavior of Various FX Symbols</h1>
+                                        <p>To better understand how Symbol Groups work in the Hub, let’s take a look at a common business case where a broker manages a broad portfolio of FX symbols. He would like to have different behavior between them, specifically the Min and Max spreads. This would normally require the creation of complex expressions (regex), but Symbol Group Paths enable the broker to group symbols intelligently and manage their behavior more flexibly.</p>
+                                        <p><b>Example:</b>  A broker wants to assign Min / Max spreads of 2 points on certain FX symbols from Bank of America, while assigning spreads of 3 points on another range of symbols. Using the wildcard (*) character, along with smart set-up of Symbol Group Paths, he can use filters to differentiate the symbols in the Settings Rules on the <span class="mc-variable Variables.ProductName variable">Hub</span><a name="kanchor1777"></a> to behave with the designated Min / Max spreads in the output to the Maker.</p>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Hub_help_9_0/Content/Resources/Images/Booklets/Symbol%20Groups/UseCaseA_960x616.png">
+                                        </p>
+                                        <h5><b>Example A Result:</b> </h5>
+                                        <p>When a trade request on any of the indicated symbols comes into the Hub, the Core Symbol is checked for a match in the Settings Rules. In this example the wildcard (*) character passes all symbols onto the next filter, which is the Symbol Group Path. </p>
+                                        <p>In this example, the wildcard (*) character in the path (i.e. FOREX/BAML/*) is used to capture all of the symbols within the Symbol Group Paths prefixed by FOREX/BAML and apply the Min/Max Spreads of 2 points rules. </p>
+                                        <p>On the other hand, the symbol JPY/DKK corresponding to Symbol Group Path FOREX/EXOTICS is not captured and is therefore subject to different Settings Rules as designated by the broker; in this case, Min/Max Spread: 3 points.</p>
+                                        <h5><b>Example B Result:</b> </h5>
+                                        <p>As explained above, when a trade request on any of the indicated symbols comes into the Hub, the Core Symbol is checked for a match in the Settings Rules. </p>
+                                        <p>The value, AUD/JPY in the Core Symbol field creates the condition for applying the designated rules of Min/Max Spread of 3 points, thereby bypassing the rules for the Symbol Group Path, FOREX/BAML/MAJOR, which has different rules. </p>
+                                        <p>In this example, the trade request was captured at the Core Symbol level with the corresponding rules applied.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

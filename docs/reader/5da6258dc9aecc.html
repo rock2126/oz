@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin Profiles · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/MarginAccountsSettings/MarginAccts_MarginProfiles.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor1091"></a>Margin Profiles<a name="Margin"></a></h1>
+                                        <p data-mc-conditions="General.8-0"><a name="kanchor1092"></a>Create Margin profiles that control settings related to margin percentages per symbol and symbol group. Apply these profiles to individual margin accounts created in <a href="a9fdce7dfea29a.html">Entity Accounts</a> and <a href="43e7ed7f151eb8.html" name="kanchor1093">Taker Login Accounts</a>.</p>
+                                        <p data-mc-conditions="General.8-0"><b>Note:</b> You can configure a catch-all profile using wildcards (*) in the Core Symbol and Symbol Group Path fields and a default margin percentage.</p>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">
+                                                        <p>Name</p>
+                                                    </td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p>A unique name for the profile.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4 data-mc-conditions="General.8-0">Row-Level Settings</h4>
+                                        <p data-mc-conditions="General.8-0">For each Margin Profile, the following settings can be configured the <b>Items</b> table.</p>
+                                        <p><b>Example:</b> If two rows are created for <b><a name="kanchor1094"></a><a name="kanchor1095"></a>EUR/USD</b> and <b>*</b>, then a custom setting is created for EUR/USD, and a default setting is applied to all other symbols.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <th class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Core Symbol</p>
+                                                    </th>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Core Symbol to which this rule applies. <br></p>
+                                                        <h5>Examples:</h5>
+                                                        <ul class="OZlist">
+                                                            <li class="OZlist">*</li>
+                                                            <li class="OZlist">Regular expression (ex. regex[.../...])</li>
+                                                            <li class="OZlist">Specific symbol from the Core Symbols section of the Symbol Settings page (ex. EUR/USD)</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Symbol Group Path</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>The Symbol Group Path  that the rule applies to. </p>
+                                                        <h5>Examples:</h5>
+                                                        <ul>
+                                                            <li><b>*</b> = matches all groups and sub-groups</li>
+                                                            <li><b>FOREX</b> = matches only symbols that use the Symbol Group Path FOREX, but not any symbols in FOREX's sub-groups</li>
+                                                            <li><b>FOREX/*</b> = matches symbols with the Symbol Group Path of FOREX and any other Symbol Group Path that is a sub-group of FOREX (e.g. FOREX/BAML/MINOR)</li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">
+                                                        <p>Margin Pct (Overflow Margin Pct in Multi Tier)</p>
+                                                    </td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">
+                                                        <p>Margin requirement for the symbol expressed as a percent.</p>
+                                                        <p><b>Example:</b><a name="kanchor1096"></a> A value of 2.5 equates to 40:1 leverage.</p>
+                                                        <p><b>Note:</b> Margin Pct functions differently depending on the Margin Type selected. If Single Tier, Margin Pct applies to all position. If Multi Tier, Margin Pct applies to positions that are greater than the configured range.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1" data-mc-conditions="">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Margin Type</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">
+                                                        <p>Select a margin type from the dropdown.</p>
+                                                        <p><b>Note:</b> This setting is part of the Tiered Margin feature and is available for license in 9.8+.</p>
+                                                        <h5>Options:</h5>
+                                                        <ul class="OZlist">
+                                                            <li>Multi Tier</li>
+                                                            <li>Single Tier </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <h4 data-mc-conditions="General.8-0">Row-Level Settings</h4>
+                                        <p data-mc-conditions="General.8-0">For each Core Symbol, you may configure the following settings in the <b>Tiers</b> table.</p>
+                                        <table class="TableStyle-SimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-SimpleSquare-Column-Column1">
+                                                <col class="TableStyle-SimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-SimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-SimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-SimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <th class="TableStyle-SimpleSquare-BodyE-Column1-Body1">From Value Range &gt;</th>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Sets the lower boundary of the volume range for this margin tier. </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyE-Column1-Body1">To Value Range &lt;=</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyD-Column2-Body1">Sets the upper boundary of the volume range for this margin tier. </td>
+                                                </tr>
+                                                <tr class="TableStyle-SimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-SimpleSquare-BodyB-Column1-Body1">Margin Pct</td>
+                                                    <td class="TableStyle-SimpleSquare-BodyA-Column2-Body1">The margin requirement for the given Value range for the given symbol expressed as a percent. For example, 2.5% equates to 40:1 leverage.</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

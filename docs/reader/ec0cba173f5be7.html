@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream &amp; Symbol Attributes · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/HubReferences/Settings/Stream_&amp;_Symbol_Attributes.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor1506"></a>Stream &amp; Symbol Attributes</h1>
+                                        <table class="TableStyle-DynamicSimpleSquare" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column1">
+                                                <col class="TableStyle-DynamicSimpleSquare-Column-Column2">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Head-Header1">
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadE-Column1-Header1">
+                                                        <p>Setting</p>
+                                                    </th>
+                                                    <th class="TableStyle-DynamicSimpleSquare-HeadD-Column2-Header1">
+                                                        <p>Description</p>
+                                                    </th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-DynamicSimpleSquare-Body-Body1">
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyB-Column1-Body1">Stream Attributes</td>
+                                                    <td class="TableStyle-DynamicSimpleSquare-BodyA-Column2-Body1">
+                                                        <p><a name="kanchor1507"></a>Determines how the Hub  handles quotes on a stream-by-stream basis.</p>
+                                                        <p><b>Options:</b>
+                                                        </p>
+                                                        <ul>
+                                                            <li><b>Sweepable</b><a name="kanchor1508"></a>: Orders can sweep through liquidity, potentially resulting in multiple executions at the Maker for a single order.</li>
+                                                            <li><b>Sweepable, single use</b>: Orders can sweep through liquidity and the entire volume can be depleted regardless of the execution's size. If the order quantity is smaller than the matched quote, the remaining quantity of the quote cannot be used for subsequent orders. This setting may potentially generate multiple executions at the Maker for a single order.</li>
+                                                            <li><b>Non-sweepable</b><a name="kanchor1509"></a>: Orders cannot sweep through liquidity. When the Hub attempts to fill a trade, it evaluates the quote book using a fill or kill method, resulting in one execution at most, which may not fill the entire requested quantity.</li>
+                                                            <li><b>Full-Volume Order Routing</b> :The Hub receives an order and looks for a match at the requested price. Once the Hub encounters a quote with a volume above zero, the full amount of the order is sent in a single execution to the Maker. Once at the Maker, they sweep through the volume internally and execute on the trade in part or in full for the full volume.</li>
+                                                            <li><b>Full Amount</b>: Orders can only be filled by one quote that satisfies the entire trade. An order matched to a full amount stream cannot be broken apart and filled using multiple quotes.</li>
+                                                            <li><b>Demo</b><a name="kanchor1510"></a><a name="kanchor1511"></a> :Quotes that serve to provide a representation of markets to a prospective client without allowing them to trade. Demo quotes are actual quotes fed by a specified Maker but do not feed into risk management, credit, or margin calculations.</li>
+                                                            <li><b>Axe</b>
+                                                                <madcap:conditionaltext data-mc-conditions="General.9-5"><b>, Sweepable</b>
+                                                                </madcap:conditionaltext>: Quotes that stream exclusively for broker use. Axe, Sweepablequotes allow the broker to place risk management trades to the Liquidity Provider, but do not allow the broker to advertise the stream to Takers. The quotes are included in risk management, credit, and margin calculations, but are not used as part of the profit and loss process for Taker margin accounts because they're not streamed to Takers.</li>
+                                                            <li>
+                                                                <madcap:conditionaltext data-mc-conditions="General.9-5"><b>Axe, Full Amount</b>: Quotes that stream exclusively for broker use. Axe, Full Amount quotes behave similarly to Axe, Sweepable quotes, except that orders can only be filled by one quote that satisfies the entire trade. They are not advertised to Takers. </madcap:conditionaltext>
+                                                            </li>
+                                                        </ul>
+                                                        <p><b>Note:</b> Full Amount, Demo, and Axe stream attributes are licensed features. To obtain a license, contact <a href="#" class="MCTextPopup popup popupHead">oneZero Support<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>support@onezero.com</span></a>.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

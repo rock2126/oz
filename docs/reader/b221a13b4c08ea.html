@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maker Pool Replay · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Data Source">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Data Source</span><a class="source" href="https://documentation-external.onezero.com:4434/Reporting/Content/Insights/Maker%20Pool%20Replay/Maker%20Pool%20Replay.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1>Maker Pool Replay</h1>
+                                        <p>
+                                            <img src="../source/documentation-external.onezero.com_4434/Reporting/Content/Resources/Images/Package%20markers/Advanced%20Package%20marker.png" title="Advanced Package">
+                                        </p>
+                                        <p>Data Source Maker Pool Replay allows you to simulate performance with various Maker Pool configurations, using real-world trade data. You can combine data from your configured Maker Pools and Maker Streams to compare prices  and PnL in a sandbox environment. This unlocks the potential to decide how to group your liquidity streams before you do so in your actual Hub, giving you confidence in your risk decision making.</p>
+                                        <p>When configuring Maker Pool Replay, you select one or more <a href="#" class="MCTextPopup popup popupHead">Reference Maker Streams<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>Reference Maker Streams include your current Maker Stream or Maker Pool configuration in the Hub.</span></a> and one or more <a href="#" class="MCTextPopup popup popupHead">Target Maker Streams<span class="MCTextPopupBody MCTextPopupBody_Closed needs-pie popupBody" aria-hidden="true"><span class="MCTextPopupArrow"> </span>Target Maker streams include your current configuration plus any additional Maker Streams or Maker Pools you want to test.</span></a>. The comparison between these two groups is at the core of Maker Pool Replay. You can cross-reference each liquidity source to ensure that your liquidity and risk management setups are operating optimally.</p>
+                                        <p>The system aggregates the selected streams into a book with up to 10 layers of depth. If you include more than 10 Maker Streams in your Reference or Target Maker Pools, you do not get more depth in the results.  Analyzing maker streams 1 to 1 gets the most accurate results. When adding streams to either pool, keep in mind that only the best 10 layers will make it into the tool.</p>
+                                        <p><b>Note:</b> When the Maker Pool Replay replays the trades, it purposely does not account for network or system(s) latency, last-look hold times, rejection percentages, or spread settings and routing rules. The result is not an exact replica of what happens in the real world, but the same logic is applied to both the reference and target pools.</p>
+                                        <p><b>How does this help me?</b>
+                                        </p>
+                                        <p>This report can help you answer questions like:</p>
+                                        <ul>
+                                            <li>
+                                                <p>How can I test changes to my liquidity without having to run the tests live in my production environment?</p>
+                                            </li>
+                                            <li>
+                                                <p>If I added or removed a liquidity provider from a maker pool, what is the impact on my profit and loss?</p>
+                                            </li>
+                                            <li>
+                                                <p>If I add a liquidity provider, how valuable is their price in the European trading session?</p>
+                                            </li>
+                                        </ul>
+                                        <p>Watch this video to learn more about the <span class="mc-variable Heading.Level1 variable">Maker Pool Replay</span> dashboard:</p>
+                                        <div class="video">
+                                        <a href="https://documentation-external.onezero.com:4434/Reporting/Content/Insights/Maker%20Pool%20Replay/Maker%20Pool%20Replay.htm" target="_blank" rel="noreferrer">前往官方文档观看视频 ↗</a></div>
+
+                                        <p> </p>
+                                        <p>Watch this video to learn more about the Maker Pool Replay Results dashboard:</p>
+                                        <div class="video">
+                                        <a href="https://documentation-external.onezero.com:4434/Reporting/Content/Insights/Maker%20Pool%20Replay/Maker%20Pool%20Replay.htm" target="_blank" rel="noreferrer">前往官方文档观看视频 ↗</a></div>
+
+                                        <p> </p>
+                                        <h4>Configuration</h4>
+                                        <p>The settings listed below filter the trade data used by the Maker Pool Replay to generate a report.</p>
+                                        <table class="TableStyle-NavyTableStyle" cellspacing="0">
+                                            <colgroup>
+                                                <col class="TableStyle-NavyTableStyle-Column-Column1">
+                                                <col class="TableStyle-NavyTableStyle-Column-Column1">
+                                                <col class="TableStyle-NavyTableStyle-Column-Column1">
+                                            </colgroup>
+                                            <thead>
+                                                <tr class="TableStyle-NavyTableStyle-Head-Header1">
+                                                    <th class="TableStyle-NavyTableStyle-HeadE-Column1-Header1">Setting</th>
+                                                    <th class="TableStyle-NavyTableStyle-HeadE-Column1-Header1">Description</th>
+                                                    <th class="TableStyle-NavyTableStyle-HeadD-Column1-Header1">Example/Values</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-NavyTableStyle-Body-Body1">
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Database Connections</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Select a Hub database from which to pull data.</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-NavyTableStyle-Body-Body1">
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Time Period</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Select the time period from which to pull trade data.</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-NavyTableStyle-Body-Body1">
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Trading Sessions</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Select one or more trade sessions from which to pull trade data.</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyD-Column1-Body1">
+                                                        <p>Trade sessions are broken up into the following options:</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>Pacific: 22:00 - 00:00 UTC</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Asia: 00:00 - 08:00 UTC</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>Europe: 08:00 - 14:00 UTC</p>
+                                                            </li>
+                                                            <li>
+                                                                <p>US: 14:00 - 22:00 UTC</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-NavyTableStyle-Body-Body1">
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Taker Classification</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">
+                                                        <p>Select a month to use for the Taker Classification information.</p>
+                                                        <p><b>Note:</b> Classification data is updated monthly.</p>
+                                                    </td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-NavyTableStyle-Body-Body1">
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Report Description</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Enter a description of your report in this free text field.</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-NavyTableStyle-Body-Body1">
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Symbols</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">
+                                                        <p>Select one or more FX symbols, XAU/USD and XAG/USD from which to pull trade data.</p>
+                                                        <p><b>Note:</b> You can select as many symbols as you need to ensure you have all necessary information.</p>
+                                                    </td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-NavyTableStyle-Body-Body1">
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1"><a name="TradeAggregation"></a>Trade Aggregation</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Select either Orders or Trades. </td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyD-Column1-Body1">
+                                                        <p>In your real Hub, a 2 million EUR/USD order was filled with a 1.5 million and a 500,000 trade.</p>
+                                                        <ul>
+                                                            <li>
+                                                                <p>  If you choose Orders, Maker Pool Replay may find a different combination of trades to fill the order, like two 1 million trades. </p>
+                                                            </li>
+                                                        </ul>
+                                                        <ul>
+                                                            <li>
+                                                                <p>If you choose Trades, Maker Pool Replay finds a 1.5 million trade and a 500,000 trade, regardless of whether they are the best options to fill the order with the configured settings.</p>
+                                                            </li>
+                                                        </ul>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-NavyTableStyle-Body-Body1">
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Reference Maker Stream Fill Type</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Select Sweepable or Full Amount.</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyD-Column1-Body1">
+                                                        <p>Sweepable allows Maker Pool Replay to sweep through the quote book, piecing together trades to fill the order.</p>
+                                                        <p>Full Amount requires Maker Pool Replay to use one quote to fill the entire order.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-NavyTableStyle-Body-Body1">
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Reference Maker Streams</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Click the Add Reference Maker Streams button, then select the reference Maker Streams or Maker Pools. The reference streams or pools are usually the already-configured Makers in your Hub.</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyD-Column1-Body1">You can enter a Bid or Ask skew when selecting Reference Maker Streams, adding or subtracting from the prices of a Maker Stream based on your costs or preference. </td>
+                                                </tr>
+                                                <tr class="TableStyle-NavyTableStyle-Body-Body1">
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Target Maker Stream Fill Type</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Select Sweepable or Full Amount.</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyD-Column1-Body1">
+                                                        <p>Sweepable allows Maker Pool Replay to sweep through the quote book, piecing together trades to fill the order.</p>
+                                                        <p>Full Amount requires Maker Pool Replay to use one quote to fill the entire order.</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-NavyTableStyle-Body-Body1">
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Target Maker Streams</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Click the Add Target Maker Streams button, then select the target Maker Streams or Maker Pools. The target maker streams and pools are usually the "test" streams, against which Data Source compares the Reference Maker Streams.</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyD-Column1-Body1">You can enter a Bid or Ask skew when selecting Target Maker Streams, adding or subtracting from the prices of a Maker Stream based on your costs or preference.</td>
+                                                </tr>
+                                                <tr class="TableStyle-NavyTableStyle-Body-Body1">
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Supported Taker Flows</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyE-Column1-Body1">Select one or more classifications of Taker Flows to include in the report generation.</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyD-Column1-Body1"> </td>
+                                                </tr>
+                                                <tr class="TableStyle-NavyTableStyle-Body-Body1">
+                                                    <td class="TableStyle-NavyTableStyle-BodyB-Column1-Body1">Minimum Taker Flow Conviction to Measure</td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyB-Column1-Body1">
+                                                        <p>Select the minimum Taker Flow conviction to include in your report.</p>
+                                                        <p><b>Note:</b> This field selects the minimum (equal to and greater than) conviction.</p>
+                                                    </td>
+                                                    <td class="TableStyle-NavyTableStyle-BodyA-Column1-Body1">
+                                                        <p>Selecting <b>Medium</b> uses <b>Medium</b>, <b>High</b>, and <b>Very High</b> convictions.</p>
+                                                        <p>Selecting <b>More Info Needed</b> uses all convictions.</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFD Example | Calculating Exposure · oneZero Docs</title>
+<link rel="icon" href="../assets/logo.svg">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body data-view="article" data-section="Hub Help">
+<main>
+<div class="crumb"><a href="../index.html">文档首页</a> / <span id="parent">Hub Help</span><a class="source" href="https://documentation-external.onezero.com:4434/Hub_help_9_0/Content/FeatureBooklets/HubExposureCalculations/CFDExample_CalcExposure.htm" rel="noreferrer" target="_blank">官方来源 ↗</a></div>
+<div class="reading">
+<article class="prose" lang="en"><div role="main" id="mc-main-content">
+                                        <h1><a name="kanchor1737"></a>CFD Example | Calculating Exposure</h1>
+                                        <p><a name="kanchor1738"></a><a name="kanchor1739"></a><a name="kanchor1740"></a>A Contract for Difference (CFD) is an instrument that uses the difference between opening and closing prices to calculate profit and loss. The exposure created by a CFD is always positive regardless of the side taken by the Hub. When calculating the USD equivalent for exposure created by a CFD, the Hub uses the CFD's denomination currency.</p>
+                                        <p><a name="kanchor1741"></a>Taker Entity places trades for two CFDs: <b>UKOil</b> and <b>JPN225</b>, which are traded with the denomination of the British pound sterling (GBP) and the Japanese yen (JPY) respectively.</p>
+                                        <p> The table shows the two trades and the exposure they create.</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Trade</th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Taker Entity Currency Position</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyE-Column1-Body1">
+                                                        <p>BUY </p>
+                                                        <p>100,000 UKOil at 1.14 </p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyD-Column1-Body1">
+                                                        <p> +100,000 UKOil</p>
+                                                    </td>
+                                                </tr>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">
+                                                        <p>SELL </p>
+                                                        <p>5,000 JPN225 at 51.04</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">
+                                                        <p>-5,000 JPN225</p>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Note:</b> This CFD example only calculates NOP exposure.</p>
+                                        <p>Explanation: </p>
+                                        <p><a name="kanchor1742"></a>The absolute value of the positions are converted to USD using the current risk management rate for the denomination currency against the US dollar. </p>
+                                        <p>The risk management exchange rates are as follows: </p>
+                                        <p><a name="kanchor1743"></a>GBP/USD bid............1.21 </p>
+                                        <p><a name="kanchor1744"></a>USD/JPY ask.............133.32</p>
+                                        <table class="TableStyle-PDF_Table" cellspacing="0">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <col class="TableStyle-PDF_Table-Column-Column1">
+                                            <thead>
+                                                <tr class="TableStyle-PDF_Table-Head-Header1">
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Currency Positions</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"> </th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1">Conversion to USD</th>
+                                                    <th class="TableStyle-PDF_Table-HeadE-Column1-Header1"> </th>
+                                                    <th class="TableStyle-PDF_Table-HeadD-Column1-Header1">Final Net NOP Exposure</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr class="TableStyle-PDF_Table-Body-Body1">
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">
+                                                        <p> +100,000 UKOil</p>
+                                                        <p>-5,000 JPN225</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">
+                                                        <p><span>a</span>
+                                                        </p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">
+                                                        <p>USD = +137,421.87</p>
+                                                        <p> USD = +1914.91</p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyB-Column1-Body1">
+                                                        <p><span>a</span>
+                                                        </p>
+                                                    </td>
+                                                    <td class="TableStyle-PDF_Table-BodyA-Column1-Body1">USD = +139,336.78</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>Result:</b> The total NOP exposure in the Hub is 139,336.78  USD.</p>
+                                    </div>
+</article>
+<aside id="toc"></aside>
+</div>
+</main>
+</body></html>
